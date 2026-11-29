@@ -1,40 +1,40 @@
 {
   "season": 2026,
-  "generated_utc": "2026-11-29T19:30:49Z",
+  "generated_utc": "2026-11-29T22:06:45Z",
   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv",
-  "finals_source": "ESPN grading capture 2026-11-29T19:28:27.690133Z (manifest identity 989ff738f36acb26583c4dd32518563f3888bb5ba3d93a8d468f76d149ae5955, 168 observed FINAL, 0 verified prior review FINAL retained); captured schedule updated 2026-11-29T19:17:54Z",
+  "finals_source": "ESPN grading capture 2026-11-29T22:03:36.519795Z (manifest identity 83b7a97b6fe6999a7f46a38e31baa87ceaeb5afe3c4429d94c010fb88a6f5f83, 174 observed FINAL, 0 verified prior review FINAL retained); captured schedule updated 2026-11-29T19:28:30Z",
   "ledger": "data/estimates/parlays_2026.json",
   "rule": "prop hit = the market's yards >= the locked line; seed = parlay_builder.seed_prop_prob(locked p_team) on the same legs; only legs locked before kickoff are scored; a player with no stat line, a tie or a push is unresolved with a reason, never a miss",
   "weeks_resolved": 12,
   "legs": {
-    "on_file": 1037,
+    "on_file": 1040,
     "locked": 865,
-    "unlocked": 172,
-    "resolved": 764,
-    "unresolved": 90
+    "unlocked": 175,
+    "resolved": 783,
+    "unresolved": 77
   },
   "skipped": null,
   "pooled": {
     "props": {
-      "n": 451,
-      "hit_rate": 0.5388,
+      "n": 464,
+      "hit_rate": 0.5431,
       "model": {
-        "log_loss": 0.6695,
-        "brier": 0.2382
+        "log_loss": 0.6719,
+        "brier": 0.2394
       },
       "seed": {
-        "log_loss": 0.6886,
-        "brier": 0.2477
+        "log_loss": 0.6911,
+        "brier": 0.249
       },
       "by_pricing": {
-        "calibrated": 451
+        "calibrated": 464
       }
     },
     "moneyline": {
-      "n": 176,
-      "hit_rate": 0.6193,
-      "log_loss": 0.6334,
-      "brier": 0.2226
+      "n": 182,
+      "hit_rate": 0.6264,
+      "log_loss": 0.6252,
+      "brier": 0.2189
     },
     "spread": {
       "n": 137,
@@ -45,48 +45,48 @@
   },
   "by_position": {
     "QB": {
-      "n": 149,
-      "hit_rate": 0.5772,
+      "n": 153,
+      "hit_rate": 0.5817,
       "model": {
-        "log_loss": 0.7135,
-        "brier": 0.2589
+        "log_loss": 0.715,
+        "brier": 0.2597
       },
       "seed": {
-        "log_loss": 0.663,
-        "brier": 0.2351
+        "log_loss": 0.6631,
+        "brier": 0.2352
       },
       "by_pricing": {
-        "calibrated": 149
+        "calibrated": 153
       }
     },
     "RB": {
-      "n": 141,
-      "hit_rate": 0.5319,
+      "n": 144,
+      "hit_rate": 0.5347,
       "model": {
-        "log_loss": 0.6554,
-        "brier": 0.2318
+        "log_loss": 0.6545,
+        "brier": 0.2313
       },
       "seed": {
-        "log_loss": 0.6906,
-        "brier": 0.2488
+        "log_loss": 0.6947,
+        "brier": 0.2508
       },
       "by_pricing": {
-        "calibrated": 141
+        "calibrated": 144
       }
     },
     "WR": {
-      "n": 161,
-      "hit_rate": 0.5093,
+      "n": 167,
+      "hit_rate": 0.515,
       "model": {
-        "log_loss": 0.6412,
-        "brier": 0.2246
+        "log_loss": 0.6475,
+        "brier": 0.2277
       },
       "seed": {
-        "log_loss": 0.7104,
-        "brier": 0.2585
+        "log_loss": 0.7137,
+        "brier": 0.2601
       },
       "by_pricing": {
-        "calibrated": 161
+        "calibrated": 167
       }
     }
   },
@@ -424,25 +424,25 @@
     {
       "week": 12,
       "props": {
-        "n": 11,
-        "hit_rate": 0.5455,
+        "n": 24,
+        "hit_rate": 0.625,
         "model": {
-          "log_loss": 0.5644,
-          "brier": 0.1871
+          "log_loss": 0.6678,
+          "brier": 0.2376
         },
         "seed": {
-          "log_loss": 0.6904,
-          "brier": 0.2486
+          "log_loss": 0.7393,
+          "brier": 0.2726
         },
         "by_pricing": {
-          "calibrated": 11
+          "calibrated": 24
         }
       },
       "moneyline": {
-        "n": 5,
-        "hit_rate": 0.4,
-        "log_loss": 0.6994,
-        "brier": 0.2538
+        "n": 11,
+        "hit_rate": 0.6364,
+        "log_loss": 0.527,
+        "brier": 0.176
       },
       "spread": {
         "n": 0,
@@ -875,34 +875,6 @@
     },
     {
       "week": 12,
-      "game_id": "401873084",
-      "market": "rb_rush_yds",
-      "selection": "B. Robinson 60+ rush yds",
-      "reason": "no_final"
-    },
-    {
-      "week": 12,
-      "game_id": "401873084",
-      "market": "wr_rec_yds",
-      "selection": "D. London 60+ rec yds",
-      "reason": "no_final"
-    },
-    {
-      "week": 12,
-      "game_id": "401873085",
-      "market": "qb_pass_yds",
-      "selection": "C. Stroud 225+ pass yds",
-      "reason": "no_final"
-    },
-    {
-      "week": 12,
-      "game_id": "401873085",
-      "market": "wr_rec_yds",
-      "selection": "N. Collins 60+ rec yds",
-      "reason": "no_final"
-    },
-    {
-      "week": 12,
       "game_id": "401873086",
       "market": "rb_rush_yds",
       "selection": "A. Jeanty 60+ rush yds",
@@ -917,73 +889,10 @@
     },
     {
       "week": 12,
-      "game_id": "401873087",
-      "market": "qb_pass_yds",
-      "selection": "J. Burrow 225+ pass yds",
-      "reason": "no_final"
-    },
-    {
-      "week": 12,
-      "game_id": "401873087",
-      "market": "rb_rush_yds",
-      "selection": "C. Brown 60+ rush yds",
-      "reason": "no_final"
-    },
-    {
-      "week": 12,
-      "game_id": "401873087",
-      "market": "wr_rec_yds",
-      "selection": "J. Chase 60+ rec yds",
-      "reason": "no_final"
-    },
-    {
-      "week": 12,
-      "game_id": "401873088",
-      "market": "rb_rush_yds",
-      "selection": "J. Taylor 60+ rush yds",
-      "reason": "no_final"
-    },
-    {
-      "week": 12,
-      "game_id": "401873088",
-      "market": "wr_rec_yds",
-      "selection": "M. Nabers 60+ rec yds",
-      "reason": "no_final"
-    },
-    {
-      "week": 12,
-      "game_id": "401873089",
-      "market": "qb_pass_yds",
-      "selection": "G. Smith 225+ pass yds",
-      "reason": "no_final"
-    },
-    {
-      "week": 12,
       "game_id": "401873089",
       "market": "rb_rush_yds",
       "selection": "D. Achane 60+ rush yds",
-      "reason": "no_final"
-    },
-    {
-      "week": 12,
-      "game_id": "401873089",
-      "market": "wr_rec_yds",
-      "selection": "G. Wilson 60+ rec yds",
-      "reason": "no_final"
-    },
-    {
-      "week": 12,
-      "game_id": "401873090",
-      "market": "qb_pass_yds",
-      "selection": "T. Lawrence 225+ pass yds",
-      "reason": "no_final"
-    },
-    {
-      "week": 12,
-      "game_id": "401873090",
-      "market": "wr_rec_yds",
-      "selection": "B. Thomas Jr. 60+ rec yds",
-      "reason": "no_final"
+      "reason": "no_stat_line"
     },
     {
       "week": 12,
@@ -14347,6 +14256,343 @@
       "model_prob": 0.4104,
       "seed_prob": 0.4694,
       "actual": 36.0,
+      "hit": false
+    },
+    {
+      "week": 12,
+      "game_id": "401873084",
+      "market": "moneyline",
+      "selection": "MIN ML",
+      "team": "MIN",
+      "side": "home",
+      "line": null,
+      "model_prob": 0.7615,
+      "actual": {
+        "home_score": 28,
+        "away_score": 14
+      },
+      "hit": true
+    },
+    {
+      "week": 12,
+      "game_id": "401873084",
+      "market": "rb_rush_yds",
+      "position": "RB",
+      "selection": "B. Robinson 60+ rush yds",
+      "player": "Bijan Robinson",
+      "team": "ATL",
+      "line": 59.5,
+      "mu": 80.43,
+      "sd": 38.87,
+      "z": 0.5385,
+      "p_team": 0.2385,
+      "pricing": "calibrated",
+      "model_prob": 0.5267,
+      "seed_prob": 0.3954,
+      "actual": 151.0,
+      "hit": true
+    },
+    {
+      "week": 12,
+      "game_id": "401873084",
+      "market": "wr_rec_yds",
+      "position": "WR",
+      "selection": "D. London 60+ rec yds",
+      "player": "Drake London",
+      "team": "ATL",
+      "line": 59.5,
+      "mu": 69.91,
+      "sd": 41.58,
+      "z": 0.2503,
+      "p_team": 0.2385,
+      "pricing": "calibrated",
+      "model_prob": 0.4681,
+      "seed_prob": 0.3954,
+      "actual": 108.0,
+      "hit": true
+    },
+    {
+      "week": 12,
+      "game_id": "401873085",
+      "market": "moneyline",
+      "selection": "HOU ML",
+      "team": "HOU",
+      "side": "home",
+      "line": null,
+      "model_prob": 0.6957,
+      "actual": {
+        "home_score": 26,
+        "away_score": 23
+      },
+      "hit": true
+    },
+    {
+      "week": 12,
+      "game_id": "401873085",
+      "market": "qb_pass_yds",
+      "position": "QB",
+      "selection": "C. Stroud 225+ pass yds",
+      "player": "C.J. Stroud",
+      "team": "HOU",
+      "line": 224.5,
+      "mu": 194.83,
+      "sd": 76.66,
+      "z": -0.387,
+      "p_team": 0.6957,
+      "pricing": "calibrated",
+      "model_prob": 0.4041,
+      "seed_prob": 0.5783,
+      "actual": 346.0,
+      "hit": true
+    },
+    {
+      "week": 12,
+      "game_id": "401873085",
+      "market": "wr_rec_yds",
+      "position": "WR",
+      "selection": "N. Collins 60+ rec yds",
+      "player": "Nico Collins",
+      "team": "HOU",
+      "line": 59.5,
+      "mu": 72.83,
+      "sd": 41.58,
+      "z": 0.3207,
+      "p_team": 0.6957,
+      "pricing": "calibrated",
+      "model_prob": 0.5487,
+      "seed_prob": 0.5783,
+      "actual": 102.0,
+      "hit": true
+    },
+    {
+      "week": 12,
+      "game_id": "401873087",
+      "market": "moneyline",
+      "selection": "CIN ML",
+      "team": "CIN",
+      "side": "home",
+      "line": null,
+      "model_prob": 0.7864,
+      "actual": {
+        "home_score": 19,
+        "away_score": 9
+      },
+      "hit": true
+    },
+    {
+      "week": 12,
+      "game_id": "401873087",
+      "market": "qb_pass_yds",
+      "position": "QB",
+      "selection": "J. Burrow 225+ pass yds",
+      "player": "Joe Burrow",
+      "team": "CIN",
+      "line": 224.5,
+      "mu": 232.08,
+      "sd": 76.66,
+      "z": 0.0988,
+      "p_team": 0.7864,
+      "pricing": "calibrated",
+      "model_prob": 0.5631,
+      "seed_prob": 0.6146,
+      "actual": 141.0,
+      "hit": false
+    },
+    {
+      "week": 12,
+      "game_id": "401873087",
+      "market": "rb_rush_yds",
+      "position": "RB",
+      "selection": "C. Brown 60+ rush yds",
+      "player": "Chase Brown",
+      "team": "CIN",
+      "line": 59.5,
+      "mu": 55.93,
+      "sd": 38.87,
+      "z": -0.0919,
+      "p_team": 0.7864,
+      "pricing": "calibrated",
+      "model_prob": 0.4871,
+      "seed_prob": 0.6146,
+      "actual": 27.0,
+      "hit": false
+    },
+    {
+      "week": 12,
+      "game_id": "401873087",
+      "market": "wr_rec_yds",
+      "position": "WR",
+      "selection": "J. Chase 60+ rec yds",
+      "player": "Ja'Marr Chase",
+      "team": "CIN",
+      "line": 59.5,
+      "mu": 88.75,
+      "sd": 41.58,
+      "z": 0.7033,
+      "p_team": 0.7864,
+      "pricing": "calibrated",
+      "model_prob": 0.6477,
+      "seed_prob": 0.6146,
+      "actual": 15.0,
+      "hit": false
+    },
+    {
+      "week": 12,
+      "game_id": "401873088",
+      "market": "moneyline",
+      "selection": "NYG ML",
+      "team": "NYG",
+      "side": "away",
+      "line": null,
+      "model_prob": 0.6013,
+      "actual": {
+        "home_score": 30,
+        "away_score": 34
+      },
+      "hit": true
+    },
+    {
+      "week": 12,
+      "game_id": "401873088",
+      "market": "rb_rush_yds",
+      "position": "RB",
+      "selection": "J. Taylor 60+ rush yds",
+      "player": "Jonathan Taylor",
+      "team": "IND",
+      "line": 59.5,
+      "mu": 83.79,
+      "sd": 38.87,
+      "z": 0.6248,
+      "p_team": 0.3987,
+      "pricing": "calibrated",
+      "model_prob": 0.5902,
+      "seed_prob": 0.4595,
+      "actual": 133.0,
+      "hit": true
+    },
+    {
+      "week": 12,
+      "game_id": "401873088",
+      "market": "wr_rec_yds",
+      "position": "WR",
+      "selection": "M. Nabers 60+ rec yds",
+      "player": "Malik Nabers",
+      "team": "NYG",
+      "line": 59.5,
+      "mu": 57.61,
+      "sd": 41.58,
+      "z": -0.0454,
+      "p_team": 0.6013,
+      "pricing": "calibrated",
+      "model_prob": 0.449,
+      "seed_prob": 0.5405,
+      "actual": 77.0,
+      "hit": true
+    },
+    {
+      "week": 12,
+      "game_id": "401873089",
+      "market": "moneyline",
+      "selection": "MIA ML",
+      "team": "MIA",
+      "side": "home",
+      "line": null,
+      "model_prob": 0.5481,
+      "actual": {
+        "home_score": 12,
+        "away_score": 23
+      },
+      "hit": false
+    },
+    {
+      "week": 12,
+      "game_id": "401873089",
+      "market": "qb_pass_yds",
+      "position": "QB",
+      "selection": "G. Smith 225+ pass yds",
+      "player": "Geno Smith",
+      "team": "NYJ",
+      "line": 224.5,
+      "mu": 224.06,
+      "sd": 76.66,
+      "z": -0.0057,
+      "p_team": 0.4519,
+      "pricing": "calibrated",
+      "model_prob": 0.4553,
+      "seed_prob": 0.4808,
+      "actual": 243.0,
+      "hit": true
+    },
+    {
+      "week": 12,
+      "game_id": "401873089",
+      "market": "wr_rec_yds",
+      "position": "WR",
+      "selection": "G. Wilson 60+ rec yds",
+      "player": "Garrett Wilson",
+      "team": "NYJ",
+      "line": 59.5,
+      "mu": 47.52,
+      "sd": 41.58,
+      "z": -0.2881,
+      "p_team": 0.4519,
+      "pricing": "calibrated",
+      "model_prob": 0.3732,
+      "seed_prob": 0.4808,
+      "actual": 94.0,
+      "hit": true
+    },
+    {
+      "week": 12,
+      "game_id": "401873090",
+      "market": "moneyline",
+      "selection": "JAX ML",
+      "team": "JAX",
+      "side": "home",
+      "line": null,
+      "model_prob": 0.8853,
+      "actual": {
+        "home_score": 37,
+        "away_score": 20
+      },
+      "hit": true
+    },
+    {
+      "week": 12,
+      "game_id": "401873090",
+      "market": "qb_pass_yds",
+      "position": "QB",
+      "selection": "T. Lawrence 225+ pass yds",
+      "player": "Trevor Lawrence",
+      "team": "JAX",
+      "line": 224.5,
+      "mu": 228.81,
+      "sd": 76.66,
+      "z": 0.0562,
+      "p_team": 0.8853,
+      "pricing": "calibrated",
+      "model_prob": 0.5738,
+      "seed_prob": 0.65,
+      "actual": 258.0,
+      "hit": true
+    },
+    {
+      "week": 12,
+      "game_id": "401873090",
+      "market": "wr_rec_yds",
+      "position": "WR",
+      "selection": "B. Thomas Jr. 60+ rec yds",
+      "player": "Brian Thomas Jr.",
+      "team": "JAX",
+      "line": 59.5,
+      "mu": 61.63,
+      "sd": 41.58,
+      "z": 0.0512,
+      "p_team": 0.8853,
+      "pricing": "calibrated",
+      "model_prob": 0.5116,
+      "seed_prob": 0.65,
+      "actual": 7.0,
       "hit": false
     }
   ],
