@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-11-30T10:16:30Z",
+  "generated_utc": "2026-12-01T10:40:39Z",
   "fixture": {
     "games_meta": "data/fixtures/backtest_weekly/games_meta.json",
     "weekly_actuals": "data/fixtures/backtest_weekly/weekly_actuals.json",
@@ -351,14 +351,14 @@
   },
   "live_2026": {
     "weeks": 12,
-    "legs_resolved": 472,
+    "legs_resolved": 476,
     "seed": {
-      "log_loss": 0.6909,
-      "hit_rate": 0.5381
+      "log_loss": 0.6907,
+      "hit_rate": 0.542
     },
     "calibrated": {
-      "log_loss": 0.6692,
-      "hit_rate": 0.5381
+      "log_loss": 0.6703,
+      "hit_rate": 0.542
     },
     "refit": {
       "applied": false,
@@ -376,9 +376,9 @@
         11,
         12
       ],
-      "reason": "never-regress keeps the current coefficients \u2014 2025 held-out fold: refit log-loss 0.6719 > current 0.6705; 2026 legs walk-forward by week: refit 0.6657 <= current 0.6719"
+      "reason": "never-regress keeps the current coefficients \u2014 2025 held-out fold: refit log-loss 0.6721 > current 0.6705; 2026 legs walk-forward by week: refit 0.6669 <= current 0.6730"
     },
-    "note": "472 locked prop leg(s) resolved over week(s) [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]; seed vs calibrated on the 472 calibrated-priced leg(s), seed recomputed from the locked p_team (identical legs; hit_rate = share of those legs that hit)"
+    "note": "476 locked prop leg(s) resolved over week(s) [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]; seed vs calibrated on the 476 calibrated-priced leg(s), seed recomputed from the locked p_team (identical legs; hit_rate = share of those legs that hit)"
   },
   "correlations": {
     "pairs": [
