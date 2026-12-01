@@ -55,7 +55,7 @@
     "season_games": 17,
     "games_source": "player_history seasons.games (ESPN kona statId 210, the same actuals entry as prior_season_points)",
     "absence_source": "data/injuries.json (ESPN injury report, scripts/availability.py canonical codes; blocked weeks per scripts/build_weekly.blocked_week_count: stated duration, out-for-season, or the 4-game IR/PUP/NFI floor)",
-    "changed_utc": "2026-12-01T00:34:45Z",
+    "changed_utc": "2026-12-01T10:15:33Z",
     "shipped_rule": "prior_season_points",
     "applies_to": [
       "proj_points",
@@ -69,9 +69,9 @@
       "gated_series": "gated_points/gated_low/gated_high (+ gated_rule) on every record; the ledger scores shipped, candidate and gated",
       "band_multiplier": 2.25,
       "backtest_2025": {
-        "gated_mae": 55.794,
-        "candidate_mae": 52.743,
-        "band_coverage_after_calibration": 0.7074
+        "gated_mae": 55.624,
+        "candidate_mae": 52.725,
+        "band_coverage_after_calibration": 0.694
       }
     },
     "recency_weights": [
@@ -80,12 +80,12 @@
     ],
     "gate": {
       "adopted_for_shipped": false,
-      "reason": "NEVER REGRESS for the shipped number: pooled rank-corr 0.5948 -> 0.6202, pooled MAE 59.7761 -> 60.3226 \u2014 the per-game rule must improve BOTH to replace prior_season_points; it ships as the CANDIDATE baseline instead",
-      "pooled_rho_total_rule": 0.5948,
-      "pooled_rho_ppg_rule": 0.6202,
-      "pooled_mae_total_rule": 59.7761,
-      "pooled_mae_ppg_rule": 60.3226,
-      "measured_utc": "2026-12-01T00:34:45Z"
+      "reason": "NEVER REGRESS for the shipped number: pooled rank-corr 0.6015 -> 0.6272, pooled MAE 59.5192 -> 60.0751 \u2014 the per-game rule must improve BOTH to replace prior_season_points; it ships as the CANDIDATE baseline instead",
+      "pooled_rho_total_rule": 0.6015,
+      "pooled_rho_ppg_rule": 0.6272,
+      "pooled_mae_total_rule": 59.5192,
+      "pooled_mae_ppg_rule": 60.0751,
+      "measured_utc": "2026-12-01T10:15:33Z"
     },
     "candidate": {
       "signals_applied": [
@@ -102,21 +102,21 @@
     }
   },
   "learning_record": {
-    "weeks_resolved": 11,
-    "players_scored": 286,
-    "mae_ppr": 5.002,
-    "bias_ppr": -0.095,
-    "candidate_mae_ppr": 5.002,
-    "candidate_bias_ppr": -0.095,
-    "gated_mae_ppr": 4.992,
-    "gated_bias_ppr": -0.382,
-    "band_coverage": 0.4955,
+    "weeks_resolved": 12,
+    "players_scored": 287,
+    "mae_ppr": 5.035,
+    "bias_ppr": -0.04,
+    "candidate_mae_ppr": 5.035,
+    "candidate_bias_ppr": -0.04,
+    "gated_mae_ppr": 5.018,
+    "gated_bias_ppr": -0.327,
+    "band_coverage": 0.4888,
     "signals_with_weight": [],
     "ledger": "data/estimates/2026.json",
     "objective_ready": true,
     "adoption_margin_mae": 0.1,
     "note": "shipped, candidate and gated scored on locked pre-kickoff estimates; the never-regress comparison is candidate vs gated on the walk-forward player objective (scripts/fit_player_signals.py) \u2014 shipped == candidate under the R49 owner override",
-    "updated_utc": "2026-12-01T00:36:55Z",
+    "updated_utc": "2026-12-01T10:18:25Z",
     "last_proposal": {
       "generated_utc": "2026-11-24T18:46:39Z",
       "verdict": "retain",
@@ -128,15 +128,15 @@
       "reason": "NEVER REGRESS: candidate does not beat the incumbent by the 0.10-point margin; weights unchanged"
     },
     "backtest_2025": {
-      "baseline_mae": 57.723,
-      "candidate_mae": 52.725,
-      "gated_mae": 55.624,
-      "shipped_mae": 52.725,
-      "band_coverage": 0.694,
-      "players": 232,
-      "sleeper_mae": 21.468,
-      "sleeper_players": 231,
-      "sleeper_note": "Sleeper 2025 weekly projections (category 'proj', Rotowire) summed over weeks 1-18, 329 history players matched by {'espn_id': 99, 'name_position': 198, 'team_def': 32} \u2014 DISPLAY-ONLY reference, never an input. NOT LIKE-FOR-LIKE: each week's number was made that week, so injuries, benchings and role changes are already known to it; a preseason season-long projection cannot know them, and the gap flatters Sleeper by construction.",
+      "baseline_mae": 57.893,
+      "candidate_mae": 52.804,
+      "gated_mae": 55.781,
+      "shipped_mae": 52.804,
+      "band_coverage": 0.7043,
+      "players": 230,
+      "sleeper_mae": 21.418,
+      "sleeper_players": 229,
+      "sleeper_note": "Sleeper 2025 weekly projections (category 'proj', Rotowire) summed over weeks 1-18, 329 history players matched by {'espn_id': 100, 'name_position': 197, 'team_def': 32} \u2014 DISPLAY-ONLY reference, never an input. NOT LIKE-FOR-LIKE: each week's number was made that week, so injuries, benchings and role changes are already known to it; a preseason season-long projection cannot know them, and the gap flatters Sleeper by construction.",
       "signals_evaluated": [
         "injury_history"
       ],
