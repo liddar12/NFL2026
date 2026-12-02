@@ -145,8 +145,10 @@ test('epa_history (when the runner has built it): league totals balance', () => 
     let def = 0;
     let offEpa = 0;
     let defEpa = 0;
+    const weeksSeen = new Set();
     for (const weeks of Object.values(teams)) {
-      for (const cell of Object.values(weeks)) {
+      for (const [wk, cell] of Object.entries(weeks)) {
+        weeksSeen.add(Number(wk));
         off += cell.off_plays;
         def += cell.def_plays;
         offEpa += cell.off_epa;
@@ -156,6 +158,16 @@ test('epa_history (when the runner has built it): league totals balance', () => 
     assert.equal(off, def, `season ${season}: every play has an offense AND a defense`);
     assert.ok(Math.abs(offEpa - defEpa) < 1.0,
       `season ${season}: EPA totals mirror across sides (${offEpa} vs ${defEpa})`);
-    assert.ok(off >= 25000, `season ${season}: full-season play volume (got ${off})`);
+    // build_epa_history.py refreshes CURRENT_SEASON in-season and applies its
+    // 25k-play floor only to HISTORY_SEASONS, so an in-progress season (fewer than
+    // 18 regular-season weeks present) is held to a per-week volume floor instead
+    // (~1.8k run/pass plays per full NFL week; 1.5k leaves room for bye-heavy weeks).
+    const inProgress = Math.max(...weeksSeen) < 18;
+    if (inProgress) {
+      assert.ok(off >= 1500 * weeksSeen.size,
+        `season ${season} (in progress, ${weeksSeen.size} weeks): per-week play volume (got ${off})`);
+    } else {
+      assert.ok(off >= 25000, `season ${season}: full-season play volume (got ${off})`);
+    }
   }
 });
