@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-11-24T18:46:47Z",
+  "generated_utc": "2026-12-02T04:12:31Z",
   "kind": "weather_backtest",
   "seasons_scored": [
     "2022",
@@ -338,7 +338,7 @@
       "wind_extreme": "kph >= 30"
     }
   },
-  "weather_history_sha256": "79c1cf55d1680adf47334b1946cfdf8db813f4dc4fd55ee1c081f7f816a0a898",
+  "weather_history_sha256": "1b2557d59f64ae5227f6a87f1e6c98557cb8676d961ae4eb737ec16d95a3dde0",
   "power": {
     "rain_catch_rate_rb": {
       "analysis_sample": "marginal",
@@ -417,10 +417,10 @@
       "n_treated": 110,
       "n_control": 707,
       "baseline_rate": null,
-      "measured_icc": 0.072176,
-      "deff": 1.030702,
-      "se": 1.055398,
-      "mde": 2.956804,
+      "measured_icc": 0.07604,
+      "deff": 1.032345,
+      "se": 1.052269,
+      "mde": 2.948038,
       "effect_of_interest": 1.0,
       "powered": false
     },
@@ -1159,56 +1159,56 @@
       "available": true,
       "unavailable_reason": "",
       "powered": false,
-      "mde_realized": 3.705403,
+      "mde_realized": 3.588775,
       "n_wet": 110,
       "n_dry": 707,
       "n_treated_rows": 110,
       "n_control_rows": 707,
-      "marginal_estimate": -0.308054,
-      "stratified_estimate": -0.848924,
-      "heldout_estimate": -0.581098,
+      "marginal_estimate": -0.288799,
+      "stratified_estimate": -0.841227,
+      "heldout_estimate": -0.555525,
       "confounded": false,
       "dose_response": [
         {
           "band": "wind_calm",
           "n": 213,
-          "value": 23.292676
+          "value": 23.363099
         },
         {
           "band": "wind_light",
           "n": 335,
-          "value": 22.771463
+          "value": 22.784
         },
         {
           "band": "wind_moderate",
           "n": 159,
-          "value": 21.865409
+          "value": 21.908176
         },
         {
           "band": "wind_strong",
           "n": 76,
-          "value": 21.269737
+          "value": 21.340789
         },
         {
           "band": "wind_extreme",
           "n": 34,
-          "value": 22.938235
+          "value": 23.15
         }
       ],
       "monotone": false,
       "ci95": [
-        -4.79021,
-        3.628013
+        -4.632153,
+        3.521104
       ],
-      "se_fold": 1.322603,
-      "se_stadium": 1.139894,
-      "binding_threshold": 7.725202,
+      "se_fold": 1.280973,
+      "se_stadium": 1.132641,
+      "binding_threshold": 7.482049,
       "binding_df": 3,
       "folds_sign": 2,
       "fold_estimates": {
-        "2022": -0.335577,
-        "2023": -5.457319,
-        "2024": 0.11001,
+        "2022": -0.3568,
+        "2023": -5.230805,
+        "2024": 0.064048,
         "2025": 2.046054
       },
       "rows_moved": 817,
@@ -1233,12 +1233,12 @@
       "rows": 8279,
       "series": {
         "shipped_v2": {
-          "pooled_mae": 6.003032,
-          "rank_corr": 0.381358
+          "pooled_mae": 6.003163,
+          "rank_corr": 0.381317
         },
         "v2_no_weather": {
-          "pooled_mae": 6.008667,
-          "rank_corr": 0.380102
+          "pooled_mae": 6.008805,
+          "rank_corr": 0.380131
         },
         "flat": {
           "pooled_mae": 5.999077,
@@ -1251,13 +1251,13 @@
     "reach": {
       "available": true,
       "reason": "",
-      "slate": "2026 week 12",
-      "rungs": 1180,
-      "rungs_moved_beyond_ece": 147,
+      "slate": "2026 week 13",
+      "rungs": 1119,
+      "rungs_moved_beyond_ece": 155,
       "rungs_crossing_support": 1,
-      "mean_abs_delta_p": 0.002821,
-      "p90_abs_delta_p": 0.011109,
-      "max_abs_delta_p": 0.057828,
+      "mean_abs_delta_p": 0.003129,
+      "p90_abs_delta_p": 0.016378,
+      "max_abs_delta_p": 0.041029,
       "games_triggering": 2,
       "ece": 0.0066,
       "effect_ratio": 0.946163,
@@ -1389,13 +1389,13 @@
         "term": "rb_wind_reprice",
         "n_rows": 472,
         "n_treated": 98,
-        "estimate": 0.448806,
-        "se": 0.729685,
+        "estimate": 0.463595,
+        "se": 0.723639,
         "df": 10,
         "clusters": 11,
         "ci95": [
-          -1.177032,
-          2.074645
+          -1.148773,
+          2.075963
         ]
       }
     ]

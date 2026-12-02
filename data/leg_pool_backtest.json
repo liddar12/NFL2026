@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-11-24T18:45:21Z",
+  "generated_utc": "2026-12-02T04:09:45Z",
   "model": "leg_pool_v1",
   "ladder": {
     "QB": [
@@ -243,11 +243,12 @@
       8,
       9,
       10,
-      11
+      11,
+      12
     ],
-    "legs": 1202,
-    "offered_mean": 0.499,
-    "hit_rate": 0.5765,
+    "legs": 1444,
+    "offered_mean": 0.4996,
+    "hit_rate": 0.5831,
     "per_week": [
       {
         "week": 7,
@@ -305,7 +306,7 @@
       },
       {
         "week": 11,
-        "n": 189,
+        "n": 190,
         "fit_weeks": [
           6,
           7,
@@ -313,11 +314,28 @@
           9,
           10
         ],
-        "raw_log_loss": 0.662,
-        "adjusted_log_loss": 0.6523,
-        "raw_ece": 0.0862,
-        "adjusted_ece": 0.1121,
-        "served_log_loss": 0.662
+        "raw_log_loss": 0.6608,
+        "adjusted_log_loss": 0.6504,
+        "raw_ece": 0.0876,
+        "adjusted_ece": 0.1129,
+        "served_log_loss": 0.6608
+      },
+      {
+        "week": 12,
+        "n": 241,
+        "fit_weeks": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "raw_log_loss": 0.6638,
+        "adjusted_log_loss": 0.6401,
+        "raw_ece": 0.1179,
+        "adjusted_ece": 0.0461,
+        "served_log_loss": 0.6638
       }
     ],
     "adjustment": null,
@@ -325,16 +343,16 @@
     "reason": "hold: the layer is worse on held-out week(s) [7, 8]",
     "receipt_policy": "base_receipt_v1",
     "base_model_version": "sha256:57685cac4b5d8b57b07766304fdd5e44a00872d406182b271ef9539dbc3ff85f",
-    "base_mean": 0.499,
+    "base_mean": 0.4996,
     "lineage": {
-      "eligible_unique_legs": 1202,
+      "eligible_unique_legs": 1444,
       "quarantined_records": 43520,
       "quarantine_reasons": {
         "missing_or_unsupported_receipt": 43520
       },
       "eligibility": "validated internal pre-event receipts; public availability unverified",
       "different_base_version": 0,
-      "joined_unique_legs": 1202
+      "joined_unique_legs": 1444
     }
   },
   "narrow_guard": {
