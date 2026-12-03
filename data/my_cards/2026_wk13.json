@@ -1,8 +1,8 @@
 {
   "season": 2026,
   "week": 13,
-  "generated_utc": "2026-12-03T21:30:59Z",
-  "pool_generated_utc": "2026-12-03T21:30:53Z",
+  "generated_utc": "2026-12-03T22:05:29Z",
+  "pool_generated_utc": "2026-12-03T22:05:25Z",
   "source": "scripts/build_my_cards.py over data/leg_pool.json (the offered legs), data/schedule_full.json (kickoff + status gating) and data/parlay_backtest.json (the measured correlations)",
   "dials": [
     "safe",
@@ -107,6 +107,14 @@
       "cards_seen": 840,
       "cards_added": 71,
       "locked_added": 71,
+      "unlocked_added": 0
+    },
+    {
+      "pool_generated_utc": "2026-12-03T22:05:25Z",
+      "week": 13,
+      "cards_seen": 840,
+      "cards_added": 1,
+      "locked_added": 1,
       "unlocked_added": 0
     }
   ],
@@ -668486,6 +668494,456 @@
       "first_seen_utc": "2026-12-03T21:30:53Z",
       "locked": true,
       "locked_utc": "2026-12-03T21:30:53Z"
+    },
+    {
+      "card_id": "37df149b1006",
+      "dial": "longshot",
+      "seed": "SEA",
+      "rank": 10,
+      "n_legs": 6,
+      "same_game": false,
+      "mixed_game": true,
+      "model": 0.0084,
+      "implied": 0.0041,
+      "ev": 1.0686,
+      "tier": "low",
+      "payout": 24518.32,
+      "assumed": 6,
+      "earliest_kickoff_utc": "2026-12-06T18:00Z",
+      "legs": [
+        {
+          "market": "wr_rec_yds",
+          "selection": "J. Smith-Njigba 100+ rec yds",
+          "game_id": "401873108",
+          "team": "SEA",
+          "side": "home",
+          "player": "Jaxon Smith-Njigba",
+          "gsis_id": "espn-4430878",
+          "position": "WR",
+          "line": 99.5,
+          "mu": 101.94,
+          "model_prob": 0.4338,
+          "implied_prob": 0.4533,
+          "price_source": "assumed",
+          "priced": false,
+          "learning_receipt": {
+            "version": 1,
+            "contract_id": "sha256:2261e515d61da9709ff60a410ba5cbde176d1c5f5f3067e407e5768dccb283e2",
+            "season": 2026,
+            "week": 13,
+            "game_id": "401873108",
+            "player_id": "espn-4430878",
+            "market": "wr_rec_yds",
+            "line": 99.5,
+            "side": "home",
+            "direction": "over",
+            "comparison_operator": "gte",
+            "base_prob": 0.43378881887382204,
+            "served_prob": 0.4338,
+            "base_model_version": "sha256:57685cac4b5d8b57b07766304fdd5e44a00872d406182b271ef9539dbc3ff85f",
+            "calibrator_version": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+            "calibrator": null,
+            "forecast_created_utc": "2026-12-03T22:05:25Z",
+            "source_snapshot_id": "sha256:691e185a1f3f043fe069ed4b3212ab7fa81fd4bd2a048cef049d7a908190c3d2",
+            "source_timestamps": {
+              "player_weekly": "2026-12-03T22:05:18Z",
+              "player_projections": "2026-12-03T22:03:16Z",
+              "game_predictions": "2026-12-03T22:03:16Z",
+              "pool_backtest": "2026-12-02T04:09:45Z"
+            },
+            "generation_sha": "642750b3e8d1493746186af5b78e3f77c54e21b2",
+            "publication_status": "generated_unverified",
+            "features": {
+              "market": "wr_rec_yds",
+              "line": 99.5,
+              "mu": 101.93717810331533,
+              "sd": 41.5833,
+              "z": 0.058609540448096534,
+              "p_team": 0.7477,
+              "calibration": {
+                "a": -0.407427,
+                "b": 1.92171,
+                "c": 0.114603
+              },
+              "correlation_tags": [
+                "game:401873108",
+                "side:home",
+                "market:wr_rec_yds"
+              ]
+            },
+            "input_context": {
+              "availability": null,
+              "eligibility": null,
+              "this_week": null
+            },
+            "receipt_id": "sha256:a273c7230cb8740197f4f81c227d747e86667dd7ef29f305fbabb8567d0b3378"
+          },
+          "season": 2026,
+          "direction": "over",
+          "comparison_operator": "gte"
+        },
+        {
+          "market": "qb_pass_yds",
+          "selection": "S. Sanders 125+ pass yds",
+          "game_id": "401873097",
+          "team": "CLE",
+          "side": "home",
+          "player": "Shedeur Sanders",
+          "gsis_id": "espn-4432762",
+          "position": "QB",
+          "line": 124.5,
+          "mu": 95.99,
+          "model_prob": 0.3946,
+          "implied_prob": 0.4124,
+          "price_source": "assumed",
+          "priced": false,
+          "learning_receipt": {
+            "version": 1,
+            "contract_id": "sha256:5ece4b06ab4237e7526c92cdbb40004f6ff234936ea0a595943a8ee95689d2a2",
+            "season": 2026,
+            "week": 13,
+            "game_id": "401873097",
+            "player_id": "espn-4432762",
+            "market": "qb_pass_yds",
+            "line": 124.5,
+            "side": "home",
+            "direction": "over",
+            "comparison_operator": "gte",
+            "base_prob": 0.39462763327101,
+            "served_prob": 0.3946,
+            "base_model_version": "sha256:57685cac4b5d8b57b07766304fdd5e44a00872d406182b271ef9539dbc3ff85f",
+            "calibrator_version": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+            "calibrator": null,
+            "forecast_created_utc": "2026-12-03T22:05:25Z",
+            "source_snapshot_id": "sha256:691e185a1f3f043fe069ed4b3212ab7fa81fd4bd2a048cef049d7a908190c3d2",
+            "source_timestamps": {
+              "player_weekly": "2026-12-03T22:05:18Z",
+              "player_projections": "2026-12-03T22:03:16Z",
+              "game_predictions": "2026-12-03T22:03:16Z",
+              "pool_backtest": "2026-12-02T04:09:45Z"
+            },
+            "generation_sha": "642750b3e8d1493746186af5b78e3f77c54e21b2",
+            "publication_status": "generated_unverified",
+            "features": {
+              "market": "qb_pass_yds",
+              "line": 124.5,
+              "mu": 95.98728393989403,
+              "sd": 76.6615,
+              "z": -0.3719300569400021,
+              "p_team": 0.3598,
+              "calibration": {
+                "a": 0.130054,
+                "b": 1.294982,
+                "c": 0.544311
+              },
+              "correlation_tags": [
+                "game:401873097",
+                "side:home",
+                "market:qb_pass_yds"
+              ]
+            },
+            "input_context": {
+              "availability": null,
+              "eligibility": null,
+              "this_week": null
+            },
+            "receipt_id": "sha256:11cddf36d012d520f31bf938266126f9b72489886bfa2e79e8658de3e4706b03"
+          },
+          "season": 2026,
+          "direction": "over",
+          "comparison_operator": "gte"
+        },
+        {
+          "market": "wr_rec_yds",
+          "selection": "I. Bond 20+ rec yds",
+          "game_id": "401873097",
+          "team": "CLE",
+          "side": "home",
+          "player": "Isaiah Bond",
+          "gsis_id": "espn-4808839",
+          "position": "WR",
+          "line": 19.5,
+          "mu": 17.24,
+          "model_prob": 0.3711,
+          "implied_prob": 0.3878,
+          "price_source": "assumed",
+          "priced": false,
+          "learning_receipt": {
+            "version": 1,
+            "contract_id": "sha256:f7c4cce286c3fbd315779b5c19e24e8986513ff791a99e78c6902e80d205ad31",
+            "season": 2026,
+            "week": 13,
+            "game_id": "401873097",
+            "player_id": "espn-4808839",
+            "market": "wr_rec_yds",
+            "line": 19.5,
+            "side": "home",
+            "direction": "over",
+            "comparison_operator": "gte",
+            "base_prob": 0.37105128670577686,
+            "served_prob": 0.3711,
+            "base_model_version": "sha256:57685cac4b5d8b57b07766304fdd5e44a00872d406182b271ef9539dbc3ff85f",
+            "calibrator_version": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+            "calibrator": null,
+            "forecast_created_utc": "2026-12-03T22:05:25Z",
+            "source_snapshot_id": "sha256:691e185a1f3f043fe069ed4b3212ab7fa81fd4bd2a048cef049d7a908190c3d2",
+            "source_timestamps": {
+              "player_weekly": "2026-12-03T22:05:18Z",
+              "player_projections": "2026-12-03T22:03:16Z",
+              "game_predictions": "2026-12-03T22:03:16Z",
+              "pool_backtest": "2026-12-02T04:09:45Z"
+            },
+            "generation_sha": "642750b3e8d1493746186af5b78e3f77c54e21b2",
+            "publication_status": "generated_unverified",
+            "features": {
+              "market": "wr_rec_yds",
+              "line": 19.5,
+              "mu": 17.24492140266022,
+              "sd": 41.5833,
+              "z": -0.05423039050147003,
+              "p_team": 0.3598,
+              "calibration": {
+                "a": -0.407427,
+                "b": 1.92171,
+                "c": 0.114603
+              },
+              "correlation_tags": [
+                "game:401873097",
+                "side:home",
+                "market:wr_rec_yds"
+              ]
+            },
+            "input_context": {
+              "availability": null,
+              "eligibility": null,
+              "this_week": null
+            },
+            "receipt_id": "sha256:940eb0ceedbaf4a80aa6f7f4876c9dd8bef5369e78289e10718b8ae4a42fe907"
+          },
+          "season": 2026,
+          "direction": "over",
+          "comparison_operator": "gte"
+        },
+        {
+          "market": "wr_rec_yds",
+          "selection": "B. Cooks 20+ rec yds",
+          "game_id": "401873095",
+          "team": "SF",
+          "side": "away",
+          "player": "Brandin Cooks",
+          "gsis_id": "espn-16731",
+          "position": "WR",
+          "line": 19.5,
+          "mu": 19.3,
+          "model_prob": 0.4017,
+          "implied_prob": 0.4198,
+          "price_source": "assumed",
+          "priced": false,
+          "learning_receipt": {
+            "version": 1,
+            "contract_id": "sha256:ac27cf7b787b9149dcb7f0fb124bee4bff6a70bb7f22f6ea53e062dee4668b96",
+            "season": 2026,
+            "week": 13,
+            "game_id": "401873095",
+            "player_id": "espn-16731",
+            "market": "wr_rec_yds",
+            "line": 19.5,
+            "side": "away",
+            "direction": "over",
+            "comparison_operator": "gte",
+            "base_prob": 0.401705379119576,
+            "served_prob": 0.4017,
+            "base_model_version": "sha256:57685cac4b5d8b57b07766304fdd5e44a00872d406182b271ef9539dbc3ff85f",
+            "calibrator_version": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+            "calibrator": null,
+            "forecast_created_utc": "2026-12-03T22:05:25Z",
+            "source_snapshot_id": "sha256:691e185a1f3f043fe069ed4b3212ab7fa81fd4bd2a048cef049d7a908190c3d2",
+            "source_timestamps": {
+              "player_weekly": "2026-12-03T22:05:18Z",
+              "player_projections": "2026-12-03T22:03:16Z",
+              "game_predictions": "2026-12-03T22:03:16Z",
+              "pool_backtest": "2026-12-02T04:09:45Z"
+            },
+            "generation_sha": "642750b3e8d1493746186af5b78e3f77c54e21b2",
+            "publication_status": "generated_unverified",
+            "features": {
+              "market": "wr_rec_yds",
+              "line": 19.5,
+              "mu": 19.296845949535193,
+              "sd": 41.5833,
+              "z": -0.004885472063660341,
+              "p_team": 0.661,
+              "calibration": {
+                "a": -0.407427,
+                "b": 1.92171,
+                "c": 0.114603
+              },
+              "correlation_tags": [
+                "game:401873095",
+                "side:away",
+                "market:wr_rec_yds"
+              ]
+            },
+            "input_context": {
+              "availability": null,
+              "eligibility": null,
+              "this_week": null
+            },
+            "receipt_id": "sha256:c38820bef7fc53fa221bc11f944f2a68c5968b534839a43385cd021301f33879"
+          },
+          "season": 2026,
+          "direction": "over",
+          "comparison_operator": "gte"
+        },
+        {
+          "market": "qb_pass_yds",
+          "selection": "B. Purdy 250+ pass yds",
+          "game_id": "401873095",
+          "team": "SF",
+          "side": "away",
+          "player": "Brock Purdy",
+          "gsis_id": "espn-4361741",
+          "position": "QB",
+          "line": 249.5,
+          "mu": 191.32,
+          "model_prob": 0.3175,
+          "implied_prob": 0.3318,
+          "price_source": "assumed",
+          "priced": false,
+          "learning_receipt": {
+            "version": 1,
+            "contract_id": "sha256:a848f6dd40fe85e183355607bdff4691dec6d212c8b9ca185a68754bd9a7d9ff",
+            "season": 2026,
+            "week": 13,
+            "game_id": "401873095",
+            "player_id": "espn-4361741",
+            "market": "qb_pass_yds",
+            "line": 249.5,
+            "side": "away",
+            "direction": "over",
+            "comparison_operator": "gte",
+            "base_prob": 0.3175234408976977,
+            "served_prob": 0.3175,
+            "base_model_version": "sha256:57685cac4b5d8b57b07766304fdd5e44a00872d406182b271ef9539dbc3ff85f",
+            "calibrator_version": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+            "calibrator": null,
+            "forecast_created_utc": "2026-12-03T22:05:25Z",
+            "source_snapshot_id": "sha256:691e185a1f3f043fe069ed4b3212ab7fa81fd4bd2a048cef049d7a908190c3d2",
+            "source_timestamps": {
+              "player_weekly": "2026-12-03T22:05:18Z",
+              "player_projections": "2026-12-03T22:03:16Z",
+              "game_predictions": "2026-12-03T22:03:16Z",
+              "pool_backtest": "2026-12-02T04:09:45Z"
+            },
+            "generation_sha": "642750b3e8d1493746186af5b78e3f77c54e21b2",
+            "publication_status": "generated_unverified",
+            "features": {
+              "market": "qb_pass_yds",
+              "line": 249.5,
+              "mu": 191.31550396778397,
+              "sd": 76.6615,
+              "z": -0.7589793577247514,
+              "p_team": 0.661,
+              "calibration": {
+                "a": 0.130054,
+                "b": 1.294982,
+                "c": 0.544311
+              },
+              "correlation_tags": [
+                "game:401873095",
+                "side:away",
+                "market:qb_pass_yds"
+              ]
+            },
+            "input_context": {
+              "availability": {
+                "status": "QUESTIONABLE",
+                "class": "week"
+              },
+              "eligibility": null,
+              "this_week": null
+            },
+            "receipt_id": "sha256:2e5e4339bfd45c150a5d12d5d43ffc2961a71dc84306d6aa3df0da7413e18683"
+          },
+          "season": 2026,
+          "direction": "over",
+          "comparison_operator": "gte"
+        },
+        {
+          "market": "qb_pass_yds",
+          "selection": "D. Prescott 200+ pass yds",
+          "game_id": "401873108",
+          "team": "DAL",
+          "side": "away",
+          "player": "Dak Prescott",
+          "gsis_id": "espn-2577417",
+          "position": "QB",
+          "line": 199.5,
+          "mu": 172.05,
+          "model_prob": 0.385,
+          "implied_prob": 0.4023,
+          "price_source": "assumed",
+          "priced": false,
+          "learning_receipt": {
+            "version": 1,
+            "contract_id": "sha256:20426995ee0d892e2e8f72154f626637a2dbed8a472a17e6ca420092e4e19882",
+            "season": 2026,
+            "week": 13,
+            "game_id": "401873108",
+            "player_id": "espn-2577417",
+            "market": "qb_pass_yds",
+            "line": 199.5,
+            "side": "away",
+            "direction": "over",
+            "comparison_operator": "gte",
+            "base_prob": 0.384971335047181,
+            "served_prob": 0.385,
+            "base_model_version": "sha256:57685cac4b5d8b57b07766304fdd5e44a00872d406182b271ef9539dbc3ff85f",
+            "calibrator_version": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+            "calibrator": null,
+            "forecast_created_utc": "2026-12-03T22:05:25Z",
+            "source_snapshot_id": "sha256:691e185a1f3f043fe069ed4b3212ab7fa81fd4bd2a048cef049d7a908190c3d2",
+            "source_timestamps": {
+              "player_weekly": "2026-12-03T22:05:18Z",
+              "player_projections": "2026-12-03T22:03:16Z",
+              "game_predictions": "2026-12-03T22:03:16Z",
+              "pool_backtest": "2026-12-02T04:09:45Z"
+            },
+            "generation_sha": "642750b3e8d1493746186af5b78e3f77c54e21b2",
+            "publication_status": "generated_unverified",
+            "features": {
+              "market": "qb_pass_yds",
+              "line": 199.5,
+              "mu": 172.04780630850786,
+              "sd": 76.6615,
+              "z": -0.3580962241997892,
+              "p_team": 0.25229999999999997,
+              "calibration": {
+                "a": 0.130054,
+                "b": 1.294982,
+                "c": 0.544311
+              },
+              "correlation_tags": [
+                "game:401873108",
+                "side:away",
+                "market:qb_pass_yds"
+              ]
+            },
+            "input_context": {
+              "availability": null,
+              "eligibility": null,
+              "this_week": null
+            },
+            "receipt_id": "sha256:8e79390c6bfbc608138d0a3d058a325edb6c75f164d9a782b24358904f346fd7"
+          },
+          "season": 2026,
+          "direction": "over",
+          "comparison_operator": "gte"
+        }
+      ],
+      "first_seen_utc": "2026-12-03T22:05:25Z",
+      "locked": true,
+      "locked_utc": "2026-12-03T22:05:25Z"
     }
   ]
 }
