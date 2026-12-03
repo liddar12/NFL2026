@@ -1,7 +1,7 @@
 {
   "season": 2026,
-  "generated_utc": "2026-12-02T22:08:19Z",
-  "as_of_utc": "2026-12-02T22:05:02Z",
+  "generated_utc": "2026-12-03T22:06:16Z",
+  "as_of_utc": "2026-12-03T22:03:16Z",
   "source": "scripts/build_parlay_ledger.py over data/parlays.json (legs as shipped), data/game_predictions.json (game, kickoff, p_team) and data/player_projections.json (the player behind a prop selection)",
   "note": "one entry per (season, week, game_id, market, selection), written the first time the leg is seen and never rewritten; `locked` is true only when that first sight preceded the game's kickoff \u2014 unlocked legs are kept for the record and excluded from scoring. p_team is the side's win probability the leg was priced with, so the seed pricing can be recomputed on identical legs. implied_prob is a yardstick, never an input.",
   "runs": [
@@ -8316,6 +8316,58 @@
       "as_of_utc": "2026-12-02T22:05:02Z",
       "week": 13,
       "legs_seen": 46,
+      "legs_added": 0,
+      "locked_added": 0,
+      "unlocked_added": 0,
+      "skipped": {
+        "unknown_market": 0,
+        "no_game": 0,
+        "bad_selection": 0
+      }
+    },
+    {
+      "as_of_utc": "2026-12-03T10:15:16Z",
+      "week": 13,
+      "legs_seen": 47,
+      "legs_added": 1,
+      "locked_added": 1,
+      "unlocked_added": 0,
+      "skipped": {
+        "unknown_market": 0,
+        "no_game": 0,
+        "bad_selection": 0
+      }
+    },
+    {
+      "as_of_utc": "2026-12-03T12:31:51Z",
+      "week": 13,
+      "legs_seen": 47,
+      "legs_added": 0,
+      "locked_added": 0,
+      "unlocked_added": 0,
+      "skipped": {
+        "unknown_market": 0,
+        "no_game": 0,
+        "bad_selection": 0
+      }
+    },
+    {
+      "as_of_utc": "2026-12-03T21:28:48Z",
+      "week": 13,
+      "legs_seen": 47,
+      "legs_added": 1,
+      "locked_added": 1,
+      "unlocked_added": 0,
+      "skipped": {
+        "unknown_market": 0,
+        "no_game": 0,
+        "bad_selection": 0
+      }
+    },
+    {
+      "as_of_utc": "2026-12-03T22:03:16Z",
+      "week": 13,
+      "legs_seen": 47,
       "legs_added": 0,
       "locked_added": 0,
       "unlocked_added": 0,
@@ -36354,6 +36406,58 @@
       "seen_utc": "2026-12-01T10:15:33Z",
       "locked": true,
       "locked_utc": "2026-12-01T10:15:33Z"
+    },
+    {
+      "season": 2026,
+      "week": 13,
+      "market": "wr_rec_yds",
+      "selection": "A. Brown 60+ rec yds",
+      "position": "WR",
+      "player": "A.J. Brown",
+      "gsis_id": "espn-4047646",
+      "team": "NE",
+      "side": "home",
+      "line": 59.5,
+      "mu": 65.11,
+      "sd": 41.58,
+      "z": 0.1348,
+      "game_id": "401873105",
+      "home": "NE",
+      "away": "BUF",
+      "kickoff_utc": "2026-12-06T21:25Z",
+      "p_team": 0.3715,
+      "model_prob": 0.4594,
+      "implied_prob": 0.4801,
+      "pricing": "calibrated",
+      "seen_utc": "2026-12-03T10:15:16Z",
+      "locked": true,
+      "locked_utc": "2026-12-03T10:15:16Z"
+    },
+    {
+      "season": 2026,
+      "week": 13,
+      "market": "wr_rec_yds",
+      "selection": "D. Moore 60+ rec yds",
+      "position": "WR",
+      "player": "DJ Moore",
+      "gsis_id": "espn-3915416",
+      "team": "BUF",
+      "side": "away",
+      "line": 59.5,
+      "mu": 43.28,
+      "sd": 41.58,
+      "z": -0.3901,
+      "game_id": "401873105",
+      "home": "NE",
+      "away": "BUF",
+      "kickoff_utc": "2026-12-06T21:25Z",
+      "p_team": 0.6285,
+      "model_prob": 0.3737,
+      "implied_prob": 0.3905,
+      "pricing": "calibrated",
+      "seen_utc": "2026-12-03T21:28:48Z",
+      "locked": true,
+      "locked_utc": "2026-12-03T21:28:48Z"
     },
     {
       "season": 2026,
