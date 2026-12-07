@@ -1,8 +1,8 @@
 {
   "season": 2026,
-  "generated_utc": "2026-12-07T04:20:48Z",
+  "generated_utc": "2026-12-07T07:37:32Z",
   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv",
-  "finals_source": "ESPN grading capture 2026-12-07T04:18:20.581062Z (manifest identity a3a020b3c690f96ea6eb1c643dc260e0b9afb305f1909186a7400963896fd53d, 192 observed FINAL, 0 verified prior review FINAL retained); captured schedule updated 2026-12-07T03:17:21Z",
+  "finals_source": "ESPN grading capture 2026-12-07T07:35:33.028051Z (manifest identity 4a8d3fee9d23ad8e32a83587753dcda04e59f8c743eada253883dfe339e45db2, 192 observed FINAL, 0 verified prior review FINAL retained); captured schedule updated 2026-12-07T04:18:36Z",
   "ledger": "data/estimates/parlays_2026.json",
   "rule": "prop hit = the market's yards >= the locked line; seed = parlay_builder.seed_prop_prob(locked p_team) on the same legs; only legs locked before kickoff are scored; a player with no stat line, a tie or a push is unresolved with a reason, never a miss",
   "weeks_resolved": 13,
@@ -10,24 +10,24 @@
     "on_file": 1093,
     "locked": 914,
     "unlocked": 179,
-    "resolved": 839,
-    "unresolved": 74
+    "resolved": 841,
+    "unresolved": 72
   },
   "skipped": null,
   "pooled": {
     "props": {
-      "n": 502,
-      "hit_rate": 0.5418,
+      "n": 504,
+      "hit_rate": 0.5397,
       "model": {
-        "log_loss": 0.668,
+        "log_loss": 0.6679,
         "brier": 0.2375
       },
       "seed": {
-        "log_loss": 0.6883,
+        "log_loss": 0.6884,
         "brier": 0.2476
       },
       "by_pricing": {
-        "calibrated": 502
+        "calibrated": 504
       }
     },
     "moneyline": {
@@ -60,33 +60,33 @@
       }
     },
     "RB": {
-      "n": 157,
-      "hit_rate": 0.5223,
+      "n": 158,
+      "hit_rate": 0.519,
       "model": {
-        "log_loss": 0.6566,
-        "brier": 0.2324
+        "log_loss": 0.6562,
+        "brier": 0.2322
       },
       "seed": {
-        "log_loss": 0.6939,
-        "brier": 0.2504
+        "log_loss": 0.6945,
+        "brier": 0.2506
       },
       "by_pricing": {
-        "calibrated": 157
+        "calibrated": 158
       }
     },
     "WR": {
-      "n": 180,
-      "hit_rate": 0.5222,
+      "n": 181,
+      "hit_rate": 0.5193,
       "model": {
-        "log_loss": 0.6465,
+        "log_loss": 0.6466,
         "brier": 0.2272
       },
       "seed": {
-        "log_loss": 0.7085,
-        "brier": 0.2575
+        "log_loss": 0.708,
+        "brier": 0.2573
       },
       "by_pricing": {
-        "calibrated": 180
+        "calibrated": 181
       }
     }
   },
@@ -454,18 +454,18 @@
     {
       "week": 13,
       "props": {
-        "n": 26,
-        "hit_rate": 0.5385,
+        "n": 28,
+        "hit_rate": 0.5,
         "model": {
-          "log_loss": 0.6263,
-          "brier": 0.2182
+          "log_loss": 0.627,
+          "brier": 0.2185
         },
         "seed": {
-          "log_loss": 0.6458,
-          "brier": 0.2266
+          "log_loss": 0.6495,
+          "brier": 0.2284
         },
         "by_pricing": {
-          "calibrated": 26
+          "calibrated": 28
         }
       },
       "moneyline": {
@@ -971,20 +971,6 @@
       "game_id": "401873105",
       "market": "wr_rec_yds",
       "selection": "A. Brown 60+ rec yds",
-      "reason": "no_stat_line"
-    },
-    {
-      "week": 13,
-      "game_id": "401873107",
-      "market": "rb_rush_yds",
-      "selection": "R. Dowdle 60+ rush yds",
-      "reason": "no_stat_line"
-    },
-    {
-      "week": 13,
-      "game_id": "401873107",
-      "market": "wr_rec_yds",
-      "selection": "N. Collins 60+ rec yds",
       "reason": "no_stat_line"
     },
     {
@@ -15595,6 +15581,44 @@
         "away_score": 10
       },
       "hit": true
+    },
+    {
+      "week": 13,
+      "game_id": "401873107",
+      "market": "rb_rush_yds",
+      "position": "RB",
+      "selection": "R. Dowdle 60+ rush yds",
+      "player": "Rico Dowdle",
+      "team": "PIT",
+      "line": 59.5,
+      "mu": 57.11,
+      "sd": 38.87,
+      "z": -0.0615,
+      "p_team": 0.6113,
+      "pricing": "calibrated",
+      "model_prob": 0.4518,
+      "seed_prob": 0.5445,
+      "actual": 0.0,
+      "hit": false
+    },
+    {
+      "week": 13,
+      "game_id": "401873107",
+      "market": "wr_rec_yds",
+      "position": "WR",
+      "selection": "N. Collins 60+ rec yds",
+      "player": "Nico Collins",
+      "team": "HOU",
+      "line": 59.5,
+      "mu": 69.92,
+      "sd": 41.58,
+      "z": 0.2506,
+      "p_team": 0.3887,
+      "pricing": "calibrated",
+      "model_prob": 0.4892,
+      "seed_prob": 0.4555,
+      "actual": 15.0,
+      "hit": false
     }
   ],
   "grading_policy": "event_bound_v1"
