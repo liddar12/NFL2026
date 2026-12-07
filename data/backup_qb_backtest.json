@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-02T04:12:22Z",
+  "generated_utc": "2026-12-07T18:23:23Z",
   "experiment": "backup_qb_cascade_v0",
   "model_incumbent": "weekly_split_v2",
   "seasons_scored": [
@@ -2268,8 +2268,8 @@
         "blocks": "season-week",
         "B": 400
       },
-      "would_adopt": false,
-      "reason": "regresses the shipped number: pooled MAE 6.0023 vs 6.0032, pooled rank_corr 0.3813 vs 0.3813"
+      "would_adopt": true,
+      "reason": "does not regress the shipped number on pooled MAE (6.0023 vs 6.0032) or pooled rank_corr (0.3813 vs 0.3813)"
     },
     {
       "name": "backup_flat_ALL",
@@ -2478,12 +2478,13 @@
   "verdict": {
     "adopted": false,
     "adoptable_candidates": [
+      "backup_flat_TE",
       "backup_flat_WR",
       "cap_gap_RB"
     ],
     "best_adoptable": "cap_gap_RB",
     "rule": "never-regress (the weekly gate's own criterion): a backup-QB candidate is adoptable only if it is not worse than the shipped weekly number on pooled MAE and pooled rank_corr; phase 1 adopts nothing",
-    "reason": "phase 1 measures only; 2 of 10 candidates clear never-regress (best by pooled MAE: cap_gap_RB)"
+    "reason": "phase 1 measures only; 3 of 10 candidates clear never-regress (best by pooled MAE: cap_gap_RB)"
   },
   "policy": "MEASUREMENT ONLY. The quarterback room is read from depth-chart snapshots strictly before the week and the FINAL injury report for the week; passer capability is EPA per dropback over dropbacks before the week, with the fold's replacement-level pool standing in below 100 dropbacks. Every candidate parameter is fitted on seasons BEFORE the season it is scored on. Team-weeks with no knowable chart are neutral and counted, never guessed. No shipped projection changes in this release: nothing in build_weekly reads this artifact. The book lines in games_meta are never read.",
   "limits": [
@@ -2549,6 +2550,6 @@
         "TE": 32
       }
     },
-    "runtime_s": 13.57
+    "runtime_s": 10.86
   }
 }

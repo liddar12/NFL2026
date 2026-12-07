@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-02T04:12:44Z",
+  "generated_utc": "2026-12-07T18:23:37Z",
   "kind": "atd_backtest",
   "policy": "MEASURE ONLY (R99 E1). P(anytime TD) = 1 - exp(-lambda_team * share), walk-forward. No ATD leg is offered while adopted is false. No book price is an input.",
   "model": "lambda_team = league TDs/game x shrunk offence rate x shrunk opponent TDs-allowed rate x home factor; share = TD share shrunk toward carries/targets opportunity share, R92 depth cascade, team sum <= 1",
@@ -124,20 +124,20 @@
     },
     "2026": {
       "stats": {
-        "rows": 12445,
-        "kept_rows": 4049,
+        "rows": 13318,
+        "kept_rows": 4353,
         "not_reg": 0,
-        "other_season": 12,
-        "no_offense": 8384,
+        "other_season": 13,
+        "no_offense": 8952,
         "duplicate_player_week": 0
       },
-      "team_games": 358,
+      "team_games": 384,
       "snaps": {
-        "rows": 16709,
-        "kept": 4371,
-        "unmapped": 16
+        "rows": 17924,
+        "kept": 4692,
+        "unmapped": 21
       },
-      "universe": 4588
+      "universe": 4925
     }
   },
   "seasons": {
@@ -652,34 +652,35 @@
       9,
       10,
       11,
-      12
+      12,
+      13
     ],
     "model": {
-      "n": 4588,
-      "log_loss": 0.37823,
-      "brier": 0.11608,
-      "calibration_intercept": 0.0105,
-      "calibration_slope": 1.0168,
-      "mean_p": 0.161,
-      "hit_rate": 0.1595
+      "n": 4925,
+      "log_loss": 0.37917,
+      "brier": 0.11636,
+      "calibration_intercept": -0.0004,
+      "calibration_slope": 1.0057,
+      "mean_p": 0.1606,
+      "hit_rate": 0.1596
     },
     "position_base_rate": {
-      "n": 4588,
-      "log_loss": 0.43475,
-      "brier": 0.13295,
-      "calibration_intercept": 0.0721,
-      "calibration_slope": 1.0464,
+      "n": 4925,
+      "log_loss": 0.43527,
+      "brier": 0.1331,
+      "calibration_intercept": -0.0291,
+      "calibration_slope": 0.9844,
       "mean_p": 0.1601,
-      "hit_rate": 0.1595
+      "hit_rate": 0.1596
     },
     "opportunity_only": {
-      "n": 4588,
-      "log_loss": 0.3816,
-      "brier": 0.11761,
-      "calibration_intercept": 0.0401,
-      "calibration_slope": 1.0231,
-      "mean_p": 0.1586,
-      "hit_rate": 0.1595
+      "n": 4925,
+      "log_loss": 0.38224,
+      "brier": 0.11781,
+      "calibration_intercept": 0.0303,
+      "calibration_slope": 1.0148,
+      "mean_p": 0.1585,
+      "hit_rate": 0.1596
     },
     "per_week": [
       {
@@ -825,6 +826,18 @@
           "mean_p": 0.161,
           "hit_rate": 0.1411
         }
+      },
+      {
+        "week": 13,
+        "model": {
+          "n": 337,
+          "log_loss": 0.39205,
+          "brier": 0.12019,
+          "calibration_intercept": -0.1376,
+          "calibration_slope": 0.8713,
+          "mean_p": 0.1546,
+          "hit_rate": 0.1602
+        }
       }
     ],
     "live_2026": {
@@ -840,11 +853,12 @@
         9,
         10,
         11,
-        12
+        12,
+        13
       ],
-      "legs": 4588,
-      "offered_mean": 0.161,
-      "hit_rate": 0.1595,
+      "legs": 4925,
+      "offered_mean": 0.1606,
+      "hit_rate": 0.1596,
       "per_week": [
         {
           "week": 2,
@@ -1021,11 +1035,33 @@
           "adjusted_log_loss": 0.3436,
           "raw_ece": 0.0291,
           "adjusted_ece": 0.0272
+        },
+        {
+          "week": 13,
+          "n": 337,
+          "fit_weeks": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "raw_log_loss": 0.3921,
+          "adjusted_log_loss": 0.3924,
+          "raw_ece": 0.0435,
+          "adjusted_ece": 0.0461
         }
       ],
       "adjustment": null,
       "applied": false,
-      "reason": "hold: the layer is worse on held-out week(s) [2, 3, 4, 5, 7, 9, 10, 11]"
+      "reason": "hold: the layer is worse on held-out week(s) [2, 3, 4, 5, 7, 9, 10, 11, 13]"
     }
   },
   "in_season_min_weeks": 4,
