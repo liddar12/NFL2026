@@ -649,9 +649,13 @@ def evaluate(rows, names, folds, seasons=SEASONS_SCORED, held_out=HELD_OUT):
         # passes never-regress by doing nothing. That is not an adoption case, and
         # calling it one would be the artifact lying about a no-op.
         rows_moved = sum(f["rows_moved"] for f in fold_results)
+        # Decide on the 4-decimal numbers the artifact publishes (artifact() rounds
+        # with bwk._round(doc, 4)), so the verdict always follows the artifact's own
+        # numbers; an unrounded compare flips on a 4-decimal tie.
+        r4 = (lambda x: round(x, 4)) if measurable else (lambda x: x)
         would_adopt = bool(measurable and rows_moved > 0
-                           and pooled["mae"] <= shipped["pooled"]["mae"]
-                           and pooled["rank_corr"] >= shipped["pooled"]["rank_corr"])
+                           and r4(pooled["mae"]) <= r4(shipped["pooled"]["mae"])
+                           and r4(pooled["rank_corr"]) >= r4(shipped["pooled"]["rank_corr"]))
         if not measurable:
             reason = "not measurable: a pooled metric is None (too few rows or groups)"
         elif rows_moved == 0:

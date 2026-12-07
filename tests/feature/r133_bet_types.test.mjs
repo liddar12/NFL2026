@@ -232,7 +232,10 @@ test('RC-01: a QUESTIONABLE player keeps his Q warning from pool through selecti
   assert.ok(q, 'he reaches the selection pool');
   assert.equal(q.availability, 'QUESTIONABLE');
   // selection: a 2-leg WEEK card that must contain him (his leg and one other game's)
-  const other = legs.find((l) => String(l.game_id) !== String(q.game_id));
+  // The control leg must itself be healthy: the pool can hold several QUESTIONABLE
+  // players, and a Q control would make the "says nothing" check below fail on data.
+  const other = legs.find((l) => String(l.game_id) !== String(q.game_id) && l.availability !== 'QUESTIONABLE');
+  assert.ok(other, 'the pool carries a non-QUESTIONABLE leg in another game');
   const { cards } = weekMixCards([q, other].sort((a, b) => b.model_prob - a.model_prob), 2);
   const card = cards.find((c) => c.legs.some((l) => l.owner === row.gsis_id));
   assert.ok(card);
