@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-07T18:23:37Z",
+  "generated_utc": "2026-12-08T19:26:57Z",
   "kind": "atd_backtest",
   "policy": "MEASURE ONLY (R99 E1). P(anytime TD) = 1 - exp(-lambda_team * share), walk-forward. No ATD leg is offered while adopted is false. No book price is an input.",
   "model": "lambda_team = league TDs/game x shrunk offence rate x shrunk opponent TDs-allowed rate x home factor; share = TD share shrunk toward carries/targets opportunity share, R92 depth cascade, team sum <= 1",
@@ -124,20 +124,20 @@
     },
     "2026": {
       "stats": {
-        "rows": 13318,
-        "kept_rows": 4353,
+        "rows": 13386,
+        "kept_rows": 4374,
         "not_reg": 0,
         "other_season": 13,
-        "no_offense": 8952,
+        "no_offense": 8999,
         "duplicate_player_week": 0
       },
-      "team_games": 384,
+      "team_games": 386,
       "snaps": {
-        "rows": 17924,
-        "kept": 4692,
+        "rows": 18018,
+        "kept": 4717,
         "unmapped": 21
       },
-      "universe": 4925
+      "universe": 4951
     }
   },
   "seasons": {
@@ -656,31 +656,31 @@
       13
     ],
     "model": {
-      "n": 4925,
-      "log_loss": 0.37917,
-      "brier": 0.11636,
-      "calibration_intercept": -0.0004,
-      "calibration_slope": 1.0057,
+      "n": 4951,
+      "log_loss": 0.37867,
+      "brier": 0.11621,
+      "calibration_intercept": -0.0025,
+      "calibration_slope": 1.0061,
       "mean_p": 0.1606,
-      "hit_rate": 0.1596
+      "hit_rate": 0.1594
     },
     "position_base_rate": {
-      "n": 4925,
-      "log_loss": 0.43527,
-      "brier": 0.1331,
-      "calibration_intercept": -0.0291,
-      "calibration_slope": 0.9844,
+      "n": 4951,
+      "log_loss": 0.43491,
+      "brier": 0.13296,
+      "calibration_intercept": -0.0368,
+      "calibration_slope": 0.9808,
       "mean_p": 0.1601,
-      "hit_rate": 0.1596
+      "hit_rate": 0.1594
     },
     "opportunity_only": {
-      "n": 4925,
-      "log_loss": 0.38224,
-      "brier": 0.11781,
-      "calibration_intercept": 0.0303,
-      "calibration_slope": 1.0148,
+      "n": 4951,
+      "log_loss": 0.38173,
+      "brier": 0.11765,
+      "calibration_intercept": 0.0297,
+      "calibration_slope": 1.016,
       "mean_p": 0.1585,
-      "hit_rate": 0.1596
+      "hit_rate": 0.1594
     },
     "per_week": [
       {
@@ -830,13 +830,13 @@
       {
         "week": 13,
         "model": {
-          "n": 337,
-          "log_loss": 0.39205,
-          "brier": 0.12019,
-          "calibration_intercept": -0.1376,
-          "calibration_slope": 0.8713,
-          "mean_p": 0.1546,
-          "hit_rate": 0.1602
+          "n": 363,
+          "log_loss": 0.38422,
+          "brier": 0.11788,
+          "calibration_intercept": -0.156,
+          "calibration_slope": 0.8841,
+          "mean_p": 0.1561,
+          "hit_rate": 0.157
         }
       }
     ],
@@ -856,9 +856,9 @@
         12,
         13
       ],
-      "legs": 4925,
+      "legs": 4951,
       "offered_mean": 0.1606,
-      "hit_rate": 0.1596,
+      "hit_rate": 0.1594,
       "per_week": [
         {
           "week": 2,
@@ -1038,7 +1038,7 @@
         },
         {
           "week": 13,
-          "n": 337,
+          "n": 363,
           "fit_weeks": [
             1,
             2,
@@ -1053,10 +1053,10 @@
             11,
             12
           ],
-          "raw_log_loss": 0.3921,
-          "adjusted_log_loss": 0.3924,
-          "raw_ece": 0.0435,
-          "adjusted_ece": 0.0461
+          "raw_log_loss": 0.3842,
+          "adjusted_log_loss": 0.3844,
+          "raw_ece": 0.0424,
+          "adjusted_ece": 0.0457
         }
       ],
       "adjustment": null,
