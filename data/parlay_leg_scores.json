@@ -1,40 +1,40 @@
 {
   "season": 2026,
-  "generated_utc": "2026-12-07T23:49:33Z",
+  "generated_utc": "2026-12-08T07:37:29Z",
   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv",
-  "finals_source": "ESPN grading capture 2026-12-07T23:46:59.836710Z (manifest identity e48b93fa83b74dbaf77847942df2ed3d70f07d684faecccd6fcd16f5c31be7d8, 192 observed FINAL, 0 verified prior review FINAL retained); captured schedule updated 2026-12-07T10:15:50Z",
+  "finals_source": "ESPN grading capture 2026-12-08T07:33:44.415372Z (manifest identity 8d3ac078f1b1404522454fc48ddb0aab51bd53245a1259d04ca95751c0e0c9ff, 193 observed FINAL, 0 verified prior review FINAL retained); captured schedule updated 2026-12-07T23:47:12Z",
   "ledger": "data/estimates/parlays_2026.json",
   "rule": "prop hit = the market's yards >= the locked line; seed = parlay_builder.seed_prop_prob(locked p_team) on the same legs; only legs locked before kickoff are scored; a player with no stat line, a tie or a push is unresolved with a reason, never a miss",
   "weeks_resolved": 13,
   "legs": {
-    "on_file": 1093,
-    "locked": 914,
+    "on_file": 1146,
+    "locked": 967,
     "unlocked": 179,
-    "resolved": 841,
-    "unresolved": 72
+    "resolved": 844,
+    "unresolved": 70
   },
   "skipped": null,
   "pooled": {
     "props": {
-      "n": 504,
-      "hit_rate": 0.5397,
+      "n": 506,
+      "hit_rate": 0.5375,
       "model": {
-        "log_loss": 0.6679,
-        "brier": 0.2375
+        "log_loss": 0.6685,
+        "brier": 0.2378
       },
       "seed": {
-        "log_loss": 0.6884,
-        "brier": 0.2476
+        "log_loss": 0.6885,
+        "brier": 0.2477
       },
       "by_pricing": {
-        "calibrated": 504
+        "calibrated": 506
       }
     },
     "moneyline": {
-      "n": 200,
-      "hit_rate": 0.625,
-      "log_loss": 0.6262,
-      "brier": 0.2194
+      "n": 201,
+      "hit_rate": 0.6269,
+      "log_loss": 0.6245,
+      "brier": 0.2186
     },
     "spread": {
       "n": 137,
@@ -60,33 +60,33 @@
       }
     },
     "RB": {
-      "n": 158,
-      "hit_rate": 0.519,
+      "n": 159,
+      "hit_rate": 0.5157,
       "model": {
-        "log_loss": 0.6562,
-        "brier": 0.2322
+        "log_loss": 0.6548,
+        "brier": 0.2315
       },
       "seed": {
-        "log_loss": 0.6945,
-        "brier": 0.2506
+        "log_loss": 0.6933,
+        "brier": 0.2501
       },
       "by_pricing": {
-        "calibrated": 158
+        "calibrated": 159
       }
     },
     "WR": {
-      "n": 181,
-      "hit_rate": 0.5193,
+      "n": 182,
+      "hit_rate": 0.5165,
       "model": {
-        "log_loss": 0.6466,
-        "brier": 0.2272
+        "log_loss": 0.6499,
+        "brier": 0.2287
       },
       "seed": {
-        "log_loss": 0.708,
-        "brier": 0.2573
+        "log_loss": 0.7091,
+        "brier": 0.2578
       },
       "by_pricing": {
-        "calibrated": 181
+        "calibrated": 182
       }
     }
   },
@@ -454,25 +454,25 @@
     {
       "week": 13,
       "props": {
-        "n": 28,
-        "hit_rate": 0.5,
+        "n": 30,
+        "hit_rate": 0.4667,
         "model": {
-          "log_loss": 0.627,
-          "brier": 0.2185
+          "log_loss": 0.6407,
+          "brier": 0.2248
         },
         "seed": {
-          "log_loss": 0.6495,
-          "brier": 0.2284
+          "log_loss": 0.6537,
+          "brier": 0.2305
         },
         "by_pricing": {
-          "calibrated": 28
+          "calibrated": 30
         }
       },
       "moneyline": {
-        "n": 13,
-        "hit_rate": 0.6154,
-        "log_loss": 0.6195,
-        "brier": 0.2171
+        "n": 14,
+        "hit_rate": 0.6429,
+        "log_loss": 0.596,
+        "brier": 0.2061
       },
       "spread": {
         "n": 0,
@@ -972,20 +972,6 @@
       "market": "wr_rec_yds",
       "selection": "A. Brown 60+ rec yds",
       "reason": "no_stat_line"
-    },
-    {
-      "week": 13,
-      "game_id": "401873108",
-      "market": "rb_rush_yds",
-      "selection": "J. Williams 60+ rush yds",
-      "reason": "no_final"
-    },
-    {
-      "week": 13,
-      "game_id": "401873108",
-      "market": "wr_rec_yds",
-      "selection": "J. Smith-Njigba 60+ rec yds",
-      "reason": "no_final"
     }
   ],
   "resolved": [
@@ -15618,6 +15604,59 @@
       "model_prob": 0.4892,
       "seed_prob": 0.4555,
       "actual": 15.0,
+      "hit": false
+    },
+    {
+      "week": 13,
+      "game_id": "401873108",
+      "market": "moneyline",
+      "selection": "SEA ML",
+      "team": "SEA",
+      "side": "home",
+      "line": null,
+      "model_prob": 0.7477,
+      "actual": {
+        "home_score": 36,
+        "away_score": 10
+      },
+      "hit": true
+    },
+    {
+      "week": 13,
+      "game_id": "401873108",
+      "market": "rb_rush_yds",
+      "position": "RB",
+      "selection": "J. Williams 60+ rush yds",
+      "player": "Javonte Williams",
+      "team": "DAL",
+      "line": 59.5,
+      "mu": 54.95,
+      "sd": 38.87,
+      "z": -0.117,
+      "p_team": 0.2523,
+      "pricing": "calibrated",
+      "model_prob": 0.3506,
+      "seed_prob": 0.4009,
+      "actual": 32.0,
+      "hit": false
+    },
+    {
+      "week": 13,
+      "game_id": "401873108",
+      "market": "wr_rec_yds",
+      "position": "WR",
+      "selection": "J. Smith-Njigba 60+ rec yds",
+      "player": "Jaxon Smith-Njigba",
+      "team": "SEA",
+      "line": 59.5,
+      "mu": 101.94,
+      "sd": 41.58,
+      "z": 1.0205,
+      "p_team": 0.7477,
+      "pricing": "calibrated",
+      "model_prob": 0.7085,
+      "seed_prob": 0.5991,
+      "actual": 32.0,
       "hit": false
     }
   ],
