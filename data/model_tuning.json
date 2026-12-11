@@ -91641,6 +91641,78 @@
         ],
         "applied": false
       }
+    },
+    {
+      "generated_utc": "2026-12-11T12:34:40Z",
+      "kind": "game_params",
+      "objective": "log_loss",
+      "search": "coarse-to-fine box refinement (scripts/refit.search_axes)",
+      "axes": [
+        {
+          "name": "hfa_elo",
+          "lo": 0.0,
+          "hi": 120.0,
+          "min_step": 0.5
+        },
+        {
+          "name": "revert",
+          "lo": 0.0,
+          "hi": 0.9,
+          "min_step": 0.005
+        }
+      ],
+      "folds": 5,
+      "fold_candidates": [
+        {
+          "hfa_elo": 0.0,
+          "revert": 0.16625,
+          "n_train": 154,
+          "n_held": 39
+        },
+        {
+          "hfa_elo": 0.0,
+          "revert": 0.3425,
+          "n_train": 154,
+          "n_held": 39
+        },
+        {
+          "hfa_elo": 19.875,
+          "revert": 0.205,
+          "n_train": 154,
+          "n_held": 39
+        },
+        {
+          "hfa_elo": 13.75,
+          "revert": 0.3625,
+          "n_train": 155,
+          "n_held": 38
+        },
+        {
+          "hfa_elo": 45.5,
+          "revert": 0.41,
+          "n_train": 155,
+          "n_held": 38
+        }
+      ],
+      "evals": 3160,
+      "margin": 0.0015,
+      "n_resolved": 193,
+      "current": {
+        "hfa_elo": 45.0,
+        "revert": 0.45
+      },
+      "candidate": {
+        "hfa_elo": 10.625,
+        "revert": 0.29375
+      },
+      "current_loss": 0.658124,
+      "candidate_loss": 0.652055,
+      "heldout_current_loss": 0.658124,
+      "heldout_candidate_loss": 0.669619,
+      "improvement": -0.011495,
+      "on_boundary": {},
+      "adopted": false,
+      "reason": "NEVER REGRESS: best off-grid candidate {'hfa_elo': 10.625, 'revert': 0.29375} scores 0.669619 HELD-OUT vs incumbent (hfa_elo=45.0 revert=0.450) at 0.658124 across 5 folds over n=193 resolved locks; the 0.0015 margin is not cleared, so the incumbent params are kept unchanged. should_adopt == false."
     }
   ],
   "game_params": {
