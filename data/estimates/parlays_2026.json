@@ -1,7 +1,7 @@
 {
   "season": 2026,
-  "generated_utc": "2026-12-11T12:37:37Z",
-  "as_of_utc": "2026-12-11T12:34:42Z",
+  "generated_utc": "2026-12-12T03:17:55Z",
+  "as_of_utc": "2026-12-12T03:14:48Z",
   "source": "scripts/build_parlay_ledger.py over data/parlays.json (legs as shipped), data/game_predictions.json (game, kickoff, p_team) and data/player_projections.json (the player behind a prop selection)",
   "note": "one entry per (season, week, game_id, market, selection), written the first time the leg is seen and never rewritten; `locked` is true only when that first sight preceded the game's kickoff \u2014 unlocked legs are kept for the record and excluded from scoring. p_team is the side's win probability the leg was priced with, so the seed pricing can be recomputed on identical legs. implied_prob is a yardstick, never an input.",
   "runs": [
@@ -8981,6 +8981,19 @@
       "legs_seen": 55,
       "legs_added": 0,
       "locked_added": 0,
+      "unlocked_added": 0,
+      "skipped": {
+        "unknown_market": 0,
+        "no_game": 0,
+        "bad_selection": 0
+      }
+    },
+    {
+      "as_of_utc": "2026-12-12T03:14:48Z",
+      "week": 14,
+      "legs_seen": 55,
+      "legs_added": 1,
+      "locked_added": 1,
       "unlocked_added": 0,
       "skipped": {
         "unknown_market": 0,
@@ -38629,6 +38642,32 @@
       "seen_utc": "2026-12-08T07:34:03Z",
       "locked": true,
       "locked_utc": "2026-12-08T07:34:03Z"
+    },
+    {
+      "season": 2026,
+      "week": 14,
+      "market": "rb_rush_yds",
+      "selection": "K. Williams 60+ rush yds",
+      "position": "RB",
+      "player": "Kyren Williams",
+      "gsis_id": "espn-4430737",
+      "team": "LAR",
+      "side": "away",
+      "line": 59.5,
+      "mu": 65.39,
+      "sd": 38.87,
+      "z": 0.1514,
+      "game_id": "401873120",
+      "home": "SF",
+      "away": "LAR",
+      "kickoff_utc": "2026-12-13T21:25Z",
+      "p_team": 0.2995,
+      "model_prob": 0.4336,
+      "implied_prob": 0.4531,
+      "pricing": "calibrated",
+      "seen_utc": "2026-12-12T03:14:48Z",
+      "locked": true,
+      "locked_utc": "2026-12-12T03:14:48Z"
     },
     {
       "season": 2026,
