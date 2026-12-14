@@ -1,8 +1,8 @@
 {
   "season": 2026,
-  "generated_utc": "2026-12-14T01:50:09Z",
+  "generated_utc": "2026-12-14T04:57:28Z",
   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv",
-  "finals_source": "ESPN grading capture 2026-12-14T01:47:32.988261Z (manifest identity 24f4d8131ec9a0d2a54f26b225844cda869eb94d4d7c16990c769a00a40925f4, 206 observed FINAL, 0 verified prior review FINAL retained); captured schedule updated 2026-12-13T12:30:29Z",
+  "finals_source": "ESPN grading capture 2026-12-14T04:55:23.894788Z (manifest identity ee86d37e8c08acac2754fadeda5838b0ebffb4a88723a231c8c72c7cb7391e67, 207 observed FINAL, 0 verified prior review FINAL retained); captured schedule updated 2026-12-14T01:47:45Z",
   "ledger": "data/estimates/parlays_2026.json",
   "rule": "prop hit = the market's yards >= the locked line; seed = parlay_builder.seed_prop_prob(locked p_team) on the same legs; only legs locked before kickoff are scored; a player with no stat line, a tie or a push is unresolved with a reason, never a miss",
   "weeks_resolved": 14,
@@ -10,7 +10,7 @@
     "on_file": 1158,
     "locked": 971,
     "unlocked": 187,
-    "resolved": 888,
+    "resolved": 889,
     "unresolved": 81
   },
   "skipped": null,
@@ -31,10 +31,10 @@
       }
     },
     "moneyline": {
-      "n": 214,
-      "hit_rate": 0.6262,
-      "log_loss": 0.6195,
-      "brier": 0.2164
+      "n": 215,
+      "hit_rate": 0.6279,
+      "log_loss": 0.6188,
+      "brier": 0.2161
     },
     "spread": {
       "n": 137,
@@ -499,10 +499,10 @@
         }
       },
       "moneyline": {
-        "n": 13,
-        "hit_rate": 0.6154,
-        "log_loss": 0.5413,
-        "brier": 0.1826
+        "n": 14,
+        "hit_rate": 0.6429,
+        "log_loss": 0.536,
+        "brier": 0.1795
       },
       "spread": {
         "n": 0,
@@ -1043,21 +1043,21 @@
       "game_id": "401873122",
       "market": "qb_pass_yds",
       "selection": "J. Allen 225+ pass yds",
-      "reason": "no_final"
+      "reason": "no_stat_line"
     },
     {
       "week": 14,
       "game_id": "401873122",
       "market": "rb_rush_yds",
       "selection": "J. Cook III 60+ rush yds",
-      "reason": "no_final"
+      "reason": "no_stat_line"
     },
     {
       "week": 14,
       "game_id": "401873122",
       "market": "wr_rec_yds",
       "selection": "D. Moore 60+ rec yds",
-      "reason": "no_final"
+      "reason": "no_stat_line"
     },
     {
       "week": 14,
@@ -16548,6 +16548,21 @@
       "model_prob": 0.6826,
       "seed_prob": 0.5863,
       "actual": 171.0,
+      "hit": true
+    },
+    {
+      "week": 14,
+      "game_id": "401873122",
+      "market": "moneyline",
+      "selection": "BUF ML",
+      "team": "BUF",
+      "side": "away",
+      "line": null,
+      "model_prob": 0.6267,
+      "actual": {
+        "home_score": 37,
+        "away_score": 40
+      },
       "hit": true
     }
   ],
