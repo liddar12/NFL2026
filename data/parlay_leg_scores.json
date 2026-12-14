@@ -1,8 +1,8 @@
 {
   "season": 2026,
-  "generated_utc": "2026-12-14T04:57:28Z",
+  "generated_utc": "2026-12-14T06:22:49Z",
   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv",
-  "finals_source": "ESPN grading capture 2026-12-14T04:55:23.894788Z (manifest identity ee86d37e8c08acac2754fadeda5838b0ebffb4a88723a231c8c72c7cb7391e67, 207 observed FINAL, 0 verified prior review FINAL retained); captured schedule updated 2026-12-14T01:47:45Z",
+  "finals_source": "ESPN grading capture 2026-12-14T06:20:04.386673Z (manifest identity d7c517c6e5a70e278269b933055777c1352edc2575602e9e52ba494ed8fdcb2b, 207 observed FINAL, 0 verified prior review FINAL retained); captured schedule updated 2026-12-14T04:55:26Z",
   "ledger": "data/estimates/parlays_2026.json",
   "rule": "prop hit = the market's yards >= the locked line; seed = parlay_builder.seed_prop_prob(locked p_team) on the same legs; only legs locked before kickoff are scored; a player with no stat line, a tie or a push is unresolved with a reason, never a miss",
   "weeks_resolved": 14,
@@ -10,24 +10,24 @@
     "on_file": 1158,
     "locked": 971,
     "unlocked": 187,
-    "resolved": 889,
-    "unresolved": 81
+    "resolved": 892,
+    "unresolved": 78
   },
   "skipped": null,
   "pooled": {
     "props": {
-      "n": 537,
-      "hit_rate": 0.5438,
+      "n": 540,
+      "hit_rate": 0.5463,
       "model": {
-        "log_loss": 0.6658,
-        "brier": 0.2366
+        "log_loss": 0.6664,
+        "brier": 0.2369
       },
       "seed": {
-        "log_loss": 0.687,
-        "brier": 0.2469
+        "log_loss": 0.6865,
+        "brier": 0.2467
       },
       "by_pricing": {
-        "calibrated": 537
+        "calibrated": 540
       }
     },
     "moneyline": {
@@ -45,48 +45,48 @@
   },
   "by_position": {
     "QB": {
-      "n": 175,
-      "hit_rate": 0.5886,
+      "n": 176,
+      "hit_rate": 0.5909,
       "model": {
-        "log_loss": 0.6933,
-        "brier": 0.2497
+        "log_loss": 0.6945,
+        "brier": 0.2503
       },
       "seed": {
-        "log_loss": 0.6624,
-        "brier": 0.2348
+        "log_loss": 0.662,
+        "brier": 0.2346
       },
       "by_pricing": {
-        "calibrated": 175
+        "calibrated": 176
       }
     },
     "RB": {
-      "n": 168,
-      "hit_rate": 0.506,
+      "n": 169,
+      "hit_rate": 0.5089,
       "model": {
-        "log_loss": 0.6546,
-        "brier": 0.2314
+        "log_loss": 0.6532,
+        "brier": 0.2307
       },
       "seed": {
-        "log_loss": 0.6899,
-        "brier": 0.2484
+        "log_loss": 0.6894,
+        "brier": 0.2481
       },
       "by_pricing": {
-        "calibrated": 168
+        "calibrated": 169
       }
     },
     "WR": {
-      "n": 194,
-      "hit_rate": 0.5361,
+      "n": 195,
+      "hit_rate": 0.5385,
       "model": {
-        "log_loss": 0.6508,
-        "brier": 0.2292
+        "log_loss": 0.6526,
+        "brier": 0.2301
       },
       "seed": {
-        "log_loss": 0.7065,
-        "brier": 0.2566
+        "log_loss": 0.706,
+        "brier": 0.2563
       },
       "by_pricing": {
-        "calibrated": 194
+        "calibrated": 195
       }
     }
   },
@@ -484,18 +484,18 @@
     {
       "week": 14,
       "props": {
-        "n": 31,
-        "hit_rate": 0.6452,
+        "n": 34,
+        "hit_rate": 0.6765,
         "model": {
-          "log_loss": 0.6222,
-          "brier": 0.2177
+          "log_loss": 0.6354,
+          "brier": 0.224
         },
         "seed": {
-          "log_loss": 0.6623,
-          "brier": 0.2348
+          "log_loss": 0.6565,
+          "brier": 0.2319
         },
         "by_pricing": {
-          "calibrated": 31
+          "calibrated": 34
         }
       },
       "moneyline": {
@@ -1036,27 +1036,6 @@
       "game_id": "401873120",
       "market": "wr_rec_yds",
       "selection": "P. Nacua 60+ rec yds",
-      "reason": "no_stat_line"
-    },
-    {
-      "week": 14,
-      "game_id": "401873122",
-      "market": "qb_pass_yds",
-      "selection": "J. Allen 225+ pass yds",
-      "reason": "no_stat_line"
-    },
-    {
-      "week": 14,
-      "game_id": "401873122",
-      "market": "rb_rush_yds",
-      "selection": "J. Cook III 60+ rush yds",
-      "reason": "no_stat_line"
-    },
-    {
-      "week": 14,
-      "game_id": "401873122",
-      "market": "wr_rec_yds",
-      "selection": "D. Moore 60+ rec yds",
       "reason": "no_stat_line"
     },
     {
@@ -16563,6 +16542,63 @@
         "home_score": 37,
         "away_score": 40
       },
+      "hit": true
+    },
+    {
+      "week": 14,
+      "game_id": "401873122",
+      "market": "qb_pass_yds",
+      "position": "QB",
+      "selection": "J. Allen 225+ pass yds",
+      "player": "Josh Allen",
+      "team": "BUF",
+      "line": 224.5,
+      "mu": 199.19,
+      "sd": 76.66,
+      "z": -0.3301,
+      "p_team": 0.6267,
+      "pricing": "calibrated",
+      "model_prob": 0.4043,
+      "seed_prob": 0.5507,
+      "actual": 256.0,
+      "hit": true
+    },
+    {
+      "week": 14,
+      "game_id": "401873122",
+      "market": "rb_rush_yds",
+      "position": "RB",
+      "selection": "J. Cook III 60+ rush yds",
+      "player": "James Cook III",
+      "team": "BUF",
+      "line": 59.5,
+      "mu": 86.31,
+      "sd": 38.87,
+      "z": 0.6897,
+      "p_team": 0.6267,
+      "pricing": "calibrated",
+      "model_prob": 0.6607,
+      "seed_prob": 0.5507,
+      "actual": 96.0,
+      "hit": true
+    },
+    {
+      "week": 14,
+      "game_id": "401873122",
+      "market": "wr_rec_yds",
+      "position": "WR",
+      "selection": "D. Moore 60+ rec yds",
+      "player": "DJ Moore",
+      "team": "BUF",
+      "line": 59.5,
+      "mu": 42.52,
+      "sd": 41.58,
+      "z": -0.4084,
+      "p_team": 0.6267,
+      "pricing": "calibrated",
+      "model_prob": 0.3694,
+      "seed_prob": 0.5507,
+      "actual": 98.0,
       "hit": true
     }
   ],
