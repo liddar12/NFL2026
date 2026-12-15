@@ -1,8 +1,8 @@
 {
   "season": 2026,
-  "generated_utc": "2026-12-15T07:36:33Z",
+  "generated_utc": "2026-12-15T16:04:57Z",
   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv",
-  "finals_source": "ESPN grading capture 2026-12-15T07:33:30.332545Z (manifest identity c14a047c366c0a71e13450b805b6cc3c1e2b102dd6b2ff6016c2211575f9a19c, 208 observed FINAL, 0 verified prior review FINAL retained); captured schedule updated 2026-12-14T13:36:07Z",
+  "finals_source": "ESPN grading capture 2026-12-15T16:00:48.275739Z (manifest identity 39e0eb24120d779b77ef5caf3c2bf9d03bf4e5d35f2bacfaf59d5d677aa5764e, 208 observed FINAL, 0 verified prior review FINAL retained); captured schedule updated 2026-12-15T07:33:43Z",
   "rule": "only LOCKED cards are graded; a prop leg hits when the market's yards reach the recorded line and a game leg is graded against FINAL scores (moneyline on the winner, spread on the margin against the handicap its selection states, an exact push void); a card is a hit only when every leg hit, a miss when any leg missed, void when something voided and nothing missed, and pending while any leg is unresolved -- an unresolved leg is never a miss; a leg of an owner-excluded game is void and a card made only of such legs is dropped (R108); calibration original_contract_v1 scores only complete hit/miss contracts, with its denominator and exclusions separate from settlement counts and money",
   "weeks_resolved": 13,
   "weeks": [
@@ -3682,14 +3682,14 @@
       "week": 14,
       "n_cards": 2394,
       "locked": 2394,
-      "graded": 2373,
-      "pending": 21,
+      "graded": 2394,
+      "pending": 0,
       "buckets": {
         "all_hit": 512,
-        "push": 430,
+        "push": 450,
         "partial": 1118,
-        "all_missed": 313,
-        "pending": 21
+        "all_missed": 314,
+        "pending": 0
       },
       "by_dial": {
         "safe": {
@@ -3730,16 +3730,16 @@
         },
         "even": {
           "n": 610,
-          "graded": 590,
+          "graded": 610,
           "all_hit": 80,
-          "hit_rate": 0.1356,
+          "hit_rate": 0.1311,
           "mean_model": 0.1573,
           "log_loss": 0.3538,
           "brier": 0.1121,
-          "staked": 59000.0,
-          "net_fair": -12519.16,
-          "net_vig2": -15003.34,
-          "roi_fair": -0.2122,
+          "staked": 61000.0,
+          "net_fair": -1660.08,
+          "net_vig2": -5069.58,
+          "roi_fair": -0.0272,
           "calibration": {
             "version": "original_contract_v1",
             "n": 466,
@@ -3750,44 +3750,44 @@
             "log_loss": 0.3538,
             "brier": 0.1121,
             "excluded": {
-              "changed_contract": 75,
-              "incomplete_contract": 49,
+              "changed_contract": 144,
+              "incomplete_contract": 0,
               "invalid_probability": 0,
               "inconsistent_result": 0
             }
           },
           "settlements": {
             "all_hit": 80,
-            "reduced_hit": 20,
+            "reduced_hit": 40,
             "void": 0,
             "loss": 490,
-            "pending": 20
+            "pending": 0
           }
         },
         "longshot": {
           "n": 686,
-          "graded": 685,
+          "graded": 686,
           "all_hit": 14,
           "hit_rate": 0.0204,
           "mean_model": 0.1122,
-          "log_loss": 0.2482,
-          "brier": 0.0713,
-          "staked": 68500.0,
-          "net_fair": -62061.05,
-          "net_vig2": -62285.47,
-          "roi_fair": -0.906,
+          "log_loss": 0.2459,
+          "brier": 0.0703,
+          "staked": 68600.0,
+          "net_fair": -62161.05,
+          "net_vig2": -62385.47,
+          "roi_fair": -0.9061,
           "calibration": {
             "version": "original_contract_v1",
-            "n": 162,
+            "n": 165,
             "all_hit": 14,
-            "hit_rate": 0.0864,
+            "hit_rate": 0.0848,
             "mean_model": 0.1122,
-            "expected_hits": 18.1785,
-            "log_loss": 0.2482,
-            "brier": 0.0713,
+            "expected_hits": 18.5162,
+            "log_loss": 0.2459,
+            "brier": 0.0703,
             "excluded": {
-              "changed_contract": 520,
-              "incomplete_contract": 3,
+              "changed_contract": 521,
+              "incomplete_contract": 0,
               "invalid_probability": 0,
               "inconsistent_result": 0
             }
@@ -3796,132 +3796,132 @@
             "all_hit": 14,
             "reduced_hit": 7,
             "void": 0,
-            "loss": 664,
-            "pending": 1
+            "loss": 665,
+            "pending": 0
           }
         }
       },
       "by_legs": {
         "2": {
           "n": 328,
-          "graded": 326,
+          "graded": 328,
           "all_hit": 155,
-          "hit_rate": 0.4755,
-          "mean_model": 0.3806,
-          "log_loss": 0.6688,
-          "brier": 0.2389,
-          "staked": 32600.0,
-          "net_fair": 21885.23,
-          "net_vig2": 19895.51,
-          "roi_fair": 0.6713,
+          "hit_rate": 0.4726,
+          "mean_model": 0.3799,
+          "log_loss": 0.6671,
+          "brier": 0.2382,
+          "staked": 32800.0,
+          "net_fair": 21828.15,
+          "net_vig2": 19835.63,
+          "roi_fair": 0.6655,
           "calibration": {
             "version": "original_contract_v1",
-            "n": 280,
+            "n": 281,
             "all_hit": 155,
-            "hit_rate": 0.5536,
-            "mean_model": 0.3806,
-            "expected_hits": 106.5704,
-            "log_loss": 0.6688,
-            "brier": 0.2389,
+            "hit_rate": 0.5516,
+            "mean_model": 0.3799,
+            "expected_hits": 106.7653,
+            "log_loss": 0.6671,
+            "brier": 0.2382,
             "excluded": {
-              "changed_contract": 45,
-              "incomplete_contract": 1,
+              "changed_contract": 47,
+              "incomplete_contract": 0,
               "invalid_probability": 0,
               "inconsistent_result": 0
             }
           },
           "settlements": {
             "all_hit": 155,
-            "reduced_hit": 39,
+            "reduced_hit": 40,
             "void": 0,
-            "loss": 132,
-            "pending": 2
+            "loss": 133,
+            "pending": 0
           }
         },
         "3": {
           "n": 426,
-          "graded": 424,
+          "graded": 426,
           "all_hit": 138,
-          "hit_rate": 0.3255,
-          "mean_model": 0.2904,
-          "log_loss": 0.6723,
-          "brier": 0.2449,
-          "staked": 42400.0,
-          "net_fair": 39983.21,
-          "net_vig2": 35504.07,
-          "roi_fair": 0.943,
+          "hit_rate": 0.3239,
+          "mean_model": 0.2897,
+          "log_loss": 0.6703,
+          "brier": 0.2441,
+          "staked": 42600.0,
+          "net_fair": 40283.45,
+          "net_vig2": 35784.89,
+          "roi_fair": 0.9456,
           "calibration": {
             "version": "original_contract_v1",
-            "n": 278,
+            "n": 279,
             "all_hit": 138,
-            "hit_rate": 0.4964,
-            "mean_model": 0.2904,
-            "expected_hits": 80.732,
-            "log_loss": 0.6723,
-            "brier": 0.2449,
+            "hit_rate": 0.4946,
+            "mean_model": 0.2897,
+            "expected_hits": 80.8279,
+            "log_loss": 0.6703,
+            "brier": 0.2441,
             "excluded": {
-              "changed_contract": 145,
-              "incomplete_contract": 1,
+              "changed_contract": 147,
+              "incomplete_contract": 0,
               "invalid_probability": 0,
               "inconsistent_result": 0
             }
           },
           "settlements": {
             "all_hit": 138,
-            "reduced_hit": 52,
+            "reduced_hit": 54,
             "void": 0,
             "loss": 234,
-            "pending": 2
+            "pending": 0
           }
         },
         "4": {
           "n": 477,
-          "graded": 467,
+          "graded": 477,
           "all_hit": 90,
-          "hit_rate": 0.1927,
-          "mean_model": 0.1979,
-          "log_loss": 0.5772,
-          "brier": 0.2077,
-          "staked": 46700.0,
-          "net_fair": 65742.94,
-          "net_vig2": 57934.3,
-          "roi_fair": 1.4078,
+          "hit_rate": 0.1887,
+          "mean_model": 0.1973,
+          "log_loss": 0.5751,
+          "brier": 0.2068,
+          "staked": 47700.0,
+          "net_fair": 68837.35,
+          "net_vig2": 60807.14,
+          "roi_fair": 1.4431,
           "calibration": {
             "version": "original_contract_v1",
-            "n": 251,
+            "n": 252,
             "all_hit": 90,
-            "hit_rate": 0.3586,
-            "mean_model": 0.1979,
-            "expected_hits": 49.6816,
-            "log_loss": 0.5772,
-            "brier": 0.2077,
+            "hit_rate": 0.3571,
+            "mean_model": 0.1973,
+            "expected_hits": 49.7285,
+            "log_loss": 0.5751,
+            "brier": 0.2068,
             "excluded": {
-              "changed_contract": 211,
-              "incomplete_contract": 5,
+              "changed_contract": 225,
+              "incomplete_contract": 0,
               "invalid_probability": 0,
               "inconsistent_result": 0
             }
           },
           "settlements": {
             "all_hit": 90,
-            "reduced_hit": 89,
+            "reduced_hit": 99,
             "void": 0,
             "loss": 288,
-            "pending": 10
+            "pending": 0
           }
         },
         "5": {
           "n": 554,
-          "graded": 549,
+          "graded": 554,
           "all_hit": 68,
-          "hit_rate": 0.1239,
+          "hit_rate": 0.1227,
           "mean_model": 0.1316,
           "log_loss": 0.5472,
           "brier": 0.1978,
-          "staked": 54900.0,
-          "net_fair": 125361.11,
-          "net_vig2": 110147.91,
-          "roi_fair": 2.2834,
+          "staked": 55400.0,
+          "net_fair": 129501.94,
+          "net_vig2": 113935.33,
+          "roi_fair": 2.3376,
           "calibration": {
             "version": "original_contract_v1",
             "n": 224,
@@ -3932,32 +3932,32 @@
             "log_loss": 0.5472,
             "brier": 0.1978,
             "excluded": {
-              "changed_contract": 319,
-              "incomplete_contract": 6,
+              "changed_contract": 330,
+              "incomplete_contract": 0,
               "invalid_probability": 0,
               "inconsistent_result": 0
             }
           },
           "settlements": {
             "all_hit": 68,
-            "reduced_hit": 120,
+            "reduced_hit": 125,
             "void": 0,
             "loss": 361,
-            "pending": 5
+            "pending": 0
           }
         },
         "6": {
           "n": 609,
-          "graded": 607,
+          "graded": 609,
           "all_hit": 61,
-          "hit_rate": 0.1005,
+          "hit_rate": 0.1002,
           "mean_model": 0.1043,
           "log_loss": 0.656,
           "brier": 0.2355,
-          "staked": 60700.0,
-          "net_fair": 247397.02,
-          "net_vig2": 216359.73,
-          "roi_fair": 4.0757,
+          "staked": 60900.0,
+          "net_fair": 250677.7,
+          "net_vig2": 219312.29,
+          "roi_fair": 4.1162,
           "calibration": {
             "version": "original_contract_v1",
             "n": 189,
@@ -3968,38 +3968,38 @@
             "log_loss": 0.656,
             "brier": 0.2355,
             "excluded": {
-              "changed_contract": 379,
-              "incomplete_contract": 39,
+              "changed_contract": 420,
+              "incomplete_contract": 0,
               "invalid_probability": 0,
               "inconsistent_result": 0
             }
           },
           "settlements": {
             "all_hit": 61,
-            "reduced_hit": 130,
+            "reduced_hit": 132,
             "void": 0,
             "loss": 416,
-            "pending": 2
+            "pending": 0
           }
         }
       }
     },
     {
       "week": 15,
-      "n_cards": 960,
-      "locked": 960,
+      "n_cards": 1616,
+      "locked": 1616,
       "graded": 0,
-      "pending": 960,
+      "pending": 1616,
       "buckets": {
         "all_hit": 0,
         "push": 0,
         "partial": 0,
         "all_missed": 0,
-        "pending": 960
+        "pending": 1616
       },
       "by_dial": {
         "safe": {
-          "n": 320,
+          "n": 561,
           "graded": 0,
           "all_hit": 0,
           "hit_rate": null,
@@ -4031,11 +4031,11 @@
             "reduced_hit": 0,
             "void": 0,
             "loss": 0,
-            "pending": 320
+            "pending": 561
           }
         },
         "even": {
-          "n": 320,
+          "n": 576,
           "graded": 0,
           "all_hit": 0,
           "hit_rate": null,
@@ -4067,11 +4067,11 @@
             "reduced_hit": 0,
             "void": 0,
             "loss": 0,
-            "pending": 320
+            "pending": 576
           }
         },
         "longshot": {
-          "n": 320,
+          "n": 479,
           "graded": 0,
           "all_hit": 0,
           "hit_rate": null,
@@ -4103,13 +4103,13 @@
             "reduced_hit": 0,
             "void": 0,
             "loss": 0,
-            "pending": 320
+            "pending": 479
           }
         }
       },
       "by_legs": {
         "2": {
-          "n": 192,
+          "n": 237,
           "graded": 0,
           "all_hit": 0,
           "hit_rate": null,
@@ -4141,11 +4141,11 @@
             "reduced_hit": 0,
             "void": 0,
             "loss": 0,
-            "pending": 192
+            "pending": 237
           }
         },
         "3": {
-          "n": 192,
+          "n": 315,
           "graded": 0,
           "all_hit": 0,
           "hit_rate": null,
@@ -4177,11 +4177,11 @@
             "reduced_hit": 0,
             "void": 0,
             "loss": 0,
-            "pending": 192
+            "pending": 315
           }
         },
         "4": {
-          "n": 192,
+          "n": 343,
           "graded": 0,
           "all_hit": 0,
           "hit_rate": null,
@@ -4213,11 +4213,11 @@
             "reduced_hit": 0,
             "void": 0,
             "loss": 0,
-            "pending": 192
+            "pending": 343
           }
         },
         "5": {
-          "n": 192,
+          "n": 354,
           "graded": 0,
           "all_hit": 0,
           "hit_rate": null,
@@ -4249,11 +4249,11 @@
             "reduced_hit": 0,
             "void": 0,
             "loss": 0,
-            "pending": 192
+            "pending": 354
           }
         },
         "6": {
-          "n": 192,
+          "n": 367,
           "graded": 0,
           "all_hit": 0,
           "hit_rate": null,
@@ -4285,7 +4285,7 @@
             "reduced_hit": 0,
             "void": 0,
             "loss": 0,
-            "pending": 192
+            "pending": 367
           }
         }
       }
@@ -2977927,9 +2977927,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -2977942,6 +2977942,81 @@
       "money": {
         "net_fair": -100.0,
         "net_vig2": -100.0,
+        "assumed_price_legs": 2
+      }
+    },
+    {
+      "card_id": "3022c3e84648",
+      "week": 14,
+      "dial": "even",
+      "seed": "ATL",
+      "n_legs": 4,
+      "model": 0.1176,
+      "result": "void",
+      "bucket": "push",
+      "legs": [
+        {
+          "selection": "D. London 60+ rec yds",
+          "market": "wr_rec_yds",
+          "game_id": "401873110",
+          "result": "hit",
+          "actual": 126.0,
+          "reason": null,
+          "gsis_id": "espn-4426502",
+          "line": 59.5,
+          "side": "away",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:7039a8b2110836b8522590a4455b475cdd8e62841f987f78b24c6f6eff08ab8f"
+        },
+        {
+          "selection": "BUF ML",
+          "market": "moneyline",
+          "game_id": "401873122",
+          "result": "hit",
+          "actual": {
+            "home_score": 37,
+            "away_score": 40
+          },
+          "reason": null,
+          "gsis_id": null,
+          "line": null,
+          "side": "away"
+        },
+        {
+          "selection": "JAX ML",
+          "market": "moneyline",
+          "game_id": "401873123",
+          "result": "hit",
+          "actual": {
+            "home_score": 27,
+            "away_score": 9
+          },
+          "reason": null,
+          "gsis_id": null,
+          "line": null,
+          "side": "home"
+        },
+        {
+          "selection": "C. Rodriguez Jr. 20+ rush yds",
+          "market": "rb_rush_yds",
+          "game_id": "401873123",
+          "result": "void",
+          "actual": null,
+          "reason": "did_not_play",
+          "gsis_id": "espn-4362619",
+          "line": 19.5,
+          "side": "home",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:7211763f4d69563f022e1a3610192c332832c2bad08cc107c5b2dc71e84caf79"
+        }
+      ],
+      "money": {
+        "net_fair": 368.72,
+        "net_vig2": 341.69,
         "assumed_price_legs": 2
       }
     },
@@ -2978646,9 +2978721,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -2978764,9 +2978839,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -2978839,9 +2978914,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -2978943,9 +2979018,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -2980853,6 +2980928,66 @@
       }
     },
     {
+      "card_id": "e5eb17213d8f",
+      "week": 14,
+      "dial": "even",
+      "seed": "BUF",
+      "n_legs": 3,
+      "model": 0.2353,
+      "result": "void",
+      "bucket": "push",
+      "legs": [
+        {
+          "selection": "BUF ML",
+          "market": "moneyline",
+          "game_id": "401873122",
+          "result": "hit",
+          "actual": {
+            "home_score": 37,
+            "away_score": 40
+          },
+          "reason": null,
+          "gsis_id": null,
+          "line": null,
+          "side": "away"
+        },
+        {
+          "selection": "JAX ML",
+          "market": "moneyline",
+          "game_id": "401873123",
+          "result": "hit",
+          "actual": {
+            "home_score": 27,
+            "away_score": 9
+          },
+          "reason": null,
+          "gsis_id": null,
+          "line": null,
+          "side": "home"
+        },
+        {
+          "selection": "C. Rodriguez Jr. 20+ rush yds",
+          "market": "rb_rush_yds",
+          "game_id": "401873123",
+          "result": "void",
+          "actual": null,
+          "reason": "did_not_play",
+          "gsis_id": "espn-4362619",
+          "line": 19.5,
+          "side": "home",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:e5020382077fdbd9ef8eb536379c25e5e65430c39614edd7ad2d8b06fe3cece1"
+        }
+      ],
+      "money": {
+        "net_fair": 150.12,
+        "net_vig2": 140.41,
+        "assumed_price_legs": 1
+      }
+    },
+    {
       "card_id": "6aaa388764ca",
       "week": 14,
       "dial": "even",
@@ -2981223,9 +2981358,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -2981312,9 +2981447,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -2981579,9 +2981714,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -2981683,9 +2981818,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -2981803,9 +2981938,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -2982773,6 +2982908,96 @@
       "money": {
         "net_fair": -100.0,
         "net_vig2": -100.0,
+        "assumed_price_legs": 3
+      }
+    },
+    {
+      "card_id": "8205f5d8b4d8",
+      "week": 14,
+      "dial": "even",
+      "seed": "CAR",
+      "n_legs": 5,
+      "model": 0.0778,
+      "result": "void",
+      "bucket": "push",
+      "legs": [
+        {
+          "selection": "B. Young 200+ pass yds",
+          "market": "qb_pass_yds",
+          "game_id": "401873115",
+          "result": "hit",
+          "actual": 312.0,
+          "reason": null,
+          "gsis_id": "espn-4685720",
+          "line": 199.5,
+          "side": "home",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:b5543e40cc8f9dd271a1b3019e36d265bfccc5f1e389661e0588c6dbbe07272c"
+        },
+        {
+          "selection": "J. Coker 20+ rec yds",
+          "market": "wr_rec_yds",
+          "game_id": "401873115",
+          "result": "hit",
+          "actual": 90.0,
+          "reason": null,
+          "gsis_id": "espn-4695883",
+          "line": 19.5,
+          "side": "home",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:26cc944d9851144e335182ba45eb99eef61a43494918d47d323773fff8a49c71"
+        },
+        {
+          "selection": "JAX ML",
+          "market": "moneyline",
+          "game_id": "401873123",
+          "result": "hit",
+          "actual": {
+            "home_score": 27,
+            "away_score": 9
+          },
+          "reason": null,
+          "gsis_id": null,
+          "line": null,
+          "side": "home"
+        },
+        {
+          "selection": "C. Rodriguez Jr. 20+ rush yds",
+          "market": "rb_rush_yds",
+          "game_id": "401873123",
+          "result": "void",
+          "actual": null,
+          "reason": "did_not_play",
+          "gsis_id": "espn-4362619",
+          "line": 19.5,
+          "side": "home",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:e5020382077fdbd9ef8eb536379c25e5e65430c39614edd7ad2d8b06fe3cece1"
+        },
+        {
+          "selection": "BUF ML",
+          "market": "moneyline",
+          "game_id": "401873122",
+          "result": "hit",
+          "actual": {
+            "home_score": 37,
+            "away_score": 40
+          },
+          "reason": null,
+          "gsis_id": null,
+          "line": null,
+          "side": "away"
+        }
+      ],
+      "money": {
+        "net_fair": 811.6,
+        "net_vig2": 742.18,
         "assumed_price_legs": 3
       }
     },
@@ -2983974,6 +2984199,81 @@
       }
     },
     {
+      "card_id": "ecdd9049b1c8",
+      "week": 14,
+      "dial": "even",
+      "seed": "CHI",
+      "n_legs": 4,
+      "model": 0.1313,
+      "result": "void",
+      "bucket": "push",
+      "legs": [
+        {
+          "selection": "D. Swift 50+ rush yds",
+          "market": "rb_rush_yds",
+          "game_id": "401873111",
+          "result": "void",
+          "actual": null,
+          "reason": "did_not_play",
+          "gsis_id": "espn-4259545",
+          "line": 49.5,
+          "side": "away",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:f05e73e41f350c5dc1667ef9b2b6b8670b5e048a7b9f6508d3f14df7827fc5b5"
+        },
+        {
+          "selection": "BUF ML",
+          "market": "moneyline",
+          "game_id": "401873122",
+          "result": "hit",
+          "actual": {
+            "home_score": 37,
+            "away_score": 40
+          },
+          "reason": null,
+          "gsis_id": null,
+          "line": null,
+          "side": "away"
+        },
+        {
+          "selection": "JAX ML",
+          "market": "moneyline",
+          "game_id": "401873123",
+          "result": "hit",
+          "actual": {
+            "home_score": 27,
+            "away_score": 9
+          },
+          "reason": null,
+          "gsis_id": null,
+          "line": null,
+          "side": "home"
+        },
+        {
+          "selection": "C. Rodriguez Jr. 20+ rush yds",
+          "market": "rb_rush_yds",
+          "game_id": "401873123",
+          "result": "void",
+          "actual": null,
+          "reason": "did_not_play",
+          "gsis_id": "espn-4362619",
+          "line": 19.5,
+          "side": "home",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:e5020382077fdbd9ef8eb536379c25e5e65430c39614edd7ad2d8b06fe3cece1"
+        }
+      ],
+      "money": {
+        "net_fair": 150.12,
+        "net_vig2": 140.41,
+        "assumed_price_legs": 2
+      }
+    },
+    {
       "card_id": "ed99c9347a1b",
       "week": 14,
       "dial": "even",
@@ -2984900,9 +2985200,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -2985033,9 +2985333,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -2986965,9 +2987265,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -2988245,6 +2988545,81 @@
       }
     },
     {
+      "card_id": "1fc3d3bb8987",
+      "week": 14,
+      "dial": "even",
+      "seed": "CLE",
+      "n_legs": 4,
+      "model": 0.128,
+      "result": "void",
+      "bucket": "push",
+      "legs": [
+        {
+          "selection": "S. Sanders 125+ pass yds",
+          "market": "qb_pass_yds",
+          "game_id": "401873110",
+          "result": "hit",
+          "actual": 235.0,
+          "reason": null,
+          "gsis_id": "espn-4432762",
+          "line": 124.5,
+          "side": "home",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:de2868204dcbf55947cc6f4f98b348022eb50742a91c5865c068d9d5fcde14e5"
+        },
+        {
+          "selection": "BUF ML",
+          "market": "moneyline",
+          "game_id": "401873122",
+          "result": "hit",
+          "actual": {
+            "home_score": 37,
+            "away_score": 40
+          },
+          "reason": null,
+          "gsis_id": null,
+          "line": null,
+          "side": "away"
+        },
+        {
+          "selection": "JAX ML",
+          "market": "moneyline",
+          "game_id": "401873123",
+          "result": "hit",
+          "actual": {
+            "home_score": 27,
+            "away_score": 9
+          },
+          "reason": null,
+          "gsis_id": null,
+          "line": null,
+          "side": "home"
+        },
+        {
+          "selection": "C. Rodriguez Jr. 20+ rush yds",
+          "market": "rb_rush_yds",
+          "game_id": "401873123",
+          "result": "void",
+          "actual": null,
+          "reason": "did_not_play",
+          "gsis_id": "espn-4362619",
+          "line": 19.5,
+          "side": "home",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:5b5328fb09bbb286a0a2e22bedd12a97680146d7b49d122fd3562802afe2c7a4"
+        }
+      ],
+      "money": {
+        "net_fair": 365.1,
+        "net_vig2": 338.28,
+        "assumed_price_legs": 2
+      }
+    },
+    {
       "card_id": "1a3c612c77d8",
       "week": 14,
       "dial": "even",
@@ -2989278,9 +2989653,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -2989635,9 +2990010,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -2989829,9 +2990204,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -2990051,9 +2990426,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -2991795,6 +2992170,81 @@
       }
     },
     {
+      "card_id": "fab974096e19",
+      "week": 14,
+      "dial": "even",
+      "seed": "DET",
+      "n_legs": 4,
+      "model": 0.1206,
+      "result": "void",
+      "bucket": "push",
+      "legs": [
+        {
+          "selection": "A. St. Brown 80+ rec yds",
+          "market": "wr_rec_yds",
+          "game_id": "401873117",
+          "result": "hit",
+          "actual": 92.0,
+          "reason": null,
+          "gsis_id": "espn-4374302",
+          "line": 79.5,
+          "side": "home",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:544b43df96a82327260458c19770bdce1c2caa3e3c52e03c327eecb334202bc6"
+        },
+        {
+          "selection": "BUF ML",
+          "market": "moneyline",
+          "game_id": "401873122",
+          "result": "hit",
+          "actual": {
+            "home_score": 37,
+            "away_score": 40
+          },
+          "reason": null,
+          "gsis_id": null,
+          "line": null,
+          "side": "away"
+        },
+        {
+          "selection": "JAX ML",
+          "market": "moneyline",
+          "game_id": "401873123",
+          "result": "hit",
+          "actual": {
+            "home_score": 27,
+            "away_score": 9
+          },
+          "reason": null,
+          "gsis_id": null,
+          "line": null,
+          "side": "home"
+        },
+        {
+          "selection": "C. Rodriguez Jr. 20+ rush yds",
+          "market": "rb_rush_yds",
+          "game_id": "401873123",
+          "result": "void",
+          "actual": null,
+          "reason": "did_not_play",
+          "gsis_id": "espn-4362619",
+          "line": 19.5,
+          "side": "home",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:e5020382077fdbd9ef8eb536379c25e5e65430c39614edd7ad2d8b06fe3cece1"
+        }
+      ],
+      "money": {
+        "net_fair": 377.5,
+        "net_vig2": 349.96,
+        "assumed_price_legs": 2
+      }
+    },
+    {
       "card_id": "9def3f118830",
       "week": 14,
       "dial": "even",
@@ -2992226,9 +2992676,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -2992330,9 +2992780,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -2993305,6 +2993755,82 @@
       }
     },
     {
+      "card_id": "04e2595e6ff0",
+      "week": 14,
+      "dial": "even",
+      "seed": "GB",
+      "n_legs": 4,
+      "model": 0.1345,
+      "result": "void",
+      "bucket": "push",
+      "legs": [
+        {
+          "selection": "J. Reed 20+ rec yds",
+          "market": "wr_rec_yds",
+          "game_id": "401873122",
+          "result": "void",
+          "actual": null,
+          "reason": "did_not_play",
+          "gsis_id": "espn-4362249",
+          "line": 19.5,
+          "side": "home",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:6ec7afea61111042d4fa6b1e5a9e2f1163921185d4f471f675115426e72f77bf"
+        },
+        {
+          "selection": "J. Love 150+ pass yds",
+          "market": "qb_pass_yds",
+          "game_id": "401873122",
+          "result": "hit",
+          "actual": 282.0,
+          "reason": null,
+          "gsis_id": "espn-4036378",
+          "line": 149.5,
+          "side": "home",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:278a0bcb02b435da0744719b06e787c68405e41abc924a9351b3b14a7e320705"
+        },
+        {
+          "selection": "JAX ML",
+          "market": "moneyline",
+          "game_id": "401873123",
+          "result": "hit",
+          "actual": {
+            "home_score": 27,
+            "away_score": 9
+          },
+          "reason": null,
+          "gsis_id": null,
+          "line": null,
+          "side": "home"
+        },
+        {
+          "selection": "C. Rodriguez Jr. 20+ rush yds",
+          "market": "rb_rush_yds",
+          "game_id": "401873123",
+          "result": "void",
+          "actual": null,
+          "reason": "did_not_play",
+          "gsis_id": "espn-4362619",
+          "line": 19.5,
+          "side": "home",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:e5020382077fdbd9ef8eb536379c25e5e65430c39614edd7ad2d8b06fe3cece1"
+        }
+      ],
+      "money": {
+        "net_fair": 172.85,
+        "net_vig2": 162.25,
+        "assumed_price_legs": 3
+      }
+    },
+    {
       "card_id": "3a0824b311f1",
       "week": 14,
       "dial": "even",
@@ -2993632,9 +2994158,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -2993751,9 +2994277,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -2993856,9 +2994382,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -2993961,9 +2994487,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -2996040,6 +2996566,81 @@
       }
     },
     {
+      "card_id": "1368c92d93d8",
+      "week": 14,
+      "dial": "even",
+      "seed": "IND",
+      "n_legs": 4,
+      "model": 0.1162,
+      "result": "void",
+      "bucket": "push",
+      "legs": [
+        {
+          "selection": "J. Taylor 70+ rush yds",
+          "market": "rb_rush_yds",
+          "game_id": "401873114",
+          "result": "hit",
+          "actual": 107.0,
+          "reason": null,
+          "gsis_id": "espn-4242335",
+          "line": 69.5,
+          "side": "away",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:caa035c2f94e41566718aa60c4eaee5ac6116cfe73e7e303aff6feec08771992"
+        },
+        {
+          "selection": "BUF ML",
+          "market": "moneyline",
+          "game_id": "401873122",
+          "result": "hit",
+          "actual": {
+            "home_score": 37,
+            "away_score": 40
+          },
+          "reason": null,
+          "gsis_id": null,
+          "line": null,
+          "side": "away"
+        },
+        {
+          "selection": "JAX ML",
+          "market": "moneyline",
+          "game_id": "401873123",
+          "result": "hit",
+          "actual": {
+            "home_score": 27,
+            "away_score": 9
+          },
+          "reason": null,
+          "gsis_id": null,
+          "line": null,
+          "side": "home"
+        },
+        {
+          "selection": "C. Rodriguez Jr. 20+ rush yds",
+          "market": "rb_rush_yds",
+          "game_id": "401873123",
+          "result": "void",
+          "actual": null,
+          "reason": "did_not_play",
+          "gsis_id": "espn-4362619",
+          "line": 19.5,
+          "side": "home",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:e5020382077fdbd9ef8eb536379c25e5e65430c39614edd7ad2d8b06fe3cece1"
+        }
+      ],
+      "money": {
+        "net_fair": 377.5,
+        "net_vig2": 349.96,
+        "assumed_price_legs": 2
+      }
+    },
+    {
       "card_id": "1176ff2762a4",
       "week": 14,
       "dial": "even",
@@ -2996112,6 +2996713,187 @@
         "net_fair": 811.6,
         "net_vig2": 742.18,
         "assumed_price_legs": 2
+      }
+    },
+    {
+      "card_id": "aba5ddf14ba1",
+      "week": 14,
+      "dial": "even",
+      "seed": "IND",
+      "n_legs": 5,
+      "model": 0.0716,
+      "result": "void",
+      "bucket": "push",
+      "legs": [
+        {
+          "selection": "J. Taylor 70+ rush yds",
+          "market": "rb_rush_yds",
+          "game_id": "401873114",
+          "result": "hit",
+          "actual": 107.0,
+          "reason": null,
+          "gsis_id": "espn-4242335",
+          "line": 69.5,
+          "side": "away",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:caa035c2f94e41566718aa60c4eaee5ac6116cfe73e7e303aff6feec08771992"
+        },
+        {
+          "selection": "BUF ML",
+          "market": "moneyline",
+          "game_id": "401873122",
+          "result": "hit",
+          "actual": {
+            "home_score": 37,
+            "away_score": 40
+          },
+          "reason": null,
+          "gsis_id": null,
+          "line": null,
+          "side": "away"
+        },
+        {
+          "selection": "JAX ML",
+          "market": "moneyline",
+          "game_id": "401873123",
+          "result": "hit",
+          "actual": {
+            "home_score": 27,
+            "away_score": 9
+          },
+          "reason": null,
+          "gsis_id": null,
+          "line": null,
+          "side": "home"
+        },
+        {
+          "selection": "C. Rodriguez Jr. 20+ rush yds",
+          "market": "rb_rush_yds",
+          "game_id": "401873123",
+          "result": "void",
+          "actual": null,
+          "reason": "did_not_play",
+          "gsis_id": "espn-4362619",
+          "line": 19.5,
+          "side": "home",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:e5020382077fdbd9ef8eb536379c25e5e65430c39614edd7ad2d8b06fe3cece1"
+        },
+        {
+          "selection": "J. Cook III 80+ rush yds",
+          "market": "rb_rush_yds",
+          "game_id": "401873122",
+          "result": "hit",
+          "actual": 96.0,
+          "reason": null,
+          "gsis_id": "espn-4379399",
+          "line": 79.5,
+          "side": "away",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:14e674d4adb38f47826fcfc5ba6c00ffec9502c99ee9e116b51f0320ea7988c7"
+        }
+      ],
+      "money": {
+        "net_fair": 811.6,
+        "net_vig2": 742.18,
+        "assumed_price_legs": 3
+      }
+    },
+    {
+      "card_id": "8d5629ce7d84",
+      "week": 14,
+      "dial": "even",
+      "seed": "IND",
+      "n_legs": 5,
+      "model": 0.0705,
+      "result": "void",
+      "bucket": "push",
+      "legs": [
+        {
+          "selection": "J. Taylor 70+ rush yds",
+          "market": "rb_rush_yds",
+          "game_id": "401873114",
+          "result": "hit",
+          "actual": 107.0,
+          "reason": null,
+          "gsis_id": "espn-4242335",
+          "line": 69.5,
+          "side": "away",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:caa035c2f94e41566718aa60c4eaee5ac6116cfe73e7e303aff6feec08771992"
+        },
+        {
+          "selection": "D. Moore 30+ rec yds",
+          "market": "wr_rec_yds",
+          "game_id": "401873122",
+          "result": "hit",
+          "actual": 98.0,
+          "reason": null,
+          "gsis_id": "espn-3915416",
+          "line": 29.5,
+          "side": "away",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:e7a1c2995692068c37c4db007593102ea392225e30269e12de0a1abc725bcd67"
+        },
+        {
+          "selection": "J. Allen 200+ pass yds",
+          "market": "qb_pass_yds",
+          "game_id": "401873122",
+          "result": "hit",
+          "actual": 256.0,
+          "reason": null,
+          "gsis_id": "espn-3918298",
+          "line": 199.5,
+          "side": "away",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:a80ff117f55240b7f984d072d710dc2f72c6b4a7ba7fece6eb93b56f4c0dc2c8"
+        },
+        {
+          "selection": "JAX ML",
+          "market": "moneyline",
+          "game_id": "401873123",
+          "result": "hit",
+          "actual": {
+            "home_score": 27,
+            "away_score": 9
+          },
+          "reason": null,
+          "gsis_id": null,
+          "line": null,
+          "side": "home"
+        },
+        {
+          "selection": "C. Rodriguez Jr. 20+ rush yds",
+          "market": "rb_rush_yds",
+          "game_id": "401873123",
+          "result": "void",
+          "actual": null,
+          "reason": "did_not_play",
+          "gsis_id": "espn-4362619",
+          "line": 19.5,
+          "side": "home",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:e5020382077fdbd9ef8eb536379c25e5e65430c39614edd7ad2d8b06fe3cece1"
+        }
+      ],
+      "money": {
+        "net_fair": 894.43,
+        "net_vig2": 818.7,
+        "assumed_price_legs": 4
       }
     },
     {
@@ -2996206,6 +2996988,216 @@
       }
     },
     {
+      "card_id": "12d018f28f96",
+      "week": 14,
+      "dial": "even",
+      "seed": "IND",
+      "n_legs": 6,
+      "model": 0.0429,
+      "result": "void",
+      "bucket": "push",
+      "legs": [
+        {
+          "selection": "J. Taylor 70+ rush yds",
+          "market": "rb_rush_yds",
+          "game_id": "401873114",
+          "result": "hit",
+          "actual": 107.0,
+          "reason": null,
+          "gsis_id": "espn-4242335",
+          "line": 69.5,
+          "side": "away",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:caa035c2f94e41566718aa60c4eaee5ac6116cfe73e7e303aff6feec08771992"
+        },
+        {
+          "selection": "BUF ML",
+          "market": "moneyline",
+          "game_id": "401873122",
+          "result": "hit",
+          "actual": {
+            "home_score": 37,
+            "away_score": 40
+          },
+          "reason": null,
+          "gsis_id": null,
+          "line": null,
+          "side": "away"
+        },
+        {
+          "selection": "Q. Johnston 40+ rec yds",
+          "market": "wr_rec_yds",
+          "game_id": "401873118",
+          "result": "hit",
+          "actual": 136.0,
+          "reason": null,
+          "gsis_id": "espn-4429025",
+          "line": 39.5,
+          "side": "away",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:0474922340e6c570b0adec6c5724a0d29bae9f6edb6aa9d60af0f6dbd6089a6b"
+        },
+        {
+          "selection": "J. Herbert 250+ pass yds",
+          "market": "qb_pass_yds",
+          "game_id": "401873118",
+          "result": "hit",
+          "actual": 272.0,
+          "reason": null,
+          "gsis_id": "espn-4038941",
+          "line": 249.5,
+          "side": "away",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:fafe70fcc61bba05a11e9cfc31d7fcf34a196964d894091893fbcbeaa71dfb03"
+        },
+        {
+          "selection": "JAX ML",
+          "market": "moneyline",
+          "game_id": "401873123",
+          "result": "hit",
+          "actual": {
+            "home_score": 27,
+            "away_score": 9
+          },
+          "reason": null,
+          "gsis_id": null,
+          "line": null,
+          "side": "home"
+        },
+        {
+          "selection": "C. Rodriguez Jr. 20+ rush yds",
+          "market": "rb_rush_yds",
+          "game_id": "401873123",
+          "result": "void",
+          "actual": null,
+          "reason": "did_not_play",
+          "gsis_id": "espn-4362619",
+          "line": 19.5,
+          "side": "home",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:e5020382077fdbd9ef8eb536379c25e5e65430c39614edd7ad2d8b06fe3cece1"
+        }
+      ],
+      "money": {
+        "net_fair": 1640.34,
+        "net_vig2": 1476.28,
+        "assumed_price_legs": 4
+      }
+    },
+    {
+      "card_id": "8cb97f70da38",
+      "week": 14,
+      "dial": "even",
+      "seed": "IND",
+      "n_legs": 6,
+      "model": 0.0426,
+      "result": "void",
+      "bucket": "push",
+      "legs": [
+        {
+          "selection": "J. Taylor 70+ rush yds",
+          "market": "rb_rush_yds",
+          "game_id": "401873114",
+          "result": "hit",
+          "actual": 107.0,
+          "reason": null,
+          "gsis_id": "espn-4242335",
+          "line": 69.5,
+          "side": "away",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:caa035c2f94e41566718aa60c4eaee5ac6116cfe73e7e303aff6feec08771992"
+        },
+        {
+          "selection": "N. Collins 60+ rec yds",
+          "market": "wr_rec_yds",
+          "game_id": "401873113",
+          "result": "hit",
+          "actual": 83.0,
+          "reason": null,
+          "gsis_id": "espn-4258173",
+          "line": 59.5,
+          "side": "away",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:8e9c9d9c9cf681d04b47f8ce9915f4c81dcc15250f80e1fa079f6ccd872d4e01"
+        },
+        {
+          "selection": "C. Stroud 200+ pass yds",
+          "market": "qb_pass_yds",
+          "game_id": "401873113",
+          "result": "hit",
+          "actual": 254.0,
+          "reason": null,
+          "gsis_id": "espn-4432577",
+          "line": 199.5,
+          "side": "away",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:2c3aa276ea43e3169ac3e7e7a54e5c1f5a0bcae85a01aa7c0be01a0bea5c104b"
+        },
+        {
+          "selection": "BUF ML",
+          "market": "moneyline",
+          "game_id": "401873122",
+          "result": "hit",
+          "actual": {
+            "home_score": 37,
+            "away_score": 40
+          },
+          "reason": null,
+          "gsis_id": null,
+          "line": null,
+          "side": "away"
+        },
+        {
+          "selection": "JAX ML",
+          "market": "moneyline",
+          "game_id": "401873123",
+          "result": "hit",
+          "actual": {
+            "home_score": 27,
+            "away_score": 9
+          },
+          "reason": null,
+          "gsis_id": null,
+          "line": null,
+          "side": "home"
+        },
+        {
+          "selection": "C. Rodriguez Jr. 20+ rush yds",
+          "market": "rb_rush_yds",
+          "game_id": "401873123",
+          "result": "void",
+          "actual": null,
+          "reason": "did_not_play",
+          "gsis_id": "espn-4362619",
+          "line": 19.5,
+          "side": "home",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:e5020382077fdbd9ef8eb536379c25e5e65430c39614edd7ad2d8b06fe3cece1"
+        }
+      ],
+      "money": {
+        "net_fair": 1640.34,
+        "net_vig2": 1476.28,
+        "assumed_price_legs": 4
+      }
+    },
+    {
       "card_id": "f7e612f95a23",
       "week": 14,
       "dial": "even",
@@ -2996248,6 +2997240,52 @@
         "net_fair": 150.12,
         "net_vig2": 140.41,
         "assumed_price_legs": 0
+      }
+    },
+    {
+      "card_id": "083680a359d0",
+      "week": 14,
+      "dial": "even",
+      "seed": "JAX",
+      "n_legs": 2,
+      "model": 0.3754,
+      "result": "void",
+      "bucket": "push",
+      "legs": [
+        {
+          "selection": "JAX ML",
+          "market": "moneyline",
+          "game_id": "401873123",
+          "result": "hit",
+          "actual": {
+            "home_score": 27,
+            "away_score": 9
+          },
+          "reason": null,
+          "gsis_id": null,
+          "line": null,
+          "side": "home"
+        },
+        {
+          "selection": "C. Rodriguez Jr. 20+ rush yds",
+          "market": "rb_rush_yds",
+          "game_id": "401873123",
+          "result": "void",
+          "actual": null,
+          "reason": "did_not_play",
+          "gsis_id": "espn-4362619",
+          "line": 19.5,
+          "side": "home",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:e5020382077fdbd9ef8eb536379c25e5e65430c39614edd7ad2d8b06fe3cece1"
+        }
+      ],
+      "money": {
+        "net_fair": 42.92,
+        "net_vig2": 40.12,
+        "assumed_price_legs": 1
       }
     },
     {
@@ -2996295,6 +2997333,66 @@
         "net_fair": -100.0,
         "net_vig2": -100.0,
         "assumed_price_legs": 2
+      }
+    },
+    {
+      "card_id": "c7494ef7f95b",
+      "week": 14,
+      "dial": "even",
+      "seed": "JAX",
+      "n_legs": 3,
+      "model": 0.2353,
+      "result": "void",
+      "bucket": "push",
+      "legs": [
+        {
+          "selection": "JAX ML",
+          "market": "moneyline",
+          "game_id": "401873123",
+          "result": "hit",
+          "actual": {
+            "home_score": 27,
+            "away_score": 9
+          },
+          "reason": null,
+          "gsis_id": null,
+          "line": null,
+          "side": "home"
+        },
+        {
+          "selection": "BUF ML",
+          "market": "moneyline",
+          "game_id": "401873122",
+          "result": "hit",
+          "actual": {
+            "home_score": 37,
+            "away_score": 40
+          },
+          "reason": null,
+          "gsis_id": null,
+          "line": null,
+          "side": "away"
+        },
+        {
+          "selection": "C. Rodriguez Jr. 20+ rush yds",
+          "market": "rb_rush_yds",
+          "game_id": "401873123",
+          "result": "void",
+          "actual": null,
+          "reason": "did_not_play",
+          "gsis_id": "espn-4362619",
+          "line": 19.5,
+          "side": "home",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:e5020382077fdbd9ef8eb536379c25e5e65430c39614edd7ad2d8b06fe3cece1"
+        }
+      ],
+      "money": {
+        "net_fair": 150.12,
+        "net_vig2": 140.41,
+        "assumed_price_legs": 1
       }
     },
     {
@@ -2996622,9 +2997720,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -2996697,9 +2997795,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -2996786,9 +2997884,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -2996875,9 +2997973,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -2997142,9 +2998240,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -2997246,9 +2998344,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -2997366,9 +2998464,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -2999459,6 +3000557,96 @@
       }
     },
     {
+      "card_id": "7785110b1a60",
+      "week": 14,
+      "dial": "even",
+      "seed": "LAC",
+      "n_legs": 5,
+      "model": 0.087,
+      "result": "void",
+      "bucket": "push",
+      "legs": [
+        {
+          "selection": "Q. Johnston 40+ rec yds",
+          "market": "wr_rec_yds",
+          "game_id": "401873118",
+          "result": "hit",
+          "actual": 136.0,
+          "reason": null,
+          "gsis_id": "espn-4429025",
+          "line": 39.5,
+          "side": "away",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:0474922340e6c570b0adec6c5724a0d29bae9f6edb6aa9d60af0f6dbd6089a6b"
+        },
+        {
+          "selection": "J. Herbert 250+ pass yds",
+          "market": "qb_pass_yds",
+          "game_id": "401873118",
+          "result": "hit",
+          "actual": 272.0,
+          "reason": null,
+          "gsis_id": "espn-4038941",
+          "line": 249.5,
+          "side": "away",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:fafe70fcc61bba05a11e9cfc31d7fcf34a196964d894091893fbcbeaa71dfb03"
+        },
+        {
+          "selection": "BUF ML",
+          "market": "moneyline",
+          "game_id": "401873122",
+          "result": "hit",
+          "actual": {
+            "home_score": 37,
+            "away_score": 40
+          },
+          "reason": null,
+          "gsis_id": null,
+          "line": null,
+          "side": "away"
+        },
+        {
+          "selection": "JAX ML",
+          "market": "moneyline",
+          "game_id": "401873123",
+          "result": "hit",
+          "actual": {
+            "home_score": 27,
+            "away_score": 9
+          },
+          "reason": null,
+          "gsis_id": null,
+          "line": null,
+          "side": "home"
+        },
+        {
+          "selection": "C. Rodriguez Jr. 20+ rush yds",
+          "market": "rb_rush_yds",
+          "game_id": "401873123",
+          "result": "void",
+          "actual": null,
+          "reason": "did_not_play",
+          "gsis_id": "espn-4362619",
+          "line": 19.5,
+          "side": "home",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:e5020382077fdbd9ef8eb536379c25e5e65430c39614edd7ad2d8b06fe3cece1"
+        }
+      ],
+      "money": {
+        "net_fair": 811.6,
+        "net_vig2": 742.18,
+        "assumed_price_legs": 3
+      }
+    },
+    {
       "card_id": "452e1f01aae7",
       "week": 14,
       "dial": "even",
@@ -3000304,6 +3001492,81 @@
       }
     },
     {
+      "card_id": "77330103d6e4",
+      "week": 14,
+      "dial": "even",
+      "seed": "LAR",
+      "n_legs": 4,
+      "model": 0.1296,
+      "result": "void",
+      "bucket": "push",
+      "legs": [
+        {
+          "selection": "B. Corum 20+ rush yds",
+          "market": "rb_rush_yds",
+          "game_id": "401873120",
+          "result": "hit",
+          "actual": 93.0,
+          "reason": null,
+          "gsis_id": "espn-4429096",
+          "line": 19.5,
+          "side": "away",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:3ec50df15773d2c1be4792f68561b92c901682d77de337dcb31ee17210aa9417"
+        },
+        {
+          "selection": "JAX ML",
+          "market": "moneyline",
+          "game_id": "401873123",
+          "result": "hit",
+          "actual": {
+            "home_score": 27,
+            "away_score": 9
+          },
+          "reason": null,
+          "gsis_id": null,
+          "line": null,
+          "side": "home"
+        },
+        {
+          "selection": "BUF ML",
+          "market": "moneyline",
+          "game_id": "401873122",
+          "result": "hit",
+          "actual": {
+            "home_score": 37,
+            "away_score": 40
+          },
+          "reason": null,
+          "gsis_id": null,
+          "line": null,
+          "side": "away"
+        },
+        {
+          "selection": "C. Rodriguez Jr. 20+ rush yds",
+          "market": "rb_rush_yds",
+          "game_id": "401873123",
+          "result": "void",
+          "actual": null,
+          "reason": "did_not_play",
+          "gsis_id": "espn-4362619",
+          "line": 19.5,
+          "side": "home",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:e5020382077fdbd9ef8eb536379c25e5e65430c39614edd7ad2d8b06fe3cece1"
+        }
+      ],
+      "money": {
+        "net_fair": 377.5,
+        "net_vig2": 349.96,
+        "assumed_price_legs": 2
+      }
+    },
+    {
       "card_id": "8450ec5cd91b",
       "week": 14,
       "dial": "even",
@@ -3000735,9 +3001998,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -3000810,9 +3002073,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -3002161,9 +3003424,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -3002265,9 +3003528,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -3002355,9 +3003618,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -3002473,9 +3003736,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -3002913,6 +3004176,81 @@
       "money": {
         "net_fair": -100.0,
         "net_vig2": -100.0,
+        "assumed_price_legs": 2
+      }
+    },
+    {
+      "card_id": "ad7715e8cb9a",
+      "week": 14,
+      "dial": "even",
+      "seed": "MIA",
+      "n_legs": 4,
+      "model": 0.1055,
+      "result": "void",
+      "bucket": "push",
+      "legs": [
+        {
+          "selection": "D. Achane 70+ rush yds",
+          "market": "rb_rush_yds",
+          "game_id": "401873111",
+          "result": "void",
+          "actual": null,
+          "reason": "did_not_play",
+          "gsis_id": "espn-4429160",
+          "line": 69.5,
+          "side": "home",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:ae2ef833f34766aa93d5cc03d45776935c8f353e618b522f035ba636e302c632"
+        },
+        {
+          "selection": "BUF ML",
+          "market": "moneyline",
+          "game_id": "401873122",
+          "result": "hit",
+          "actual": {
+            "home_score": 37,
+            "away_score": 40
+          },
+          "reason": null,
+          "gsis_id": null,
+          "line": null,
+          "side": "away"
+        },
+        {
+          "selection": "JAX ML",
+          "market": "moneyline",
+          "game_id": "401873123",
+          "result": "hit",
+          "actual": {
+            "home_score": 27,
+            "away_score": 9
+          },
+          "reason": null,
+          "gsis_id": null,
+          "line": null,
+          "side": "home"
+        },
+        {
+          "selection": "C. Rodriguez Jr. 20+ rush yds",
+          "market": "rb_rush_yds",
+          "game_id": "401873123",
+          "result": "void",
+          "actual": null,
+          "reason": "did_not_play",
+          "gsis_id": "espn-4362619",
+          "line": 19.5,
+          "side": "home",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:e5020382077fdbd9ef8eb536379c25e5e65430c39614edd7ad2d8b06fe3cece1"
+        }
+      ],
+      "money": {
+        "net_fair": 150.12,
+        "net_vig2": 140.41,
         "assumed_price_legs": 2
       }
     },
@@ -3003362,9 +3004700,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -3003466,9 +3004804,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -3004606,6 +3005944,96 @@
       }
     },
     {
+      "card_id": "5c19101f3389",
+      "week": 14,
+      "dial": "even",
+      "seed": "MIN",
+      "n_legs": 5,
+      "model": 0.0862,
+      "result": "void",
+      "bucket": "push",
+      "legs": [
+        {
+          "selection": "J. Addison 30+ rec yds",
+          "market": "wr_rec_yds",
+          "game_id": "401873109",
+          "result": "hit",
+          "actual": 60.0,
+          "reason": null,
+          "gsis_id": "espn-4429205",
+          "line": 29.5,
+          "side": "away",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:60f1fb4d3ca1064f15a24bdf39d817c5344275d3d13fa895b61c09f7b15dde83"
+        },
+        {
+          "selection": "BUF ML",
+          "market": "moneyline",
+          "game_id": "401873122",
+          "result": "hit",
+          "actual": {
+            "home_score": 37,
+            "away_score": 40
+          },
+          "reason": null,
+          "gsis_id": null,
+          "line": null,
+          "side": "away"
+        },
+        {
+          "selection": "JAX ML",
+          "market": "moneyline",
+          "game_id": "401873123",
+          "result": "hit",
+          "actual": {
+            "home_score": 27,
+            "away_score": 9
+          },
+          "reason": null,
+          "gsis_id": null,
+          "line": null,
+          "side": "home"
+        },
+        {
+          "selection": "C. Rodriguez Jr. 20+ rush yds",
+          "market": "rb_rush_yds",
+          "game_id": "401873123",
+          "result": "void",
+          "actual": null,
+          "reason": "did_not_play",
+          "gsis_id": "espn-4362619",
+          "line": 19.5,
+          "side": "home",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:e5020382077fdbd9ef8eb536379c25e5e65430c39614edd7ad2d8b06fe3cece1"
+        },
+        {
+          "selection": "K. Cousins 125+ pass yds",
+          "market": "qb_pass_yds",
+          "game_id": "401873109",
+          "result": "hit",
+          "actual": 266.0,
+          "reason": null,
+          "gsis_id": "espn-14880",
+          "line": 124.5,
+          "side": "away",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:758ccdaba0d700771e3d7603c77a8c2e88e3c77930e732a8d2dac27bf00a1365"
+        }
+      ],
+      "money": {
+        "net_fair": 811.6,
+        "net_vig2": 742.18,
+        "assumed_price_legs": 3
+      }
+    },
+    {
       "card_id": "0e3f647fb77d",
       "week": 14,
       "dial": "even",
@@ -3004886,9 +3006314,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -3005956,9 +3007384,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -3006803,9 +3008231,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -3007419,9 +3008847,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -3007552,9 +3008980,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -3007656,9 +3009084,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -3008412,6 +3009840,81 @@
       }
     },
     {
+      "card_id": "c75477cdfd70",
+      "week": 14,
+      "dial": "even",
+      "seed": "NYG",
+      "n_legs": 4,
+      "model": 0.1235,
+      "result": "void",
+      "bucket": "push",
+      "legs": [
+        {
+          "selection": "M. Nabers 40+ rec yds",
+          "market": "wr_rec_yds",
+          "game_id": "401873121",
+          "result": "hit",
+          "actual": 66.0,
+          "reason": null,
+          "gsis_id": "espn-4595348",
+          "line": 39.5,
+          "side": "away",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:d75c76f0e0b7e7fcecd2958686ca95bb20260fff955431f82d580046d906c488"
+        },
+        {
+          "selection": "JAX ML",
+          "market": "moneyline",
+          "game_id": "401873123",
+          "result": "hit",
+          "actual": {
+            "home_score": 27,
+            "away_score": 9
+          },
+          "reason": null,
+          "gsis_id": null,
+          "line": null,
+          "side": "home"
+        },
+        {
+          "selection": "BUF ML",
+          "market": "moneyline",
+          "game_id": "401873122",
+          "result": "hit",
+          "actual": {
+            "home_score": 37,
+            "away_score": 40
+          },
+          "reason": null,
+          "gsis_id": null,
+          "line": null,
+          "side": "away"
+        },
+        {
+          "selection": "C. Rodriguez Jr. 20+ rush yds",
+          "market": "rb_rush_yds",
+          "game_id": "401873123",
+          "result": "void",
+          "actual": null,
+          "reason": "did_not_play",
+          "gsis_id": "espn-4362619",
+          "line": 19.5,
+          "side": "home",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:e5020382077fdbd9ef8eb536379c25e5e65430c39614edd7ad2d8b06fe3cece1"
+        }
+      ],
+      "money": {
+        "net_fair": 377.5,
+        "net_vig2": 349.96,
+        "assumed_price_legs": 2
+      }
+    },
+    {
       "card_id": "4f0a6b79eb31",
       "week": 14,
       "dial": "even",
@@ -3008857,9 +3010360,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -3008961,9 +3010464,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -3010557,9 +3012060,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -3011292,9 +3012795,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -3011381,9 +3012884,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -3011648,9 +3013151,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -3011752,9 +3013255,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -3011872,9 +3013375,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -3018214,6 +3019717,81 @@
       }
     },
     {
+      "card_id": "948ef37eba11",
+      "week": 14,
+      "dial": "even",
+      "seed": "TB",
+      "n_legs": 4,
+      "model": 0.1309,
+      "result": "void",
+      "bucket": "push",
+      "legs": [
+        {
+          "selection": "B. Irving 40+ rush yds",
+          "market": "rb_rush_yds",
+          "game_id": "401873116",
+          "result": "hit",
+          "actual": 48.0,
+          "reason": null,
+          "gsis_id": "espn-4596448",
+          "line": 39.5,
+          "side": "away",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:7d5d9afb304b895038293c6194d09fcaff4e846bee7559dbd9be714fb5748c93"
+        },
+        {
+          "selection": "BUF ML",
+          "market": "moneyline",
+          "game_id": "401873122",
+          "result": "hit",
+          "actual": {
+            "home_score": 37,
+            "away_score": 40
+          },
+          "reason": null,
+          "gsis_id": null,
+          "line": null,
+          "side": "away"
+        },
+        {
+          "selection": "JAX ML",
+          "market": "moneyline",
+          "game_id": "401873123",
+          "result": "hit",
+          "actual": {
+            "home_score": 27,
+            "away_score": 9
+          },
+          "reason": null,
+          "gsis_id": null,
+          "line": null,
+          "side": "home"
+        },
+        {
+          "selection": "C. Rodriguez Jr. 20+ rush yds",
+          "market": "rb_rush_yds",
+          "game_id": "401873123",
+          "result": "void",
+          "actual": null,
+          "reason": "did_not_play",
+          "gsis_id": "espn-4362619",
+          "line": 19.5,
+          "side": "home",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:e5020382077fdbd9ef8eb536379c25e5e65430c39614edd7ad2d8b06fe3cece1"
+        }
+      ],
+      "money": {
+        "net_fair": 377.5,
+        "net_vig2": 349.96,
+        "assumed_price_legs": 2
+      }
+    },
+    {
       "card_id": "297e6ff6ca35",
       "week": 14,
       "dial": "even",
@@ -3018914,9 +3020492,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -3020946,9 +3022524,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -3021036,9 +3022614,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -3022666,9 +3024244,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -3022770,9 +3024348,9 @@
           "selection": "C. Rodriguez Jr. 20+ rush yds",
           "market": "rb_rush_yds",
           "game_id": "401873123",
-          "result": "pending",
+          "result": "void",
           "actual": null,
-          "reason": "no_stat_line",
+          "reason": "did_not_play",
           "gsis_id": "espn-4362619",
           "line": 19.5,
           "side": "home",
@@ -3045659,9 +3047237,9 @@
           "selection": "T. Hunter 30+ rec yds",
           "market": "wr_rec_yds",
           "game_id": "401873123",
-          "result": "pending",
-          "actual": null,
-          "reason": "no_stat_line",
+          "result": "miss",
+          "actual": 0,
+          "reason": null,
           "gsis_id": "espn-4685415",
           "line": 29.5,
           "side": "home",
@@ -3045693,6 +3047271,53 @@
       }
     },
     {
+      "card_id": "1b392fe28fb9",
+      "week": 14,
+      "dial": "longshot",
+      "seed": "JAX",
+      "n_legs": 2,
+      "model": 0.1789,
+      "result": "miss",
+      "bucket": "all_missed",
+      "legs": [
+        {
+          "selection": "T. Hunter 30+ rec yds",
+          "market": "wr_rec_yds",
+          "game_id": "401873123",
+          "result": "miss",
+          "actual": 0,
+          "reason": null,
+          "gsis_id": "espn-4685415",
+          "line": 29.5,
+          "side": "home",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:a7dc6bdb41209698b7fb287a0ba76cc6851ffca57b59b5b9cbb47ea6650f8026"
+        },
+        {
+          "selection": "C. Rodriguez Jr. 30+ rush yds",
+          "market": "rb_rush_yds",
+          "game_id": "401873123",
+          "result": "void",
+          "actual": null,
+          "reason": "did_not_play",
+          "gsis_id": "espn-4362619",
+          "line": 29.5,
+          "side": "home",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:b88f7751b86b7837c5e7172dafd1cae5a3c8d952c43ebd11acddd0c3a421d28e"
+        }
+      ],
+      "money": {
+        "net_fair": -100.0,
+        "net_vig2": -100.0,
+        "assumed_price_legs": 2
+      }
+    },
+    {
       "card_id": "0c72b13f5f71",
       "week": 14,
       "dial": "longshot",
@@ -3045706,9 +3047331,9 @@
           "selection": "T. Hunter 30+ rec yds",
           "market": "wr_rec_yds",
           "game_id": "401873123",
-          "result": "pending",
-          "actual": null,
-          "reason": "no_stat_line",
+          "result": "miss",
+          "actual": 0,
+          "reason": null,
           "gsis_id": "espn-4685415",
           "line": 29.5,
           "side": "home",
@@ -3045768,9 +3047393,9 @@
           "selection": "T. Hunter 30+ rec yds",
           "market": "wr_rec_yds",
           "game_id": "401873123",
-          "result": "pending",
-          "actual": null,
-          "reason": "no_stat_line",
+          "result": "miss",
+          "actual": 0,
+          "reason": null,
           "gsis_id": "espn-4685415",
           "line": 29.5,
           "side": "home",
@@ -3045830,9 +3047455,9 @@
           "selection": "T. Hunter 30+ rec yds",
           "market": "wr_rec_yds",
           "game_id": "401873123",
-          "result": "pending",
-          "actual": null,
-          "reason": "no_stat_line",
+          "result": "miss",
+          "actual": 0,
+          "reason": null,
           "gsis_id": "espn-4685415",
           "line": 29.5,
           "side": "home",
@@ -3045892,9 +3047517,9 @@
           "selection": "T. Hunter 30+ rec yds",
           "market": "wr_rec_yds",
           "game_id": "401873123",
-          "result": "pending",
-          "actual": null,
-          "reason": "no_stat_line",
+          "result": "miss",
+          "actual": 0,
+          "reason": null,
           "gsis_id": "espn-4685415",
           "line": 29.5,
           "side": "home",
@@ -3045969,9 +3047594,9 @@
           "selection": "T. Hunter 30+ rec yds",
           "market": "wr_rec_yds",
           "game_id": "401873123",
-          "result": "pending",
-          "actual": null,
-          "reason": "no_stat_line",
+          "result": "miss",
+          "actual": 0,
+          "reason": null,
           "gsis_id": "espn-4685415",
           "line": 29.5,
           "side": "home",
@@ -3046046,9 +3047671,9 @@
           "selection": "T. Hunter 30+ rec yds",
           "market": "wr_rec_yds",
           "game_id": "401873123",
-          "result": "pending",
-          "actual": null,
-          "reason": "no_stat_line",
+          "result": "miss",
+          "actual": 0,
+          "reason": null,
           "gsis_id": "espn-4685415",
           "line": 29.5,
           "side": "home",
@@ -3046123,9 +3047748,9 @@
           "selection": "T. Hunter 30+ rec yds",
           "market": "wr_rec_yds",
           "game_id": "401873123",
-          "result": "pending",
-          "actual": null,
-          "reason": "no_stat_line",
+          "result": "miss",
+          "actual": 0,
+          "reason": null,
           "gsis_id": "espn-4685415",
           "line": 29.5,
           "side": "home",
@@ -3046215,9 +3047840,9 @@
           "selection": "T. Hunter 30+ rec yds",
           "market": "wr_rec_yds",
           "game_id": "401873123",
-          "result": "pending",
-          "actual": null,
-          "reason": "no_stat_line",
+          "result": "miss",
+          "actual": 0,
+          "reason": null,
           "gsis_id": "espn-4685415",
           "line": 29.5,
           "side": "home",
@@ -3046307,9 +3047932,9 @@
           "selection": "T. Hunter 30+ rec yds",
           "market": "wr_rec_yds",
           "game_id": "401873123",
-          "result": "pending",
-          "actual": null,
-          "reason": "no_stat_line",
+          "result": "miss",
+          "actual": 0,
+          "reason": null,
           "gsis_id": "espn-4685415",
           "line": 29.5,
           "side": "home",
@@ -3046399,9 +3048024,9 @@
           "selection": "T. Hunter 30+ rec yds",
           "market": "wr_rec_yds",
           "game_id": "401873123",
-          "result": "pending",
-          "actual": null,
-          "reason": "no_stat_line",
+          "result": "miss",
+          "actual": 0,
+          "reason": null,
           "gsis_id": "espn-4685415",
           "line": 29.5,
           "side": "home",
@@ -3046491,9 +3048116,9 @@
           "selection": "T. Hunter 30+ rec yds",
           "market": "wr_rec_yds",
           "game_id": "401873123",
-          "result": "pending",
-          "actual": null,
-          "reason": "no_stat_line",
+          "result": "miss",
+          "actual": 0,
+          "reason": null,
           "gsis_id": "espn-4685415",
           "line": 29.5,
           "side": "home",
@@ -3046598,9 +3048223,9 @@
           "selection": "T. Hunter 30+ rec yds",
           "market": "wr_rec_yds",
           "game_id": "401873123",
-          "result": "pending",
-          "actual": null,
-          "reason": "no_stat_line",
+          "result": "miss",
+          "actual": 0,
+          "reason": null,
           "gsis_id": "espn-4685415",
           "line": 29.5,
           "side": "home",
@@ -3046705,9 +3048330,9 @@
           "selection": "T. Hunter 30+ rec yds",
           "market": "wr_rec_yds",
           "game_id": "401873123",
-          "result": "pending",
-          "actual": null,
-          "reason": "no_stat_line",
+          "result": "miss",
+          "actual": 0,
+          "reason": null,
           "gsis_id": "espn-4685415",
           "line": 29.5,
           "side": "home",
@@ -3046812,9 +3048437,9 @@
           "selection": "T. Hunter 30+ rec yds",
           "market": "wr_rec_yds",
           "game_id": "401873123",
-          "result": "pending",
-          "actual": null,
-          "reason": "no_stat_line",
+          "result": "miss",
+          "actual": 0,
+          "reason": null,
           "gsis_id": "espn-4685415",
           "line": 29.5,
           "side": "home",
