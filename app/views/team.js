@@ -2072,9 +2072,14 @@ export default async function mountTeam(el) {
    * two inputs the rescale reads, used by the shell legend and the BEST PICK
    * strip alike. */
   function valueLegendText() {
-    return 'OURS = our auction price (VOR). '
-      + aucLegendAucText(draftCfg.budget, mktBudget)
-      + 'OVER / UNDER = are you paying above or below the room.';
+    const ours = 'OURS = our auction price (VOR). ';
+    if (!mktValueById.size) {
+      return ours + 'AUC unavailable — ESPN supplied no verified auction prices. '
+        + 'An em dash means missing, not $0. No OVER / UNDER comparison.';
+    }
+    return ours + aucLegendAucText(draftCfg.budget, mktBudget)
+      + (mktBudget ? 'OVER / UNDER = are you paying above or below the room.'
+        : 'No OVER / UNDER comparison without a known denomination.');
   }
 
   /** Column key for the value cell — one per section, never one per row. */

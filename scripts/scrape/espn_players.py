@@ -33,6 +33,7 @@ data/adp.json (display + value flags). See validate_data.MARKET_PRICE_FIELDS.
 """
 
 import json
+import math
 import sys
 import time as _time
 import urllib.error
@@ -422,6 +423,10 @@ def _kona_market_page(season, offset, limit=_PAGE, timeout=30):
     return _kona_fetch(season, filt, timeout)
 
 
+class AuctionCoverageError(FeedError):
+    """The requested draft season supplied too few genuine auction quotes."""
+
+
 def fetch_auction_values(season, min_rows=100):
     """ESPN draft-room auction values for `season` — A MARKET PRICE, DISPLAY ONLY.
 
@@ -441,7 +446,7 @@ def fetch_auction_values(season, min_rows=100):
     never a projection input, a fitted weight, or a parlay probability
     (validate_data.MARKET_PRICE_FIELDS pins this mechanically).
     """
-    rows_out, offset = [], 0
+    rows_out, offset, seen = [], 0, set()
     while offset < _MAX_PLAYERS:
         payload = _kona_market_page(season, offset)
         rows = payload.get("players") or []
@@ -453,14 +458,21 @@ def fetch_auction_values(season, min_rows=100):
             if not pos:
                 continue
             val = (p.get("ownership") or {}).get("auctionValueAverage")
+            if isinstance(val, bool) or p.get("id") is None:
+                continue
             try:
                 val = round(float(val), 2)   # round FIRST: a value that rounds to
             except (TypeError, ValueError):  # $0.00 is unpriced noise, not a price
                 continue
-            if val <= 0:
-                continue  # UNPRICED by ESPN — skipped, never shipped as $0
+            if not math.isfinite(val) or val <= 0:
+                continue  # UNPRICED by ESPN — never shipped as $0, NaN or Inf
+            espn_id = str(p["id"])
+            # A repeated page must not manufacture source coverage.
+            if espn_id in seen:
+                raise FeedError("ESPN auction response contains duplicate player IDs")
+            seen.add(espn_id)
             rows_out.append({
-                "espn_id": str(p.get("id")),
+                "espn_id": espn_id,
                 "name": p.get("fullName") or str(p.get("id")),
                 "position": pos,
                 "auction_value": val,
@@ -469,7 +481,7 @@ def fetch_auction_values(season, min_rows=100):
             break
         offset += _PAGE
     if len(rows_out) < min_rows:
-        raise FeedError(
+        raise AuctionCoverageError(
             f"ESPN auction values for {season}: only {len(rows_out)} priced "
             f"players (< {min_rows}) — wrong season (ESPN zeroes played seasons) "
             f"or an outage. Failing loudly rather than shipping an empty market."

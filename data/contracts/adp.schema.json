@@ -15,6 +15,19 @@
     "auction_source": { "type": ["string", "null"] },
     "auction_budget": { "type": ["integer", "null"], "minimum": 1 },
     "auction_join_rate": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+    "auction_status": {
+      "type": "string", "enum": ["priced", "unavailable"],
+      "description": "Independent auction market state. A priced board has at least 100 joined prices; an unavailable board contains none. Optional only for pre-status documents."
+    },
+    "auction_reason": {
+      "type": ["string", "null"],
+      "enum": [null, "budget_unknown", "insufficient_source_coverage", "insufficient_join_coverage", "ambiguous_join", "source_error", "adp_unavailable"],
+      "description": "Safe reason code; null only when priced with a known denomination."
+    },
+    "auction_season": {
+      "type": "integer", "minimum": 2020, "maximum": 2100,
+      "description": "Draft season requested from ESPN, not the prior realized season."
+    },
     "players": {
       "type": "array",
       "minItems": 100,

@@ -15,6 +15,7 @@
 
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { auctionBoard } from '../fixtures/auction-board.mjs';
 
 const readData = (rel) =>
   JSON.parse(readFileSync(new URL(`../../data/${rel}`, import.meta.url), 'utf8'));
@@ -231,26 +232,70 @@ test.describe('R20-B4 — Sleeper roster sync', () => {
 });
 
 test.describe('R20-B4 — market auction value on the draft board', () => {
-  test('finder rows carry OURS vs AUC with an over/under flag and the policy badge',
+  test('finder shows priced, unavailable and unknown-budget boards without moving OURS',
     async ({ page }) => {
-      await page.goto('/#/team');
-      await page.waitForSelector('.cand', { timeout: 10000 });
+      const source = readData('adp.json');
+      let board = auctionBoard(source);
+      await page.route('**/data/adp.json*', (route) => route.fulfill({ json: board }));
+      const open = async () => {
+        await page.goto('/#/team');
+        await page.waitForSelector('.cand .cd-val', { timeout: 10000 });
+      };
+      const rows = () => page.locator('.cand .cd-val').evaluateAll((cells) =>
+        cells.map((cell) => ({
+          id: cell.closest('.cand').dataset.gsis,
+          pts: cell.closest('.cand').querySelector('.cd-pts').textContent.trim(),
+          ours: cell.querySelector('.cv-us').textContent.trim(),
+          market: cell.querySelector('.cv-mkt').textContent.trim(),
+          flag: cell.querySelector('.cv-flag')?.textContent.trim() || null,
+        })),
+      );
+      const dollars = (str) => str === '<$1' ? 0 : Number(str.replace('$', ''));
+      const owned = (list) => list.map(({ id, pts, ours }) => ({ id, pts, ours }));
+      await open();
 
       // The column key carries the app's one DISPLAY-ONLY badge, verbatim.
       const legend = page.locator('.finder .cd-vallegend');
       await expect(legend.locator('.ms-badge')).toHaveText('MARKET · DISPLAY ONLY');
       await expect(legend).toContainText('ESPN');
-
-      // Rows priced by both sides show both prices and one flag.
-      const valued = page.locator('.cand .cd-val');
-      expect(await valued.count()).toBeGreaterThan(0);
-      const first = valued.first();
+      const first = page.locator('.cand .cd-val').first();
       await expect(first).toContainText('OURS');
       await expect(first).toContainText('AUC');
-      expect(await page.locator('.cand .cv-flag').count()).toBeGreaterThan(0);
-      // The flag is a WORD, never colour alone.
-      const flags = await page.locator('.cand .cv-flag').allInnerTexts();
-      for (const f of flags) expect(['OVER', 'UNDER', 'FAIR']).toContain(f.trim());
+
+      // Deterministic quotes exercise the comparison contract, not just a
+      // nonempty count. Independently calculate the exact flag from each of
+      // the two displayed, integer-denominated prices.
+      const active = await rows();
+      const comparable = active.filter((r) => r.ours !== '—' && r.market !== '—');
+      expect(comparable.length).toBeGreaterThan(0);
+      for (const r of comparable) {
+        const o = dollars(r.ours), a = dollars(r.market);
+        const threshold = Math.max(3, 0.15 * Math.max(o, a));
+        const expected = a - o >= threshold ? 'OVER' : o - a >= threshold ? 'UNDER' : 'FAIR';
+        expect(r.flag, r.id).toBe(expected);
+      }
+      expect(comparable.some((r) => r.flag === 'OVER' || r.flag === 'UNDER')).toBe(true);
+
+      // An unavailable or denomination-unknown market must not manufacture a
+      // comparison, and must never alter our own values, projections or ranks.
+      board = auctionBoard(source, { available: false });
+      await page.reload();
+      await page.waitForSelector('.cand .cd-val', { timeout: 10000 });
+      const empty = await rows();
+      expect(owned(empty)).toEqual(owned(active));
+      expect(empty.every((r) => r.market === '—' && r.flag === null)).toBe(true);
+      await expect(legend).toContainText('AUC unavailable');
+      await expect(legend).toContainText('missing, not $0');
+
+      board = auctionBoard(source, { budget: null });
+      await page.reload();
+      await page.waitForSelector('.cand .cd-val', { timeout: 10000 });
+      const unknown = await rows();
+      expect(owned(unknown)).toEqual(owned(active));
+      expect(unknown.map((r) => r.market)).toEqual(active.map((r) => r.market));
+      expect(unknown.every((r) => r.flag === null)).toBe(true);
+      await expect(legend).toContainText('does not publish this board');
+      await expect(legend).toContainText('No OVER / UNDER comparison');
     });
 
   test('the BEST PICK NOW strip carries the same cell and badge', async ({ page }) => {

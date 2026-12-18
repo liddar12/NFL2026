@@ -40,6 +40,7 @@ import { fairDollars, createAuction, DEFAULT_BUDGET } from '../../app/auction.js
 import { cfgFromProfile } from '../../app/views/team.js';
 import { rosterShape } from '../../app/draft-sim.js';
 import { rosterGeometry } from '../../app/team-logic.js';
+import { auctionBoard } from '../fixtures/auction-board.mjs';
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const DATA = join(REPO_ROOT, 'data');
@@ -197,11 +198,36 @@ test('priceLabel never prints $0 — a sub-dollar price reads "<$1"', () => {
   assert.equal(priceLabel(0.9), '$1');
   assert.equal(priceLabel(0.49), '<$1');
   assert.equal(priceLabel(0.29), '<$1');
-  // Every positive auction value on the committed board formats without a $0.
-  const priced = load('adp.json').players
+  // Coverage must not depend on the currently available live board.
+  // An explicit priced fixture has 120 positive values including sub-dollar.
+  const priced = auctionBoard().players
     .map((r) => r.auction_value).filter((v) => v != null && v > 0);
-  assert.ok(priced.length > 100, 'board too small to judge');
+  assert.equal(priced.length, 120);
   for (const v of priced) assert.notEqual(priceLabel(v), '$0');
+});
+
+test('committed auction market is a coherent priced or unavailable board', () => {
+  const adp = load('adp.json');
+  const { players, auction_source: source, auction_budget: budget,
+    auction_join_rate: rate, auction_status: status } = adp;
+  const prices = players.map((r) => r.auction_value).filter((v) => v != null);
+  for (const price of prices) {
+    assert.ok(typeof price === 'number' && Number.isFinite(price) && price > 0);
+    assert.notEqual(priceLabel(price), '$0');
+  }
+  if (prices.length) {
+    assert.ok(prices.length >= 100, 'active joined auction board below coverage floor');
+    assert.equal(source, 'espn kona ownership.auctionValueAverage');
+    assert.ok(budget === null || (Number.isInteger(budget) && budget > 0),
+      'budget must be known or explicitly unknown');
+    assert.ok(typeof rate === 'number' && Math.abs(rate - prices.length / players.length) <= 0.0005001);
+    if (status != null) assert.equal(status, 'priced');
+  } else {
+    assert.equal(source ?? null, null, 'unavailable board cannot retain source');
+    assert.equal(budget ?? null, null, 'unavailable board cannot retain denomination');
+    assert.equal(rate ?? null, null, 'unavailable board cannot retain join coverage');
+    if (status != null) assert.equal(status, 'unavailable');
+  }
 });
 
 test('an unpriced player renders an em dash, never $0', () => {
@@ -320,12 +346,11 @@ test('R24-C: the view prices OURS in OUR budget and only RESTATES the market fro
     'the single "market budget doubles as our budget" variable must be gone');
 });
 
-test('R24-C: on the committed board the fix is byte-for-byte — no number moved', () => {
-  // BACKWARD COMPATIBILITY. data/adp.json is published on the same $200 the app
-  // defaults to, so the rescale is x1 and every price the card renders today is
-  // the price it rendered before the fix. If the board ever moves off $200 this
-  // test says so rather than letting the change ride in silently.
-  const adp = load('adp.json');
+test('R24-C: on a fixed $200 market board the fix is byte-for-byte — no number moved', () => {
+  // Backward compatibility on a fixture with the app's default denomination:
+  // rescaling x1 changes no price. Live budget metadata can legitimately be
+  // unavailable or different; the unknown and off-budget cases above cover it.
+  const adp = auctionBoard();
   assert.equal(Number(adp.auction_budget), DEFAULT_BUDGET);
   const before = { ours: 34, auction: 61.81, teams: 12, budget: DEFAULT_BUDGET, board: 12 };
   const after = { ...before, boardBudget: Number(adp.auction_budget) };
@@ -482,9 +507,9 @@ test('a K/DEF league prices identically on both tabs (the R21 shape-argument bug
 
   // PLAYERS tab and TEAM tab, each through its own entry point.
   const players = fairDollars(pool, adjOf, profile.shape.teams,
-    Number(adp.auction_budget), rosterShape(seeded.cfg));
+    DEFAULT_BUDGET, rosterShape(seeded.cfg));
   const team = fairDollars(pool, adjOf, seeded.cfg.leagueSize,
-    Number(adp.auction_budget), rosterShape(seeded.cfg));
+    DEFAULT_BUDGET, rosterShape(seeded.cfg));
   assert.ok(players.size > 100);
   assert.equal(players.size, team.size);
   const disagree = [];
@@ -537,9 +562,12 @@ test('a K/DEF league prices identically on both tabs (the R21 shape-argument bug
     ...ladder('WR', 90, 320), ...ladder('TE', 40, 230)];
   const deepAdj = (r) => Number(r.proj_points);
   const bridged = fairDollars(deepPool, deepAdj, clampedProfile.shape.teams,
-    Number(adp.auction_budget), rosterShape(clampedCfg));
+    DEFAULT_BUDGET, rosterShape(clampedCfg));
   const rawProfileShape = fairDollars(deepPool, deepAdj, clampedProfile.shape.teams,
-    Number(adp.auction_budget), clampedProfile);
+    DEFAULT_BUDGET, clampedProfile);
+  assert.ok([...bridged.values()].some((v) => v > 1), 'OURS must use a nonzero league budget');
+  assert.ok([...bridged.values()].every((v) => Number.isInteger(v) && v >= 1),
+    'every published fair dollar must respect the minimum bid');
   let moved = 0;
   for (const [id, v] of bridged) if (rawProfileShape.get(id) !== v) moved += 1;
   assert.ok(moved > 0,

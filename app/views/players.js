@@ -743,7 +743,12 @@ function renderLegend(opts = {}) {
             + '<span class="legend-item"><b>⊘ BYE</b> a bye INSIDE the playoff window — that week scores 0 no matter the matchup, which is a different problem from a hard opponent</span>'
           : '') +
         (opts.hasValue
-          ? '<span class="legend-item"><b>OURS / AUC</b> our own auction price (value over replacement from our projections) beside the market\'s — AUC is ESPN\'s average winning bid, shown for comparison only and never used to make a number</span>'
+          ? '<span class="legend-item"><b>OURS / AUC</b> our own auction price (value over replacement from our projections) beside the market\'s — '
+            + (!opts.marketAvailable
+              ? 'AUC unavailable: ESPN supplied no verified auction prices. An em dash means missing, not $0.'
+              : 'AUC is ESPN\'s average winning bid, shown for comparison only and never used to make a number.'
+                + (opts.marketBoardBudget ? '' : ' The market budget is unknown; prices are shown as published.'))
+            + '</span>'
           : '') +
         '<span class="legend-item"><b>BYE</b> the week this player has no game (scores 0)</span>' +
         // R49 — the three-engine row. Sleeper and the candidate are shown, never used.
@@ -964,7 +969,7 @@ export default async function mountPlayers(el) {
       if (Number.isFinite(v) && v > 0) auctionById.set(String(r.gsis_id), v);
     });
   }
-  const hasValue = auctionById.size > 0;
+  const hasValue = Boolean(adpDoc);
   const unrankedRows = adpDoc ? unrankedHighAdp(adpDoc.players, players) : [];
 
   let scoring = hasWeekly ? loadScoring() : 'ppr';
@@ -1398,7 +1403,8 @@ export default async function mountPlayers(el) {
 
   el.innerHTML =
     head +
-    renderLegend({ window: teamStrength && hasWeekly ? playoffWk : null, hasValue, aiCopy }) +
+    renderLegend({ window: teamStrength && hasWeekly ? playoffWk : null, hasValue,
+      marketAvailable: auctionById.size > 0, marketBoardBudget, aiCopy }) +
     (hasWeekly ? renderScoreSeg(scoring, scoringLocked) : '') +
     (hasWeekly ? aiSegRow(aiOn) : '') +
     filterRow(active) +
