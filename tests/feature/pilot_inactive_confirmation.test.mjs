@@ -281,7 +281,52 @@ test('only the scoped collection workflow steps may reach the disabled pilot too
   assert.deepEqual([...retry.matchAll(/^        run: (.+)$/gm)].map(match => match[1]), [
     'timeout 45s python3 -B scripts/run_scheduled_collection.py recover-published',
     'timeout 35s python3 -B scripts/run_scheduled_collection.py observe-publication daily.yml',
+    '|',
   ]);
+  // The additional step is a local, credential-free health report. Preserve
+  // the transport allowlist above and pin this step's entire shell body.
+  const health = retry.split('      - name: Report verified hosted collection health\n')[1];
+  assert.ok(health);
+  assert.doesNotMatch(health, /secrets\.|TOKEN|curl|wget|python3|git push/);
+  assert.match(health, /^        if: \$\{\{ always\(\) \}\}/m);
+  assert.deepEqual([...health.matchAll(/^          (\w+): (.+)$/gm)].map(match => match.slice(1)), [
+    ['RECEIPT_OUTCOME', '${{ steps.receipt.outcome }}'],
+    ['RECOVER_OUTCOME', '${{ steps.recover.outcome }}'],
+    ['RECOVER_HEALTH', '${{ steps.recover.outputs.collection_health }}'],
+    ['OBSERVE_OUTCOME', '${{ steps.observe.outcome }}'],
+    ['OBSERVE_HEALTH', '${{ steps.observe.outputs.collection_health }}'],
+  ]);
+  const healthScript = health.split('        run: |\n')[1];
+  const normalize = (value) => value.split('\n').map(line => line.trim()).filter(Boolean).join('\n');
+  const expectedHealthScript = [
+    'set -euo pipefail',
+    "printf 'Publisher receipt: %s\\nExact collection recovery: %s (%s)\\nWorker observation: %s (%s)\\n' " + String.fromCharCode(92),
+    '"$RECEIPT_OUTCOME" "$RECOVER_OUTCOME" "${RECOVER_HEALTH:-unknown}" ' + String.fromCharCode(92),
+    '"$OBSERVE_OUTCOME" "${OBSERVE_HEALTH:-unknown}" >> "$GITHUB_STEP_SUMMARY"',
+    '[[ "$RECEIPT_OUTCOME" == success && "$RECOVER_OUTCOME" == success &&',
+    '"$RECOVER_HEALTH" == complete && "$OBSERVE_OUTCOME" == success &&',
+    '( "$OBSERVE_HEALTH" == complete || "$OBSERVE_HEALTH" == idle ) ]]',
+  ].join('\n');
+  assert.equal(normalize(healthScript), expectedHealthScript);
+  function healthExit(receipt, recover, observe, recovered, observed) {
+    try {
+      execFileSync('bash', ['-e','-c', healthScript], { stdio: 'ignore', env: {
+        ...process.env, GITHUB_STEP_SUMMARY: '/dev/null', RECEIPT_OUTCOME: receipt,
+        RECOVER_OUTCOME: recover, OBSERVE_OUTCOME: observe,
+        RECOVER_HEALTH: recovered, OBSERVE_HEALTH: observed,
+      } });
+      return 0;
+    } catch (error) { return error.status; }
+  }
+  assert.deepEqual([
+    healthExit('success','success','success','complete','idle'),
+    healthExit('success','success','success','complete','complete'),
+    healthExit('success','success','success','degraded','complete'),
+    healthExit('success','success','success','pending','complete'),
+    healthExit('success','success','success','complete','degraded'),
+    healthExit('failure','success','success','complete','idle'),
+    healthExit('success','success','success','','idle'),
+  ], [0, 0, 1, 1, 1, 1, 1]);
   assert.deepEqual([...retry.matchAll(/secrets\.(SELFLEARN_NFL_\w+)/g)].map(match => match[1]),
     ['SELFLEARN_NFL_COLLECTION_TOKEN', 'SELFLEARN_NFL_PUBLICATION_WORKER_TOKEN']);
   const outcomesPath = join('.github', 'workflows', 'selflearning-outcomes.yml');
