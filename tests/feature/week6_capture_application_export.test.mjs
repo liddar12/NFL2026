@@ -956,10 +956,58 @@ with tempfile.TemporaryDirectory() as tmp:
   assert output.read_text().count('recovery_held_count=1')==2
   assert output.read_text().count('fresh_count=0')==2
   raw.assert_not_called()
+  rows=[json.loads(row) for row in log.getvalue().splitlines()]
+  assert rows[0]=={'status':'outcome_recovery_authority_held','game_id':'G1','reason':'artifact_unverified','adoption_approved':False}
   assert 'untrusted artifact bytes' not in log.getvalue()
  print(json.dumps({'held':True}))
 `);
   assert.equal(r.held, true);
+});
+
+test('automatic outcome recovery distinguishes 503 progress outage without recapture, write or leaked details', () => {
+  const r = py(`
+from datetime import timedelta
+from scripts import run_scheduled_outcomes as S
+with tempfile.TemporaryDirectory() as tmp:
+ root=pathlib.Path(tmp);_,_,path=fixture(root,include_roster=True)
+ kickoff=C._instant(f['KICKOFF']);now=kickoff+timedelta(days=1)
+ schedule={'season':2026,'games':[{'game_id':'G1','week':6,'home':'SEA','away':'LAR','status':'STATUS_FINAL','kickoff_utc':f['KICKOFF']}]}
+ scope,_=S.recent_game(schedule,now,'G1')
+ pointer=S.capture_pointer(A.plan(path,A.ORIGIN,scope=scope),'703','1')
+ source=mock.Mock();source.download.return_value=pointer
+ artifacts={'G1':[(1,'703','1','unused',1)]}
+ output=root/'selected';env={'OUTCOME_GITHUB_TOKEN':'synthetic',S.TOKEN:TOKEN,'GITHUB_RUN_ID':'704','GITHUB_OUTPUT':str(output)}
+ assert 'https://untrusted.example/private-body' not in str(S._progress_hold_reason(A.ApplicationExportError('https://untrusted.example/private-body')))
+ cases=[
+  ([503,503],'progress_service_unavailable'),
+  ([429,503],'progress_http_exhausted'),
+  ([503,500],'progress_http_exhausted'),
+  ([403],'progress_http_refused'),
+  ([TimeoutError('private transport diagnostics'),503],'progress_http_exhausted'),
+  ([TimeoutError('private transport diagnostics'),TimeoutError('private transport diagnostics')],'progress_transport_failed'),
+ ]
+ for statuses,reason in cases:
+  responses=iter(statuses)
+  calls=[]
+  def transport(method,route,body):
+   calls.append((method,route,body))
+   result=next(responses)
+   if isinstance(result,Exception):raise result
+   return result,b'https://untrusted.example/private-body'
+  with mock.patch.object(S.history,'GitHubHistory',return_value=source),mock.patch.object(S.history,'pointer_candidates',return_value=artifacts),mock.patch.object(A,'http_transport',return_value=transport),mock.patch.object(C,'capture',side_effect=AssertionError('unexpected fresh capture')) as raw,redirect_stdout(io.StringIO()) as log:
+   assert S.select_scoped(schedule,now,env,root)==0
+   raw.assert_not_called()
+  assert len(calls)==len(statuses) and all(method=='GET' and body is None and route==A.route(pointer['application_id'],'registration') for method,route,body in calls)
+  rows=[json.loads(row) for row in log.getvalue().splitlines()]
+  assert rows==[
+   {'status':'outcome_recovery_authority_held','game_id':'G1','reason':reason,'adoption_approved':False},
+   {'status':'scoped_games_selected','selected_games':0,'fresh_games':0,'recovery_games':0,'unverified_games':0,'recovery_held_games':1,'adoption_approved':False},
+  ]
+  assert 'private' not in log.getvalue() and pointer['application_id'] not in log.getvalue() and TOKEN not in log.getvalue()
+ assert output.read_text().count('entries=[]')==len(cases)
+ print(json.dumps({'held_cases':len(cases)}))
+`);
+  assert.equal(r.held_cases, 6);
 });
 
 after(() => {

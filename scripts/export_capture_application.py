@@ -57,6 +57,10 @@ class ApplicationBudgetExceeded(ApplicationExportError):
     """No new work; a prior in-flight commit is recovered by its original ID."""
 
 
+class ApplicationServiceUnavailable(ApplicationExportError):
+    """The server returned HTTP 503 on every bounded progress attempt."""
+
+
 def need(condition):
     if not condition:
         raise ApplicationExportError("application_protocol_refused")
@@ -576,8 +580,9 @@ def http_transport(destination, token, *, timeout=LEGACY_HTTP_TIMEOUT, deadline=
     return exchange
 
 
-def exchange(transport, method, path, body, attempts, sleep, check, missing=False):
+def exchange(transport, method, path, body, attempts, sleep, check, missing=False, *, classify_unavailable=False):
     route_valid(method, path, body)
+    all_unavailable = classify_unavailable
     for attempt in range(attempts):
         check()
         try:
@@ -585,6 +590,7 @@ def exchange(transport, method, path, body, attempts, sleep, check, missing=Fals
         except ApplicationBudgetExceeded:
             raise
         except (urllib.error.URLError, TimeoutError, OSError):
+            all_unavailable = False
             if attempt + 1 == attempts:
                 raise ApplicationExportError("application_transport_exhausted") from None
         except Exception:
@@ -592,6 +598,7 @@ def exchange(transport, method, path, body, attempts, sleep, check, missing=Fals
         else:
             check()  # Injected and actual transports cannot bless a late ACK.
             need(type(status) is int)
+            all_unavailable = all_unavailable and status == 503
             if status == 404 and missing:
                 return None
             if 200 <= status < 300:
@@ -600,7 +607,8 @@ def exchange(transport, method, path, body, attempts, sleep, check, missing=Fals
             if status != 429 and not 500 <= status <= 599:
                 raise ApplicationExportError("application_http_refused")
             if attempt + 1 == attempts:
-                raise ApplicationExportError("application_http_exhausted")
+                error_type = ApplicationServiceUnavailable if all_unavailable else ApplicationExportError
+                raise error_type("application_http_exhausted")
         check();sleep(min(.5 * 2 ** attempt, 2))
 
 
@@ -671,7 +679,7 @@ def registered_progress(application_id, request_id, expected_scope, token, *, tr
     def page(view, original=None):
         fence = original["ledger_watermark"] if original is not None else None
         response = exchange(channel, "GET", route(application_id, view, fence=fence), None, 2, sleep,
-                            check, missing=view == "registration")
+                            check, missing=view == "registration", classify_unavailable=True)
         if response is None:
             return None
         keys(response, PAGE_KEYS)
