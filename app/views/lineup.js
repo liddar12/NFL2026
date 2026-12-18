@@ -443,19 +443,6 @@ export default async function mountLineup(el) {
     if (card) card.outerHTML = renderWaivers(lastWk);
   });
 
-  if (!slots || rosterIds.length === 0) {
-    const noRoster =
-      '<div class="state">No roster yet. Build one in the <a href="#/team">Team</a> tab — '
-      + 'add players to your starting slots and bench, and your best weekly lineup shows up here.</div>';
-    // R49 — the waiver wire still answers "who is unrostered" without a roster
-    // (BEST AVAILABLE), and says plainly why BEST FIT has nothing to compare.
-    const paintEmpty = (wk) => { lastWk = wk; body.innerHTML = noRoster + renderWaivers(wk); };
-    wireWeekBar(el, paintEmpty);
-    paintEmpty(currentWk);
-    startAutoSync(() => paintEmpty(lastWk));
-    return;
-  }
-
   function playerRow(id, wk) {
     // K / D/ST: one flat per-game average from the season contract, zeroed on
     // the team's bye exactly like anyone else. There is no injury feed for a
@@ -705,6 +692,21 @@ export default async function mountLineup(el) {
       + 'with the player minus without him; the drop is the rostered player whose removal costs least '
       + '(a starter only when nothing sits on the bench).</div>';
     return open + staleNote + controls + listHtml + note + '</section>';
+  }
+
+  // All waiver helpers (and their memoized player rows) must be initialized
+  // before BEST AVAILABLE can render for a synced league with no seated roster.
+  if (!slots || rosterIds.length === 0) {
+    const noRoster =
+      '<div class="state">No roster yet. Build one in the <a href="#/team">Team</a> tab — '
+      + 'add players to your starting slots and bench, and your best weekly lineup shows up here.</div>';
+    // R49 — the waiver wire still answers "who is unrostered" without a roster
+    // (BEST AVAILABLE), and says plainly why BEST FIT has nothing to compare.
+    const paintEmpty = (wk) => { lastWk = wk; body.innerHTML = noRoster + renderWaivers(wk); };
+    wireWeekBar(el, paintEmpty);
+    paintEmpty(currentWk);
+    startAutoSync(() => paintEmpty(lastWk));
+    return;
   }
 
   function paint(wk) {
@@ -1073,6 +1075,9 @@ export default async function mountLineup(el) {
         if (!syncEl.isConnected) return;
         if (res && res.ok) {
           leagueRosters = res.record;
+          // Best-fit candidates depend on every verified league roster. The
+          // previous week/ROS lists cannot survive a refreshed ownership pool.
+          _fit.clear();
           paintSync({ phase: 'done' });
           repaint();
         } else {

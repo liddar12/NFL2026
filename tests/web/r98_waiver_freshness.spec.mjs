@@ -17,6 +17,7 @@
 
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { mockWaiverBoard, INDEX, claimedRosters, FREE_ID, RELEASED_ID } from '../fixtures/waiver/board.mjs';
 
 const FIX = new URL('../fixtures/sleeper_pti/', import.meta.url);
 const file = (n) => readFileSync(new URL(n, FIX), 'utf8');
@@ -27,11 +28,12 @@ const KEYS = ['nfl2026.league.v1', 'nfl2026.team.v1', 'nfl2026.league_id.v1', 'n
 const ROSTERS = 'nfl2026.leaguerosters.v1';
 
 const POS = new Set(['QB', 'RB', 'WR', 'TE', 'K', 'DEF', 'FB']);
-const DUMP = JSON.parse(file('player_index_trimmed.json'));
+const DUMP = INDEX;
 const COMPACT = JSON.stringify({ players: Object.fromEntries(Object.entries(DUMP).filter(([, p]) => p && p.team
   && [p.position, ...(p.fantasy_positions || [])].some((x) => POS.has(x)))) });
 
-async function mockSleeper(page, { index = true } = {}) {
+async function mockSleeper(page, { index = true, refresh = null } = {}) {
+  await mockWaiverBoard(page);
   const seen = { rosters: 0, dump: 0, index: 0 };
   await page.route('**/data/sleeper_index.json', async (route) => {
     seen.index += 1;
@@ -44,9 +46,14 @@ async function mockSleeper(page, { index = true } = {}) {
     const u = route.request().url();
     let body = '[]';
     if (/\/league\/\d+$/.test(u)) body = file('league.json');
-    else if (/\/rosters$/.test(u)) body = file('rosters.json');
+    else if (/\/rosters$/.test(u)) {
+      if (refresh && seen.rosters > 1) {
+        await refresh;
+        body = JSON.stringify(claimedRosters());
+      } else body = file('rosters.json');
+    }
     else if (/\/users$/.test(u)) body = file('users.json');
-    else if (/\/players\/nfl$/.test(u)) body = file('player_index_trimmed.json');
+    else if (/\/players\/nfl$/.test(u)) body = JSON.stringify(DUMP);
     else if (/\/state\/nfl$/.test(u)) body = STATE;
     else if (/\/matchups\/(\d+)$/.test(u)) {
       const w = Number(u.match(/\/matchups\/(\d+)$/)[1]);
@@ -124,14 +131,15 @@ test('R98: rosters seven hours old are re-read by LINEUP itself', async ({ page 
   await expect(card.locator('.ww-stale')).toHaveCount(0);
   await expect(page.locator('#ww-card .ww-stale')).toHaveCount(0);
   await expect(page.locator('#lineup-sync .lu-sync--err')).toHaveCount(0);
-  expect(await page.locator('#ww-card .lu-row[data-wwid]').count()).toBeGreaterThan(0);
+  await expect(card.locator(`[data-wwid="${FREE_ID}"] .ww-gain`)).toHaveText('+15.0');
 });
 
 test('R98: when the refresh cannot run it says so, and the list is flagged ABOVE it', async ({ page }) => {
   await clearOnce(page);
   await mockSleeper(page, { index: false });
   await syncOnTeam(page);
-  await setAt(page, hoursAgo(72.1));
+  const staleAt = hoursAgo(72.1);
+  await setAt(page, staleAt);
   const card = await openWaivers(page);
   await expect(page.locator('#lineup-sync .lu-sync--err')).toContainText('Automatic roster refresh failed');
   const stale = card.locator('.ww-stale');
@@ -145,8 +153,9 @@ test('R98: when the refresh cannot run it says so, and the list is flagged ABOVE
     return !!(s && r && (s.compareDocumentPosition(r) & Node.DOCUMENT_POSITION_FOLLOWING));
   });
   expect(above, 'the warning sits above the controls and the list').toBe(true);
-  expect(await card.locator('.lu-row[data-wwid]').count(), 'stale is a caveat, not a refusal')
-    .toBeGreaterThan(0);
+  // Stale is a caveat, not a refusal; timestamp is not silently renewed.
+  await expect(card.locator(`[data-wwid="${FREE_ID}"] .ww-gain`)).toHaveText('+15.0');
+  expect(await savedAt(page)).toBe(staleAt);
 });
 
 test('R98: hours, not days, inside two days', async ({ page }) => {
@@ -189,4 +198,77 @@ test('R98: a Sleeper roster that differs from the one seated here is NAMED, neve
   expect(await page.evaluate(() => localStorage.getItem('nfl2026.team.v1')), 'nothing was re-seated')
     .toBe(teamBefore);
   expect(removed).toBeTruthy();
+});
+
+test('R98: refreshed ownership invalidates cached WEEK and ROS fits, without changing seated roster', async ({ page }) => {
+  await clearOnce(page);
+  let releaseRefresh;
+  const refresh = new Promise((resolve) => { releaseRefresh = resolve; });
+  const seen = await mockSleeper(page, { refresh });
+  await syncOnTeam(page);
+  const teamBefore = await page.evaluate(() => localStorage.getItem('nfl2026.team.v1'));
+  const dumpReads = seen.dump;
+  await setAt(page, hoursAgo(7));
+  const before = seen.rosters;
+  const card = await openWaivers(page);
+  const row = (id) => card.locator(`[data-wwid="${id}"]`);
+  try {
+    // Delay the official response until both selected weeks have cached fits.
+    await expect(row(FREE_ID).locator('.ww-gain')).toHaveText('+15.0');
+    await expect(row(RELEASED_ID)).toHaveCount(0);
+    await card.locator('[data-whz="ros"]').click();
+    await expect(row(FREE_ID).locator('.ww-gain')).toHaveText('+30.0');
+    await page.locator('.lu-wkbar [data-wk="2"]').click();
+    await expect(row(FREE_ID).locator('.ww-gain')).toHaveText('+15.0');
+    await expect.poll(() => seen.rosters).toBe(before + 1);
+  } finally {
+    releaseRefresh();
+  }
+  // Refresh claimed the candidate and released a different positive-fit QB.
+  // The current selection is kept while every cached week gets invalidated.
+  await expect(row(FREE_ID)).toHaveCount(0);
+  await expect(row(RELEASED_ID).locator('.ww-gain')).toHaveText('+10.0');
+  await expect(card.locator('[data-whz="ros"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.lu-wkbar .wk-chip--active')).toHaveText('WK 2');
+  await expect(page.locator('#lineup-sync .lu-sync--err')).toHaveCount(0);
+  await expect(card.locator('.ww-stale')).toHaveCount(0);
+  await page.locator('.lu-wkbar [data-wk="1"]').click();
+  await expect(row(RELEASED_ID).locator('.ww-gain')).toHaveText('+20.0');
+  await card.locator('[data-whz="week"]').click();
+  await expect(row(RELEASED_ID).locator('.ww-gain')).toHaveText('+10.0');
+  await card.locator('[data-wseg="available"]').click();
+  await expect(row(FREE_ID)).toHaveCount(0);
+  await expect(row(RELEASED_ID)).toHaveCount(1);
+  await card.locator('[data-wseg="fit"]').click();
+  await expect(row(RELEASED_ID).locator('.ww-gain')).toHaveText('+10.0');
+  expect(seen.rosters - before).toBe(1);
+  expect(seen.dump - dumpReads).toBe(0);
+  expect(seen.index).toBeGreaterThanOrEqual(1);
+  expect(await page.evaluate(() => localStorage.getItem('nfl2026.team.v1'))).toBe(teamBefore);
+  const record = await page.evaluate((k) => JSON.parse(localStorage.getItem(k)), ROSTERS);
+  expect(record.rostered_app_ids).toContain(FREE_ID);
+  expect(record.rostered_app_ids).not.toContain(RELEASED_ID);
+});
+
+test('R98: a synced league with no seated roster can render BEST AVAILABLE and refresh safely', async ({ page }) => {
+  await clearOnce(page);
+  let releaseRefresh;
+  const refresh = new Promise((resolve) => { releaseRefresh = resolve; });
+  await mockSleeper(page, { refresh });
+  await syncOnTeam(page);
+  await page.evaluate(() => localStorage.removeItem('nfl2026.team.v1'));
+  await setAt(page, hoursAgo(7));
+  const card = await openWaivers(page);
+  try {
+    await expect(card).toContainText('No roster yet');
+    await card.locator('[data-wseg="available"]').click();
+    await expect(card.locator(`[data-wwid="${FREE_ID}"]`)).toHaveCount(1);
+  } finally {
+    releaseRefresh();
+  }
+  await expect(card.locator(`[data-wwid="${FREE_ID}"]`)).toHaveCount(0);
+  await expect(card.locator(`[data-wwid="${RELEASED_ID}"]`)).toHaveCount(1);
+  await expect(page.locator('#lineup-sync .lu-sync--err')).toHaveCount(0);
+  await expect(card.locator('[data-wseg="available"]')).toHaveAttribute('aria-pressed', 'true');
+  expect(await page.evaluate(() => localStorage.getItem('nfl2026.team.v1'))).toBe(null);
 });
