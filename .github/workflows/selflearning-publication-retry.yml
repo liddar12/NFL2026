@@ -45,9 +45,11 @@ jobs:
           run-id: ${{ github.event.workflow_run.id }}
 
       - name: Recover the original publication handoff
+        id: recover
         if: ${{ steps.receipt.outcome == 'success' }}
         continue-on-error: true
         env:
+          NFL_COLLECTION_HEALTH_OUTPUT: "1"
           NFL_SELFLEARN_COLLECTION_MODE: ${{ vars.NFL_SELFLEARN_COLLECTION_MODE }}
           SELFLEARN_NFL_COLLECTION_TOKEN: ${{ secrets.SELFLEARN_NFL_COLLECTION_TOKEN }}
           PUBLISHER_WORKFLOW: ${{ github.event.workflow_run.name }}
@@ -56,8 +58,30 @@ jobs:
         run: timeout 45s python3 -B scripts/run_scheduled_collection.py recover-published
 
       - name: Retry observation after the publisher run
+        id: observe
         continue-on-error: true
         env:
+          NFL_COLLECTION_HEALTH_OUTPUT: "1"
           NFL_SELFLEARN_COLLECTION_MODE: ${{ vars.NFL_SELFLEARN_COLLECTION_MODE }}
           SELFLEARN_NFL_PUBLICATION_WORKER_TOKEN: ${{ secrets.SELFLEARN_NFL_PUBLICATION_WORKER_TOKEN }}
         run: timeout 35s python3 -B scripts/run_scheduled_collection.py observe-publication daily.yml
+
+
+      # This independent workflow is allowed to fail; daily data publishing
+      # remains nonblocking. A held or unverified collection must not look green.
+      - name: Report verified hosted collection health
+        if: ${{ always() }}
+        env:
+          RECEIPT_OUTCOME: ${{ steps.receipt.outcome }}
+          RECOVER_OUTCOME: ${{ steps.recover.outcome }}
+          RECOVER_HEALTH: ${{ steps.recover.outputs.collection_health }}
+          OBSERVE_OUTCOME: ${{ steps.observe.outcome }}
+          OBSERVE_HEALTH: ${{ steps.observe.outputs.collection_health }}
+        run: |
+          set -euo pipefail
+          printf 'Publisher receipt: %s\nExact collection recovery: %s (%s)\nWorker observation: %s (%s)\n' \
+            "$RECEIPT_OUTCOME" "$RECOVER_OUTCOME" "${RECOVER_HEALTH:-unknown}" \
+            "$OBSERVE_OUTCOME" "${OBSERVE_HEALTH:-unknown}" >> "$GITHUB_STEP_SUMMARY"
+          [[ "$RECEIPT_OUTCOME" == success && "$RECOVER_OUTCOME" == success &&
+             "$RECOVER_HEALTH" == complete && "$OBSERVE_OUTCOME" == success &&
+             ( "$OBSERVE_HEALTH" == complete || "$OBSERVE_HEALTH" == idle ) ]]
