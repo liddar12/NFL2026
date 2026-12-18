@@ -15,8 +15,14 @@ if str(ROOT) not in sys.path:
 from scripts import run_collection_handoff as handoff, run_forecast_delivery as forecast
 
 
-def report(status):
+def report(status, *, health="degraded"):
     print(json.dumps({"status": status, "adoption_approved": False}))
+    if os.environ.get("NFL_COLLECTION_HEALTH_OUTPUT") == "1":
+        # Only locally controlled classifications go to GitHub output. Never
+        # echo a provider payload, response body, secret, or arbitrary status.
+        handoff.need(health in {"complete", "idle", "pending", "degraded"})
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as stream:
+            stream.write(f"collection_health={health}\n")
     return 0
 
 
@@ -65,7 +71,9 @@ def recover_published_run(env, temp):
         if str(error) == "collection_intent_not_found":
             return report("no_original_forecast")
         raise
-    return report(result["state"])
+    health = ("complete" if result.get("recording_complete") is True and result.get("publication_verified") is True else
+              "pending" if result["state"] == "registered" else "degraded")
+    return report(result["state"], health=health)
 
 
 def run(phase, workflow, *, env=os.environ):
@@ -81,7 +89,10 @@ def run(phase, workflow, *, env=os.environ):
         key = handoff.scope(workflow, env["GITHUB_RUN_ID"], env["GITHUB_RUN_ATTEMPT"])
         if phase == "observe-publication":
             forecast.capture.disabled_config()
-            return report(invoke_worker(env.get("SELFLEARN_NFL_PUBLICATION_WORKER_TOKEN")))
+            status = invoke_worker(env.get("SELFLEARN_NFL_PUBLICATION_WORKER_TOKEN"))
+            health = {"recording_completed": "complete", "idle": "idle", "pending": "pending",
+                      "held": "degraded"}[status]
+            return report(status, health=health)
         temp = Path(env["RUNNER_TEMP"]).resolve(strict=True)
         workspace = temp / "selflearning-forecast"
         forecast.capture.disabled_config()

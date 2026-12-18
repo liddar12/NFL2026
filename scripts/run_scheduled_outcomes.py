@@ -33,6 +33,29 @@ MAX_SCOPED_CONTINUATIONS = 3
 RECOVERY_PRIORITY = {"stopped": 0, "active": 1, "processed": 2}
 MAX_RECOVERY_CANDIDATES_PER_GAME = 24
 RECOVERY_SELECTION_SECONDS = 300
+INCIDENT_HOLDS = ROOT / "config/outcome_recovery_holds.json"
+
+
+class RecoveryAuthorityError(ValueError):
+    """Carries only locally chosen reason codes for selection diagnostics."""
+
+
+def _progress_hold_reason(error):
+    if type(error) is application.ApplicationServiceUnavailable:
+        return "progress_service_unavailable"
+    if type(error) is application.ApplicationBudgetExceeded:
+        return "progress_budget_exhausted"
+    if type(error) is application.ApplicationExportError and error.args:
+        # Never print exception text, transport bodies, or endpoint URLs.
+        code = error.args[0]
+        if isinstance(code, str):
+            return {
+                "application_http_refused": "progress_http_refused",
+                "application_http_exhausted": "progress_http_exhausted",
+                "application_transport_exhausted": "progress_transport_failed",
+                "application_transport_failed": "progress_transport_failed",
+            }.get(code, "progress_unverified")
+    return "progress_unverified"
 
 
 def recent_finals(schedule, now):
@@ -142,24 +165,69 @@ def recoverable_application(scope, candidates, download, progress):
     game_id = scope["game_id"]
     for index, artifact in enumerate(candidates):
         if index >= MAX_RECOVERY_CANDIDATES_PER_GAME:
-            raise history.HistoryError("outcome_recovery_candidate_limit")
+            raise RecoveryAuthorityError("candidate_limit")
         _, run_id, attempt, _, _ = artifact
-        pointer = pointer_value(download(artifact), run_id, attempt)
+        try:
+            raw = download(artifact)
+        except history.ExpiredPointerError:
+            raise RecoveryAuthorityError("artifact_expired") from None
+        except Exception:
+            raise RecoveryAuthorityError("artifact_unverified") from None
+        try:
+            pointer = pointer_value(raw, run_id, attempt)
+        except Exception:
+            raise RecoveryAuthorityError("pointer_unverified") from None
         application_id, request_id = pointer["application_id"], pointer["request_id"]
         if (application_id, request_id) in seen:
             continue
         seen.add((application_id, request_id))
-        summary = progress(application_id, request_id, scope)
-        if summary is None:
-            continue
-        state, batches = summary
-        rank = (RECOVERY_PRIORITY[state], batches)
+        try:
+            summary = progress(application_id, request_id, scope)
+            if summary is None:
+                continue
+            state, batches = summary
+            rank = (RECOVERY_PRIORITY[state], batches)
+        except Exception as error:
+            raise RecoveryAuthorityError(_progress_hold_reason(error)) from None
         if best_rank is None or rank > best_rank:
             best = {"mode": "resume", "game_id": game_id, **pointer}
             best_rank = rank
         if state == "processed":
             break
     return best
+
+
+def incident_holds(schedule):
+    """Pinned public GitHub metadata, retained until the original authority is verified.
+
+    This is an incident-specific recovery floor, not permission to import evidence,
+    use an unverified pointer, or label a game completed. Old holds require exact
+    read-only terminal verification or a separately reviewed recovery.
+    """
+    doc = json.loads(INCIDENT_HOLDS.read_text(encoding="utf-8"))
+    if doc["version"] != 1 or type(doc["entries"]) is not list:
+        raise ValueError("invalid_incident_hold_registry")
+    rows = {}
+    artifact_ids = set()
+    for row in doc["entries"]:
+        game_id = row["game_id"]
+        if (set(row) != {"game_id", "season", "week", "artifact_id", "run_id", "attempt", "digest", "size"}
+                or game_id in rows or type(game_id) is not str or not application.GAME_SCOPE_ID.fullmatch(game_id)
+                or type(row["season"]) is not int or not 2020 <= row["season"] <= 2100
+                or type(row["week"]) is not int or not 1 <= row["week"] <= 18
+                or type(row["artifact_id"]) is not int or row["artifact_id"] <= 0 or row["artifact_id"] in artifact_ids
+                or not isinstance(row["run_id"], str) or not history.IDENTIFIER.fullmatch(row["run_id"])
+                or not isinstance(row["attempt"], str) or not history.IDENTIFIER.fullmatch(row["attempt"])
+                or type(row["size"]) is not int or not 0 < row["size"] <= history.MAX_ARCHIVE_BYTES):
+            raise ValueError("invalid_incident_hold_registry")
+        handoff.export._hash(row["digest"])
+        rows[game_id] = row
+        artifact_ids.add(row["artifact_id"])
+    return rows
+
+
+def pinned_artifact(row):
+    return (row["artifact_id"], row["run_id"], row["attempt"], row["digest"], row["size"])
 
 
 def select_scoped(schedule, now, env, temp):
@@ -169,27 +237,54 @@ def select_scoped(schedule, now, env, temp):
         _, game = recent_game(schedule, now, probe)
         games = [game]
     games = _recent_first(games)
-    if not games:
+    pinned = incident_holds(schedule)
+    # A single-game probe is deliberately independent of all other incident holds.
+    if probe:
+        pinned = {key: value for key, value in pinned.items() if key == probe}
+    if not games and not pinned:
         _selection_outputs(env, [], 0, 0)
         return 0
     deadline = time.monotonic() + RECOVERY_SELECTION_SECONDS
     github = history.GitHubHistory(env["OUTCOME_GITHUB_TOKEN"], deadline=deadline)
-    earliest_kickoff = min(handoff.clock(handoff.schedule_stamp(game["kickoff_utc"])) for game in games)
-    candidates = history.pointer_candidates(github.json, [game["game_id"] for game in games],
-                                             earliest_kickoff, env["GITHUB_RUN_ID"])
+    candidates = {}
+    if games:
+        earliest_kickoff = min(handoff.clock(handoff.schedule_stamp(game["kickoff_utc"])) for game in games)
+        candidates = history.pointer_candidates(github.json, [game["game_id"] for game in games],
+                                                 earliest_kickoff, env["GITHUB_RUN_ID"])
+    recent_ids = {game["game_id"] for game in games}
+    # A pinned incident row remains held even when history has dropped its artifact.
+    # Never select a fresh capture because an older pointer is missing.
+    for game_id, row in pinned.items():
+        if game_id not in recent_ids:
+            continue
+        original = pinned_artifact(row)
+        listed = [item for item in candidates[game_id] if item[0] == row["artifact_id"]]
+        # Existing reviewed incidence metadata pins the exact application;
+        # a different later candidate cannot discharge that original hold.
+        if listed and listed != [original] and listed != [(original[0], original[1], original[2], None, 0)]:
+            raise history.HistoryError("outcome_recovery_pinned_artifact_mismatch")
+        candidates[game_id] = listed or [original]
 
     def inspect(game):
         game_id = game["game_id"]
         scope = {"policy": application.GAME_SCOPE_POLICY, "season": season,
                  "week": game["week"], "game_id": game_id}
         try:
-            return recoverable_application(scope, candidates[game_id], github.download,
+            if game_id in pinned and (pinned[game_id]["season"], pinned[game_id]["week"]) != (season, game["week"]):
+                raise RecoveryAuthorityError("incident_scope_mismatch")
+            entry = recoverable_application(scope, candidates[game_id], github.download,
                 lambda aid, rid, scope: application.registered_progress(
-                    aid, rid, scope, env[TOKEN], deadline=deadline)), False
+                    aid, rid, scope, env[TOKEN], deadline=deadline))
+            if entry is None and game_id in pinned:
+                raise RecoveryAuthorityError("incident_registration_absent")
+            return entry, False
+        except RecoveryAuthorityError as error:
+            reason = str(error)
         except Exception:
-            print(json.dumps({"status": "outcome_recovery_authority_held", "game_id": game_id,
-                              "adoption_approved": False}))
-            return None, True
+            reason = "authority_unverified"
+        print(json.dumps({"status": "outcome_recovery_authority_held", "game_id": game_id,
+                          "reason": reason, "adoption_approved": False}))
+        return None, True
 
     with ThreadPoolExecutor(max_workers=6) as pool:
         decisions = list(pool.map(inspect, games))
@@ -201,6 +296,29 @@ def select_scoped(schedule, now, env, temp):
             held += 1
         else:
             fresh.append(game)
+    # Older incident games must not disappear from recovery health when the
+    # rolling selection window advances. Read and verify exact originals only;
+    # never issue a fresh capture or write for an out-of-window game here.
+    for game_id, row in pinned.items():
+        if game_id in recent_ids:
+            continue
+        scope = {"policy": application.GAME_SCOPE_POLICY, "season": row["season"],
+                 "week": row["week"], "game_id": game_id}
+        reason = "incident_outside_window"
+        try:
+            pointer = pointer_value(github.download(pinned_artifact(row)), row["run_id"], row["attempt"])
+            progress = application.registered_progress(pointer["application_id"], pointer["request_id"],
+                                                       scope, env[TOKEN], deadline=deadline)
+            if progress is not None and progress[0] == "processed":
+                # A registration summary is not the full terminal report.
+                # Leave the pin held until a reviewed GET-only full report
+                # verification is recorded and the hold is explicitly cleared.
+                reason = "incident_processed_summary_unverified"
+        except Exception:
+            reason = "incident_original_unverified"
+        held += 1
+        print(json.dumps({"status": "outcome_recovery_authority_held", "game_id": game_id,
+                          "reason": reason, "adoption_approved": False}))
     unverified = 0
     if fresh:
         weeks = sorted({game["week"] for game in fresh})

@@ -848,6 +848,9 @@ def api(route):
  return {'total_count':2,'artifacts':[row,{**row,'id':8,'name':f'selflearning-outcome-{rid}-1-game-{game}'}]}
 def find():return H.pointer_candidates(api,[game],datetime(2026,9,3,tzinfo=timezone.utc),'124')
 assert [x[2]for x in find()[game]]==['2','1']
+row['expired']=True
+assert find()[game][0]==(7,'123','2',None,0)
+row['expired']=False
 run['event']='workflow_dispatch'
 assert [x[2]for x in find()[game]]==['2','1']
 assert H._read_pointer_archive(raw,digest,len(raw))==pointer
@@ -910,7 +913,7 @@ with tempfile.TemporaryDirectory() as tmp:
  output=root/'selected';env={'NFL_SELFLEARN_OUTCOME_MODE':'record','NFL_SELFLEARN_OUTCOME_AUTOMATIC_GAMES':'true',
   'GITHUB_REPOSITORY':'liddar12/NFL2026','GITHUB_REF':'refs/heads/main','RUNNER_TEMP':str(root),
   'OUTCOME_GITHUB_TOKEN':'synthetic',S.TOKEN:TOKEN,'GITHUB_RUN_ID':'704','GITHUB_RUN_ATTEMPT':'1','GITHUB_OUTPUT':str(output)}
- with mock.patch.object(S.history,'GitHubHistory',return_value=source),mock.patch.object(S.history,'pointer_candidates',return_value={'G1':artifacts}),mock.patch.object(A,'registered_progress',side_effect=progress),mock.patch.object(C,'capture',side_effect=AssertionError('unexpected fresh capture')) as raw,redirect_stdout(io.StringIO()):
+ with mock.patch.object(S,'incident_holds',return_value={}),mock.patch.object(S.history,'GitHubHistory',return_value=source),mock.patch.object(S.history,'pointer_candidates',return_value={'G1':artifacts}),mock.patch.object(A,'registered_progress',side_effect=progress),mock.patch.object(C,'capture',side_effect=AssertionError('unexpected fresh capture')) as raw,redirect_stdout(io.StringIO()):
   assert S.select_scoped(schedule,now,env,root)==0
   assert S.select_scoped(schedule,now,{**env,'OUTCOME_PROBE_GAME_ID':'G1'},root)==0
   raw.assert_not_called()
@@ -950,16 +953,109 @@ with tempfile.TemporaryDirectory() as tmp:
  schedule={'season':2026,'games':[{'game_id':'G1','week':6,'home':'SEA','away':'LAR','status':'STATUS_FINAL','kickoff_utc':f['KICKOFF']}]}
  source=mock.Mock();source.download.side_effect=ValueError('untrusted artifact bytes')
  output=root/'selected';env={'OUTCOME_GITHUB_TOKEN':'synthetic',S.TOKEN:TOKEN,'GITHUB_RUN_ID':'704','GITHUB_OUTPUT':str(output)}
- with mock.patch.object(S.history,'GitHubHistory',return_value=source),mock.patch.object(S.history,'pointer_candidates',side_effect=[{'G1':[(1,'703','1','invalid',1)]},{'G1':[]}]),mock.patch.object(C,'capture',side_effect=AssertionError('unexpected fresh capture')) as raw,redirect_stdout(io.StringIO()) as log:
+ with mock.patch.object(S,'incident_holds',return_value={}),mock.patch.object(S.history,'GitHubHistory',return_value=source),mock.patch.object(S.history,'pointer_candidates',side_effect=[{'G1':[(1,'703','1','invalid',1)]},{'G1':[]}]),mock.patch.object(C,'capture',side_effect=AssertionError('unexpected fresh capture')) as raw,redirect_stdout(io.StringIO()) as log:
   assert S.select_scoped(schedule,now,env,root)==0
   assert S.select_scoped(schedule,now,{**env,'OUTCOME_PROBE_GAME_ID':'G1'},root)==0
   assert output.read_text().count('recovery_held_count=1')==2
   assert output.read_text().count('fresh_count=0')==2
   raw.assert_not_called()
+  rows=[json.loads(row) for row in log.getvalue().splitlines()]
+  assert rows[0]=={'status':'outcome_recovery_authority_held','game_id':'G1','reason':'artifact_unverified','adoption_approved':False}
   assert 'untrusted artifact bytes' not in log.getvalue()
  print(json.dumps({'held':True}))
 `);
   assert.equal(r.held, true);
+});
+
+test('automatic outcome recovery distinguishes 503 progress outage without recapture, write or leaked details', () => {
+  const r = py(`
+from datetime import timedelta
+from scripts import run_scheduled_outcomes as S
+with tempfile.TemporaryDirectory() as tmp:
+ root=pathlib.Path(tmp);_,_,path=fixture(root,include_roster=True)
+ kickoff=C._instant(f['KICKOFF']);now=kickoff+timedelta(days=1)
+ schedule={'season':2026,'games':[{'game_id':'G1','week':6,'home':'SEA','away':'LAR','status':'STATUS_FINAL','kickoff_utc':f['KICKOFF']}]}
+ scope,_=S.recent_game(schedule,now,'G1')
+ pointer=S.capture_pointer(A.plan(path,A.ORIGIN,scope=scope),'703','1')
+ source=mock.Mock();source.download.return_value=pointer
+ artifacts={'G1':[(1,'703','1','unused',1)]}
+ output=root/'selected';env={'OUTCOME_GITHUB_TOKEN':'synthetic',S.TOKEN:TOKEN,'GITHUB_RUN_ID':'704','GITHUB_OUTPUT':str(output)}
+ assert 'https://untrusted.example/private-body' not in str(S._progress_hold_reason(A.ApplicationExportError('https://untrusted.example/private-body')))
+ cases=[
+  ([503,503],'progress_service_unavailable'),
+  ([429,503],'progress_http_exhausted'),
+  ([503,500],'progress_http_exhausted'),
+  ([403],'progress_http_refused'),
+  ([TimeoutError('private transport diagnostics'),503],'progress_http_exhausted'),
+  ([TimeoutError('private transport diagnostics'),TimeoutError('private transport diagnostics')],'progress_transport_failed'),
+ ]
+ for statuses,reason in cases:
+  responses=iter(statuses)
+  calls=[]
+  def transport(method,route,body):
+   calls.append((method,route,body))
+   result=next(responses)
+   if isinstance(result,Exception):raise result
+   return result,b'https://untrusted.example/private-body'
+  with mock.patch.object(S,'incident_holds',return_value={}),mock.patch.object(S.history,'GitHubHistory',return_value=source),mock.patch.object(S.history,'pointer_candidates',return_value=artifacts),mock.patch.object(A,'http_transport',return_value=transport),mock.patch.object(C,'capture',side_effect=AssertionError('unexpected fresh capture')) as raw,redirect_stdout(io.StringIO()) as log:
+   assert S.select_scoped(schedule,now,env,root)==0
+   raw.assert_not_called()
+  assert len(calls)==len(statuses) and all(method=='GET' and body is None and route==A.route(pointer['application_id'],'registration') for method,route,body in calls)
+  rows=[json.loads(row) for row in log.getvalue().splitlines()]
+  assert rows==[
+   {'status':'outcome_recovery_authority_held','game_id':'G1','reason':reason,'adoption_approved':False},
+   {'status':'scoped_games_selected','selected_games':0,'fresh_games':0,'recovery_games':0,'unverified_games':0,'recovery_held_games':1,'adoption_approved':False},
+  ]
+  assert 'private' not in log.getvalue() and pointer['application_id'] not in log.getvalue() and TOKEN not in log.getvalue()
+ assert output.read_text().count('entries=[]')==len(cases)
+ print(json.dumps({'held_cases':len(cases)}))
+`);
+  assert.equal(r.held_cases, 6);
+});
+
+test('expired or rolled-out original outcome pointers stay held, never trigger fresh capture', () => {
+  const r = py(`
+from datetime import timedelta
+from scripts import run_scheduled_outcomes as S
+from scripts import outcome_recovery_history as H
+with tempfile.TemporaryDirectory() as tmp:
+ root=pathlib.Path(tmp);_,_,path=fixture(root,include_roster=True)
+ kickoff=C._instant(f['KICKOFF']);now=kickoff+timedelta(days=1)
+ game={'game_id':'G1','week':6,'home':'SEA','away':'LAR','status':'STATUS_FINAL','kickoff_utc':f['KICKOFF']}
+ schedule={'season':2026,'games':[game]}
+ scope,_=S.recent_game(schedule,now,'G1');pointer=S.capture_pointer(A.plan(path,A.ORIGIN,scope=scope),'703','1')
+ row={'game_id':'G1','season':2026,'week':6,'artifact_id':7,'run_id':'703','attempt':'1','digest':'sha256:'+'a'*64,'size':300}
+ output=root/'selected';env={'OUTCOME_GITHUB_TOKEN':'synthetic',S.TOKEN:TOKEN,'GITHUB_RUN_ID':'704','GITHUB_OUTPUT':str(output)}
+ source=mock.Mock();source.download.return_value=pointer
+ channel=H.GitHubHistory('synthetic-read-only-github-token')
+ with mock.patch.object(channel.opener,'open') as open_url:
+  assert error(lambda:channel.download((7,'703','1',None,0)))
+  open_url.assert_not_called()
+ # Expiry remains evidence even when the archive cannot be downloaded.
+ with mock.patch.object(S,'incident_holds',return_value={}),mock.patch.object(S.history,'GitHubHistory',return_value=channel),mock.patch.object(S.history,'pointer_candidates',return_value={'G1':[(7,'703','1',None,0)]}),mock.patch.object(C,'capture',side_effect=AssertionError('fresh forbidden')) as raw,redirect_stdout(io.StringIO()) as log:
+  assert S.select_scoped(schedule,now,env,root)==0
+  raw.assert_not_called()
+ assert 'artifact_expired' in log.getvalue()
+ # Pinned original falls out of GitHub listing; absent registration is NOT a fresh authorization.
+ with mock.patch.object(S,'incident_holds',return_value={'G1':row}),mock.patch.object(S.history,'GitHubHistory',return_value=source),mock.patch.object(S.history,'pointer_candidates',return_value={'G1':[]}),mock.patch.object(A,'registered_progress',return_value=None),mock.patch.object(C,'capture',side_effect=AssertionError('fresh forbidden')) as raw,redirect_stdout(io.StringIO()) as log:
+  assert S.select_scoped(schedule,now,env,root)==0
+  raw.assert_not_called()
+ assert 'incident_registration_absent' in log.getvalue()
+ # At 15 days the game remains held if original progress is unknown.
+ with mock.patch.object(S,'incident_holds',return_value={'G1':row}),mock.patch.object(S.history,'GitHubHistory',return_value=source),mock.patch.object(A,'registered_progress',side_effect=A.ApplicationExportError('application_http_exhausted')),mock.patch.object(C,'capture',side_effect=AssertionError('fresh forbidden')) as raw,redirect_stdout(io.StringIO()) as log:
+  assert S.select_scoped(schedule,kickoff+timedelta(days=15),env,root)==0
+  raw.assert_not_called()
+ assert 'incident_original_unverified' in log.getvalue()
+ assert output.read_text().count('recovery_held_count=1')==3
+ # A processed summary alone never clears the old hold; the full report must be reviewed.
+ with mock.patch.object(S,'incident_holds',return_value={'G1':row}),mock.patch.object(S.history,'GitHubHistory',return_value=source),mock.patch.object(A,'registered_progress',return_value=('processed',1)),mock.patch.object(C,'capture',side_effect=AssertionError('fresh forbidden')) as raw,redirect_stdout(io.StringIO()) as log:
+  assert S.select_scoped(schedule,kickoff+timedelta(days=15),env,root)==0
+  raw.assert_not_called()
+ assert 'incident_processed_summary_unverified' in log.getvalue()
+ assert output.read_text().count('recovery_held_count=1')==4
+ print(json.dumps({'safe':True}))
+`);
+  assert.equal(r.safe, true);
 });
 
 after(() => {

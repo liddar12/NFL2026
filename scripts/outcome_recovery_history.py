@@ -32,6 +32,10 @@ class HistoryError(ValueError):
     """Source history was incomplete or failed its provenance checks."""
 
 
+class ExpiredPointerError(HistoryError):
+    """A trusted pointer existed but its archive is no longer available."""
+
+
 class _InspectRedirect(HTTPRedirectHandler):
     def redirect_request(self, *_args):
         return None
@@ -54,7 +58,9 @@ def _artifact_header(row, run, match):
           and source["head_branch"] == "main" and source["head_sha"] == run["head_sha"])
     _need(type(row["expired"]) is bool)
     if row["expired"]:
-        return None
+        # Preserve the existence of a trusted prior attempt. Expiration is not
+        # evidence that the registration is absent. No download is authorized.
+        return (_id(row["id"]), match[1], match[2], None, 0)
     _need(type(row["size_in_bytes"]) is int and 0 < row["size_in_bytes"] <= MAX_ARCHIVE_BYTES)
     export_learning._hash(row["digest"])
     return (_id(row["id"]), match[1], match[2], row["digest"], row["size_in_bytes"])
@@ -134,6 +140,8 @@ class GitHubHistory:
 
     def download(self, artifact):
         artifact_id, _, _, digest, size = artifact
+        if digest is None and size == 0:
+            raise ExpiredPointerError("outcome_recovery_artifact_expired")
         try:
             self.opener.open(Request(f"{API}/artifacts/{_id(artifact_id)}/zip", headers=self.headers),
                              timeout=self._timeout(github_api=True)).close()
