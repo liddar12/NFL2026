@@ -4,18 +4,18 @@
  * Three jobs:
  *   1. EXACT arithmetic on synthetic weeks (no data dependency).
  *   2. HONEST DEGRADE: every missing-input path returns null, never a neutral 0.
- *   3. REPRODUCES THE MEASUREMENT from the COMMITTED data files. The claim the
- *      module's header makes — weeks 14-17 opponent Elo minus each player's own
- *      season average is mean +1.51, sd 27.25, p10 -27.19, p90 +26.47, spread
- *      152.5 over 300 players — is recomputed here from player_weekly.json x
- *      team_strength.json rather than taken on trust. Tolerances are wide enough
- *      to survive an ordinary pipeline refit and tight enough that a real change
- *      in the distribution fails the gate.
+ *   3. REPRODUCES THE JULY MEASUREMENT from a provenance-locked historical
+ *      fixture, then cross-checks the live result against an independent join
+ *      of schedule_full, player_projections, player_weekly and team_strength.
+ *      A live shift beyond July's descriptive magnitude band is diagnosed, not
+ *      accepted on trust; schedule agreement, exact arithmetic, Elo bounds and
+ *      substantive shape checks remain hard gates.
  */
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 
 import {
   FANTASY_SEASON_END_WEEK,
@@ -169,6 +169,7 @@ test('rating is clamped to [1,5] while elo_diff stays unclamped and honest', () 
 });
 
 test('abs_rating uses the same formula/sensitivity as the season-long SoS meter', () => {
+  assert.equal(PLAYOFF_ELO_PER_POINT, 25, 'the display-only conversion is fixed');
   assert.equal(PLAYOFF_ELO_PER_POINT, SOS_ELO_PER_POINT,
     'the two Elo-per-point constants must never drift apart');
   assert.equal(LEAGUE_MEAN_ELO, 1500);
@@ -331,6 +332,16 @@ test('playoffSosById keys by gsis_id and OMITS players with no window games', ()
   assert.deepEqual(playoffSosById(contract, null, P14), {}, 'no ratings -> empty, not zeros');
 });
 
+test('filtering the player pool never changes an existing report or sensitivity', () => {
+  const players = [
+    { gsis_id: 'a', weeks: makeWeeks({ 14: 'A' }) },
+    { gsis_id: 'b', weeks: makeWeeks({ 14: 'E' }) },
+    { gsis_id: 'c', weeks: makeWeeks() },
+  ];
+  const all = playoffSosById(players, STRENGTH, P14);
+  assert.deepEqual(playoffSosById([players[1]], STRENGTH, P14), { b: all.b });
+});
+
 test('rankPlayoffSos sorts easiest first, deterministically', () => {
   const byId = playoffSosById({
     players: [
@@ -355,51 +366,285 @@ test('__selftest passes', () => {
 
 const WEEKLY = read('../../data/player_weekly.json');
 const STRENGTH_FILE = read('../../data/team_strength.json');
+const PROJECTIONS = read('../../data/player_projections.json');
+const SCHEDULE = read('../../data/schedule_full.json');
+const JULY = read('../fixtures/playoff_sos/july_2026.json');
+const DECEMBER = read('../fixtures/playoff_sos/december_elo_replay_2026.json');
+const NFL_TEAMS = 'ARI ATL BAL BUF CAR CHI CIN CLE DAL DEN DET GB HOU IND JAX KC LAC LAR LV MIA MIN NE NO NYG NYJ PHI PIT SEA SF TB TEN WAS'.split(' ');
 
-test('the committed corpus is large enough to measure (300-player scale)', () => {
-  assert.ok(WEEKLY.players.length >= 250,
-    `expected the full weekly pool, got ${WEEKLY.players.length}`);
-  assert.equal(Object.keys(STRENGTH_FILE.ratings).length, 32);
-});
+function mean(values) {
+  return values.reduce((a, b) => a + b, 0) / values.length;
+}
 
-test('MEASURED: weeks 14-17 vs own season average reproduces the documented shape', () => {
-  const byId = playoffSosById(WEEKLY, STRENGTH_FILE, P14);
-  const diffs = Object.values(byId).map((r) => r.elo_diff).sort((a, b) => a - b);
-  const n = diffs.length;
+function quantile(sorted, q) {
+  return sorted[Math.round(q * (sorted.length - 1))];
+}
+
+function distribution(values) {
+  const diffs = [...values].sort((a, b) => a - b);
+  const avg = mean(diffs);
+  return {
+    n: diffs.length,
+    mean: avg,
+    sd: Math.sqrt(diffs.reduce((a, b) => a + (b - avg) ** 2, 0) / (diffs.length - 1)),
+    p10: quantile(diffs, 0.1),
+    p90: quantile(diffs, 0.9),
+    spread: round2(diffs[diffs.length - 1] - diffs[0]),
+  };
+}
+
+function assertShape({ n, mean: avg, sd, p10, p90, spread }) {
+  // Retain all original dispersion, centering, symmetry and separation guards.
   assert.ok(n >= 250, `expected a report for the whole pool, got ${n}`);
-
-  const mean = diffs.reduce((a, b) => a + b, 0) / n;
-  const sd = Math.sqrt(diffs.reduce((a, b) => a + (b - mean) ** 2, 0) / (n - 1));
-  const pct = (q) => diffs[Math.round((q / 100) * (n - 1))];
-  const spread = diffs[n - 1] - diffs[0];
-
-  // THE SHAPE, NOT LAST SUMMER'S MAGNITUDES. The July corpus read mean +1.51,
-  // sd 27.25, p10 -27.19, p90 +26.47, spread 152.5 over 300 players. Every one of
-  // those moves as real results sharpen team_strength: pinning them made this file
-  // go red on data twice in three days (the decile swing on 2026-09-14, p10 -38.43
-  // on 2026-09-16) while the code was untouched. What the measurement actually
-  // claims is protected below; a broken computation still fails loudly.
-
-  // 1. The lens SEPARATES players: real dispersion, never a collapsed or exploded scale.
   assert.ok(sd > 12 && sd < 60, `sd ${sd.toFixed(2)} outside a plausible Elo scale`);
   assert.ok(spread > 110, `spread ${spread.toFixed(1)} Elo — the lens stopped separating`);
-
-  // 2. It is CENTERED: a playoff slate is a redistribution, not a league-wide bias.
-  assert.ok(Math.abs(mean) < sd / 2,
-    `mean ${mean.toFixed(2)} is large against sd ${sd.toFixed(2)} — the lens has a bias`);
-
-  // 3. It is roughly SYMMETRIC: as many easy slates as hard ones, similar size.
-  assert.ok(pct(10) < 0 && pct(90) > 0, `deciles must straddle zero (${pct(10)}, ${pct(90)})`);
-  const ratio = Math.abs(pct(10)) / pct(90);
+  assert.ok(Math.abs(avg) < sd / 2,
+    `mean ${avg.toFixed(2)} is large against sd ${sd.toFixed(2)} — the lens has a bias`);
+  assert.ok(p10 < 0 && p90 > 0, `deciles must straddle zero (${p10}, ${p90})`);
+  const ratio = Math.abs(p10) / p90;
   assert.ok(ratio > 0.5 && ratio < 2,
-    `decile asymmetry ${ratio.toFixed(2)} (p10 ${pct(10).toFixed(2)}, p90 ${pct(90).toFixed(2)})`);
+    `decile asymmetry ${ratio.toFixed(2)} (p10 ${p10.toFixed(2)}, p90 ${p90.toFixed(2)})`);
+}
 
-  // 4. The headline consequence follows ARITHMETICALLY from the deciles and the
-  //    app's fixed 25-Elo-per-point sensitivity — that identity is the real lock.
-  const cost = (pct(90) - pct(10)) / PLAYOFF_ELO_PER_POINT;
-  assert.ok(Math.abs(cost * PLAYOFF_ELO_PER_POINT - (pct(90) - pct(10))) < 1e-9);
-  assert.ok(cost > 1 && cost < 5,
-    `decile-to-decile swing ${cost.toFixed(2)} pts/game is implausible (July corpus: ~2.1)`);
+test('GOLDEN: the original July 2026 measurement and magnitude band are unchanged', () => {
+  assert.equal(JULY.source_commit, 'bfc1148d49a2805dca00f03f661cbd35780ee6ec');
+  assert.deepEqual(Object.keys(JULY.ratings).sort(), NFL_TEAMS);
+  assert.equal(JULY.games.length, 272);
+  const players = NFL_TEAMS.flatMap((team) => {
+    const weeks = Array.from({ length: 18 }, (_, i) => {
+      const wk = i + 1;
+      const matches = JULY.games.filter(([week, home, away]) => week === wk && (home === team || away === team));
+      assert.ok(matches.length <= 1);
+      if (!matches.length) return { wk, opp: null, home: false, bye: true };
+      const [, home, away] = matches[0];
+      return { wk, opp: team === home ? away : home, home: team === home, bye: false };
+    });
+    assert.equal(weeks.filter((w) => !w.bye).length, 17);
+    return Array.from({ length: JULY.player_counts[team] }, (_, i) => ({ gsis_id: `${team}-${i}`, weeks }));
+  });
+  const reports = Object.values(playoffSosById(players, JULY.ratings, P14));
+  const stats = distribution(reports.map((r) => r.elo_diff));
+  assert.equal(players.length, 300);
+  assert.equal(stats.n, 300);
+  assert.equal(round2(stats.mean), 1.51);
+  assert.equal(round2(stats.sd), 27.25);
+  assert.equal(stats.p10, -27.19);
+  assert.equal(stats.p90, 26.47);
+  assert.equal(stats.spread, 152.54);
+  assertShape(stats);
+  const cost = (stats.p90 - stats.p10) / PLAYOFF_ELO_PER_POINT;
+  assert.ok(Math.abs(cost - 2.1464) < 1e-9);
+  assert.ok(cost > 1 && cost < 5, 'the original July magnitude band is a historical regression');
+});
+
+test('GOLDEN producer: independent Elo replay matches all 32 published December ratings', () => {
+  // The fixture has the exact 272 prior final scores and 208 verified,
+  // schedule-matched current finals from the pinned source commit. It is NOT
+  // rebuilt from present-day scores; doing so would introduce look-ahead.
+  assert.equal(DECEMBER.source_commit, '6834980b5cf6f852dc0ed60648a3480a7f9897bb');
+  assert.equal(DECEMBER.prior_finals.length, 272);
+  assert.equal(DECEMBER.current_finals.length, 208);
+  const { hfa_elo: hfa, revert, k } = DECEMBER.params;
+  assert.deepEqual([hfa, revert, k], [45, 0.45, 20]);
+  const cutoff = Date.parse(DECEMBER.as_of_utc);
+  assert.ok(Number.isFinite(cutoff));
+
+  // Independent implementation of symmetric logistic Elo, margin correction
+  // and prior-season reversion. Do not import the application's rating math.
+  function chain(rows, initial = {}) {
+    const ratings = { ...initial }, ids = new Set();
+    for (const [id, kickoff, h, a, hs, as] of [...rows].sort((x, y) => x[1].localeCompare(y[1]))) {
+      assert.ok(id && !ids.has(id), `duplicate FINAL game ${id}`);
+      ids.add(id);
+      assert.ok(NFL_TEAMS.includes(h) && NFL_TEAMS.includes(a) && h !== a);
+      assert.ok(Number.isInteger(hs) && hs >= 0 && Number.isInteger(as) && as >= 0);
+      const time = Date.parse(kickoff);
+      assert.ok(Number.isFinite(time) && time < cutoff, `${id} is not a prior final`);
+      const rh = ratings[h] ?? 1500, ra = ratings[a] ?? 1500;
+      const homeExpected = 1 / (1 + 10 ** (-(rh - ra + hfa) / 400));
+      const outcome = Math.sign(hs - as);
+      const margin = Math.abs(hs - as) || 1;
+      const correction = Math.log(margin + 1) * 2.2 / (2.2 + 0.001 * outcome * (rh - ra + hfa));
+      const delta = k * correction * ((outcome + 1) / 2 - homeExpected);
+      ratings[h] = rh + delta;
+      ratings[a] = ra - delta;
+    }
+   return ratings;
+  }
+  const prior = Object.fromEntries(Object.entries(chain(DECEMBER.prior_finals))
+    .map(([team, rating]) => [team, 1500 + (rating - 1500) * (1 - revert)]));
+  assert.deepEqual(Object.keys(prior).sort(), NFL_TEAMS);
+  assert.deepEqual(Object.fromEntries(Object.entries(prior).map(([team, value]) => [team, round2(value)])),
+    JULY.ratings, 'independent preseason ratings reproduce July data too');
+  const final = chain(DECEMBER.current_finals, prior);
+  const rounded = Object.fromEntries(Object.entries(final).map(([team, value]) => [team, round2(value)]));
+  assert.deepEqual(rounded, DECEMBER.ratings, 'independent 2025-prior plus 2026-FINAL replay');
+
+  // Test the producer's actual Python Elo functions on the same point-in-time
+  // input; build_predictions calls rate_season without a k override, as below.
+  // No predictions/ledgers are written. If producer arithmetic changes, this
+  // golden must be reconciled through the usual model-adoption process.
+  const code = `
+import json, sys
+from scripts.models import elo
+fixture=json.load(sys.stdin)
+def rows(key):
+    return [dict(game_id=g[0], kickoff_utc=g[1], home=g[2], away=g[3], home_score=g[4], away_score=g[5]) for g in fixture[key]]
+p=fixture["params"]
+prior=elo.revert_to_mean(elo.rate_season(rows("prior_finals"), hfa=p["hfa_elo"]), revert=p["revert"])
+result=elo.rate_season(rows("current_finals"), hfa=p["hfa_elo"], initial_ratings=prior)
+print(json.dumps({team: round(rating,2) for team,rating in result.items()}))
+`;
+  const produced = JSON.parse(execFileSync('python3', ['-c', code], {
+    cwd: new URL('../..', import.meta.url),
+    input: JSON.stringify(DECEMBER), encoding: 'utf8',
+  }));
+  assert.deepEqual(produced, DECEMBER.ratings, 'producer matches independently verified shipped ratings');
+});
+
+function verifiedScheduleOracle(weekly, strength, projections, schedule) {
+  assert.ok(Number.isInteger(schedule.season), 'schedule season must be an integer');
+  for (const input of [weekly, strength, projections]) {
+    assert.equal(input.season, schedule.season, 'all schedule and Elo inputs must use the same season');
+  }
+  assert.deepEqual(Object.keys(strength.ratings).sort(), NFL_TEAMS, 'exactly the 32 NFL teams must be rated');
+  const values = Object.values(strength.ratings);
+  assert.ok(values.every(Number.isFinite), 'a missing/non-finite Elo cannot stand in for a real opponent');
+  const min = Math.min(...values), max = Math.max(...values);
+  assert.equal(strength.elo_min, min, 'rating metadata min must match the values');
+  assert.equal(strength.elo_max, max, 'rating metadata max must match the values');
+  assert.ok(max > min, 'ratings cannot collapse to one value');
+  // Starting all teams at 1500, symmetric +/- updates and mean reversion
+  // preserve the league mean. Allow only the 0.005 per-team output rounding.
+  assert.ok(Math.abs(mean(values) - 1500) <= 0.005 + 1e-9,
+    'league-wide Elo drift violates the symmetric update invariant');
+
+  // Join by TEAM and WEEK from the underlying regular-season fixtures rather
+  // than trusting the weekly opponent fields the implementation itself reads.
+  assert.equal(schedule.games.length, 272, 'full 32-team, 17-game regular season');
+  const games = new Set();
+  const slates = new Map(NFL_TEAMS.map((team) => [team, new Map()]));
+  for (const g of schedule.games) {
+    assert.ok(typeof g.game_id === 'string' && g.game_id.length > 0 && !games.has(g.game_id),
+      `missing or duplicate schedule game id: ${g.game_id}`);
+    games.add(g.game_id);
+    assert.ok(Number.isInteger(g.week) && g.week >= 1 && g.week <= 18,
+      `invalid regular-season week: ${g.week}`);
+    assert.ok(slates.has(g.home) && slates.has(g.away) && g.away !== g.home,
+      `invalid match: ${g.home} vs ${g.away}`);
+    for (const [team, opp, home] of [[g.home, g.away, true], [g.away, g.home, false]]) {
+      const slate = slates.get(team);
+      assert.ok(!slate.has(g.week), `duplicate game for ${team} week ${g.week}`);
+      slate.set(g.week, { wk: g.week, opp, home, bye: false, elo: strength.ratings[opp] });
+    }
+  }
+  for (const [team, slate] of slates) {
+    assert.equal(slate.size, 17, `${team} must play 17 games, with one bye in 18 weeks`);
+  }
+
+  const playerTeams = new Map();
+  assert.ok(projections.players.length >= 250, 'expected the full player pool');
+  for (const p of projections.players) {
+    assert.ok(typeof p.gsis_id === 'string' && p.gsis_id.length && !playerTeams.has(p.gsis_id),
+      `unknown or duplicate projection player: ${p.gsis_id}`);
+    assert.ok(slates.has(p.team), `${p.gsis_id}: unknown projection team ${p.team}`);
+    playerTeams.set(p.gsis_id, p.team);
+  }
+  assert.equal(weekly.players.length, playerTeams.size, 'weekly/projection player counts must match');
+  const expected = new Map();
+  for (const p of weekly.players) {
+    const id = p.gsis_id;
+    assert.ok(playerTeams.has(id) && !expected.has(id), `${id}: missing/duplicate weekly player`);
+    const slate = slates.get(playerTeams.get(id));
+    const verifiedWeeks = Array.from({ length: 18 }, (_, i) =>
+      slate.get(i + 1) || { wk: i + 1, opp: null, home: false, bye: true, elo: null });
+    assert.equal(p.weeks.length, verifiedWeeks.length, `${id}: every calendar week required`);
+    const seenWeeks = new Set();
+    for (const row of p.weeks) {
+      assert.ok(Number.isInteger(row.wk) && row.wk >= 1 && row.wk <= 18 && !seenWeeks.has(row.wk),
+        `${id}: invalid/duplicate week ${row.wk}`);
+      seenWeeks.add(row.wk);
+      const independent = verifiedWeeks[row.wk - 1];
+      for (const key of ['opp', 'home', 'bye']) {
+        assert.equal(row[key], independent[key], `${id} week ${row.wk}: schedule ${key} mismatch`);
+      }
+    }
+    const window = verifiedWeeks.slice(13, 17);
+    const seasonRatings = verifiedWeeks.filter((w) => !w.bye).map((w) => w.elo);
+    const windowRatings = window.filter((w) => !w.bye).map((w) => w.elo);
+    const n = seasonRatings.length, k = windowRatings.length;
+    assert.ok(k > 0 && k <= n, `${id}: missing window ratings`);
+    const seasonElo = mean(seasonRatings), playoffElo = mean(windowRatings);
+    const diff = round2(playoffElo - seasonElo);
+    // D = ((n-k)/n) * (mean(window) - mean(outside window)).
+    // The two means both lie in [min,max], so these bounds are mathematical,
+    // derived from verified ratings and overlap rather than a tuned cutoff.
+    const bound = (1 - k / n) * (max - min) + 0.005;
+    expected.set(id, { diff, bound, n, k, seasonElo, playoffElo, window });
+  }
+  assert.equal(expected.size, playerTeams.size, 'no missing player mapping');
+  return expected;
+}
+
+test('live schedule oracle rejects mismatched, duplicated or unknown evidence', () => {
+  // Mutation-style negative controls ensure the independent oracle itself is
+  // strict, even if playoffSos would otherwise skip or neutralize bad inputs.
+  const verify = (weekly = WEEKLY, strength = STRENGTH_FILE, projections = PROJECTIONS, schedule = SCHEDULE) =>
+    verifiedScheduleOracle(weekly, strength, projections, schedule);
+  assert.throws(() => verify({ ...WEEKLY, season: WEEKLY.season + 1 }), /same season/);
+  const projection = { ...PROJECTIONS.players[0], team: 'ZZZ' };
+  assert.throws(() => verify(WEEKLY, STRENGTH_FILE,
+    { ...PROJECTIONS, players: [projection, ...PROJECTIONS.players.slice(1)] }), /unknown projection team/);
+  const first = WEEKLY.players[0];
+  const wrongOpp = { ...first.weeks[0], opp: 'ZZZ' };
+  assert.throws(() => verify({ ...WEEKLY, players: [{ ...first,
+    weeks: [wrongOpp, ...first.weeks.slice(1)] }, ...WEEKLY.players.slice(1)] }), /schedule opp mismatch/);
+  assert.throws(() => verify({ ...WEEKLY, players: [{ ...first,
+    weeks: [first.weeks[1], ...first.weeks.slice(1)] }, ...WEEKLY.players.slice(1)] }), /invalid\/duplicate week/);
+  assert.throws(() => verify(WEEKLY, { ...STRENGTH_FILE, elo_max: 0 }), /metadata max/);
+  const ratings = { ...STRENGTH_FILE.ratings, ARI: null };
+  assert.throws(() => verify(WEEKLY, { ...STRENGTH_FILE, ratings }), /non-finite Elo/);
+  assert.throws(() => verify(WEEKLY, STRENGTH_FILE, PROJECTIONS,
+    { ...SCHEDULE, games: [SCHEDULE.games[1], ...SCHEDULE.games.slice(1)] }), /duplicate schedule game id/);
+});
+
+test('MEASURED: live magnitude matches independent schedule/rating oracle and shape', (t) => {
+  const expected = verifiedScheduleOracle(WEEKLY, STRENGTH_FILE, PROJECTIONS, SCHEDULE);
+  const byId = playoffSosById(WEEKLY, STRENGTH_FILE, P14);
+  assert.deepEqual(Object.keys(byId).sort(), [...expected.keys()].sort(), 'every and only verified player gets a report');
+  for (const [id, e] of expected) {
+    const r = byId[id];
+    assert.equal(r.games, e.k, `${id}: window must contain all scheduled games`);
+    assert.equal(r.season_games, e.n, `${id}: season count`);
+    assert.equal(r.byes, e.window.length - e.k, `${id}: playoff byes`);
+    assert.equal(r.unrated, 0, `${id}: all opponents verified`);
+    assert.deepEqual(r.schedule, e.window, `${id}: detailed window schedule`);
+    assert.equal(r.elo_diff, e.diff, `${id}: independently computed rounded differential`);
+    assert.equal(r.playoff_elo, round2(e.playoffElo), `${id}: window mean`);
+    assert.equal(r.season_elo, round2(e.seasonElo), `${id}: season mean`);
+    assert.equal(r.pts_per_game, round2(-e.diff / 25), `${id}: fixed signed display conversion`);
+    assert.ok(Math.abs(r.elo_diff) <= e.bound + 1e-9, `${id}: differential exceeds possible opponent range`);
+  }
+
+  const stats = distribution(Object.values(byId).map((r) => r.elo_diff));
+  const reference = distribution([...expected.values()].map((e) => e.diff));
+  assert.deepEqual(stats, reference, 'live quantiles must match independent schedule oracle');
+  assertShape(stats);
+
+  // Order statistics are coordinatewise monotone: independently bounding each
+  // differential also bounds each decile, including teams with a playoff bye.
+  const lower = [...expected.values()].map((e) => -e.bound).sort((a, b) => a - b);
+  const upper = [...expected.values()].map((e) => e.bound).sort((a, b) => a - b);
+  const cost = (stats.p90 - stats.p10) / PLAYOFF_ELO_PER_POINT;
+  const maxFeasibleCost = (quantile(upper, 0.9) - quantile(lower, 0.1)) / 25;
+  assert.ok(cost > 1 && cost <= maxFeasibleCost + 1e-9,
+    `decile swing ${cost.toFixed(4)} exceeds the verified feasible range ${maxFeasibleCost.toFixed(4)}`);
+  // A historical band is not an NFL Elo invariant: as wins/losses move ratings,
+  // the real schedule contrast changes even with identical application code.
+  // Never suppress the anomaly or infer calibrated fantasy PPG from this lens.
+  if (cost >= 5) {
+    t.diagnostic(`SOS MAGNITUDE REVIEW REQUIRED: live decile swing ${cost.toFixed(4)} display pts/game (July band <5), independently reproduced; p10=${stats.p10}, p90=${stats.p90}, sd=${stats.sd.toFixed(2)}, rating span=${(STRENGTH_FILE.elo_max - STRENGTH_FILE.elo_min).toFixed(2)}. This is a heuristic, not observed fantasy points. Review calibration before any sensitivity or model change.`);
+  }
 });
 
 test('MEASURED: the playoff window is NOT the season slate — the lens adds information', () => {
