@@ -35,6 +35,28 @@ MAX_RECOVERY_CANDIDATES_PER_GAME = 24
 RECOVERY_SELECTION_SECONDS = 300
 
 
+class RecoveryAuthorityError(ValueError):
+    """Carries only locally chosen reason codes for selection diagnostics."""
+
+
+def _progress_hold_reason(error):
+    if type(error) is application.ApplicationServiceUnavailable:
+        return "progress_service_unavailable"
+    if type(error) is application.ApplicationBudgetExceeded:
+        return "progress_budget_exhausted"
+    if type(error) is application.ApplicationExportError and error.args:
+        # Never print exception text, transport bodies, or endpoint URLs.
+        code = error.args[0]
+        if isinstance(code, str):
+            return {
+                "application_http_refused": "progress_http_refused",
+                "application_http_exhausted": "progress_http_exhausted",
+                "application_transport_exhausted": "progress_transport_failed",
+                "application_transport_failed": "progress_transport_failed",
+            }.get(code, "progress_unverified")
+    return "progress_unverified"
+
+
 def recent_finals(schedule, now):
     season = schedule["season"]
     if type(season) is not int or not 2020 <= season <= 2100:
@@ -142,18 +164,28 @@ def recoverable_application(scope, candidates, download, progress):
     game_id = scope["game_id"]
     for index, artifact in enumerate(candidates):
         if index >= MAX_RECOVERY_CANDIDATES_PER_GAME:
-            raise history.HistoryError("outcome_recovery_candidate_limit")
+            raise RecoveryAuthorityError("candidate_limit")
         _, run_id, attempt, _, _ = artifact
-        pointer = pointer_value(download(artifact), run_id, attempt)
+        try:
+            raw = download(artifact)
+        except Exception:
+            raise RecoveryAuthorityError("artifact_unverified") from None
+        try:
+            pointer = pointer_value(raw, run_id, attempt)
+        except Exception:
+            raise RecoveryAuthorityError("pointer_unverified") from None
         application_id, request_id = pointer["application_id"], pointer["request_id"]
         if (application_id, request_id) in seen:
             continue
         seen.add((application_id, request_id))
-        summary = progress(application_id, request_id, scope)
-        if summary is None:
-            continue
-        state, batches = summary
-        rank = (RECOVERY_PRIORITY[state], batches)
+        try:
+            summary = progress(application_id, request_id, scope)
+            if summary is None:
+                continue
+            state, batches = summary
+            rank = (RECOVERY_PRIORITY[state], batches)
+        except Exception as error:
+            raise RecoveryAuthorityError(_progress_hold_reason(error)) from None
         if best_rank is None or rank > best_rank:
             best = {"mode": "resume", "game_id": game_id, **pointer}
             best_rank = rank
@@ -186,10 +218,13 @@ def select_scoped(schedule, now, env, temp):
             return recoverable_application(scope, candidates[game_id], github.download,
                 lambda aid, rid, scope: application.registered_progress(
                     aid, rid, scope, env[TOKEN], deadline=deadline)), False
+        except RecoveryAuthorityError as error:
+            reason = str(error)
         except Exception:
-            print(json.dumps({"status": "outcome_recovery_authority_held", "game_id": game_id,
-                              "adoption_approved": False}))
-            return None, True
+            reason = "authority_unverified"
+        print(json.dumps({"status": "outcome_recovery_authority_held", "game_id": game_id,
+                          "reason": reason, "adoption_approved": False}))
+        return None, True
 
     with ThreadPoolExecutor(max_workers=6) as pool:
         decisions = list(pool.map(inspect, games))
