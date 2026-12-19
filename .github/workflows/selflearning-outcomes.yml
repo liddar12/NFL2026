@@ -94,7 +94,7 @@ jobs:
           name: selflearning-outcome-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/selflearning-outcomes/pointer.json
           if-no-files-found: ignore
-          retention-days: 14
+          retention-days: 60
 
       - name: Apply the current capture
         if: ${{ github.event_name == 'workflow_run' || (inputs.source_run_id == '' && inputs.source_run_attempt == '') }}
@@ -196,7 +196,7 @@ jobs:
           name: selflearning-outcome-capture-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/selflearning-outcome-capture
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 60
 
   scoped-outcomes:
     needs: select-scoped-outcomes
@@ -242,7 +242,7 @@ jobs:
           name: selflearning-outcome-${{ github.run_id }}-${{ github.run_attempt }}-game-${{ matrix.game_id }}
           path: ${{ runner.temp }}/selflearning-outcomes/pointer.json
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 60
 
       - name: Apply this game's capture
         if: ${{ matrix.mode == 'fresh' }}

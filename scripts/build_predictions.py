@@ -1288,6 +1288,14 @@ def main():
     # === ADP (drafter consensus — draft-simulator opponent model ONLY) ===========
     # POLICY: models the simulated draft room + value flags; never blended into
     # projections or probabilities. Keyless FantasyFootballCalculator API.
+    # Retain last actual auction success across outages, never its quotes.
+    _auction_previous_success = None
+    try:
+        with open(os.path.join(DATA, "pipeline_status.json"), encoding="utf-8") as fh:
+            _auction_previous_success = (json.load(fh).get("feeds", {})
+                                         .get("auction", {}).get("last_success_utc"))
+    except (OSError, ValueError, TypeError, AttributeError):
+        pass
     try:
         from scripts.scrape import adp as adp_mod  # noqa: PLC0415 (guarded)
         adp_rows, adp_join = adp_mod.join_to_pool(
@@ -1299,41 +1307,27 @@ def main():
         # ESPN zeroes auctionValueAverage for a season already played, so the
         # draft season (SEASON) is the only place the price exists. Guarded on its
         # own so a dead auction feed costs the auction field, not the ADP board.
-        auction_join = None
-        try:
-            _auc = espn_players.fetch_auction_values(SEASON)
-            _by_gid = {f"espn-{r['espn_id']}": r["auction_value"] for r in _auc}
-            _by_name = {}
-            for r in _auc:                      # secondary key for board rows we
-                _by_name.setdefault(              # do not project (gsis_id None)
-                    (adp_mod.norm_name(r["name"]), r["position"]), r["auction_value"])
-            _hit = 0
-            for r in adp_rows:
-                val = _by_gid.get(r.get("gsis_id")) if r.get("gsis_id") else None
-                if val is None:
-                    val = _by_name.get((adp_mod.norm_name(r["name"]), r["position"]))
-                # Absent stays ABSENT: ESPN not pricing a player is not a $0 price.
-                r["auction_value"] = val
-                if val is not None:
-                    _hit += 1
-            auction_join = round(_hit / len(adp_rows), 3) if adp_rows else 0.0
-            print(f"auction: {len(_auc)} priced by ESPN, {_hit} joined onto the "
-                  f"ADP board (join rate {auction_join})")
-        except Exception as exc:  # noqa: BLE001 — loud, and the ADP board still ships
-            for r in adp_rows:
-                r.pop("auction_value", None)
-            print(f"[warn] ESPN auction values unavailable (ADP board still ships "
-                  f"WITHOUT prices, not with fabricated ones): {exc}", file=sys.stderr)
+        adp_rows, auction_meta = adp_mod.attach_auction_market(
+            adp_rows, SEASON, espn_players.fetch_auction_values,
+            budget=200,  # the kona standard-PPR draft room's documented default
+        )
+        _auction_feed = adp_mod.auction_feed_record(
+            adp_rows, auction_meta, now, _auction_previous_success)
+        if auction_meta["auction_status"] == "priced":
+            print(f"auction: {_auction_feed['rows']} priced on the ADP board "
+                  f"(season {SEASON}, join rate {auction_meta['auction_join_rate']})")
+        else:
+            print(f"[warn] ESPN auction values unavailable for {SEASON}: "
+                  f"{auction_meta['auction_reason']} (ADP board ships WITHOUT prices)",
+                  file=sys.stderr)
         _write(os.path.join(DATA, "adp.json"), {
             "updated_utc": now,
             "source": "fantasyfootballcalculator ppr 12-team",
             "format": "ppr", "league_size": 12, "join_rate": adp_join,
-            "auction_source": ("espn kona ownership.auctionValueAverage"
-                               if auction_join is not None else None),
-            "auction_budget": 200 if auction_join is not None else None,
-            "auction_join_rate": auction_join,
+            **auction_meta,
             "players": adp_rows,
         })
+        feeds["auction"] = _auction_feed
         feeds["adp"] = {"rows": len(adp_rows), "age_hours": 0.0,
                         "last_success_utc": now, "status": "ok"}
         print(f"adp: {len(adp_rows)} players, join rate {adp_join}")
@@ -1358,6 +1352,21 @@ def main():
     except Exception as exc:  # noqa: BLE001 — degrade, never mask (stderr is loud)
         feeds["adp"] = {"rows": 0, "age_hours": 999.0,
                         "last_success_utc": None, "status": "degraded"}
+        if "auction" not in feeds:
+            from scripts.scrape.adp import auction_feed_record, unavailable_auction
+            _unavailable_meta = unavailable_auction(SEASON, "adp_unavailable")
+            feeds["auction"] = auction_feed_record(
+                [], _unavailable_meta, now, _auction_previous_success)
+            # The ADP pull failed before a fresh auction join. Keep the last
+            # rank board's own timestamp and ranks, not its old market quotes.
+            _adp_path = os.path.join(DATA, "adp.json")
+            if os.path.exists(_adp_path):
+                with open(_adp_path, encoding="utf-8") as fh:
+                    _old_adp = json.load(fh)
+                for r in _old_adp["players"]:
+                    r.pop("auction_value", None)
+                _old_adp.update(_unavailable_meta)
+                _write(_adp_path, _old_adp)
         print(f"[warn] adp feed failed (core pipeline continues): {exc}", file=sys.stderr)
     # === end ADP block ============================================================
 

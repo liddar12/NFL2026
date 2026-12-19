@@ -1655,6 +1655,78 @@ def check_candidate_signal_weights(tuning):
                               % "\n  - ".join(problems))
 
 
+def check_auction_board(board, status=None, season=None):
+    """Auction coverage/metadata must agree; ADP health cannot stand in for it.
+
+    Old data files predate auction_status, so infer their state from actual
+    quotes, but subject them to the same price/coverage/metadata invariants.
+    New files must carry the complete state and the matching auction health row.
+    A genuine unavailable market is allowed; a partial or corrupt board isn't.
+    """
+    rows = board.get("players") or []
+    prices = [r.get("auction_value") for r in rows if r.get("auction_value") is not None]
+    if any(type(v) not in (int, float) or not math.isfinite(v) or v <= 0 for v in prices):
+        raise ValidationError("adp.json: auction quotes must be finite positive numbers")
+    count = len(prices)
+    source, budget, rate = (board.get(k) for k in
+                            ("auction_source", "auction_budget", "auction_join_rate"))
+    state = "priced" if count else "unavailable"
+    reason = board.get("auction_reason")
+    if count:
+        if count < 100:
+            raise ValidationError("adp.json: active auction board has fewer than 100 priced rows")
+        from scripts.scrape.adp import norm_name
+        ids, names = set(), {}
+        for row in rows:
+            if row.get("auction_value") is None:
+                continue
+            gid = row.get("gsis_id")
+            exact_espn = isinstance(gid, str) and gid.startswith("espn-")
+            if gid is not None and gid in ids:
+                raise ValidationError("adp.json: active auction board has duplicate priced player IDs")
+            if gid is not None:
+                ids.add(gid)
+            key = (norm_name(row.get("name")), row.get("position"))
+            # Two independently identified ESPN players may share a name;
+            # a name-fallback identity cannot claim the other's quote.
+            if key in names and (not exact_espn or not names[key]):
+                raise ValidationError("adp.json: ambiguous priced auction name/position")
+            names[key] = exact_espn
+        if source != "espn kona ownership.auctionValueAverage":
+            raise ValidationError("adp.json: priced auction board lacks verified market provenance")
+        if budget is not None and (type(budget) is not int or budget <= 0):
+            raise ValidationError("adp.json: auction budget must be positive or explicitly unknown")
+        if (type(rate) not in (int, float) or not math.isfinite(rate)
+                or abs(rate - round(count / len(rows), 3)) > 1e-9):
+            raise ValidationError("adp.json: auction join rate disagrees with priced rows")
+    elif any(v is not None for v in (source, budget, rate)):
+        raise ValidationError("adp.json: unavailable auction board retains price metadata")
+    metadata = {"auction_status", "auction_reason", "auction_season"}
+    # All or none: a single added field cannot masquerade as a complete status.
+    if metadata & set(board) or (status is not None and "auction" in status.get("feeds", {})):
+        complete = metadata | {"auction_source", "auction_budget", "auction_join_rate"}
+        if not complete <= set(board) or board["auction_status"] != state:
+            raise ValidationError("adp.json: auction status disagrees with priced rows")
+        used_season = board["auction_season"]
+        if type(used_season) is not int or not 2020 <= used_season <= 2100:
+            raise ValidationError("adp.json: invalid auction draft season")
+        if season is not None and used_season != season:
+            raise ValidationError("adp.json: auction market draft season does not match projection season")
+        if count and reason != ("budget_unknown" if budget is None else None):
+            raise ValidationError("adp.json: priced auction reason disagrees with denomination")
+        if not count and reason not in ("insufficient_source_coverage", "insufficient_join_coverage",
+                                       "ambiguous_join", "source_error", "adp_unavailable"):
+            raise ValidationError("adp.json: unavailable auction board needs a safe reason code")
+        if status is not None:
+            feed = status.get("feeds", {}).get("auction")
+            expected = "ok" if count and budget is not None else "degraded"
+            if not feed or feed.get("rows") != count or feed.get("status") != expected:
+                raise ValidationError("pipeline_status.json: independent auction health disagrees with board")
+            if reason and feed.get("note") != reason:
+                raise ValidationError("pipeline_status.json: degraded auction health omits its reason")
+
+
+
 def check_pipeline_health(status):
     """The health panel may not be rosier than the feeds it summarizes.
 
@@ -3767,6 +3839,15 @@ def main():
         check_atd_game_cards(_opt("atd_game_cards.json"), _opt("leg_pool.json"),
                              _opt("joint_backtest.json"))
         print("ok    GAME ATD cards: one game, pool prices, re-priced, validated sizes (R101b)")
+    except (OSError, ValueError, ValidationError) as exc:
+        failures.append(str(exc))
+    try:
+        check_auction_board(
+            _load(os.path.join(DATA, "adp.json")),
+            _load(os.path.join(DATA, "pipeline_status.json")),
+            _load(os.path.join(DATA, "player_projections.json")).get("season"),
+        )
+        print("ok    adp.json auction coverage, denomination and honest availability")
     except (OSError, ValueError, ValidationError) as exc:
         failures.append(str(exc))
     try:

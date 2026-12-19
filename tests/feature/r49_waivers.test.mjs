@@ -320,3 +320,67 @@ test('R49: LINEUP defaults the WK selector from storage and labels it; the no-sy
   // allSettled; still the only fetch site, still no waiver-wire fetch.
   assert.match(BUDGET_SRC, /\{ hash: '#\/lineup', name: 'lineup', contracts: 7 \}/, 'lineup cold contracts unchanged');
 });
+
+test('R49: frozen waiver board crosswalk and optimizer prove positive, no-gain, claimed and released cases', async () => {
+  const { waiverBoard, INDEX, claimedRosters, FREE_ID, RELEASED_ID, LOW_ID }
+    = await import('../fixtures/waiver/board.mjs');
+  const { sleeperToProfile, buildSleeperPlayerIndex, crosswalkPlayerIds } = await import('../../app/sleeper.js');
+  const { shapeKdst, fedPositions, teamByeWeeks } = await import('../../app/kdst.js');
+  const { leagueWeeks } = await import('../../app/views/lineup.js');
+  const { availabilityOf } = await import('../../app/availability.js');
+  const { withLeagueExtras } = await import('../../app/team-logic.js');
+  const load = (name) => JSON.parse(readFileSync(join(ROOT, 'tests/fixtures/sleeper_pti', name + '.json'), 'utf8'));
+  const profile = sleeperToProfile(load('league')).profile;
+  const index = buildSleeperPlayerIndex(INDEX).index;
+  const initial = load('rosters');
+
+  function compute(noGain, official, week) {
+    const board = waiverBoard({ noGain });
+    const projections = board['player_projections.json'].players;
+    const weekly = withLeagueExtras(new Map(board['player_weekly.json'].players.map((p) => [p.gsis_id, p])), profile);
+    const kdst = shapeKdst(board['kdst_projections.json'], profile);
+    const byes = teamByeWeeks(board['schedule_full.json']);
+    const ids = new Map(projections.map((p) => [p.gsis_id, p]));
+    const pool = projections.concat([...kdst.byId.values()].map((e) => ({
+      gsis_id: e.id, name: e.name, team: e.team, position: e.pos,
+    })));
+    const resolved = official.map((r) => {
+      const result = crosswalkPlayerIds(r.players, pool, { index });
+      assert.equal(result.unresolved.length, 0, 'all captured roster IDs crosswalk in the fixed fixture');
+      return result.resolved.map((x) => x.player_id);
+    });
+    const mine = resolved[official.findIndex((r) => r.roster_id === 4)];
+    const available = freeAgents(pool.map((p) => ({ id: p.gsis_id })), resolved.flat());
+    const rows = (list, wk) => list.map((id) => {
+      const k = kdst.byId.get(id);
+      if (k) {
+        const onBye = byes.get(k.team) === wk;
+        return { id, pos: k.pos, pts: onBye ? 0 : k.weeklyPoints, onBye };
+      }
+      const p = ids.get(id);
+      const w = weekly.get(id);
+      const i = w.weeks.findIndex((e) => e.wk === wk);
+      const onBye = w.weeks[i].bye;
+      const playable = availabilityOf(w, wk, week).playable;
+      return { id, pos: p.position, onBye, playable,
+        pts: onBye || !playable ? 0 : leagueWeeks(p, w, 'ppr').weeks[i] };
+    });
+    const fit = bestFit({ roster: mine, freeAgents: available, week,
+      profile, feeds: fedPositions(kdst), rowsFor: rows, lastWeek: 18 });
+    return { available: available.map((x) => x.id), fit };
+  }
+
+  const first = compute(false, initial, 1);
+  assert.deepEqual(first.available.sort(), [FREE_ID, LOW_ID].sort());
+  assert.deepEqual(first.fit.week.map((x) => [x.candidate, x.gain]), [[FREE_ID, 15]]);
+  assert.deepEqual(first.fit.ros.map((x) => [x.candidate, x.gain]), [[FREE_ID, 30]]);
+  const none = compute(true, initial, 1);
+  assert.deepEqual(none.fit.week, []);
+  assert.deepEqual(none.fit.ros, []);
+  assert.deepEqual(none.available.sort(), [FREE_ID, LOW_ID].sort());
+  const changed = compute(false, claimedRosters(), 1);
+  assert.deepEqual(changed.available.sort(), [RELEASED_ID, LOW_ID].sort());
+  assert.deepEqual(changed.fit.week.map((x) => [x.candidate, x.gain]), [[RELEASED_ID, 10]]);
+  assert.deepEqual(changed.fit.ros.map((x) => [x.candidate, x.gain]), [[RELEASED_ID, 20]]);
+  assert.deepEqual(compute(false, claimedRosters(), 2).fit.ros.map((x) => [x.candidate, x.gain]), [[RELEASED_ID, 10]]);
+});

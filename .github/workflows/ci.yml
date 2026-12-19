@@ -44,6 +44,12 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Verify exact candidate commit
+        env:
+          TEST_SHA: ${{ github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$TEST_SHA"
 
       # Python + Node only. NO dependency install steps — that is the point.
       - name: Setup Python
@@ -85,6 +91,14 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Verify exact candidate commit
+        env:
+          TEST_SHA: ${{ github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$TEST_SHA"
 
       - name: Setup Node
         uses: actions/setup-node@v4

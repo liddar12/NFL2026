@@ -11,6 +11,7 @@
 
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { auctionBoard } from '../fixtures/auction-board.mjs';
 
 const readData = (rel) =>
   JSON.parse(readFileSync(new URL(`../../data/${rel}`, import.meta.url), 'utf8'));
@@ -122,15 +123,15 @@ test.describe('players playoff-SoS chip (R21-B2)', () => {
 
 test.describe('players market auction value (R21-B2, DISPLAY ONLY)', () => {
   test('our price sits beside the market price, always badged', async ({ page }) => {
-    const adp = readData('adp.json');
-    test.skip(!adp.players.some((r) => r.auction_value != null),
-      'this build ships no auction values');
+    const adp = auctionBoard(readData('adp.json'));
+    await page.route('**/data/adp.json*', (route) => route.fulfill({ json: adp }));
 
     await page.goto('/#/players');
     await waitForPlayers(page);
 
     const vals = page.locator('.p-val');
     expect(await vals.count()).toBeGreaterThanOrEqual(1);
+    expect(await page.locator('.pv-mkt:not(.pv-none)').count()).toBeGreaterThan(0);
 
     // OUR price and the MARKET's are both labelled, and neither is unlabelled.
     await expect(vals.first().locator('.pv-lbl').nth(0)).toHaveText('OURS');
@@ -147,6 +148,8 @@ test.describe('players market auction value (R21-B2, DISPLAY ONLY)', () => {
   });
 
   test('an unpriced player shows a dash, and nothing anywhere shows $0', async ({ page }) => {
+    const adp = auctionBoard(readData('adp.json'), { available: false });
+    await page.route('**/data/adp.json*', (route) => route.fulfill({ json: adp }));
     await page.goto('/#/players');
     await waitForPlayers(page);
     const text = await page.locator('#players-list').innerText();
@@ -154,9 +157,13 @@ test.describe('players market auction value (R21-B2, DISPLAY ONLY)', () => {
     // price renders an em dash. Neither is ever allowed to become $0.
     expect(text).not.toMatch(/\$0\b/);
     // Where a dash renders it is a value cell, marked as absent, not zero.
-    const dashes = await page.locator('.pv-none').evaluateAll(
+    const dashes = await page.locator('.pv-mkt.pv-none').evaluateAll(
       (els) => els.map((e) => e.textContent.trim()));
+    expect(dashes.length).toBeGreaterThan(0);
     for (const d of dashes) expect(d).toBe('—');
+    expect(await page.locator('.pv-mkt:not(.pv-none)').count()).toBe(0);
+    await page.locator('.legend--players summary').click();
+    await expect(page.locator('.legend--players')).toContainText('AUC unavailable');
   });
 
   test('the market price does not touch the ranking', async ({ page }) => {

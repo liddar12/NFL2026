@@ -9,6 +9,7 @@
 
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { mockWaiverBoard, FREE_ID, LOW_ID, RELEASED_ID } from '../fixtures/waiver/board.mjs';
 
 const FIX = new URL('../fixtures/sleeper_pti/', import.meta.url);
 const file = (n) => readFileSync(new URL(n, FIX), 'utf8');
@@ -36,6 +37,7 @@ async function mockSleeper(page) {
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript((keys) => { for (const k of keys) localStorage.removeItem(k); }, KEYS);
+  await mockWaiverBoard(page);
   await mockSleeper(page);
 });
 
@@ -86,12 +88,16 @@ test('sync on TEAM, then LINEUP opens on Sleeper\'s week with a waiver wire of u
       await expect(card.locator(`[data-wseg="${seg}"]`)).toHaveAttribute('aria-pressed', 'true');
       await expect(card.locator(`[data-whz="${hz}"]`)).toHaveAttribute('aria-pressed', 'true');
       const ids = await card.locator('.lu-row[data-wwid]').evaluateAll((els) => els.map((e) => e.dataset.wwid));
-      expect(ids.length, `${seg}/${hz} lists at least one unrostered player`).toBeGreaterThanOrEqual(1);
+      expect(ids, `${seg}/${hz} lists the known eligible candidate`).toContain(FREE_ID);
+      expect(ids, 'a high-value player owned by another team stays excluded').not.toContain(RELEASED_ID);
       for (const id of ids) expect(taken.has(id), `${id} is rostered but listed under ${seg}/${hz}`).toBe(false);
       if (seg === 'fit') {
+        expect(ids).not.toContain(LOW_ID);
+        await expect(card.locator(`[data-wwid="${FREE_ID}"] .ww-gain`)).toHaveText(hz === 'week' ? '+15.0' : '+30.0');
         await expect(card.locator('.ww-fit').first()).toContainText('to your optimal lineup');
         await expect(card.locator('.ww-fit').first()).toContainText('drop');
       } else {
+        expect(ids).toContain(LOW_ID);
         await expect(card.locator('.ww-pos').first()).toContainText('TOP');
       }
     }
@@ -121,4 +127,28 @@ test('rosters saved for another league say so instead of pretending', async ({ p
   await expect(page.locator('#ww-card')).toContainText('are for league 999999999999999999');
   await expect(page.locator('#ww-card')).not.toContainText('to see who is unrostered');
   expect(await page.locator('#ww-card .lu-row').count()).toBe(0);
+});
+
+test('BEST FIT honestly renders zero positive gains while BEST AVAILABLE remains populated', async ({ page }) => {
+  // Override the positive fixture, keeping the same captured ownership map.
+  await mockWaiverBoard(page, { noGain: true });
+  await page.goto('/#/team');
+  await page.waitForSelector('.roster .slot', { timeout: 15000 });
+  await page.locator('#t-draft input[data-lin="sleeperId"]').fill(LEAGUE_ID);
+  await page.locator('[data-act="sleeper-sync"]').click();
+  const banner = page.locator('#t-syncbar .sync-bar');
+  await expect(banner).toContainText('ONE STEP LEFT — PICK YOUR TEAM', { timeout: 30000 });
+  await page.locator('#t-syncbar select[data-rcfg="team"]').selectOption('3');
+  await expect(banner).toContainText('SEATED FROM SLEEPER', { timeout: 15000 });
+  await page.goto('/#/lineup');
+  const card = page.locator('#ww-card');
+  await expect(card).toContainText('Your best lineup already beats every free agent this week');
+  await expect(card.locator('[data-wwid]')).toHaveCount(0);
+  await card.locator('[data-whz="ros"]').click();
+  await expect(card).toContainText('Your best lineup already beats every free agent over the rest of the season');
+  await expect(card.locator('[data-wwid]')).toHaveCount(0);
+  await card.locator('[data-wseg="available"]').click();
+  await expect(card.locator(`[data-wwid="${FREE_ID}"]`)).toHaveCount(1);
+  await expect(card.locator(`[data-wwid="${LOW_ID}"]`)).toHaveCount(1);
+  await expect(card.locator(`[data-wwid="${RELEASED_ID}"]`)).toHaveCount(0);
 });
