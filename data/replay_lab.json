@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "generated_utc": "2026-12-20T00:51:41Z",
+  "generated_utc": "2026-12-20T04:24:24Z",
   "weeks_replayed": [
     1,
     2,
@@ -19,17 +19,17 @@
     15
   ],
   "legs": {
-    "on_file": 1219,
+    "on_file": 1220,
     "locked": 1032,
-    "unlocked": 187,
-    "resolved": 900,
+    "unlocked": 188,
+    "resolved": 901,
     "unresolved_by_reason": {
-      "no_stat_line": 67,
+      "no_stat_line": 69,
       "push": 6,
       "tie": 1,
       "player_game_mismatch": 1,
-      "week_not_resolved": 17,
-      "no_final": 40
+      "week_not_resolved": 16,
+      "no_final": 38
     }
   },
   "baseline": "shipped",
@@ -38,11 +38,11 @@
       "description": "The probability locked on the leg at build time. The baseline every other row is measured against; it is not a candidate.",
       "legs": {
         "pooled": {
-          "n": 900,
-          "hit_rate": 0.54,
-          "log_loss": 0.6583,
-          "brier": 0.2335,
-          "shipped_log_loss_same_legs": 0.6583,
+          "n": 901,
+          "hit_rate": 0.5405,
+          "log_loss": 0.6578,
+          "brier": 0.2333,
+          "shipped_log_loss_same_legs": 0.6578,
           "delta_log_loss": 0.0,
           "ci90": [
             0.0,
@@ -248,11 +248,11 @@
             "week": 14
           },
           {
-            "n": 4,
-            "hit_rate": 0.5,
-            "log_loss": 0.563,
-            "brier": 0.192,
-            "shipped_log_loss_same_legs": 0.563,
+            "n": 5,
+            "hit_rate": 0.6,
+            "log_loss": 0.4973,
+            "brier": 0.1623,
+            "shipped_log_loss_same_legs": 0.4973,
             "delta_log_loss": 0.0,
             "ci90": [
               0.0,
@@ -264,11 +264,11 @@
         ],
         "by_market": {
           "moneyline": {
-            "n": 217,
-            "hit_rate": 0.6313,
-            "log_loss": 0.6163,
-            "brier": 0.215,
-            "shipped_log_loss_same_legs": 0.6163,
+            "n": 218,
+            "hit_rate": 0.633,
+            "log_loss": 0.6145,
+            "brier": 0.2142,
+            "shipped_log_loss_same_legs": 0.6145,
             "delta_log_loss": 0.0,
             "ci90": [
               0.0,
@@ -333,24 +333,24 @@
         "changed_legs": 0
       },
       "parlays": {
-        "eligible": 906,
+        "eligible": 907,
         "excluded_by_reason": {
-          "no_stat_line": 51,
+          "no_stat_line": 54,
           "leg_not_locked": 84,
           "push": 6,
           "tie": 2,
-          "week_not_resolved": 45,
-          "no_final": 18
+          "week_not_resolved": 42,
+          "no_final": 17
         },
         "rules": {
           "all": {
-            "n": 906,
-            "hit": 356,
-            "staked": 90600.0,
-            "net_fair": 32380.13,
-            "net_vig2": 24725.26,
-            "roi_fair": 0.3574,
-            "roi_vig2": 0.2729,
+            "n": 907,
+            "hit": 357,
+            "staked": 90700.0,
+            "net_fair": 32424.2,
+            "net_vig2": 24763.74,
+            "roi_fair": 0.3575,
+            "roi_vig2": 0.273,
             "assumed_price_legs": 791
           },
           "ev_gt_0": {
@@ -384,13 +384,13 @@
             "assumed_price_legs": 7
           },
           "max_2_legs": {
-            "n": 648,
-            "hit": 249,
-            "staked": 64800.0,
-            "net_fair": 9049.99,
-            "net_vig2": 6182.3,
-            "roi_fair": 0.1397,
-            "roi_vig2": 0.0954,
+            "n": 649,
+            "hit": 250,
+            "staked": 64900.0,
+            "net_fair": 9094.06,
+            "net_vig2": 6220.78,
+            "roi_fair": 0.1401,
+            "roi_vig2": 0.0959,
             "assumed_price_legs": 791
           }
         }
@@ -402,15 +402,15 @@
       "description": "Pre-calibration pricing: props = seed_prop_prob(p_team), moneyline = p_team, spread = 0.5. The floor the calibrated model had to clear to ship.",
       "legs": {
         "pooled": {
-          "n": 900,
-          "hit_rate": 0.54,
-          "log_loss": 0.6711,
-          "brier": 0.2398,
-          "shipped_log_loss_same_legs": 0.6583,
+          "n": 901,
+          "hit_rate": 0.5405,
+          "log_loss": 0.6706,
+          "brier": 0.2396,
+          "shipped_log_loss_same_legs": 0.6578,
           "delta_log_loss": 0.0128,
           "ci90": [
-            0.0024,
-            0.0234
+            0.0026,
+            0.0238
           ],
           "verdict": "worse"
         },
@@ -612,15 +612,15 @@
             "week": 14
           },
           {
-            "n": 4,
-            "hit_rate": 0.5,
-            "log_loss": 0.6616,
-            "brier": 0.2413,
-            "shipped_log_loss_same_legs": 0.563,
-            "delta_log_loss": 0.0986,
+            "n": 5,
+            "hit_rate": 0.6,
+            "log_loss": 0.5762,
+            "brier": 0.2018,
+            "shipped_log_loss_same_legs": 0.4973,
+            "delta_log_loss": 0.0789,
             "ci90": [
-              -0.071,
-              0.3749
+              -0.0568,
+              0.2999
             ],
             "verdict": "same",
             "week": 15
@@ -628,11 +628,11 @@
         ],
         "by_market": {
           "moneyline": {
-            "n": 217,
-            "hit_rate": 0.6313,
-            "log_loss": 0.6163,
-            "brier": 0.215,
-            "shipped_log_loss_same_legs": 0.6163,
+            "n": 218,
+            "hit_rate": 0.633,
+            "log_loss": 0.6145,
+            "brier": 0.2142,
+            "shipped_log_loss_same_legs": 0.6145,
             "delta_log_loss": 0.0,
             "ci90": [
               0.0,
@@ -697,24 +697,24 @@
         "changed_legs": 546
       },
       "parlays": {
-        "eligible": 906,
+        "eligible": 907,
         "excluded_by_reason": {
-          "no_stat_line": 51,
+          "no_stat_line": 54,
           "leg_not_locked": 84,
           "push": 6,
           "tie": 2,
-          "week_not_resolved": 45,
-          "no_final": 18
+          "week_not_resolved": 42,
+          "no_final": 17
         },
         "rules": {
           "all": {
-            "n": 906,
-            "hit": 356,
-            "staked": 90600.0,
-            "net_fair": 32380.13,
-            "net_vig2": 24725.26,
-            "roi_fair": 0.3574,
-            "roi_vig2": 0.2729,
+            "n": 907,
+            "hit": 357,
+            "staked": 90700.0,
+            "net_fair": 32424.2,
+            "net_vig2": 24763.74,
+            "roi_fair": 0.3575,
+            "roi_vig2": 0.273,
             "assumed_price_legs": 791
           },
           "ev_gt_0": {
@@ -748,33 +748,33 @@
             "assumed_price_legs": 163
           },
           "max_2_legs": {
-            "n": 648,
-            "hit": 249,
-            "staked": 64800.0,
-            "net_fair": 9049.99,
-            "net_vig2": 6182.3,
-            "roi_fair": 0.1397,
-            "roi_vig2": 0.0954,
+            "n": 649,
+            "hit": 250,
+            "staked": 64900.0,
+            "net_fair": 9094.06,
+            "net_vig2": 6220.78,
+            "roi_fair": 0.1401,
+            "roi_vig2": 0.0959,
             "assumed_price_legs": 791
           }
         }
       },
       "verdict": "worse",
-      "note": "900 of 900 resolved leg(s) re-priced, 546 changed, 0 skipped by this variant (skipped legs are never scored and never zero-filled). Reported, never adopted."
+      "note": "901 of 901 resolved leg(s) re-priced, 546 changed, 0 skipped by this variant (skipped legs are never scored and never zero-filled). Reported, never adopted."
     },
     "pool_calibration": {
       "description": "Props re-priced with the wide-pool coefficients from leg_pool_backtest.json, the support rule kept: a leg whose z is outside the pool's measured range is skipped, not extrapolated. Game legs as shipped.",
       "legs": {
         "pooled": {
-          "n": 898,
-          "hit_rate": 0.539,
-          "log_loss": 0.6524,
-          "brier": 0.2306,
-          "shipped_log_loss_same_legs": 0.658,
+          "n": 899,
+          "hit_rate": 0.5395,
+          "log_loss": 0.652,
+          "brier": 0.2304,
+          "shipped_log_loss_same_legs": 0.6575,
           "delta_log_loss": -0.0056,
           "ci90": [
             -0.0118,
-            0.0009
+            0.001
           ],
           "verdict": "same"
         },
@@ -976,15 +976,15 @@
             "week": 14
           },
           {
-            "n": 4,
-            "hit_rate": 0.5,
-            "log_loss": 0.4409,
-            "brier": 0.1382,
-            "shipped_log_loss_same_legs": 0.563,
-            "delta_log_loss": -0.1221,
+            "n": 5,
+            "hit_rate": 0.6,
+            "log_loss": 0.3996,
+            "brier": 0.1193,
+            "shipped_log_loss_same_legs": 0.4973,
+            "delta_log_loss": -0.0976,
             "ci90": [
-              -0.2244,
-              -0.0275
+              -0.1806,
+              -0.0147
             ],
             "verdict": "better",
             "week": 15
@@ -992,11 +992,11 @@
         ],
         "by_market": {
           "moneyline": {
-            "n": 217,
-            "hit_rate": 0.6313,
-            "log_loss": 0.6163,
-            "brier": 0.215,
-            "shipped_log_loss_same_legs": 0.6163,
+            "n": 218,
+            "hit_rate": 0.633,
+            "log_loss": 0.6145,
+            "brier": 0.2142,
+            "shipped_log_loss_same_legs": 0.6145,
             "delta_log_loss": 0.0,
             "ci90": [
               0.0,
@@ -1061,25 +1061,25 @@
         "changed_legs": 544
       },
       "parlays": {
-        "eligible": 901,
+        "eligible": 902,
         "excluded_by_reason": {
-          "no_stat_line": 51,
+          "no_stat_line": 54,
           "leg_not_locked": 84,
           "push": 6,
           "leg_not_priced_by_variant": 5,
           "tie": 2,
-          "week_not_resolved": 45,
-          "no_final": 18
+          "week_not_resolved": 42,
+          "no_final": 17
         },
         "rules": {
           "all": {
-            "n": 901,
-            "hit": 353,
-            "staked": 90100.0,
-            "net_fair": 32009.04,
-            "net_vig2": 24388.0,
-            "roi_fair": 0.3553,
-            "roi_vig2": 0.2707,
+            "n": 902,
+            "hit": 354,
+            "staked": 90200.0,
+            "net_fair": 32053.11,
+            "net_vig2": 24426.48,
+            "roi_fair": 0.3554,
+            "roi_vig2": 0.2708,
             "assumed_price_legs": 784
           },
           "ev_gt_0": {
@@ -1113,32 +1113,32 @@
             "assumed_price_legs": 34
           },
           "max_2_legs": {
-            "n": 643,
-            "hit": 246,
-            "staked": 64300.0,
-            "net_fair": 8678.9,
-            "net_vig2": 5845.04,
-            "roi_fair": 0.135,
-            "roi_vig2": 0.0909,
+            "n": 644,
+            "hit": 247,
+            "staked": 64400.0,
+            "net_fair": 8722.97,
+            "net_vig2": 5883.52,
+            "roi_fair": 0.1354,
+            "roi_vig2": 0.0914,
             "assumed_price_legs": 784
           }
         }
       },
       "verdict": "same",
-      "note": "898 of 900 resolved leg(s) re-priced, 544 changed, 2 skipped by this variant (skipped legs are never scored and never zero-filled). Reported, never adopted."
+      "note": "899 of 901 resolved leg(s) re-priced, 544 changed, 2 skipped by this variant (skipped legs are never scored and never zero-filled). Reported, never adopted."
     },
     "spread_margin_model": {
       "description": "Spread legs priced by the retired pre-R51 Elo margin rule (p_cover = Phi((Phi^-1(p_team)*13.5 - handicap)/13.5)); moneyline and props as shipped. A retired rule, re-measured on live legs -- not a path back in.",
       "legs": {
         "pooled": {
-          "n": 900,
-          "hit_rate": 0.54,
-          "log_loss": 0.6614,
-          "brier": 0.2349,
-          "shipped_log_loss_same_legs": 0.6583,
+          "n": 901,
+          "hit_rate": 0.5405,
+          "log_loss": 0.6609,
+          "brier": 0.2347,
+          "shipped_log_loss_same_legs": 0.6578,
           "delta_log_loss": 0.0031,
           "ci90": [
-            -0.0007,
+            -0.0006,
             0.0072
           ],
           "verdict": "same"
@@ -1341,11 +1341,11 @@
             "week": 14
           },
           {
-            "n": 4,
-            "hit_rate": 0.5,
-            "log_loss": 0.563,
-            "brier": 0.192,
-            "shipped_log_loss_same_legs": 0.563,
+            "n": 5,
+            "hit_rate": 0.6,
+            "log_loss": 0.4973,
+            "brier": 0.1623,
+            "shipped_log_loss_same_legs": 0.4973,
             "delta_log_loss": 0.0,
             "ci90": [
               0.0,
@@ -1357,11 +1357,11 @@
         ],
         "by_market": {
           "moneyline": {
-            "n": 217,
-            "hit_rate": 0.6313,
-            "log_loss": 0.6163,
-            "brier": 0.215,
-            "shipped_log_loss_same_legs": 0.6163,
+            "n": 218,
+            "hit_rate": 0.633,
+            "log_loss": 0.6145,
+            "brier": 0.2142,
+            "shipped_log_loss_same_legs": 0.6145,
             "delta_log_loss": 0.0,
             "ci90": [
               0.0,
@@ -1426,24 +1426,24 @@
         "changed_legs": 137
       },
       "parlays": {
-        "eligible": 906,
+        "eligible": 907,
         "excluded_by_reason": {
-          "no_stat_line": 51,
+          "no_stat_line": 54,
           "leg_not_locked": 84,
           "push": 6,
           "tie": 2,
-          "week_not_resolved": 45,
-          "no_final": 18
+          "week_not_resolved": 42,
+          "no_final": 17
         },
         "rules": {
           "all": {
-            "n": 906,
-            "hit": 356,
-            "staked": 90600.0,
-            "net_fair": 32380.13,
-            "net_vig2": 24725.26,
-            "roi_fair": 0.3574,
-            "roi_vig2": 0.2729,
+            "n": 907,
+            "hit": 357,
+            "staked": 90700.0,
+            "net_fair": 32424.2,
+            "net_vig2": 24763.74,
+            "roi_fair": 0.3575,
+            "roi_vig2": 0.273,
             "assumed_price_legs": 791
           },
           "ev_gt_0": {
@@ -1477,29 +1477,29 @@
             "assumed_price_legs": 8
           },
           "max_2_legs": {
-            "n": 648,
-            "hit": 249,
-            "staked": 64800.0,
-            "net_fair": 9049.99,
-            "net_vig2": 6182.3,
-            "roi_fair": 0.1397,
-            "roi_vig2": 0.0954,
+            "n": 649,
+            "hit": 250,
+            "staked": 64900.0,
+            "net_fair": 9094.06,
+            "net_vig2": 6220.78,
+            "roi_fair": 0.1401,
+            "roi_vig2": 0.0959,
             "assumed_price_legs": 791
           }
         }
       },
       "verdict": "same",
-      "note": "900 of 900 resolved leg(s) re-priced, 137 changed, 0 skipped by this variant (skipped legs are never scored and never zero-filled). Reported, never adopted."
+      "note": "901 of 901 resolved leg(s) re-priced, 137 changed, 0 skipped by this variant (skipped legs are never scored and never zero-filled). Reported, never adopted."
     },
     "shrink_to_half": {
       "description": "Props halved toward 0.5 (p = 0.5 + 0.5*(shipped - 0.5)); game legs as shipped. The simplest test of whether the prop model is overconfident rather than wrong.",
       "legs": {
         "pooled": {
-          "n": 900,
-          "hit_rate": 0.54,
-          "log_loss": 0.6618,
-          "brier": 0.2352,
-          "shipped_log_loss_same_legs": 0.6583,
+          "n": 901,
+          "hit_rate": 0.5405,
+          "log_loss": 0.6613,
+          "brier": 0.235,
+          "shipped_log_loss_same_legs": 0.6578,
           "delta_log_loss": 0.0035,
           "ci90": [
             -0.002,
@@ -1705,15 +1705,15 @@
             "week": 14
           },
           {
-            "n": 4,
-            "hit_rate": 0.5,
-            "log_loss": 0.5556,
-            "brier": 0.1895,
-            "shipped_log_loss_same_legs": 0.563,
-            "delta_log_loss": -0.0074,
+            "n": 5,
+            "hit_rate": 0.6,
+            "log_loss": 0.4914,
+            "brier": 0.1603,
+            "shipped_log_loss_same_legs": 0.4973,
+            "delta_log_loss": -0.0059,
             "ci90": [
-              -0.1481,
-              0.0995
+              -0.1008,
+              0.0796
             ],
             "verdict": "same",
             "week": 15
@@ -1721,11 +1721,11 @@
         ],
         "by_market": {
           "moneyline": {
-            "n": 217,
-            "hit_rate": 0.6313,
-            "log_loss": 0.6163,
-            "brier": 0.215,
-            "shipped_log_loss_same_legs": 0.6163,
+            "n": 218,
+            "hit_rate": 0.633,
+            "log_loss": 0.6145,
+            "brier": 0.2142,
+            "shipped_log_loss_same_legs": 0.6145,
             "delta_log_loss": 0.0,
             "ci90": [
               0.0,
@@ -1790,24 +1790,24 @@
         "changed_legs": 546
       },
       "parlays": {
-        "eligible": 906,
+        "eligible": 907,
         "excluded_by_reason": {
-          "no_stat_line": 51,
+          "no_stat_line": 54,
           "leg_not_locked": 84,
           "push": 6,
           "tie": 2,
-          "week_not_resolved": 45,
-          "no_final": 18
+          "week_not_resolved": 42,
+          "no_final": 17
         },
         "rules": {
           "all": {
-            "n": 906,
-            "hit": 356,
-            "staked": 90600.0,
-            "net_fair": 32380.13,
-            "net_vig2": 24725.26,
-            "roi_fair": 0.3574,
-            "roi_vig2": 0.2729,
+            "n": 907,
+            "hit": 357,
+            "staked": 90700.0,
+            "net_fair": 32424.2,
+            "net_vig2": 24763.74,
+            "roi_fair": 0.3575,
+            "roi_vig2": 0.273,
             "assumed_price_legs": 791
           },
           "ev_gt_0": {
@@ -1841,19 +1841,19 @@
             "assumed_price_legs": 40
           },
           "max_2_legs": {
-            "n": 648,
-            "hit": 249,
-            "staked": 64800.0,
-            "net_fair": 9049.99,
-            "net_vig2": 6182.3,
-            "roi_fair": 0.1397,
-            "roi_vig2": 0.0954,
+            "n": 649,
+            "hit": 250,
+            "staked": 64900.0,
+            "net_fair": 9094.06,
+            "net_vig2": 6220.78,
+            "roi_fair": 0.1401,
+            "roi_vig2": 0.0959,
             "assumed_price_legs": 791
           }
         }
       },
       "verdict": "same",
-      "note": "900 of 900 resolved leg(s) re-priced, 546 changed, 0 skipped by this variant (skipped legs are never scored and never zero-filled). Reported, never adopted."
+      "note": "901 of 901 resolved leg(s) re-priced, 546 changed, 0 skipped by this variant (skipped legs are never scored and never zero-filled). Reported, never adopted."
     }
   },
   "same_game_pairs": {

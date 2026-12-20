@@ -1,8 +1,8 @@
 {
   "season": 2026,
-  "generated_utc": "2026-12-20T00:47:22Z",
+  "generated_utc": "2026-12-20T04:20:31Z",
   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv",
-  "finals_source": "ESPN grading capture 2026-12-20T00:43:54.498008Z (manifest identity ac8505efd0082f8eced793758b4c82877e3921c06f1c91e2f4b83ce3b8b96670, 209 observed FINAL, 0 verified prior review FINAL retained); captured schedule updated 2026-12-19T15:28:22Z",
+  "finals_source": "ESPN grading capture 2026-12-20T04:17:34.660788Z (manifest identity 92f6615b03e2ee6f04d4df216d2609b6bed3dc8d68da8141b0a2438d42caf3a0, 210 observed FINAL, 0 verified prior review FINAL retained); captured schedule updated 2026-12-20T00:44:11Z",
   "rule": "only LOCKED cards are graded; a prop leg hits when the market's yards reach the recorded line and a game leg is graded against FINAL scores (moneyline on the winner, spread on the margin against the handicap its selection states, an exact push void); a card is a hit only when every leg hit, a miss when any leg missed, void when something voided and nothing missed, and pending while any leg is unresolved -- an unresolved leg is never a miss; a leg of an owner-excluded game is void and a card made only of such legs is dropped (R108); calibration original_contract_v1 scores only complete hit/miss contracts, with its denominator and exclusions separate from settlement counts and money",
   "weeks_resolved": 14,
   "weeks": [
@@ -3986,56 +3986,56 @@
     },
     {
       "week": 15,
-      "n_cards": 2676,
-      "locked": 2676,
-      "graded": 18,
-      "pending": 2658,
+      "n_cards": 2702,
+      "locked": 2702,
+      "graded": 21,
+      "pending": 2681,
       "buckets": {
-        "all_hit": 5,
-        "push": 4,
+        "all_hit": 7,
+        "push": 5,
         "partial": 6,
         "all_missed": 3,
-        "pending": 2658
+        "pending": 2681
       },
       "by_dial": {
         "safe": {
           "n": 916,
-          "graded": 0,
-          "all_hit": 0,
-          "hit_rate": null,
-          "mean_model": null,
-          "log_loss": null,
-          "brier": null,
-          "staked": null,
-          "net_fair": null,
-          "net_vig2": null,
-          "roi_fair": null,
+          "graded": 3,
+          "all_hit": 2,
+          "hit_rate": 0.6667,
+          "mean_model": 0.5388,
+          "log_loss": 0.6186,
+          "brier": 0.2128,
+          "staked": 300.0,
+          "net_fair": 281.76,
+          "net_vig2": 261.5,
+          "roi_fair": 0.9392,
           "calibration": {
             "version": "original_contract_v1",
-            "n": 0,
-            "all_hit": 0,
-            "hit_rate": null,
-            "mean_model": null,
-            "expected_hits": null,
-            "log_loss": null,
-            "brier": null,
+            "n": 2,
+            "all_hit": 2,
+            "hit_rate": 1.0,
+            "mean_model": 0.5388,
+            "expected_hits": 1.0776,
+            "log_loss": 0.6186,
+            "brier": 0.2128,
             "excluded": {
-              "changed_contract": 0,
+              "changed_contract": 1,
               "incomplete_contract": 0,
               "invalid_probability": 0,
               "inconsistent_result": 0
             }
           },
           "settlements": {
-            "all_hit": 0,
-            "reduced_hit": 0,
+            "all_hit": 2,
+            "reduced_hit": 1,
             "void": 0,
             "loss": 0,
-            "pending": 916
+            "pending": 913
           }
         },
         "even": {
-          "n": 1031,
+          "n": 1057,
           "graded": 4,
           "all_hit": 3,
           "hit_rate": 0.75,
@@ -4067,7 +4067,7 @@
             "reduced_hit": 1,
             "void": 0,
             "loss": 0,
-            "pending": 1027
+            "pending": 1053
           }
         },
         "longshot": {
@@ -4109,36 +4109,36 @@
       },
       "by_legs": {
         "2": {
-          "n": 319,
-          "graded": 10,
-          "all_hit": 5,
-          "hit_rate": 0.5,
-          "mean_model": 0.2716,
-          "log_loss": 1.1107,
-          "brier": 0.4329,
-          "staked": 1000.0,
-          "net_fair": 1585.99,
-          "net_vig2": 1500.23,
-          "roi_fair": 1.586,
+          "n": 322,
+          "graded": 13,
+          "all_hit": 7,
+          "hit_rate": 0.5385,
+          "mean_model": 0.3384,
+          "log_loss": 0.9877,
+          "brier": 0.3779,
+          "staked": 1300.0,
+          "net_fair": 1867.75,
+          "net_vig2": 1761.73,
+          "roi_fair": 1.4367,
           "calibration": {
             "version": "original_contract_v1",
-            "n": 6,
-            "all_hit": 5,
-            "hit_rate": 0.8333,
-            "mean_model": 0.2716,
-            "expected_hits": 1.6294,
-            "log_loss": 1.1107,
-            "brier": 0.4329,
+            "n": 8,
+            "all_hit": 7,
+            "hit_rate": 0.875,
+            "mean_model": 0.3384,
+            "expected_hits": 2.707,
+            "log_loss": 0.9877,
+            "brier": 0.3779,
             "excluded": {
-              "changed_contract": 4,
+              "changed_contract": 5,
               "incomplete_contract": 0,
               "invalid_probability": 0,
               "inconsistent_result": 0
             }
           },
           "settlements": {
-            "all_hit": 5,
-            "reduced_hit": 4,
+            "all_hit": 7,
+            "reduced_hit": 5,
             "void": 0,
             "loss": 1,
             "pending": 309
@@ -4181,7 +4181,7 @@
           }
         },
         "4": {
-          "n": 532,
+          "n": 538,
           "graded": 2,
           "all_hit": 0,
           "hit_rate": 0.0,
@@ -4213,11 +4213,11 @@
             "reduced_hit": 0,
             "void": 0,
             "loss": 2,
-            "pending": 530
+            "pending": 536
           }
         },
         "5": {
-          "n": 640,
+          "n": 651,
           "graded": 2,
           "all_hit": 0,
           "hit_rate": 0.0,
@@ -4249,11 +4249,11 @@
             "reduced_hit": 0,
             "void": 0,
             "loss": 2,
-            "pending": 638
+            "pending": 649
           }
         },
         "6": {
-          "n": 712,
+          "n": 718,
           "graded": 2,
           "all_hit": 0,
           "hit_rate": 0.0,
@@ -4285,7 +4285,7 @@
             "reduced_hit": 0,
             "void": 0,
             "loss": 2,
-            "pending": 710
+            "pending": 716
           }
         }
       }
@@ -3169561,6 +3169561,144 @@
         "net_fair": 264.47,
         "net_vig2": 250.31,
         "assumed_price_legs": 2
+      }
+    },
+    {
+      "card_id": "e6a7b952da43",
+      "week": 15,
+      "dial": "safe",
+      "seed": "LAC",
+      "n_legs": 2,
+      "model": 0.55,
+      "result": "hit",
+      "bucket": "all_hit",
+      "legs": [
+        {
+          "selection": "L. McConkey 30+ rec yds",
+          "market": "wr_rec_yds",
+          "game_id": "401873124",
+          "result": "hit",
+          "actual": 33.0,
+          "reason": null,
+          "gsis_id": "espn-4612826",
+          "line": 29.5,
+          "side": "home",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:3e6931e172d6eb4e6e4d89825f894c95fb5c116669b1ef86424d61a755888497"
+        },
+        {
+          "selection": "SEA ML",
+          "market": "moneyline",
+          "game_id": "401873125",
+          "result": "hit",
+          "actual": {
+            "home_score": 17,
+            "away_score": 25
+          },
+          "reason": null,
+          "gsis_id": null,
+          "line": null,
+          "side": "away"
+        }
+      ],
+      "money": {
+        "net_fair": 130.51,
+        "net_vig2": 121.56,
+        "assumed_price_legs": 1
+      }
+    },
+    {
+      "card_id": "d7eee89df5f7",
+      "week": 15,
+      "dial": "safe",
+      "seed": "SF",
+      "n_legs": 2,
+      "model": 0.5392,
+      "result": "void",
+      "bucket": "push",
+      "legs": [
+        {
+          "selection": "R. Pearsall 20+ rec yds",
+          "market": "wr_rec_yds",
+          "game_id": "401873124",
+          "result": "void",
+          "actual": null,
+          "reason": "did_not_play",
+          "gsis_id": "espn-4428209",
+          "line": 19.5,
+          "side": "away",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:e4c4c2fdd9a8af213832790d9eee63121f9b08932716da885341e0d36e83a7ba"
+        },
+        {
+          "selection": "SEA ML",
+          "market": "moneyline",
+          "game_id": "401873125",
+          "result": "hit",
+          "actual": {
+            "home_score": 17,
+            "away_score": 25
+          },
+          "reason": null,
+          "gsis_id": null,
+          "line": null,
+          "side": "away"
+        }
+      ],
+      "money": {
+        "net_fair": 20.74,
+        "net_vig2": 18.38,
+        "assumed_price_legs": 1
+      }
+    },
+    {
+      "card_id": "227a1afd56ac",
+      "week": 15,
+      "dial": "safe",
+      "seed": "SF",
+      "n_legs": 2,
+      "model": 0.5276,
+      "result": "hit",
+      "bucket": "all_hit",
+      "legs": [
+        {
+          "selection": "C. McCaffrey 20+ rush yds",
+          "market": "rb_rush_yds",
+          "game_id": "401873124",
+          "result": "hit",
+          "actual": 39.0,
+          "reason": null,
+          "gsis_id": "espn-3117251",
+          "line": 19.5,
+          "side": "away",
+          "direction": "over",
+          "season": 2026,
+          "comparison_operator": "gte",
+          "receipt_id": "sha256:61abcc79d9f6557a7caae78bb85e947047f4852bf7155b14e61cf7feb125035b"
+        },
+        {
+          "selection": "SEA ML",
+          "market": "moneyline",
+          "game_id": "401873125",
+          "result": "hit",
+          "actual": {
+            "home_score": 17,
+            "away_score": 25
+          },
+          "reason": null,
+          "gsis_id": null,
+          "line": null,
+          "side": "away"
+        }
+      ],
+      "money": {
+        "net_fair": 130.51,
+        "net_vig2": 121.56,
+        "assumed_price_legs": 1
       }
     }
   ],

@@ -1,16 +1,16 @@
 {
   "season": 2026,
-  "generated_utc": "2026-12-20T00:47:21Z",
+  "generated_utc": "2026-12-20T04:20:30Z",
   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv",
-  "finals_source": "ESPN grading capture 2026-12-20T00:43:54.498008Z (manifest identity ac8505efd0082f8eced793758b4c82877e3921c06f1c91e2f4b83ce3b8b96670, 209 observed FINAL, 0 verified prior review FINAL retained); captured schedule updated 2026-12-19T15:28:22Z",
+  "finals_source": "ESPN grading capture 2026-12-20T04:17:34.660788Z (manifest identity 92f6615b03e2ee6f04d4df216d2609b6bed3dc8d68da8141b0a2438d42caf3a0, 210 observed FINAL, 0 verified prior review FINAL retained); captured schedule updated 2026-12-20T00:44:11Z",
   "ledger": "data/estimates/parlays_2026.json",
   "rule": "prop hit = the market's yards >= the locked line; seed = parlay_builder.seed_prop_prob(locked p_team) on the same legs; only legs locked before kickoff are scored; a player with no stat line, a tie or a push is unresolved with a reason, never a miss",
   "weeks_resolved": 15,
   "legs": {
-    "on_file": 1219,
+    "on_file": 1220,
     "locked": 1032,
-    "unlocked": 187,
-    "resolved": 900,
+    "unlocked": 188,
+    "resolved": 901,
     "unresolved": 115
   },
   "skipped": null,
@@ -31,10 +31,10 @@
       }
     },
     "moneyline": {
-      "n": 217,
-      "hit_rate": 0.6313,
-      "log_loss": 0.6163,
-      "brier": 0.215
+      "n": 218,
+      "hit_rate": 0.633,
+      "log_loss": 0.6145,
+      "brier": 0.2142
     },
     "spread": {
       "n": 137,
@@ -529,10 +529,10 @@
         }
       },
       "moneyline": {
-        "n": 1,
+        "n": 2,
         "hit_rate": 1.0,
-        "log_loss": 0.1804,
-        "brier": 0.0273
+        "log_loss": 0.2075,
+        "brier": 0.0355
       },
       "spread": {
         "n": 0,
@@ -1073,14 +1073,14 @@
       "game_id": "401873125",
       "market": "qb_pass_yds",
       "selection": "S. Darnold 225+ pass yds",
-      "reason": "no_final"
+      "reason": "no_stat_line"
     },
     {
       "week": 15,
       "game_id": "401873125",
       "market": "wr_rec_yds",
       "selection": "J. Smith-Njigba 60+ rec yds",
-      "reason": "no_final"
+      "reason": "no_stat_line"
     },
     {
       "week": 15,
@@ -17033,6 +17033,21 @@
       "seed_prob": 0.366,
       "actual": 33.0,
       "hit": false
+    },
+    {
+      "week": 15,
+      "game_id": "401873125",
+      "market": "moneyline",
+      "selection": "SEA ML",
+      "team": "SEA",
+      "side": "away",
+      "line": null,
+      "model_prob": 0.7909,
+      "actual": {
+        "home_score": 17,
+        "away_score": 25
+      },
+      "hit": true
     }
   ],
   "grading_policy": "event_bound_v1"
