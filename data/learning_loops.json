@@ -1,6 +1,6 @@
 {
   "kind": "learning_loops",
-  "generated_utc": "2026-12-20T20:04:31Z",
+  "generated_utc": "2026-12-20T21:24:37Z",
   "policy": "state is the latest unambiguous timestamped decision; effective separately reports the current configuration where established. Holds do not undo an earlier adoption. Invalid/conflicting history is flagged. Reasons are verbatim; transitions records decision-state changes and is append-only.",
   "summary": {
     "adopted": 5,
@@ -18,9 +18,9 @@
       "moves": "every game win probability",
       "source": "data/model_tuning.json",
       "state": "held",
-      "why": "NEVER REGRESS: best off-grid candidate {'hfa_elo': 13.625, 'revert': 0.25375} scores 0.658587 HELD-OUT vs incumbent (hfa_elo=45.0 revert=0.450) at 0.65367 across 5 folds over n=210 resolved locks; the 0.0015 margin is not cleared, so the incumbent params are kept unchanged. should_adopt == false.",
-      "last_run_utc": "2026-12-20T17:02:44Z",
-      "runs": 219,
+      "why": "NEVER REGRESS: best off-grid candidate {'hfa_elo': 17.25, 'revert': 0.26} scores 0.659132 HELD-OUT vs incumbent (hfa_elo=45.0 revert=0.450) at 0.653751 across 5 folds over n=216 resolved locks; the 0.0015 margin is not cleared, so the incumbent params are kept unchanged. should_adopt == false.",
+      "last_run_utc": "2026-12-20T21:18:29Z",
+      "runs": 220,
       "live": "hfa 45.0 \u00b7 revert 0.45 \u00b7 k 25.0",
       "live_since_utc": "2026-07-17T17:16:18Z",
       "chronology": {
@@ -322,7 +322,7 @@
       "source": "data/replay_lab.json",
       "state": "measuring",
       "why": "candidate parlay rules replayed on 15 week(s): same pool_calibration, shrink_to_half, spread_margin_model; worse seed",
-      "last_run_utc": "2026-12-20T20:04:28Z",
+      "last_run_utc": "2026-12-20T21:24:34Z",
       "effective": {
         "state": "measure_only",
         "source": "data/replay_lab.json",
