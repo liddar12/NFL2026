@@ -1,7 +1,7 @@
 {
   "season": 2026,
-  "generated_utc": "2026-12-20T17:05:29Z",
-  "as_of_utc": "2026-12-20T17:02:47Z",
+  "generated_utc": "2026-12-20T20:00:08Z",
+  "as_of_utc": "2026-12-20T19:57:13Z",
   "source": "scripts/build_parlay_ledger.py over data/parlays.json (legs as shipped), data/game_predictions.json (game, kickoff, p_team) and data/player_projections.json (the player behind a prop selection)",
   "note": "one entry per (season, week, game_id, market, selection), written the first time the leg is seen and never rewritten; `locked` is true only when that first sight preceded the game's kickoff \u2014 unlocked legs are kept for the record and excluded from scoring. p_team is the side's win probability the leg was priced with, so the seed pricing can be recomputed on identical legs. implied_prob is a yardstick, never an input.",
   "runs": [
@@ -9398,6 +9398,19 @@
       "legs_added": 0,
       "locked_added": 0,
       "unlocked_added": 0,
+      "skipped": {
+        "unknown_market": 0,
+        "no_game": 0,
+        "bad_selection": 0
+      }
+    },
+    {
+      "as_of_utc": "2026-12-20T19:57:13Z",
+      "week": 15,
+      "legs_seen": 54,
+      "legs_added": 1,
+      "locked_added": 0,
+      "unlocked_added": 1,
       "skipped": {
         "unknown_market": 0,
         "no_game": 0,
@@ -39903,6 +39916,32 @@
       "seen_utc": "2026-12-15T07:33:43Z",
       "locked": true,
       "locked_utc": "2026-12-15T07:33:43Z"
+    },
+    {
+      "season": 2026,
+      "week": 15,
+      "market": "wr_rec_yds",
+      "selection": "T. McLaurin 60+ rec yds",
+      "position": "WR",
+      "player": "Terry McLaurin",
+      "gsis_id": "espn-3121422",
+      "team": "WAS",
+      "side": "home",
+      "line": 59.5,
+      "mu": 58.1,
+      "sd": 41.58,
+      "z": -0.0338,
+      "game_id": "401873127",
+      "home": "WAS",
+      "away": "ATL",
+      "kickoff_utc": "2026-12-20T18:00Z",
+      "p_team": 0.6658,
+      "model_prob": 0.4607,
+      "implied_prob": 0.4814,
+      "pricing": "calibrated",
+      "seen_utc": "2026-12-20T19:57:13Z",
+      "locked": false,
+      "locked_utc": null
     },
     {
       "season": 2026,
