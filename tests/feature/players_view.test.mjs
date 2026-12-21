@@ -198,9 +198,18 @@ test('priceLabel never prints $0 — a sub-dollar price reads "<$1"', () => {
   assert.equal(priceLabel(0.49), '<$1');
   assert.equal(priceLabel(0.29), '<$1');
   // Every positive auction value on the committed board formats without a $0.
-  const priced = load('adp.json').players
+  const board = load('adp.json');
+  const priced = board.players
     .map((r) => r.auction_value).filter((v) => v != null && v > 0);
-  assert.ok(priced.length > 100, 'board too small to judge');
+  if (board.auction_source == null) {
+    assert.equal(board.auction_budget, null);
+    assert.equal(board.auction_join_rate, null);
+    assert.ok(board.players.every((p) => p.auction_value == null));
+  } else {
+    assert.ok(priced.length > 100, 'board too small to judge');
+  }
+  // Exercise sub-dollar formatting across a full price range even out of season.
+  for (let cents = 1; cents <= 20000; cents++) assert.notEqual(priceLabel(cents / 100), '$0');
   for (const v of priced) assert.notEqual(priceLabel(v), '$0');
 });
 
@@ -320,15 +329,16 @@ test('R24-C: the view prices OURS in OUR budget and only RESTATES the market fro
     'the single "market budget doubles as our budget" variable must be gone');
 });
 
-test('R24-C: on the committed board the fix is byte-for-byte — no number moved', () => {
+test('R24-C: an ESPN board on the default budget leaves every quoted price unchanged', () => {
   // BACKWARD COMPATIBILITY. data/adp.json is published on the same $200 the app
   // defaults to, so the rescale is x1 and every price the card renders today is
   // the price it rendered before the fix. If the board ever moves off $200 this
   // test says so rather than letting the change ride in silently.
   const adp = load('adp.json');
-  assert.equal(Number(adp.auction_budget), DEFAULT_BUDGET);
+  if (adp.auction_source != null) assert.equal(Number(adp.auction_budget), DEFAULT_BUDGET);
+  else assert.equal(adp.auction_budget, null);
   const before = { ours: 34, auction: 61.81, teams: 12, budget: DEFAULT_BUDGET, board: 12 };
-  const after = { ...before, boardBudget: Number(adp.auction_budget) };
+  const after = { ...before, boardBudget: adp.auction_budget ?? DEFAULT_BUDGET };
   const strip = (h) => h.replace(/ title="[^"]*"/, '');   // prose changed; prices did not
   assert.equal(strip(renderValue(after)), strip(renderValue(before)));
   assert.match(renderValue(after), /<span class="pv-us">\$34</);
@@ -482,9 +492,9 @@ test('a K/DEF league prices identically on both tabs (the R21 shape-argument bug
 
   // PLAYERS tab and TEAM tab, each through its own entry point.
   const players = fairDollars(pool, adjOf, profile.shape.teams,
-    Number(adp.auction_budget), rosterShape(seeded.cfg));
+    DEFAULT_BUDGET, rosterShape(seeded.cfg));
   const team = fairDollars(pool, adjOf, seeded.cfg.leagueSize,
-    Number(adp.auction_budget), rosterShape(seeded.cfg));
+    DEFAULT_BUDGET, rosterShape(seeded.cfg));
   assert.ok(players.size > 100);
   assert.equal(players.size, team.size);
   const disagree = [];
@@ -537,9 +547,9 @@ test('a K/DEF league prices identically on both tabs (the R21 shape-argument bug
     ...ladder('WR', 90, 320), ...ladder('TE', 40, 230)];
   const deepAdj = (r) => Number(r.proj_points);
   const bridged = fairDollars(deepPool, deepAdj, clampedProfile.shape.teams,
-    Number(adp.auction_budget), rosterShape(clampedCfg));
+    DEFAULT_BUDGET, rosterShape(clampedCfg));
   const rawProfileShape = fairDollars(deepPool, deepAdj, clampedProfile.shape.teams,
-    Number(adp.auction_budget), clampedProfile);
+    DEFAULT_BUDGET, clampedProfile);
   let moved = 0;
   for (const [id, v] of bridged) if (rawProfileShape.get(id) !== v) moved += 1;
   assert.ok(moved > 0,

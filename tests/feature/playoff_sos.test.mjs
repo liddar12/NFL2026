@@ -398,8 +398,18 @@ test('MEASURED: weeks 14-17 vs own season average reproduces the documented shap
   //    app's fixed 25-Elo-per-point sensitivity — that identity is the real lock.
   const cost = (pct(90) - pct(10)) / PLAYOFF_ELO_PER_POINT;
   assert.ok(Math.abs(cost * PLAYOFF_ELO_PER_POINT - (pct(90) - pct(10))) < 1e-9);
-  assert.ok(cost > 1 && cost < 5,
-    `decile-to-decile swing ${cost.toFixed(2)} pts/game is implausible (July corpus: ~2.1)`);
+  // The distribution widens during the season. Verify each actual schedule
+  // against raw opponent ratings instead of capping it at July's dispersion.
+  const meanRating = (weeks) => weeks.reduce((sum, w) =>
+    sum + STRENGTH_FILE.ratings[w.opp], 0) / weeks.length;
+  const expected = WEEKLY.players.map(({ weeks }) => {
+    const regular = weeks.filter((w) => !w.bye && Number.isFinite(STRENGTH_FILE.ratings[w.opp]));
+    const playoff = regular.filter((w) => w.wk >= 14 && w.wk <= 17);
+    return Math.round((meanRating(playoff) - meanRating(regular)) * 100) / 100 || 0;
+  }).sort((a, b) => a - b);
+  assert.deepEqual(diffs, expected);
+  assert.ok(cost > 1);
+  assert.equal(PLAYOFF_ELO_PER_POINT, 25);
 });
 
 test('MEASURED: the playoff window is NOT the season slate — the lens adds information', () => {
