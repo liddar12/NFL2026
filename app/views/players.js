@@ -250,7 +250,7 @@ export function gateTag(g) {
   if (g.playable !== false) return g.reason === 'depth_promoted'
     ? ['PROJECTED QB1', 'Projected from depth and availability. Starter unconfirmed.'] : null;
   const pre = 'Not playable this week — ';
-  if (g.reason === 'inactive') return ['INACTIVE', `${pre}on the posted game-day inactive list`];
+  if (g.reason === 'inactive') return ['ESPN HOLD', 'ESPN lists this player as sitting out. Official game-day status is unconfirmed.'];
   if (g.reason === 'depth') {
     const d = Number(g.depth);
     return d >= 2 ? [`QB${d}`, `${pre}QB${d}${g.starter ? ` behind ${g.starter}` : ''}`]

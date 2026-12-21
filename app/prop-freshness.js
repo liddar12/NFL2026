@@ -6,3 +6,12 @@ export function propInjuryDeadline(pool) {
 }
 
 export const PROP_INJURY_HOLD = 'Player props are on hold until fresh injury data is published.';
+
+// Player participation is a condition of the estimate. A recent injury
+// report and an open game cannot establish who will take the field.
+export function provisionalPropNote(cards) {
+  const hasPlayer = cards.some(card => card.legs?.some(leg =>
+    ['qb_pass_yds', 'rb_rush_yds', 'wr_rec_yds', 'anytime_td'].includes(leg.market)));
+  return hasPlayer ? '<div class="corr prop-availability"><span><strong>Provisional player lines.</strong> '
+    + 'Probabilities assume the player participates. Check official game-day status before kickoff.</span></div>' : '';
+}

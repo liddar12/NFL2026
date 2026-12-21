@@ -345,7 +345,7 @@ def games_in_inactive_window(games, now_utc, hours=INACTIVES_WINDOW_HOURS):
 
 def _inactives_doc(now, week_games, week, now_utc=None, fetch=None):
     """data/inactives.json for the current week: one entry per game in the
-    window, each carrying the two posted lists. A game whose fetch fails is
+    window, each carrying two ESPN observations. A game whose fetch fails is
     recorded under `failed` (loud), never invented. None when no game is in
     the window (nothing to state)."""
     now_utc = now_utc or dt.datetime.now(dt.timezone.utc)
@@ -372,7 +372,7 @@ def _inactives_doc(now, week_games, week, now_utc=None, fetch=None):
                       "fetched_utc": now, "inactive": r["inactive"]})
     return {
         "season": SEASON, "week": week, "updated_utc": now,
-        "source": "espn core competitors/<team>/roster didNotPlay (game-day inactives)",
+        "source": "ESPN game roster didNotPlay observations. Official status unconfirmed.",
         "window_hours": INACTIVES_WINDOW_HOURS,
         "counts": {"games": len(games), "failed": len(failed),
                    "players": sum(len(v) for g in games for v in g["inactive"].values())},

@@ -17,7 +17,7 @@
  *   validate_data                     -> rule 9 (no silent inactive), the
  *                                        inactive-reason orphan rule, the
  *                                        summary counts, the contract
- *   players.js gateTag                -> WK n · INACTIVE
+ *   players.js gateTag                -> WK n · ESPN HOLD
  *
  * Node built-ins only; the Python cores run through `python3 -`.
  */
@@ -304,8 +304,9 @@ emit(res)`);
 
 /* 6 — the app ------------------------------------------------------------------- */
 
-test('R79: the PLAYERS headline reads WK n · INACTIVE with a spelled-out title', () => {
+test('R79: the PLAYERS headline attributes the hold to ESPN and discloses the unconfirmed status', () => {
   assert.deepEqual(gateTag({ wk: 2, playable: false, reason: 'inactive', game_id: 'G', points_lost: 9.1 }),
-    ['INACTIVE', 'Not playable this week — on the posted game-day inactive list']);
+    ['ESPN HOLD', 'ESPN lists this player as sitting out. Official game-day status is unconfirmed.']);
+  assert.equal(gateTag({ source: 'nflverse_roster', eligible: false, reason: 'roster_hold', detail: 'inactive' })[0], 'INACTIVE');
   assert.equal(gateTag({ wk: 2, playable: true, reason: 'inactive' }), null, 'playable is never tagged inactive');
 });
