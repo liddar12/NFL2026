@@ -85,6 +85,8 @@ def _candidate_problem(leg, receipt, pool, game, conflicting_game, recorded):
         return "conflicting_schedule_game"
     if not game or game.get("week") != pool["week"]:
         return "missing_or_wrong_week_game"
+    if game.get("kickoff_tbd"):
+        return "kickoff_unconfirmed"
     kickoff = lr.instant(game.get("kickoff_utc"))
     if kickoff is None:
         return "missing_or_invalid_kickoff"

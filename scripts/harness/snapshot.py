@@ -74,7 +74,8 @@ def append_game_locks(existing, games, now):
         if gid in seen:
             continue
         receipt = {"as_of_utc": now, "locked_utc": now}
-        if game.get("status") != "STATUS_SCHEDULED" or not pregame_lock(receipt, game.get("kickoff_utc")):
+        if (game.get("kickoff_tbd") or game.get("status") != "STATUS_SCHEDULED"
+                or not pregame_lock(receipt, game.get("kickoff_utc"))):
             skipped.append(gid)
             continue
         rows.append(make_row(gid, "game", game["model"], now, now,

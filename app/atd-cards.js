@@ -18,6 +18,8 @@
  * no EV here because there is no price to have an edge against.
  */
 
+import { kickoffPending } from './render.js';
+
 export const TD_MODES = [
   ['any', 'ANY'], ['all_td', 'ALL TD'], ['majority_td', 'MAJORITY'], ['scorers_50', '50%+'],
 ];
@@ -121,7 +123,7 @@ export function atdCardsFor(doc, mode, legs, games, now = Date.now()) {
   const blk = doc.modes[mode];
   if (!blk) return { cards: [], reason: 'No cards for this mode this week.' };
   const open = new Set((games || [])
-    .filter((g) => g.status === 'STATUS_SCHEDULED' && Date.parse(g.kickoff_utc) > now)
+    .filter((g) => g.status === 'STATUS_SCHEDULED' && !kickoffPending(g) && Date.parse(g.kickoff_utc) > now)
     .map((g) => String(g.game_id)));
   const all = (blk.cards && blk.cards[String(legs)]) || [];
   if (!all.length) {

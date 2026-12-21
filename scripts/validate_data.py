@@ -826,12 +826,33 @@ def check_parlay_one_leg_per_side(parlays, label="parlays.json"):
             % (label, "\n  - ".join(problems)))
 
 
+def check_pending_kickoffs(slate, parlays, pool):
+    """Do not let a stale leg or card bypass an unconfirmed time in a new slate."""
+    pending = [g for g in slate.get("games", []) if g.get("kickoff_tbd")]
+    if not pending:
+        return
+    ids = {str(g["game_id"]) for g in pending}
+    teams = {g[side] for g in pending for side in ("home", "away")}
+    for card in parlays.get("parlays") or []:
+        if str(card.get("game_id")) in ids:
+            raise ValidationError("game parlay on unconfirmed kickoff")
+        for leg in card.get("legs") or []:
+            team = (leg.get("selection") or "").split()[:1]
+            if str(leg.get("game_id")) in ids or (leg.get("market") in ("moneyline", "spread")
+                                                  and team and team[0] in teams):
+                raise ValidationError("parlay leg on unconfirmed kickoff")
+    for key in ("players", "game_legs", "atd_legs"):
+        for row in (pool or {}).get(key) or []:
+            if str(row.get("game_id")) in ids or row.get("team") in teams:
+                raise ValidationError(f"leg pool {key} on unconfirmed kickoff")
+
+
 def check_parlay_coverage(parlays, games, weekly, projections, excluded_ids=()):
     """Current publication only: distinct cards or an exact candidate shortfall."""
     from scripts.models.parlay_builder import parlay_coverage_problems, build_props_by_game
     excluded = {str(x) for x in excluded_ids}
     ids = {str(g["game_id"]) for g in games.get("games", [])
-           if str(g["game_id"]) not in excluded}
+           if str(g["game_id"]) not in excluded and not g.get("kickoff_tbd")}
     props = None
     if (parlays.get("candidate_coverage") or {}).get("game_shortfalls"):
         props = build_props_by_game(games.get("games", []), weekly, projections)
@@ -974,7 +995,7 @@ def check_game_simulations(schedule, slate, odds):
             raise ValidationError(f"simulation eligibility mismatch for {gid}")
         if g["week"] == slate["week"]:
             active = current.get(gid, {})
-            if any(active.get(k) != g.get(k) for k in ("home", "away", "kickoff_utc", "probs", "simulation", "learning", "qb_chart")):
+            if any(active.get(k) != g.get(k) for k in ("home", "away", "kickoff_utc", "kickoff_tbd", "probs", "simulation", "learning", "qb_chart")):
                 raise ValidationError(f"simulation slate mismatch for {gid}")
         if g.get("qb_chart") is not None:
             if not expected or g["week"] != slate["week"] or set(g["qb_chart"]) != {"home", "away"}:
@@ -3962,6 +3983,10 @@ def main():
         print("ok    parlays.json distinct cards / evidence-bound shortfall")
         # R77 — and no leg is priced on a player who sits this week.
         _lp = os.path.join(DATA, "leg_pool.json")
+        check_pending_kickoffs(
+            _load(os.path.join(DATA, "game_predictions.json")),
+            _load(os.path.join(DATA, "parlays.json")),
+            _load(_lp) if os.path.exists(_lp) else None)
         check_no_unplayable_legs(
             _load(os.path.join(DATA, "player_weekly.json")),
             _load(os.path.join(DATA, "parlays.json")),

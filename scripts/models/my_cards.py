@@ -298,7 +298,7 @@ def upcoming_legs(legs, games, now_utc):
     out = []
     for leg in legs or []:
         g = by_id.get(str(leg.get("game_id")))
-        if not g or g.get("status") != SCHEDULED:
+        if not g or g.get("kickoff_tbd") or g.get("status") != SCHEDULED:
             continue
         kick = parse_utc(g.get("kickoff_utc"))
         if kick is not None and kick > now:

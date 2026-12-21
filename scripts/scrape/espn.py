@@ -144,13 +144,21 @@ def fetch_schedule(season, week=None, seasontype=2):
     for ev in events:
         home, away = _competitors(ev)
         status = (((ev.get("status") or {}).get("type")) or {}).get("name")
-        venue = (ev.get("competitions") or [{}])[0].get("venue") or {}
+        competition = (ev.get("competitions") or [{}])[0]
+        venue = competition.get("venue") or {}
+        # ESPN supplies a real-looking midnight timestamp even for flex slots
+        # whose day and time have not been assigned. Preserve the source date
+        # for schedule identity, never as authority to issue a timed offer.
+        detail = ((ev.get("status") or {}).get("type") or {}).get("shortDetail")
+        tbd = status == "STATUS_SCHEDULED" and (
+            competition.get("timeValid") is False or str(detail).strip().upper() == "TBD")
         out.append(
             {
                 "game_id": str(ev.get("id")),
                 "home": _team_abbrev(home),
                 "away": _team_abbrev(away),
                 "kickoff_utc": ev.get("date"),  # e.g. "2026-09-10T00:20Z"
+                **({"kickoff_tbd": True} if tbd else {}),
                 "status": status,
                 "venue": venue.get("fullName"),
                 # An indoor flag is not evidence of a retractable roof's state.

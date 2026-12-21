@@ -84,7 +84,7 @@ def upcoming_games(schedule, now):
     out = set()
     for g in (schedule or {}).get("games") or []:
         ko = _parse_utc(g.get("kickoff_utc"))
-        if g.get("status") == "STATUS_SCHEDULED" and ko is not None and ko > now:
+        if not g.get("kickoff_tbd") and g.get("status") == "STATUS_SCHEDULED" and ko is not None and ko > now:
             out.add(str(g.get("game_id")))
     return out
 

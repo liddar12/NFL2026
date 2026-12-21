@@ -388,6 +388,14 @@ def build(inputs):
         atd_reason = ("offered: %d player(s); %d on owner-excluded games not offered (R108)"
                       % (len(atd), n_x_atd))
     counts["excluded_game"] = n_x_props + n_x_games + n_x_atd
+    pending = {str(g["game_id"]) for g in game_preds if g.get("kickoff_tbd")}
+    if pending:
+        props, held_props = drop_excluded(props, pending)
+        games, held_games = drop_excluded(games, pending)
+        atd, held_atd = drop_excluded(atd, pending)
+        counts["kickoff_tbd"] = held_props + held_games + held_atd
+        if held_atd:
+            atd_reason = "offered: %d player(s); %d held for unconfirmed kickoff" % (len(atd), held_atd)
     return {
         "season": parlays_doc.get("season"),
         "week": parlays_doc.get("week"),
