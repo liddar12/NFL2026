@@ -31,7 +31,7 @@ CONTINUABLE_REASONS = {
 }
 SCOPED_DELIVERY_WINDOW_SECONDS = 285
 MAX_SCOPED_CONTINUATIONS = 3
-RECOVERY_PRIORITY = {"stopped": 0, "active": 1, "processed": 2}
+RECOVERY_PRIORITY = {"verified_empty": -1, "stopped": 0, "active": 1, "processed": 2}
 MAX_RECOVERY_CANDIDATES_PER_GAME = 24
 RECOVERY_SELECTION_SECONDS = 300
 
@@ -108,16 +108,22 @@ def automatic_selection(games, bundle):
     return ids, len(games) - len(ids)
 
 
-def _selection_outputs(env, entries, unverified, held):
+def _selection_outputs(env, entries, unverified, held, empty=()):
     recover = sum(row["mode"] == "resume" for row in entries)
     fresh = len(entries) - recover
     with open(env["GITHUB_OUTPUT"], "a", encoding="utf-8") as stream:
         stream.write("entries=" + json.dumps(entries, separators=(",", ":")) + "\n")
         stream.write(f"selected_count={len(entries)}\nfresh_count={fresh}\nrecovery_count={recover}\n"
-                     f"unverified_count={unverified}\nrecovery_held_count={held}\n")
+                     f"unverified_count={unverified}\nrecovery_held_count={held}\nverified_empty_count={len(empty)}\n")
+    if empty and env.get("GITHUB_STEP_SUMMARY"):
+        with open(env["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as stream:
+            stream.write(f"### Outcome coverage\n\n{len(empty)} final games had no eligible pregame forecasts "
+                         "in their saved applications. All five report pages were verified for each. "
+                         "These games added zero grades and had no effect on model adoption.\n\n"
+                         f"Game IDs — {', '.join(empty)}\n")
     print(json.dumps({"status": "scoped_games_selected", "selected_games": len(entries), "fresh_games": fresh,
                       "recovery_games": recover, "unverified_games": unverified,
-                      "recovery_held_games": held, "adoption_approved": False}))
+                      "recovery_held_games": held, "verified_empty_games": len(empty), "adoption_approved": False}))
 
 
 def _shared_manifest(temp):
@@ -166,7 +172,9 @@ def recoverable_application(scope, candidates, download, progress):
         state, batches = summary
         rank = (RECOVERY_PRIORITY[state], batches)
         if best_rank is None or rank > best_rank:
-            best = {"mode": "resume", "game_id": game_id, **pointer}
+            # Never let a newer empty report hide an older registration with work.
+            mode = "verified_empty" if state == "verified_empty" else "resume"
+            best = {"mode": mode, "game_id": game_id, **pointer}
             best_rank = rank
         if state == "processed":
             break
@@ -204,10 +212,17 @@ def select_scoped(schedule, now, env, temp):
 
     with ThreadPoolExecutor(max_workers=6) as pool:
         decisions = list(pool.map(inspect, games))
-    recovery, fresh, held = [], [], 0
+    recovery, fresh, held, empty = [], [], 0, []
     for game, (entry, blocked) in zip(games, decisions):
-        if entry is not None:
-            recovery.append(entry)
+        if entry is not None and entry["mode"] == "verified_empty" and not probe:
+            empty.append(game["game_id"])
+            print(json.dumps({"status": "no_supported_membership", "game_id": game["game_id"],
+                              "application_id": entry["application_id"], "accepted_members": 0,
+                              "withheld_members": 0, "processing_complete": True, "complete_success": False,
+                              "adoption_approved": False}))
+        elif entry is not None:
+            # An explicit probe still exercises the end-to-end read-only replay.
+            recovery.append({**entry, "mode": "resume"})
         elif blocked or probe:
             held += 1
         else:
@@ -220,7 +235,7 @@ def select_scoped(schedule, now, env, temp):
         if ids:
             capture.save_capture(bundle, temp / SHARED_CAPTURE_DIR)
         recovery.extend({"mode": "fresh", "game_id": game_id} for game_id in ids)
-    _selection_outputs(env, recovery, unverified, held)
+    _selection_outputs(env, recovery, unverified, held, empty)
     return 0
 
 
