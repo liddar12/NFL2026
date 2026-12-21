@@ -47,6 +47,7 @@ import { playoffSos, playoffWindow } from '../playoffs.js';
 import { loadProfile, isDefaultProfile, normalizeProfile } from '../league.js';
 import { fairDollars, DEFAULT_BUDGET } from '../auction.js';
 import { rosterShape } from '../draft-sim.js';
+import { rosterHold } from '../availability.js';
 /* R25-F3 — THE BOOT EDGE.
  *
  * ourDollars() below needs exactly one export from the TEAM view:
@@ -217,7 +218,8 @@ export function weekValue(p, w, mode, wk) {
   const pts = weeklyPoints(w, projSeason(p, w, mode), Number(p ? p.proj_points : NaN))[i];
   if (!Number.isFinite(pts)) return null;
   const row = w.weeks[i];
-  const tw = w.this_week;
+  const tw = w.eligibility?.reason === 'roster_hold' && Number(w.eligibility.week) === Number(wk)
+    ? { ...w.eligibility, wk } : w.this_week;
   return { points: pts, bye: row.bye === true, opp: row.opp == null ? null : String(row.opp),
     gate: tw && Number(tw.wk) === Number(wk) ? tw : null };
 }
@@ -243,7 +245,10 @@ const GATE_STATUS = {
 };
 export function gateTag(g) {
   if (!g) return null;
-  if (g.playable !== false) return g.reason === 'depth_promoted' ? ['MATCHUP · STARTS', ''] : null;
+  const roster = rosterHold(g);
+  if (roster) return [roster.label, roster.title];
+  if (g.playable !== false) return g.reason === 'depth_promoted'
+    ? ['PROJECTED QB1', 'Projected from depth and availability. Starter unconfirmed.'] : null;
   const pre = 'Not playable this week — ';
   if (g.reason === 'inactive') return ['INACTIVE', `${pre}on the posted game-day inactive list`];
   if (g.reason === 'depth') {

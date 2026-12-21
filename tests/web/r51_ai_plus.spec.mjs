@@ -16,9 +16,9 @@ const weeklyDoc = JSON.parse(
 
 /* R77 — the tags a headline may carry. MATCHUP / BYE / NO WEEKLY ROW are R51's;
  * the rest are the this-week gate naming WHY he is not playable (status code, or
- * his depth-chart rung), plus · STARTS for a promoted backup. */
+ * his depth-chart rung), a projected promotion or a roster hold. */
 const GATE_TAG = /· (OUT|D|SUSP|IR|PUP|NFI|QB[23]|NOT STARTING)$/;
-const WK_TAG = /^WK \d+ · (MATCHUP( · STARTS)?|BYE|NO WEEKLY ROW|INACTIVE|OUT|D|SUSP|IR|PUP|NFI|QB[23]|NOT STARTING)$/;
+const WK_TAG = /^WK \d+ · (MATCHUP|PROJECTED QB1|BYE|NO WEEKLY ROW|INACTIVE|OUT|D|SUSP|IR|PUP|NFI|QB[23]|NOT STARTING|RESERVE|RELEASED|PRACTICE SQUAD|VERIFY ROSTER)$/;
 
 async function waitForPlayers(page) {
   await page.waitForFunction(
@@ -53,7 +53,7 @@ test.describe('PLAYERS AI+ = this week (R51)', () => {
     // Every visible headline is a week label. R77 added the this-week gate: a
     // player the pipeline says cannot play is tagged with the REASON instead of
     // MATCHUP (status code, or his depth-chart rung), and a promoted backup keeps
-    // MATCHUP with · STARTS appended. Whatever the committed data holds today,
+    // PROJECTED QB1 or a roster gate. Whatever the committed data holds today,
     // at least one card must still read a plain MATCHUP.
     for (const h of ai) expect(h.unit).toMatch(WK_TAG);
     expect(ai.filter((h) => /^WK \d+ · MATCHUP$/.test(h.unit)).length).toBeGreaterThanOrEqual(1);

@@ -1167,7 +1167,17 @@ def main():
                                 candidate_weights=cand_weights)
     projected = [p for p in projected if p["proj_points"] > 0]
     projected.sort(key=lambda p: (-p["proj_points"], p["gsis_id"]))
-    n_stamped, n_rookies = _stamp_rookies(projected)
+    # Use one fetch for rookie facts and roster eligibility. The injury feed
+    # routinely omits players already on reserve. Never price on that silence.
+    from scripts import roster_eligibility
+    from scripts.scrape import nflverse
+    try:
+        roster_rows = nflverse.fetch_roster_release(SEASON)
+    except Exception as exc:
+        print(f"[warn] roster check unavailable, holding unverified props: {exc}", file=sys.stderr)
+        roster_rows = []
+    roster_received = _utc_now()
+    n_stamped, n_rookies = _stamp_rookies(projected, fetch=lambda: roster_rows)
     print(f"rookie flags: {n_stamped} of {len(projected)} stamped from nflverse "
           f"rosters ({n_rookies} rookies); unstamped = unknown, never false")
     _write(os.path.join(DATA, "player_projections.json"), {
@@ -1602,6 +1612,8 @@ def main():
         components_by_id=components_by_id, this_week=wk, depth_chart=depth_doc,
         gate_skip_teams=gate_skip, inactives=inact_doc,
         injury_document=injury_document)
+    roster_held = roster_eligibility.apply(weekly_doc, projected[:300], roster_rows, roster_received)
+    print(f"Roster check week {wk}: {len(roster_rows)} source rows, {roster_held} additional holds")
     _write(os.path.join(DATA, "player_weekly.json"), weekly_doc)
     _tw = weekly_doc["model"].get("this_week") or {}
     print(f"this-week gate (wk {wk}): {_tw.get('gated', 0)} player(s) not playable "

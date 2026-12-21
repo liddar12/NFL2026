@@ -140,11 +140,11 @@ test('R77: a depth gate names the rung, and a chartless QB says NOT STARTING', (
   assert.equal(bare.title, 'Not playable this week — QB2');
 });
 
-test('R77: a PROMOTED backup keeps MATCHUP and appends · STARTS', () => {
+test('R77: a promoted backup is projected without claiming a confirmed start', () => {
   const w = weekly({ wk: 2, playable: true, reason: 'depth_promoted', depth: 2, starter_out: 'Sam Darnold' });
   const h = head(w, 2);
-  assert.equal(h.tag, 'WK 2 · MATCHUP · STARTS');
-  assert.equal(h.title, null, 'he IS playable — there is nothing to spell out');
+  assert.equal(h.tag, 'WK 2 · PROJECTED QB1');
+  assert.equal(h.title, 'Projected from depth and availability. Starter unconfirmed.');
   assert.equal(h.num, '12.0', 'a promoted backup keeps his points');
 });
 
@@ -186,7 +186,8 @@ test('R77: gateTag is pure and claims nothing it cannot back', () => {
   assert.equal(gateTag({ playable: false, reason: 'vibes' }), null);
   assert.deepEqual(gateTag({ playable: false, reason: 'status', status: 'out' }),
     ['OUT', 'Not playable this week — ruled out'], 'case-insensitive on the code');
-  assert.deepEqual(gateTag({ playable: true, reason: 'depth_promoted' }), ['MATCHUP · STARTS', '']);
+  assert.deepEqual(gateTag({ playable: true, reason: 'depth_promoted' }),
+    ['PROJECTED QB1', 'Projected from depth and availability. Starter unconfirmed.']);
 });
 
 /* ---- 5. the Q chip, both parlay surfaces --------------------------------- */

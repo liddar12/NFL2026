@@ -2159,6 +2159,13 @@ def check_injury_source_eligibility(weekly, projections, injuries):
         except (ValueError, TypeError):
             return None
     now, sourced, fetched = map(stamp, (weekly.get("updated_utc"), source, received))
+    roster = (weekly.get("model") or {}).get("roster_source")
+    if roster is not None:
+        from scripts import roster_eligibility
+        at = stamp(roster.get("fetched_utc"))
+        if (roster.get("season") != weekly.get("season") or roster.get("week") != week
+                or not now or not at or not at <= now < at + dt.timedelta(hours=12)):
+            raise ValidationError("roster eligibility receipt has wrong season, week or fetch time")
     age = round((now - min(sourced, fetched)).total_seconds() / 3600, 3) \
         if now and sourced and fetched else None
     reason = None
@@ -2199,6 +2206,9 @@ def check_injury_source_eligibility(weekly, projections, injuries):
         expected_gate = ({"eligible": False, "reason": "source_unverified", "detail": refusal,
                           "week": week, "source": "injuries", "source_updated_utc": source}
                          if applicable and refusal else None)
+        if (applicable and not expected_gate and roster is not None and p
+                and (player.get("this_week") or {}).get("playable") is not False):
+            expected_gate = roster_eligibility.hold(p, roster)
         if player.get("eligibility") != expected_gate:
             problems.append("%s: eligibility differs from injury source evidence" % pid)
         # This assertion is independent of producer equality: refusing an offer
