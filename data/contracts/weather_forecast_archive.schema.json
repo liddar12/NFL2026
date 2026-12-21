@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "weather_forecast_archive.schema.json",
   "title": "Append-only archive of PRE-KICKOFF kickoff-hour weather forecasts (R94, measure only)",
-  "description": "scripts/archive_weather_forecast.py appends the `games` rows of data/weather_forecast.json - the Open-Meteo FORECAST rows, as they stood before kickoff - to an ordered list that is never rewritten. It exists because R94 measures weather on data/weather_history.json, which is ERA5 REANALYSIS: an after-the-fact observation, so nothing fitted on it can prove what was knowable before kickoff. There are zero archived pre-kickoff forecasts for 2021-2025 anywhere in the repo and the live forecast file is overwritten every daily run, so the honest series can only start accumulating now. This document RECORDS. It is read by nothing, it adopts nothing, it moves no live number, and it carries no market number. A (key, fetched_utc) pair already present is never rewritten: the same values are refused as `duplicate`, different values as `conflict` with the archived row standing. Climatology rows can never enter - the top-level `climatology` block of the forecast file is never read, and every archived row's `source` is pinned to the enum ['forecast'] here, so a stadium-month mean (which carries no precip_mm at all) is refused by the contract as well as by the code.",
+  "description": "scripts/archive_weather_forecast.py appends the Open-Meteo forecast rows from weather_forecast.json to an ordered list. Post-game review can show a forecast available at pick lock. The archive has no effect on recommendations or prices. A (key, fetched_utc) pair already present is never rewritten: duplicates and conflicts keep the archived row. Earlier rows lack saved venue and kickoff evidence. Climatology and after-the-fact reanalysis do not enter this archive.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -141,6 +141,17 @@
           "wind_kph": {
             "type": "number",
             "minimum": 0
+          },
+          "binding": {
+            "type": "object",
+            "description": "The original forecast's reviewed event ID, scheduled kickoff and venue. Optional for earlier archival rows.",
+            "additionalProperties": false,
+            "required": ["game_id", "kickoff_utc", "venue"],
+            "properties": {
+              "game_id": {"type": "string", "minLength": 1},
+              "kickoff_utc": {"type": "string", "minLength": 17},
+              "venue": {"type": "string", "minLength": 1}
+            }
           },
           "source": {
             "type": "string",

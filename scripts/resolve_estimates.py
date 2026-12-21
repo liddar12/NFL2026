@@ -290,21 +290,30 @@ def explain_nothing_resolved(ledger, rows, rows_per_week, unmatched, season):
             "`unmatched`)" % (season, hit, len(unmatched)))
 
 
-def build_document(ledger, rows, season, ledger_rel, now):
+def build_document(ledger, rows, season, ledger_rel, now, *, evidence=None):
     """THE production resolve + score path, shared by `run` and `--dry-run-with`:
     ledger document + stats rows (a list; None = not fetched) -> the scores
     document, with `skipped` filled honestly whenever nothing resolved. Pure."""
     resolved, unmatched, rows_per_week, skipped = [], [], {}, None
+    held = None
     if not locked_weeks(ledger):
         skipped = ("ledger has no locked (pre-kickoff) player-week yet — the first "
                    "week locks on the first append after its kickoff")
     elif rows is None:
         skipped = "stats not fetched"
     else:
-        resolved, unmatched, rows_per_week = resolve(ledger, rows)
+        if evidence is not None:
+            from scripts.estimate_facts import resolve_events
+            resolved, unmatched, rows_per_week, held = resolve_events(ledger, rows, **evidence)
+        else:
+            resolved, unmatched, rows_per_week = resolve(ledger, rows)
         if not resolved:
             skipped = explain_nothing_resolved(ledger, rows, rows_per_week, unmatched, season)
-    return document(season, ledger_rel, resolved, unmatched, rows_per_week, skipped, now)
+    result = document(season, ledger_rel, resolved, unmatched, rows_per_week, skipped, now)
+    if held is not None:
+        result["grading_policy"] = "fixture_bound_estimates_v1"
+        result["withheld"] = held
+    return result
 
 
 def last_proposal(tuning_history):
@@ -522,7 +531,7 @@ def run(season=None, cache_dir=None, out_path=OUT_PATH, meta_path=meta_record.ME
         doc = document(season, ledger_rel, [], [], {}, skipped, now)
     else:
         ledger = _load(lpath)
-        rows, why = None, None
+        rows, why, evidence = None, None, None
         if locked_weeks(ledger):
             if offline:
                 why = "offline run: stats not fetched"
@@ -533,7 +542,17 @@ def run(season=None, cache_dir=None, out_path=OUT_PATH, meta_path=meta_record.ME
                     rows = [row for row in rows if _week(row) in complete]
                     if not rows:
                         rows, why = None, "no stats rows in weeks with a complete set of captured FINAL scores"
-        doc = build_document(ledger, rows, season, ledger_rel, now)
+                    else:
+                        from scripts.estimate_history import locked_context
+                        from scripts.player_outcomes import load_context
+                        from scripts.resolve_my_cards import _snaps
+                        evidence = {
+                            "context": load_context(DATA, season, {}, cache_dir, captured=captured),
+                            "histories": locked_context(_ROOT, ledger, captured["schedule"]),
+                            "snaps": _snaps(season, cache_dir, None, False),
+                            "schedule": captured["schedule"],
+                        }
+        doc = build_document(ledger, rows, season, ledger_rel, now, evidence=evidence)
         if rows is None and why and doc["skipped"] == "stats not fetched":
             doc["skipped"] = why
     if captured is not None:

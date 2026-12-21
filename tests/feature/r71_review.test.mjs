@@ -136,16 +136,98 @@ print(json.dumps({"source": w["source"], "order": [x["factor"] for x in w["reaso
   assert.ok(r.mf > 1.0);
 });
 
-test('game why is measured: confidence, margin, QB1 status (no row != healthy), venue/forecast', () => {
+test('game why uses the lock and omits unverified quarterback notes', () => {
   const r = runPy(`${PRELUDE}
 print(json.dumps({k: [x["factor"] + "|" + x["text"] for x in games[k]["why"]["reasons"]] for k in ("G1", "G2", "G3")}))`);
   assert.ok(r.G1.some((t) => t.startsWith('confidence|picked AAA at 60%')));
   assert.ok(r.G1.some((t) => /margin\|AAA won 27-7 \(home margin \+20, blowout\)/.test(t)));
-  assert.ok(r.G1.some((t) => /qb1_home\|AAA QB1 Home Quarterback: Out/.test(t)));
-  assert.ok(r.G1.some((t) => /qb1_away\|BBB QB1 Away Quarterback: no injury-report row/.test(t)));
+  assert.ok(!r.G1.some((t) => t.startsWith('qb')));
   assert.ok(r.G1.some((t) => /venue_weather\|roof outdoor; forecast 10.0 C, wind 30.0 kph/.test(t)));
   assert.ok(r.G2.some((t) => /margin\|DDD won \(lock receipt; score not on file\)/.test(t)));
   assert.equal(r.G3.length, 1, 'an ungraded game carries only its confidence line');
+});
+
+test('review attaches the completed fixture’s observed QB workload and orders the winner score first', () => {
+  const results = runPy(`${PRELUDE}
+g = fx["schedule"]["games"][0]
+g.update(home="MIN", away="DET")
+fx["finals"][0].update(home="MIN", away="DET", home_score=24, away_score=27)
+stat = {"season_type": "REG", "week": "1", "position": "QB", "team": "MIN",
+        "opponent_team": "DET", "game_id": "2026_01_DET_MIN", "player_display_name": "Kirk Cousins",
+        "player_id": "00-0029604", "attempts": "44"}
+fx["stats_rows"].extend([stat, dict(stat, player_id="0", player_display_name="Wrong event",
+                                   game_id="2026_01_GB_MIN", attempts="50"),
+                        dict(stat, player_id="1", player_display_name="Non-quarterback", position="WR")])
+print(json.dumps(br.build(fx, "2026-09-14T12:00:00Z")["weeks"]["1"]["games"][0]))`);
+  assert.equal(results.picked, 'MIN');
+  assert.equal(results.result, 'lost');
+  assert.equal(results.brier, 0.72, 'a corrected winner cannot retain the old winning score');
+  const why = results.why.reasons;
+  assert.match(why.find((r) => r.factor === 'margin').text, /^DET won 27-24/);
+  assert.deepEqual(why.filter((r) => r.factor.startsWith('qb')).map((r) => r.text),
+    ['MIN QB pass attempts: Kirk Cousins (44) (nflverse)']);
+});
+
+test('all verified passers survive ties, aliases and substitutions, without inferring a starter', () => {
+  const r = runPy(`${PRELUDE}
+g = fx["schedule"]["games"][0]
+g.update(home="LAR", away="DET")
+fx["finals"][0].update(home="LAR", away="DET", home_score=13, away_score=13)
+stat = dict(position="QB", team="LA", season_type="REG", season="2026", week="01.0",
+            opponent_team="DET", game_id="2026_01_DET_LA", player_id="a",
+            player_display_name="First QB", attempts="17")
+fx["stats_rows"] = [stat, stat, dict(stat, player_id="b", player_display_name="Another QB", attempts="22"),
+  dict(stat, player_id="c", attempts=True), dict(stat, player_id="d", season="2025"),
+  dict(stat, player_id="e", attempts="0"), dict(stat, player_id="f", attempts="nan"),
+  dict(stat, player_id="g", attempts="1.5"), dict(stat, player_id="h", position="WR"),
+  dict(stat, player_id="i", attempts="14"), dict(stat, player_id="i", attempts="15")]
+print(json.dumps(br.build(fx,"2026-09-14T12:00:00Z")["weeks"]["1"]["games"][0]))`);
+  assert.equal(r.result, null);
+  assert.equal(r.brier, null);
+  assert.deepEqual(r.why.reasons.filter((x) => x.factor.startsWith('qb')).map((x) => x.text),
+    ['LAR QB pass attempts: Another QB (22), First QB (17) (nflverse)']);
+});
+
+test('a cached review hides rolling injury labels and stale narrative and fixes away scores in memory', async () => {
+  const { renderWhy } = await import('../../app/review.js');
+  const reasons = [{ factor: 'margin', text: 'DET won 24-27 (home margin -3)' },
+    { factor: 'qb1_home', text: 'MIN QB1 Kyler Murray: Active' },
+    { factor: 'qb1_away', text: 'DET QB1' }, null];
+  const before = JSON.stringify(reasons);
+  const narration = { source: 'ai_narrative', text: 'Wrong QB' };
+  const game = { final: { home_score: 24, away_score: 27, winner: 'DET' } };
+  const html = renderWhy({ reasons }, narration, { game });
+  assert.match(html, /DET won 27-24 \(home margin -3\)/);
+  assert.doesNotMatch(html, /QB1|Murray|Wrong QB|24-27/);
+  assert.equal(before, JSON.stringify(reasons));
+  const player = renderWhy({ reasons: [{ factor: 'availability', text: 'injury report Out' },
+    { factor: 'availability', text: 'did not play' }] }, narration);
+  assert.doesNotMatch(player, /injury report|Wrong QB/);
+  assert.match(player, /did not play/);
+});
+
+test('weather is locked to the event and pick time, with unknown roof position and missing rain preserved', () => {
+  const r = runPy(`${PRELUDE}
+from scripts import review_weather as rw, weather_source_contract as weather
+g = dict(game_id="401873133", home="GB", away="MIA", week=15, venue="Lambeau Field",
+         roof="outdoor", kickoff_utc="2026-12-20T18:00Z")
+lock = {"locked_utc": "2026-12-15T07:33:43Z"}
+key = weather.key_for(2026,g)
+a = dict(key=key, fetched_utc="2026-12-15T07:33:31Z", temp_c=10, wind_kph=11, precip_mm=2, source="forecast")
+b = dict(a, fetched_utc=lock["locked_utc"], temp_c=12, binding=rw.binding_identity(weather.target(2026,g)[0]))
+def pick(rows, game=g):
+    return rw.game_forecast({}, rw.archive_by_game({"observations": rows}), 2026, game, lock)
+assert pick([a, b, dict(b, fetched_utc="2026-12-15T07:33:44Z", temp_c=30)])["temp_c"] == 12
+assert pick([b], dict(g,game_id="different")) is None
+assert pick([b], dict(g,kickoff_utc="2026-12-20T19:00Z")) is None
+assert pick([b], dict(g,venue="Wembley Stadium")) is None
+assert pick([dict(a,source="climatology")]) is None
+assert "unverified" in pick([a])["review_context"]
+assert weather.display_roof(dict(g,home="HOU",venue="Reliant Stadium")) == "retractable"
+assert weather.display_roof(dict(g,home="ARI",venue="State Farm Stadium")) == "retractable"
+assert weather.display_roof(dict(g,home="ARI",venue="Wembley Stadium")) == "outdoor"
+print(json.dumps(rw.reason_text("outdoor",dict(a,precip_mm=None))))`);
+  assert.match(r, /precip unknown/);
 });
 
 /* --------------------------------------------------------- 4. parlays */

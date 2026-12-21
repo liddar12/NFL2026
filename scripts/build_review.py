@@ -8,7 +8,7 @@ model's own inputs and the actual stat line — WHY. Nothing here is a model cal
 PROVENANCE (same contract as scripts/ai_estimates.py and data/ai_insights.json):
 every `why` block carries source "measured" — a deterministic attribution over
 committed inputs (the lock receipts, the calibrated week band, the season stat
-components the weekly split was built from, the injury report, the forecast) and
+components the weekly split was built from, the forecast) and
 the realized stat line. Re-running over identical inputs is byte-identical. The
 product runtime never contacts an LLM (P10). The ONLY exception is the optional,
 display-only `narrative` a separate opt-in runner step attaches
@@ -45,7 +45,7 @@ WHAT THE PLAYER `why` MEASURES (top factors by |PPR points|):
     model_factor what the weekly split applied for this week vs an even split
                  (DvP x tilt x weather x venue combined — player_weekly.json does
                  not store the per-factor split, so it is reported combined)
-    availability the injury-report status (injuries.json) / DNP
+    availability a DNP recorded in the resolved score
     game_script  the final margin when a score is known (context, no points)
   volume + efficiency is an exact decomposition of the yardage/reception delta;
   the remainder (actual - shipped - the shown numeric factors) is `unattributed`,
@@ -130,9 +130,12 @@ _ROOT = os.path.abspath(os.path.join(_THIS, ".."))
 if _ROOT not in sys.path:
     sys.path.insert(0, _ROOT)
 
+from scripts import estimate_facts, estimate_history, review_weather  # noqa: E402
 from scripts.build_parlay_archive import card_id as parlay_card_id  # noqa: E402
-from scripts.harness import metrics  # noqa: E402
-from scripts.resolve_estimates import captured_final_scores, norm_name  # noqa: E402
+from scripts.weather_source_contract import display_roof  # noqa: E402
+from scripts.harness import metrics, snapshot  # noqa: E402
+from scripts.player_outcomes import event_reason  # noqa: E402
+from scripts.resolve_estimates import captured_final_scores, _week  # noqa: E402
 from scripts.scrape.espn import FINAL_STATUSES  # noqa: E402
 from scripts.scrape.renames import normalize_team  # noqa: E402
 
@@ -158,8 +161,6 @@ STAKE = 100.0
 ASSUMED_DECIMAL = 1.9091
 VIG2_FACTOR = 1.02
 VIG2_CAP = 0.99
-POSITIONS = ("QB", "RB", "WR", "TE")
-_POS_ALIAS = {"FB": "RB", "HB": "RB"}
 BLOWOUT_MARGIN = 17          # >= 17 points (three scores) is reported as a blowout
 MAX_NUMERIC_REASONS = 3      # the "top 1-3 contributing factors"
 VOID_REASONS = frozenset(["push", "tie"])
@@ -276,10 +277,13 @@ def lock_index(lock_rows):
         if row.get("event_type") != "game":
             continue
         probs = row.get("probs")
-        if not isinstance(probs, list) or len(probs) != 2:
+        if not isinstance(probs, list) or len(probs) != 2 or not all(
+                type(p) in (int, float) and 0 <= p <= 1 for p in probs) or abs(sum(probs) - 1) > 0.0001:
             continue
-        out[str(row.get("event_id"))] = row
-    return out
+        gid = str(row.get("event_id"))
+        if out.setdefault(gid, row) != row:
+            out[gid] = None
+    return {gid: row for gid, row in out.items() if row is not None}
 
 
 def week_of_lock_file(path):
@@ -296,29 +300,37 @@ def week_of_lock_file(path):
 # games                                                                         #
 # --------------------------------------------------------------------------- #
 
-def _forecast_for(forecast_doc, season, week, home, away):
-    games = (forecast_doc or {}).get("games") or {}
-    for key in ("%s|%s|%s|%s" % (season, week, home, away),
-                "%s|%s|%s|%s" % (season, week, away, home)):
-        if key in games:
-            return games[key]
-    return None
+def _qb_passing(stat_rows, game):
+    """QB pass attempts in this completed fixture, with no starter inference."""
+    by_player = {}
+    for stat in stat_rows:
+        if stat.get("position") != "QB" or stat.get("season_type") != "REG":
+            continue
+        if str(stat.get("season", game["season"])) != str(game["season"]) or \
+                _week(stat) != game["week"]:
+            continue
+        team = normalize_team(stat.get("team") or stat.get("recent_team"))
+        player_id = stat.get("player_id")
+        source_game_id = stat.get("game_id")
+        name = stat.get("player_display_name") or stat.get("player_name")
+        attempts = _num(stat, "attempts", "passing_attempts")
+        if not (isinstance(player_id, str) and player_id.strip() and source_game_id
+                and isinstance(name, str) and name.strip() and attempts
+                and not isinstance(stat.get("attempts", stat.get("passing_attempts")), bool)
+                and attempts.is_integer() and attempts > 0):
+            continue
+        evidence = {"team": team, "opponent": stat.get("opponent_team"),
+                    "source_game_id": source_game_id}
+        if event_reason(evidence, game) is not None:
+            continue
+        row = (team, name, int(attempts))
+        if by_player.setdefault(player_id, row) != row:
+            by_player[player_id] = None
+    return sorted((row for row in by_player.values() if row),
+                  key=lambda row: (-row[2], row[1]))
 
 
-def _qb1_status(team, qb1_by_team, injury_by_key):
-    """{name, status, availability} for the team's QB1 (highest season projection).
-    status None when the injury report carries no row for him — "no report row",
-    which is NOT the same fact as "healthy"."""
-    qb = (qb1_by_team or {}).get(team)
-    if not qb:
-        return None
-    inj = (injury_by_key or {}).get((team, norm_name(qb["name"])))
-    return {"name": qb["name"], "status": inj.get("status") if inj else None,
-            "availability": inj.get("availability") if inj else None}
-
-
-def review_game(game, lock, final, qb1_by_team=None, injury_by_key=None,
-                forecast=None, injuries_as_of=None, *, allow_lock_actual=True):
+def review_game(game, lock, final, passing=(), forecast=None, *, allow_lock_actual=True):
     """One review row for a scheduled game. Pure.
 
     `lock` is the as-made lock row (probs [home, away]); `final` is the gated
@@ -345,9 +357,22 @@ def review_game(game, lock, final, qb1_by_team=None, injury_by_key=None,
         row["status"] = "STATUS_FINAL"
         row["final_source"] = "lock_receipt"
 
+    context = []
+    if final is not None:
+        for side, team in (("home", home), ("away", away)):
+            passers = ["%s (%d)" % (name, attempts) for t, name, attempts in passing
+                       if t == normalize_team(team)]
+            if passers:
+                context.append({"factor": "qb_passing_%s" % side, "points": None,
+                                "text": "%s QB pass attempts: %s (nflverse)" % (
+                                    team, ", ".join(passers))})
+    if row["final"] is not None:
+        weather_context = review_weather.reason_text(display_roof(game), forecast)
+        if weather_context:
+            context.append({"factor": "venue_weather", "points": None, "text": weather_context})
     if lock is None:
         row["why"] = {"source": "measured", "summary": "no pre-kickoff lock for this game",
-                      "reasons": []}
+                      "reasons": context}
         return row
     p_home, p_away = float(lock["probs"][0]), float(lock["probs"][1])
     picked_idx = 0 if p_home >= p_away else 1
@@ -367,43 +392,27 @@ def review_game(game, lock, final, qb1_by_team=None, injury_by_key=None,
     if winner is None:
         # a tie: a 2-way vector has no tie index; graded by nobody, honestly
         row["why"] = {"source": "measured", "summary": "tie — ungradable against a 2-way pick",
-                      "reasons": reasons}
+                      "reasons": reasons + context}
         return row
     row["result"] = "won" if winner == picked else "lost"
     actual_idx = 0 if winner == home else 1
     brier = lock.get("brier")
-    if not isinstance(brier, (int, float)):
+    if type(brier) not in (int, float) or lock.get("actual") != actual_idx:
         brier = metrics.brier(actual_idx, [p_home, p_away])
     row["brier"] = _r(brier, 4)
 
     if row["final"]["home_score"] is not None:
-        margin = row["final"]["home_score"] - row["final"]["away_score"]
+        hs, as_ = row["final"]["home_score"], row["final"]["away_score"]
+        margin = hs - as_
         blow = abs(margin) >= BLOWOUT_MARGIN
         reasons.append({"factor": "margin", "points": None,
                         "text": "%s won %d-%d (home margin %+d%s)" % (
-                            winner, row["final"]["home_score"], row["final"]["away_score"],
+                            winner, max(hs, as_), min(hs, as_),
                             margin, ", blowout" if blow else "")})
     else:
         reasons.append({"factor": "margin", "points": None,
                         "text": "%s won (lock receipt; score not on file)" % winner})
-    if qb1_by_team:
-        for side, team in (("home", home), ("away", away)):
-            q = _qb1_status(team, qb1_by_team, injury_by_key)
-            if q is None:
-                continue
-            st = q["status"] if q["status"] else "no injury-report row"
-            reasons.append({"factor": "qb1_%s" % side, "points": None,
-                            "text": "%s QB1 %s: %s (injuries.json as of %s)" % (
-                                team, q["name"], st, injuries_as_of or "n/a")})
-    roof = game.get("roof")
-    if forecast is not None:
-        reasons.append({"factor": "venue_weather", "points": None,
-                        "text": "roof %s; forecast %s C, wind %s kph, precip %s mm" % (
-                            roof, forecast.get("temp_c"), forecast.get("wind_kph"),
-                            forecast.get("precip_mm"))})
-    elif roof:
-        reasons.append({"factor": "venue_weather", "points": None,
-                        "text": "roof %s; no forecast row on file" % roof})
+    reasons.extend(context)
     row["why"] = {"source": "measured",
                   "summary": "%s: picked %s at %d%%, %s won" % (
                       row["result"].upper(), picked, round(pick_prob * 100), winner),
@@ -425,39 +434,6 @@ def verdict_for(actual, low, high, dnp=False):
     if actual < low:
         return "under"
     return "met"
-
-
-def index_stats(csv_rows):
-    """{(norm_name, position): {week: row}} + {norm_name: set(positions)} — REG only,
-    QB/RB/WR/TE only; the same join rule scripts/resolve_estimates.py uses."""
-    by_np, names = {}, {}
-    for r in csv_rows or []:
-        if (r.get("season_type") or "REG") != "REG":
-            continue
-        try:
-            wk = int(float(r.get("week") or 0))
-        except ValueError:
-            continue
-        pos = (r.get("position") or "").upper()
-        pos = _POS_ALIAS.get(pos, pos)
-        if pos not in POSITIONS or wk < 1:
-            continue
-        n = norm_name(r.get("player_display_name") or r.get("player_name"))
-        if not n:
-            continue
-        by_np.setdefault((n, pos), {})[wk] = r
-        names.setdefault(n, set()).add(pos)
-    return by_np, names
-
-
-def lookup_stats(name, position, week, by_np, names):
-    n = norm_name(name)
-    hit = by_np.get((n, position))
-    if hit is None:
-        poss = names.get(n)
-        if poss and len(poss) == 1:
-            hit = by_np.get((n, next(iter(poss))))
-    return (hit or {}).get(week)
 
 
 def stat_line(row):
@@ -601,13 +577,13 @@ def model_factor_reason(weekly, week):
             "factor_value": _r(factor, 3)}
 
 
-def review_player(score_row, identity, weekly=None, stats_row=None, injury=None,
-                  game_final=None, injuries_as_of=None, stats_available=False):
+def review_player(score_row, identity, weekly=None, stats_row=None,
+                  game_final=None, stats_available=False):
     """One player row from an estimate_scores `resolved` row. Pure.
 
     `identity` = {name, team, position}; `weekly` = the player's player_weekly.json
     record; `stats_row` = his nflverse stat line for the week (None when absent or
-    not fetched); `injury` = his injuries.json row; `game_final` = the finals_index
+    not fetched); `game_final` = the finals_index
     entry for his team's game (context only).
     """
     wk = int(score_row["week"])
@@ -626,8 +602,7 @@ def review_player(score_row, identity, weekly=None, stats_row=None, injury=None,
     exp = expected_components(weekly, shipped)
     if verdict == "dnp":
         reasons.append({"factor": "availability", "points": _r(-shipped),
-                        "text": "did not play: the whole %.1f projection is lost%s" % (
-                            shipped, (" (injury report: %s)" % injury["status"]) if injury else "")})
+                        "text": "did not play: the whole %.1f projection is lost" % shipped})
     elif stats_row is not None and exp is not None:
         act = stat_line(stats_row)
         reasons.extend(stat_reasons(act, exp))
@@ -645,11 +620,6 @@ def review_player(score_row, identity, weekly=None, stats_row=None, injury=None,
         reasons.append(mf)
     else:
         omitted.append("no week row in player_weekly.json: model factor omitted")
-    if verdict != "dnp" and injury and str(injury.get("status", "")).lower() != "active":
-        reasons.append({"factor": "availability", "points": None,
-                        "text": "injury report %s (%s) as of %s" % (
-                            injury.get("status"), injury.get("availability"),
-                            injuries_as_of or "n/a")})
     if game_final is not None and game_final.get("home_score") is not None:
         m = game_final["home_score"] - game_final["away_score"]
         reasons.append({"factor": "game_script", "points": None,
@@ -1335,27 +1305,23 @@ def build(inputs, now):
     notes = list(inputs.get("notes") or [])
     sched = {str(g["game_id"]): g for g in (inputs.get("schedule") or {}).get("games") or []}
     finals = finals_index(inputs.get("finals") or [])
-    injuries = inputs.get("injuries") or {}
-    injury_by_key = {}
-    for i in injuries.get("injuries") or []:
-        injury_by_key[(i.get("team"), norm_name(i.get("player")))] = i
-    injuries_as_of = injuries.get("updated_utc")
     identity = {}
-    qb1 = {}
     for p in (inputs.get("projections") or {}).get("players") or []:
         identity[p["gsis_id"]] = {"name": p.get("name"), "team": p.get("team"),
                                   "position": p.get("position")}
-        if p.get("position") == "QB" and p.get("team"):
-            cur = qb1.get(p["team"])
-            if cur is None or float(p.get("proj_points") or 0) > float(cur.get("proj_points") or 0):
-                qb1[p["team"]] = {"name": p.get("name"), "proj_points": p.get("proj_points")}
     for pid, p in ((inputs.get("ledger") or {}).get("players") or {}).items():
         identity.setdefault(pid, {"name": p.get("name"), "team": p.get("team"),
                                   "position": p.get("position")})
     weekly_by_id = {p["gsis_id"]: p for p in (inputs.get("weekly") or {}).get("players") or []}
-    by_np, names = index_stats(inputs.get("stats_rows") or [])
+    history = inputs.get("locked_context")
+    player_index = estimate_facts.index_stats(inputs.get("stats_rows"))
     stats_available = bool(inputs.get("stats_rows"))
+    qb_stats = {}
+    for stat in inputs.get("stats_rows") or []:
+        if stat.get("position") == "QB":
+            qb_stats.setdefault(_week(stat), []).append(stat)
     grading_context = inputs.get("grading_context")
+    espn_ids = (grading_context or {}).get("ids", {}).get("espn", {})
     outcomes = leg_outcomes_from_ledger(inputs.get("leg_scores"),
                                        event_bound=grading_context is not None)
     price_index = ledger_price_index(inputs.get("parlay_ledger"))
@@ -1370,7 +1336,9 @@ def build(inputs, now):
     locks = inputs.get("locks") or {}          # {week: [rows]}
     capture_bound = inputs.get("captured_finals", False)
     learning_locks = captured_learning_locks(locks, inputs["finals"]) if capture_bound else locks
-    scores = (inputs.get("estimate_scores") or {}).get("resolved") or []
+    scores = list((inputs.get("estimate_scores") or {}).get("resolved") or [])
+    # Incomplete weeks are review-only until the whole week's results exist.
+    scores.extend(inputs.get("partial_scores") or [])
     parlays_doc = inputs.get("parlays") or {}
     previous = inputs.get("previous") or {}
     archives = inputs.get("archives") or {}
@@ -1386,6 +1354,7 @@ def build(inputs, now):
     pred_week = int(pred_week) if isinstance(pred_week, int) and not isinstance(pred_week, bool) else None
     weeks = review_weeks(list(sched.values()), pred_week, locks, scores, now)
     through = pipeline_week(list(sched.values()), pred_week, now)
+    weather_archive = review_weather.archive_by_game(inputs.get("forecast_archive"))
     out_weeks = {}
     for wk in weeks:
         wk_games = [g for g in sched.values() if int(g.get("week", -1)) == wk]
@@ -1398,34 +1367,62 @@ def build(inputs, now):
         games = []
         for g in sorted(wk_games, key=lambda x: (str(x.get("kickoff_utc") or ""), str(x["game_id"]))):
             gid = str(g["game_id"])
-            fc = _forecast_for(inputs.get("forecast"), season, wk, g.get("home"), g.get("away"))
-            games.append(review_game(g, lidx.get(gid), finals.get(gid), qb1, injury_by_key,
-                                     fc, injuries_as_of, allow_lock_actual=not capture_bound))
+            lock = lidx.get(gid)
+            if lock and g.get("kickoff_utc") and not snapshot.pregame_lock(lock, g["kickoff_utc"]):
+                notes.append("wk %d game %s: lock time unverified or after kickoff, grade withheld" % (wk, gid))
+                lock = None
+            fc = review_weather.game_forecast(inputs.get("forecast"), weather_archive, season, g, lock)
+            final = finals.get(gid)
+            passing = _qb_passing(qb_stats.get(wk, ()), {
+                "season": season, "week": wk, "home": normalize_team(g.get("home")),
+                "away": normalize_team(g.get("away")),
+            }) if final else ()
+            games.append(review_game(g, lock, final, passing=passing,
+                                     forecast=fc, allow_lock_actual=not capture_bound))
         game_by_id = {g["game_id"]: g for g in games}
         games_by_team = {}
         for g in wk_games:
             for t in (g.get("home"), g.get("away")):
                 if t:
                     games_by_team[t] = g
-        final_by_team = {}
-        for g in games:
-            if g.get("final"):
-                for t in (g["home"], g["away"]):
-                    final_by_team[t] = finals.get(g["game_id"])
+        stat_games = {}
+        for game in wk_games:
+            for team in (game.get("home"), game.get("away")):
+                canonical = normalize_team(team)
+                if canonical:
+                    stat_games[canonical] = game if canonical not in stat_games else None
         players = []
         for r in sorted((x for x in scores if int(x["week"]) == wk),
                         key=lambda x: str(x["gsis_id"])):
-            ident = identity.get(r["gsis_id"]) or {}
+            pid = r["gsis_id"]
+            original = (history or {}).get((pid, wk), {})
+            if original.get("withheld"):
+                continue
+            ident = {**identity.get(pid, {}), **original, "position": r.get("position")}
+            if history is not None:
+                ident["team"] = r.get("team") or original.get("team")
             if not ident.get("name"):
                 notes.append("wk %d: %s has no identity row (player_projections/ledger); "
                              "reviewed without a name" % (wk, r["gsis_id"]))
-            weekly = weekly_by_id.get(r["gsis_id"])
-            srow = lookup_stats(ident.get("name"), r.get("position"), wk, by_np, names) \
-                if ident.get("name") else None
-            inj = injury_by_key.get((ident.get("team"), norm_name(ident.get("name"))))
-            players.append(review_player(r, ident, weekly, srow, inj,
-                                         final_by_team.get(ident.get("team")),
-                                         injuries_as_of, stats_available))
+            weekly = original.get("weekly") if history is not None else weekly_by_id.get(pid)
+            srow, final = None, None
+            if not r.get("dnp"):
+                srow, _ = estimate_facts.stat_match(pid, ident, wk, *player_index, espn_ids)
+            if srow:
+                team = normalize_team(srow.get("team") or srow.get("recent_team"))
+                event = stat_games.get(team) or {}
+                event_id = str(event.get("game_id"))
+                game = {"season": season, "week": wk, "home": normalize_team(event.get("home")),
+                        "away": normalize_team(event.get("away")), "final": event_id in finals}
+                if estimate_facts.stat_event(srow, game) is None and \
+                        (not r.get("game_id") or str(r["game_id"]) == event_id):
+                    final = finals[event_id]
+                    if normalize_team(ident.get("team")) != team:
+                        weekly = None
+                    ident["team"] = team
+                elif grading_context is not None or srow.get("game_id"):
+                    srow = None
+            players.append(review_player(r, ident, weekly, srow, final, stats_available))
         parlays = []
         # R108 — card_ids made ONLY of owner-excluded games' legs: reviewed (so the
         # rule is one rule) and then left out of `parlays`, listed instead.
@@ -1576,6 +1573,8 @@ def load_inputs(root=_ROOT, offline=False, finals_path=None, stats_csv=None, sea
     sources["injuries"] = _stamp(inj, "updated_utc")
     fc = _load_opt(os.path.join(data, "weather_forecast.json"))
     sources["weather_forecast"] = _stamp(fc, "generated_utc")
+    forecast_archive = _load_opt(os.path.join(data, "weather_forecast_archive.json"))
+    sources["weather_forecast_archive"] = _stamp(forecast_archive, "generated_utc")
     parlays = _load_opt(os.path.join(data, "parlays.json"))
     sources["parlays"] = _stamp(parlays, "updated_utc")
     ledger = _load_opt(os.path.join(data, "estimates", "%d.json" % season))
@@ -1670,12 +1669,24 @@ def load_inputs(root=_ROOT, offline=False, finals_path=None, stats_csv=None, sea
     event_finals = winners_from_locks(locks.values()) if captured is None else {}
     event_finals.update(finals_index(finals))
     grading_context = load_context(data, season, event_finals, cache_dir, captured=captured)
+    history = estimate_history.locked_context(root, ledger, sched, include_weekly=True)
+    partial = []
+    if captured and ledger and stats_rows:
+        incomplete = {int(f["week"]) for f in finals} - set(captured["complete_weeks"])
+        if incomplete:
+            partial, _, _, _ = estimate_facts.resolve_events(
+                ledger, stats_rows, grading_context, history, snaps, sched, weeks=incomplete)
+            if partial:
+                notes.append("%d player results from verified finals in incomplete weeks. "
+                             "Review only until the full week is graded." % len(partial))
 
     return {"season": season, "schedule": sched, "predictions": gp, "tuning": tuning,
             "archives": archives, "snaps": snaps,
             "locks": locks, "finals": finals, "captured_finals": captured is not None,
             "finals_reason": finals_reason, "estimate_scores": es, "weekly": weekly,
             "projections": proj, "injuries": inj, "forecast": fc, "parlays": parlays,
+            "forecast_archive": forecast_archive,
+            "locked_context": history, "partial_scores": partial,
             "ledger": ledger, "parlay_ledger": pledger, "leg_scores": legs,
             "stats_rows": stats_rows, "stats_reason": stats_reason, "grading_context": grading_context,
             "excluded_games": excluded,
@@ -1766,9 +1777,8 @@ def selftest():
     assert g["G4"]["result"] is None and g["G4"]["final"] is None, "a 0-0 scheduled stub never grades"
     assert g["G1"]["brier"] == 0.16, "brier from the lock receipt when present"
     assert abs(g["G2"]["brier"] - metrics.brier(1, [0.7, 0.3])) < 1e-9, "computed when absent"
-    assert g["G1"]["why"]["source"] == "measured" and any(
-        r["factor"] == "qb1_away" and "no injury-report row" in r["text"] for r in g["G1"]["why"]["reasons"])
-    assert any(r["factor"] == "qb1_home" and "Out" in r["text"] for r in g["G1"]["why"]["reasons"])
+    assert g["G1"]["why"]["source"] == "measured"
+    assert not any(r["factor"].startswith("qb") for r in g["G1"]["why"]["reasons"])
     assert any(r["factor"] == "venue_weather" and "wind 30.0" in r["text"] for r in g["G1"]["why"]["reasons"])
     assert any("blowout" in r["text"] for r in g["G1"]["why"]["reasons"])
     # players: verdict rule + measured why
@@ -1792,7 +1802,18 @@ def selftest():
         "no stat line -> stat factors omitted and said so"
     assert any(r["factor"] == "model_factor" and r["factor_value"] > 1.0
                for r in p["fx-rb"]["why"]["reasons"])
-    assert any(r["factor"] == "game_script" for r in p["fx-rb"]["why"]["reasons"])
+    assert not any(r["factor"] == "game_script" for r in p["fx-rb"]["why"]["reasons"]), \
+        "a name without fixture evidence cannot establish a game"
+    bound = _fixture_inputs()
+    bound["schedule"]["games"][0].update(home="MIN", away="DET")
+    bound["finals"][0].update(home="MIN", away="DET")
+    bound["stats_rows"][0].update(team="MIN", opponent_team="DET", season="2026",
+                                  player_id="00-0000001", game_id="2026_01_DET_MIN")
+    bound["grading_context"] = {"ids": {"espn": {"fx-rb": {"00-0000001"}}}, "games": {}}
+    bound_p = next(x for x in build(bound, "2026-09-14T12:00:00Z")["weeks"]["1"]["players"]
+                   if x["gsis_id"] == "fx-rb")
+    assert bound_p["team"] == "MIN" and any(
+        r["factor"] == "game_script" and "27-7" in r["text"] for r in bound_p["why"]["reasons"])
     assert "fx-nostats" not in p, "a player-week without an estimate_scores row has no review row"
     # parlays: adapter + rules
     oc = leg_outcomes_from_ledger(fx["leg_scores"])

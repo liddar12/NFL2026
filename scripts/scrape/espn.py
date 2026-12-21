@@ -23,6 +23,7 @@ import sys as _sys
 import time as _time
 
 from .. import availability
+from ..weather_source_contract import display_roof
 from .renames import normalize_team
 
 # ESPN status.type.name values that mean "this game is over and the score is real".
@@ -152,9 +153,9 @@ def fetch_schedule(season, week=None, seasontype=2):
                 "kickoff_utc": ev.get("date"),  # e.g. "2026-09-10T00:20Z"
                 "status": status,
                 "venue": venue.get("fullName"),
-                # ESPN's `indoor` flag covers domes + closed retractables; we record
-                # the binary here and let the stadium table refine retractable/open.
-                "roof": "indoor" if venue.get("indoor") else "outdoor",
+                # An indoor flag is not evidence of a retractable roof's state.
+                "roof": display_roof({"home": _team_abbrev(home), "venue": venue.get("fullName"),
+                                      "roof": "indoor" if venue.get("indoor") else "outdoor"}),
             }
         )
     return out

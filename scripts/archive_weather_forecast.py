@@ -17,9 +17,9 @@ leakage-free phase 2, so it starts today.
 WHAT IT DOES, exactly: reads the `games` rows of data/weather_forecast.json —
 the FORECAST rows, stamped source=forecast + fetched_utc by the R56 builder —
 and appends (key, fetched_utc, precip_mm, temp_c, wind_kph) to the archive when
-that exact (key, fetched_utc) pair is not already there. Nothing else is read,
-nothing else is written, no live number moves, and NOTHING reads the artifact:
-it is a recording, not an input.
+that exact (key, fetched_utc) pair is not already there. New bound forecasts also
+retain event ID, scheduled kickoff, and venue. Post-game review may display
+archived context. No forecast or recommendation uses this record as an input.
 
 APPEND-ONLY MEANS APPEND-ONLY. `observations` is an ordered list and an entry
 already in it is never rewritten, reordered or dropped:
@@ -55,6 +55,7 @@ writes nothing.
 import argparse
 import datetime as dt
 import json
+import math
 import os
 import re
 import sys
@@ -63,6 +64,8 @@ _THIS = os.path.dirname(os.path.abspath(__file__))
 _ROOT = os.path.abspath(os.path.join(_THIS, ".."))
 if _ROOT not in sys.path:
     sys.path.insert(0, _ROOT)
+
+from scripts import weather_source_contract as weather  # noqa: E402
 
 DATA = os.path.join(_ROOT, "data")
 FORECAST_PATH = os.path.join(DATA, "weather_forecast.json")
@@ -102,7 +105,11 @@ def _rel(path):
 
 def _num(value):
     """True for a real JSON number. Booleans are not numbers here."""
-    return isinstance(value, (int, float)) and not isinstance(value, bool)
+    return type(value) in (int, float) and math.isfinite(value)
+
+
+def binding_identity(binding):
+    return {field: binding[field] for field in ("game_id", "kickoff_utc", "venue")}
 
 
 # --------------------------------------------------------------------------- #
@@ -126,7 +133,7 @@ def candidate_rows(forecast_doc):
             refused["not_forecast"] += 1
             continue
         fetched = row.get("fetched_utc")
-        if not isinstance(fetched, str) or UTC_RE.match(fetched) is None:
+        if not isinstance(fetched, str) or UTC_RE.match(fetched) is None or weather.instant(fetched) is None:
             refused["no_fetched_utc"] += 1
             continue
         if KEY_RE.match(key) is None or not all(_num(row.get(f)) for f in VALUE_FIELDS):
@@ -135,9 +142,21 @@ def candidate_rows(forecast_doc):
         if row["precip_mm"] < 0 or row["wind_kph"] < 0:
             refused["malformed_row"] += 1
             continue
-        rows.append({"key": key, "fetched_utc": fetched, "source": SOURCE_FORECAST,
-                     "precip_mm": row["precip_mm"], "temp_c": row["temp_c"],
-                     "wind_kph": row["wind_kph"]})
+        observation = {"key": key, "fetched_utc": fetched, "source": SOURCE_FORECAST,
+                       "precip_mm": row["precip_mm"], "temp_c": row["temp_c"],
+                       "wind_kph": row["wind_kph"]}
+        if "binding" in row:
+            supplied = row["binding"]
+            season = supplied.get("season") if isinstance(supplied, dict) else None
+            binding, reason = weather.target(season, supplied)
+            fetched_at = weather.instant(fetched)
+            if reason or binding != supplied or key != weather.key_for(season, binding) \
+                    or not weather.row_valid(row, SOURCE_FORECAST, binding) \
+                    or fetched_at >= weather.instant(binding["kickoff_utc"]):
+                refused["malformed_row"] += 1
+                continue
+            observation["binding"] = binding_identity(binding)
+        rows.append(observation)
     return rows, refused
 
 
@@ -180,7 +199,8 @@ def append(archive, rows, now_utc):
         pair = (row["key"], row["fetched_utc"])
         prev = seen.get(pair)
         if prev is not None:
-            if all(prev.get(f) == row[f] for f in VALUE_FIELDS):
+            if (all(prev.get(f) == row[f] for f in VALUE_FIELDS)
+                    and ("binding" not in prev or prev["binding"] == row.get("binding"))):
                 refused["duplicate"] += 1
             else:
                 refused["conflict"] += 1
