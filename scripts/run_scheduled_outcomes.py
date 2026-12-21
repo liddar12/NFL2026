@@ -17,6 +17,7 @@ if str(ROOT) not in sys.path:
 from scripts import capture_outcome_evidence as capture, export_capture_application as application
 from scripts import run_collection_handoff as handoff
 from scripts import outcome_recovery_history as history
+from scripts.scrape.espn import FINAL_STATUSES
 
 TOKEN = "SELFLEARN_NFL_OUTCOME_INGEST_TOKEN"
 POINTER_FIELDS = {"version", "run_id", "run_attempt", "application_id", "request_id"}
@@ -35,7 +36,7 @@ MAX_RECOVERY_CANDIDATES_PER_GAME = 24
 RECOVERY_SELECTION_SECONDS = 300
 
 
-def recent_finals(schedule, now):
+def recent_finals(schedule, now, *, manual_game_id=None):
     season = schedule["season"]
     if type(season) is not int or not 2020 <= season <= 2100:
         raise ValueError("invalid_schedule_season")
@@ -43,9 +44,17 @@ def recent_finals(schedule, now):
     games = []
     for game in schedule["games"]:
         week, kickoff = game.get("week"), game.get("kickoff_utc")
-        if game.get("status") != "STATUS_FINAL" or type(week) is not int or not 1 <= week <= 18:
+        if game.get("status") not in FINAL_STATUSES or type(week) is not int or not 1 <= week <= 18:
             continue
-        if oldest <= handoff.clock(handoff.schedule_stamp(kickoff)) < now:
+        start = handoff.clock(handoff.schedule_stamp(kickoff))
+        if manual_game_id is not None:
+            # A deliberate single-game replay can recover a missed publication
+            # from earlier this season. Never expand the automatic fanout.
+            if (game.get("game_id") == manual_game_id and game.get("season", season) == season
+                    and start < now and (start.year == season or
+                         (start.year == season + 1 and start.month == 1))):
+                games.append(game)
+        elif oldest <= start < now:
             games.append(game)
     return season, games
 
@@ -55,10 +64,12 @@ def recent_period(schedule, now):
     return season, sorted({game["week"] for game in games})
 
 
-def recent_game(schedule, now, game_id):
+def recent_game(schedule, now, game_id, *, manual=False):
     if type(game_id) is not str or not application.GAME_SCOPE_ID.fullmatch(game_id):
         raise ValueError("invalid_outcome_game_id")
-    season, games = recent_finals(schedule, now)
+    if manual and sum(g.get("game_id") == game_id for g in schedule["games"]) != 1:
+        raise ValueError("outcome_game_must_match_one_event")
+    season, games = recent_finals(schedule, now, manual_game_id=game_id if manual else None)
     matches = [game for game in games if game.get("game_id") == game_id]
     if len(matches) != 1:
         raise ValueError("outcome_game_must_match_one_recent_final")
@@ -321,7 +332,9 @@ def run(mode, *, env=os.environ):
                 _verify_selected_final(bundle, scoped, scheduled)
             else:
                 if selected:
-                    scoped, scheduled = recent_game(schedule, now, selected)
+                    scoped, scheduled = recent_game(
+                        schedule, now, selected,
+                        manual=env.get("GITHUB_EVENT_NAME") == "workflow_dispatch" and not automatic)
                     season, weeks = scoped["season"], [scoped["week"]]
                 else:
                     scoped = None
