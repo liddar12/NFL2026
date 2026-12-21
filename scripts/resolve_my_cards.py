@@ -587,14 +587,15 @@ def run(season=None, cache_dir=None, out_path=OUT_PATH, offline=False, dry_run_c
             if csv_rows is None:
                 skipped = why
         if csv_rows is not None:
-            by_week = index_stats(csv_rows)
-            atd = {"td": index_td(csv_rows), "snaps": None}
+            atd = {"snaps": None}
             # R106 — prop legs read the snap sheet too (did-not-play -> void).
             if any(l.get("market") == ATD_MARKET or l.get("market") in PROP_POSITION
                    for _, c in rows for l in c.get("legs") or []):
                 atd["snaps"] = _snaps(season, cache_dir, dry_run_csv, offline)
-            from scripts.player_outcomes import load_context
+            from scripts.player_outcomes import load_context, offensive_rows
             atd["context"] = load_context(DATA, season, finals, cache_dir)
+            csv_rows = offensive_rows(csv_rows, atd["context"], atd["snaps"])
+            by_week, atd["td"] = index_stats(csv_rows), index_td(csv_rows)
 
     weeks, graded = score(rows, by_week, finals, atd, excluded)
     if rows and not graded and not skipped:

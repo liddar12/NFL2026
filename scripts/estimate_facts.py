@@ -3,7 +3,7 @@ from collections import Counter
 import math
 
 from scripts.harness.snapshot import utc_time
-from scripts.player_outcomes import event_reason, game_for, player_event_facts
+from scripts.player_outcomes import event_reason, game_for, offensive_rows, player_event_facts
 from scripts.resolve_estimates import POSITIONS, _POS_ALIAS, _week, norm_name, ppr_points
 from scripts.scrape.renames import normalize_team
 
@@ -46,6 +46,10 @@ def stat_match(pid, identity, week, by_id, by_name, id_map):
     if not matches:
         return None, "no_stat_line"
     stat = matches[0]
+    if stat.get("_two_way") and not ids:
+        return None, "identity_unverified"
+    if stat.get("_role_error"):
+        return None, stat["_role_error"]
     actual_pos = (stat.get("position") or "").upper()
     if _POS_ALIAS.get(actual_pos, actual_pos) != pos:
         return None, "position_conflict"
@@ -71,7 +75,7 @@ def resolve_events(ledger, rows, context, histories, snaps, schedule, *, weeks=N
     The caller chooses completed weeks for scoring. The review can separately
     request only the confirmed finals of a partially completed week.
     """
-    index = index_stats(rows)
+    index = index_stats(offensive_rows(rows, context, snaps))
     ids = context["ids"]["espn"]
     kickoffs = {str(g["game_id"]): utc_time(g.get("kickoff_utc")) for g in schedule["games"]}
     seen = {pid for wk, pid in index[0]}

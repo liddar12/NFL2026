@@ -111,6 +111,17 @@ def _finite_yards(value):
 # stats index + player join                                                     #
 # --------------------------------------------------------------------------- #
 
+def _role_fields(row, *, touchdown=False):
+    if not row.get("_two_way"):
+        return {}
+    reason = row.get("_role_error")
+    if touchdown and not reason:
+        counts = [_finite_yards(row.get(col)) for col in ("rushing_tds", "receiving_tds")]
+        if any(n is None or n < 0 or not n.is_integer() for n in counts):
+            reason = "missing_stat_value"
+    return {"_two_way": True, "_role_error": reason}
+
+
 def index_stats(csv_rows):
     """{week: [row]} of REG-season QB/RB/WR rows with canonical team and the
     three yardage columns; a row that fails to normalise is dropped."""
@@ -139,7 +150,7 @@ def index_stats(csv_rows):
             "player_id": r.get("player_id"), "source_game_id": r.get("game_id"),
             "opponent": normalize_team(r.get("opponent_team")),
             "yards": {p: value if value is not None else 0.0 for p, value in yards.items()},
-            "primary_yards_known": yards[pos] is not None,
+            "primary_yards_known": yards[pos] is not None, **_role_fields(r),
         })
     return by_week
 
@@ -215,8 +226,9 @@ def index_td(csv_rows):
         n = norm_name(name)
         if not n:
             continue
-        tds = int(_yards(r, "rushing_tds") + _yards(r, "receiving_tds"))
-        by_week.setdefault(wk, []).append({"norm": n, "pos": pos, "tds": tds,
+        role = _role_fields(r, touchdown=True)
+        tds = 0 if role.get("_role_error") else int(_yards(r, "rushing_tds") + _yards(r, "receiving_tds"))
+        by_week.setdefault(wk, []).append({"norm": n, "pos": pos, "tds": tds, **role,
                                            "player_id": r.get("player_id"),
                                            "source_game_id": r.get("game_id"),
                                            "opponent": normalize_team(r.get("opponent_team")),
@@ -674,8 +686,11 @@ def run(season=None, cache_dir=None, out_path=OUT_PATH, offline=False, dry_run_c
                 event_bound = event_bound or bool(rows and "game_id" in rows[0])
                 ctx = None
                 if event_bound:
-                    from scripts.player_outcomes import load_context
+                    from scripts.player_outcomes import load_context, offensive_rows
+                    from scripts.resolve_my_cards import _snaps
                     ctx = load_context(DATA, season, finals, cache_dir)
+                    # Snaps can verify a secondary position, never a ledger zero.
+                    rows = offensive_rows(rows, ctx, _snaps(season, cache_dir, dry_run_csv, offline))
                 prop_rows, p_unres, weeks = resolve_props(ledger, rows, ctx)
                 unresolved += p_unres
                 if not prop_rows and not game_rows:

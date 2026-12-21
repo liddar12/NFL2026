@@ -134,7 +134,7 @@ from scripts import estimate_facts, estimate_history, pregame_cards, review_weat
 from scripts.build_parlay_archive import card_id as parlay_card_id  # noqa: E402
 from scripts.weather_source_contract import display_roof  # noqa: E402
 from scripts.harness import metrics, snapshot  # noqa: E402
-from scripts.player_outcomes import event_reason  # noqa: E402
+from scripts.player_outcomes import event_reason, offensive_rows  # noqa: E402
 from scripts.resolve_estimates import captured_final_scores, _week  # noqa: E402
 from scripts.scrape.espn import FINAL_STATUSES  # noqa: E402
 from scripts.scrape.renames import normalize_team  # noqa: E402
@@ -796,7 +796,7 @@ def direct_leg_grader(sched, finals, stats_rows, snaps, parlay_ledger, context=N
     from scripts import resolve_my_cards as rmc  # noqa: PLC0415 — it imports this module
     from scripts.build_parlay_ledger import GAME_MARKETS as GMK, PROP_POSITION  # noqa: PLC0415
     from scripts.resolve_parlay_legs import index_stats as leg_stats_index  # noqa: PLC0415
-    by_week = leg_stats_index(stats_rows or []) if stats_rows else {}
+    by_week = leg_stats_index(offensive_rows(stats_rows, context, snaps)) if stats_rows else {}
     rows = {}
     for l in (parlay_ledger or {}).get("legs") or []:
         rows.setdefault((int(l["week"]), str(l.get("game_id")), l.get("market"),
@@ -1314,7 +1314,8 @@ def build(inputs, now):
                                   "position": p.get("position")})
     weekly_by_id = {p["gsis_id"]: p for p in (inputs.get("weekly") or {}).get("players") or []}
     history = inputs.get("locked_context")
-    player_index = estimate_facts.index_stats(inputs.get("stats_rows"))
+    stat_lines = offensive_rows(inputs.get("stats_rows"), inputs.get("grading_context"), inputs.get("snaps"))
+    player_index = estimate_facts.index_stats(stat_lines)
     stats_available = bool(inputs.get("stats_rows"))
     qb_stats = {}
     for stat in inputs.get("stats_rows") or []:
