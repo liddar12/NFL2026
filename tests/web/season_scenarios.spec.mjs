@@ -1,5 +1,28 @@
 import { test, expect } from '@playwright/test';
 
+test('unassigned flex slots stay in the simulation without a fictitious day or kickoff', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.clock.install({ time: new Date('2026-12-21T18:00Z') });
+  const base = {
+    game_id: '1234', home: 'NE', away: 'DEN', week: 17, status: 'STATUS_SCHEDULED',
+    kickoff_utc: '2027-01-03T05:00Z', model: 'elo_prior', estimate: true, probs: { home: 0.6, away: 0.4 },
+    simulation: { sims: 10000, seed: 1, as_of_utc: '2026-12-21T17:00:00Z', fixed_finals: 223, fixed_ties: 2,
+      home_probability: 0.6, home_wins: 5998, home_in_win: 5300, home_in_loss: 3600, away_in_win: 1800, away_in_loss: 650 },
+  };
+  const games = [base, { ...base, game_id: '5678', kickoff_tbd: true, kickoff_utc: '2027-01-03T18:00Z' }];
+  const mock = (file, json) => page.route('**/data/' + file + '.json*', r => r.fulfill({ json }));
+  await mock('game_predictions', { season: 2026, week: 17, games });
+  await mock('review', { season: 2026, weeks: {} });
+  await mock('market_prices', { games: {} });
+  await page.goto('/#/');
+  await expect(page.locator('.slate-day')).toHaveText(['DATE AND TIME TO BE ANNOUNCED']);
+  await expect(page.locator('.g-time')).toHaveText(['KICKOFF TBD', 'KICKOFF TBD']);
+  await expect(page.locator('.game-sim')).toHaveCount(2);
+  await page.locator('.game-sim summary').first().click();
+  await expect(page.getByText('Kickoff unconfirmed.', { exact: false }).first()).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
 test('a slate leaves no kickoff timer on another tab or on a week with no games', async ({ page }) => {
   // Track only long-lived timers scheduled by the slate, leaving browser and
   // test-runner timers untouched. Check cleanup before the old timer can fire.

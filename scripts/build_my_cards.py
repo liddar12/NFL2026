@@ -117,7 +117,7 @@ def kickoff_index(games):
     for g in games or []:
         gid = g.get("game_id")
         if gid is not None:
-            out[str(gid)] = g.get("kickoff_utc")
+            out[str(gid)] = None if g.get("kickoff_tbd") else g.get("kickoff_utc")
     return out
 
 

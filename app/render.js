@@ -81,6 +81,14 @@ export function formatKickoff(utc) {
   return `${wd} · ${t} ET`;
 }
 
+// The feed encodes unscheduled NFL flex slots as midnight Eastern. A cached
+// season file from before kickoff_tbd was carried can still have that value.
+export function kickoffPending(game) {
+  if (game.kickoff_tbd != null) return game.kickoff_tbd === true;
+  return game.status === 'STATUS_SCHEDULED' && /T0[45]:00(?::00)?Z$/.test(game.kickoff_utc)
+    && formatKickoff(game.kickoff_utc).endsWith('12:00 AM ET');
+}
+
 /**
  * Grouping key for a kickoff's day in the league clock (America/New_York):
  * a stable "YYYY-MM-DD" string so games on the same broadcast day cluster
@@ -257,7 +265,10 @@ function listedQuarterbacks(game, nowMs) {
 function simulationDetails(game, nowMs) {
   const s = game.simulation;
   if (!s || (game.status && game.status !== 'STATUS_SCHEDULED')) return '';
-  const kick = Date.parse(game.kickoff_utc);
+  const pending = kickoffPending(game);
+  // A flex game can move to the previous day. Retire a stale scenario
+  // conservatively until the next schedule refresh assigns a real kickoff.
+  const kick = Date.parse(game.kickoff_utc) - (pending ? 48 * 3600000 : 0);
   const stamp = Date.parse(s.as_of_utc);
   if (!(stamp <= nowMs && nowMs < kick) || s.home_probability !== game.probs?.home) return '';
   const count = (v, total) => Number.isSafeInteger(v) && v >= 0 && v <= total;
@@ -292,7 +303,8 @@ function simulationDetails(game, nowMs) {
     : '';
   return '<details class="game-sim" data-kick="' + kick + '">' +
     '<summary>' + (learned ? 'SelfLearning' : 'Playoff impact') + ' · ' +
-    s.sims.toLocaleString('en-US') + ' simulations</summary>' + crossCheck + listedQuarterbacks(game, nowMs) +
+    s.sims.toLocaleString('en-US') + ' simulations</summary>' + crossCheck +
+    (pending ? '<p>Kickoff unconfirmed. Matchup estimates only.</p>' : listedQuarterbacks(game, nowMs)) +
     '<table><caption>Estimated chance to reach the playoffs</caption>' +
     '<thead><tr><th scope="col">Team</th><th scope="col">If they win</th><th scope="col">If they lose</th></tr></thead>' +
     '<tbody>' + row(game.away, s.away_in_win, s.away_in_loss, a) +
@@ -331,7 +343,7 @@ export function renderGameCard(game, nowMs) {
   return (
     `<article class="card game" data-game-id="${esc(game.game_id)}">` +
       '<div class="game-meta">' +
-        `<span class="g-time">${esc(formatKickoff(game.kickoff_utc))}</span>` +
+        `<span class="g-time">${kickoffPending(game) ? 'KICKOFF TBD' : esc(formatKickoff(game.kickoff_utc))}</span>` +
         `<span class="g-venue">${esc(venue)}</span>` +
       '</div>' +
       '<div class="game-teams">' +

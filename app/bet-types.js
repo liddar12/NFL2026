@@ -32,6 +32,7 @@ import {
 } from './parlay-math.js';
 import { breakEven, pctText } from './atd-cards.js';
 import { propInjuryDeadline } from './prop-freshness.js';
+import { kickoffPending } from './render.js';
 
 export const BET_TYPES = [
   ['atd', 'ANYTIME TD', 'anytime_td'],
@@ -244,7 +245,7 @@ export function typeTap(state, target, scope, slateCounts) {
 /** Games that have not kicked off, in kickoff order (the only ones built cards use). */
 export function openGames(games, now = Date.now()) {
   return (games || [])
-    .filter((g) => g.status === 'STATUS_SCHEDULED' && Date.parse(g.kickoff_utc) > now)
+    .filter((g) => g.status === 'STATUS_SCHEDULED' && !kickoffPending(g) && Date.parse(g.kickoff_utc) > now)
     .slice().sort((a, b) => Date.parse(a.kickoff_utc) - Date.parse(b.kickoff_utc)
       || String(a.game_id).localeCompare(String(b.game_id)));
 }

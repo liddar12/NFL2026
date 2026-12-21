@@ -82,6 +82,7 @@ import {
 } from '../data.js';
 import { summarizePortfolio, renderPortfolioRisk } from '../portfolio-risk.js';
 import { propInjuryDeadline, PROP_INJURY_HOLD } from '../prop-freshness.js';
+import { kickoffPending } from '../render.js';
 import { simulateMoney, simulationBreakdown } from '../parlay-simulation.js';
 import {
   combinedGameProbs, confidenceTier, correlationTable, legFromGame, legFromPool,
@@ -132,7 +133,7 @@ export function upcomingLegs(legs, games, now = Date.now()) {
   const byId = new Map((games || []).map((g) => [String(g.game_id), g]));
   return legs.filter((leg) => {
     const g = byId.get(String(leg.game_id));
-    return g?.status === 'STATUS_SCHEDULED' && Date.parse(g.kickoff_utc) > now;
+    return g?.status === 'STATUS_SCHEDULED' && !kickoffPending(g) && Date.parse(g.kickoff_utc) > now;
   });
 }
 
@@ -425,6 +426,7 @@ function gameState(game, now) {
   if (!status) return 'not verified';
   if (/FINAL|FULL_TIME|END_OF/.test(status)) return 'final';
   if (/IN_PROGRESS|HALF|PERIOD|QUARTER|OVERTIME|DELAY/.test(status)) return 'in progress';
+  if (kickoffPending(game)) return 'kickoff unconfirmed';
   const kickoff = Date.parse(game.kickoff_utc);
   // A SCHEDULED record whose kickoff has passed is a game being played that the
   // feed has not caught up with — R84's cutoff already dropped its legs.

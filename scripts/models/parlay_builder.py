@@ -1193,6 +1193,8 @@ def build_parlays(game_preds, markets_by_game=None, props_by_game=None,
 
     Returns a flat list of schema-valid parlays. Deterministic.
     """
+    # Flex placeholders support matchup analysis but cannot time a parlay.
+    game_preds = [gp for gp in game_preds if not gp.get("kickoff_tbd")]
     dropped = sorted(str(gp.get("game_id")) for gp in game_preds
                      if is_excluded(gp.get("game_id"), excluded_path))
     if dropped:
@@ -1302,7 +1304,8 @@ def build_parlays_document(game_preds, season, week, as_of_utc,
     lineage = published_offer_lineage(calibration_path, as_of_utc)
     for card in doc["parlays"]:
         card["offer_lineage"] = dict(lineage[card["scope"]])
-    ids = [g.get("game_id", "GAME") for g in game_preds if not is_excluded(g.get("game_id"), excluded_path)]
+    ids = [g.get("game_id", "GAME") for g in game_preds
+           if not g.get("kickoff_tbd") and not is_excluded(g.get("game_id"), excluded_path)]
     problems = parlay_coverage_problems(doc, ids, props_by_game or {})
     if problems:
         raise ValueError("invalid parlay candidate coverage: " + "; ".join(problems))

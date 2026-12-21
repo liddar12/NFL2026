@@ -141,6 +141,8 @@ def target(season, game):
     """
     if type(game) is not dict or type(season) is not int:
         return None, 'weather_game_identity_unknown'
+    if game.get('kickoff_tbd'):
+        return None, 'weather_kickoff_unconfirmed'
     if any(k in game and game[k] is not False for k in ('neutral_site', 'neutralSite')):
         return None, 'weather_neutral_venue_unbound'
     home, away, week = game.get('home'), game.get('away'), game.get('week')

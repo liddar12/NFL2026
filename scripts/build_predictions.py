@@ -88,6 +88,8 @@ def week_game_rows(predicted, week):
         row = {"game_id": p["game_id"], "home": p["home"], "away": p["away"],
                "week": p["week"], "kickoff_utc": p["kickoff_utc"], "roof": p["roof"],
                "probs": p["probs"], "model": p["model"], "estimate": p["estimate"]}
+        if p.get("kickoff_tbd"):
+            row["kickoff_tbd"] = True
         venue = p.get("venue")
         if isinstance(venue, str) and venue.strip():
             row["venue"] = venue
@@ -331,7 +333,7 @@ def games_in_inactive_window(games, now_utc, hours=INACTIVES_WINDOW_HOURS):
     A FINAL game is skipped: the split never retro-zeroes a played week. Pure."""
     out = []
     for g in games or []:
-        if g.get("status") in espn.FINAL_STATUSES:
+        if g.get("kickoff_tbd") or g.get("status") in espn.FINAL_STATUSES:
             continue
         kick = _parse_kick(g.get("kickoff_utc"))
         if kick is None:
@@ -1031,6 +1033,8 @@ def main():
         pred["week"] = g["week"]
         pred["venue"] = g.get("venue")
         pred["status"] = g.get("status")
+        if g.get("kickoff_tbd"):
+            pred["kickoff_tbd"] = True
         predicted.append(pred)
 
     # === PLAYOFF ODDS (season simulator — OUR MODEL ONLY) =========================
@@ -1063,7 +1067,8 @@ def main():
                 event["simulation"] = scenarios[event["game_id"]]
                 if event["game_id"] in estimates:
                     event["learning"] = estimates[event["game_id"]]
-                if event["week"] == wk and any(event[s] in chart for s in ("home", "away")):
+                if (event["week"] == wk and not event.get("kickoff_tbd")
+                        and any(event[s] in chart for s in ("home", "away"))):
                     event["qb_chart"] = {s: chart.get(event[s]) for s in ("home", "away")}
         feeds["playoff_sim"] = {"rows": len(podds["teams"]), "age_hours": 0.0,
                                 "last_success_utc": now, "status": "ok"}
