@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-21T17:53:47Z",
+  "generated_utc": "2026-12-21T20:56:23Z",
   "fixture": {
     "games_meta": "data/fixtures/backtest_weekly/games_meta.json",
     "weekly_actuals": "data/fixtures/backtest_weekly/weekly_actuals.json",
@@ -108,7 +108,7 @@
     },
     "residual_sd": {
       "QB": 76.6615,
-      "RB": 38.8694,
+      "RB": 38.8676,
       "WR": 41.5833
     },
     "dvp_shrink": 0.5,
@@ -128,7 +128,7 @@
           "n": 811
         },
         "calibrated": {
-          "log_loss": 0.6767,
+          "log_loss": 0.6766,
           "brier": 0.2419,
           "hit_rate": 0.6215,
           "picks": 391,
@@ -254,7 +254,7 @@
           },
           "RB": {
             "n": 271,
-            "residual_sd": 37.992,
+            "residual_sd": 37.9915,
             "seed": {
               "log_loss": 0.6758,
               "brier": 0.2415,
@@ -311,9 +311,9 @@
         ]
       },
       "RB": {
-        "a": -0.235873,
-        "b": 1.123922,
-        "c": 1.004332,
+        "a": -0.23593,
+        "b": 1.124067,
+        "c": 1.003907,
         "fit_seasons": [
           2023,
           2024,
@@ -346,7 +346,7 @@
     "verdict": {
       "adopted": true,
       "rule": "never-regress: calibrated log-loss <= seed log-loss on every walk-forward fold",
-      "reason": "calibrated log-loss <= seed on every fold: 2024: 0.6767 vs 0.6920; 2025: 0.6705 vs 0.6820"
+      "reason": "calibrated log-loss <= seed on every fold: 2024: 0.6766 vs 0.6920; 2025: 0.6705 vs 0.6820"
     }
   },
   "live_2026": {
@@ -379,7 +379,7 @@
         14,
         15
       ],
-      "reason": "never-regress keeps the current coefficients \u2014 2025 held-out fold: refit log-loss 0.6721 > current 0.6705; 2026 legs walk-forward by week: refit 0.6691 <= current 0.6741"
+      "reason": "never-regress keeps the current coefficients \u2014 2025 held-out fold: refit log-loss 0.6720 > current 0.6705; 2026 legs walk-forward by week: refit 0.6691 <= current 0.6741"
     },
     "note": "579 locked prop leg(s) resolved over week(s) [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]; seed vs calibrated on the 579 calibrated-priced leg(s), seed recomputed from the locked p_team (identical legs; hit_rate = share of those legs that hit)"
   },
