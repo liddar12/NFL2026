@@ -81,6 +81,25 @@
               "away": { "type": "number", "minimum": 0, "maximum": 1 }
             }
           },
+          "simulation": {
+            "description": "Seeded season runs, indexed by this game's outcome. Each *_in_win or *_in_loss counts team playoff berths conditional on that team winning or losing this game. Display only.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["sims", "seed", "fixed_finals", "fixed_ties", "as_of_utc", "home_probability", "home_wins", "home_in_win", "home_in_loss", "away_in_win", "away_in_loss"],
+            "properties": {
+              "sims": { "type": "integer", "minimum": 1000 },
+              "seed": { "type": "integer" },
+              "fixed_finals": { "type": "integer", "minimum": 0, "maximum": 272 },
+              "fixed_ties": { "type": "integer", "minimum": 0, "maximum": 272 },
+              "as_of_utc": { "type": "string", "minLength": 1 },
+              "home_probability": { "type": "number", "minimum": 0, "maximum": 1 },
+              "home_wins": { "type": "integer", "minimum": 0 },
+              "home_in_win": { "type": "integer", "minimum": 0 },
+              "home_in_loss": { "type": "integer", "minimum": 0 },
+              "away_in_win": { "type": "integer", "minimum": 0 },
+              "away_in_loss": { "type": "integer", "minimum": 0 }
+            }
+          },
           "model": {
             "type": "string",
             "description": "Which model produced this row (e.g. 'hybrid', 'elo', 'market')."

@@ -945,6 +945,55 @@ def check_no_unplayable_legs(weekly, parlays, leg_pool=None):
             % "\n  - ".join(problems))
 
 
+def check_game_simulations(schedule, slate, odds):
+    """One consistent Monte Carlo experiment across all future weeks and the cold slate."""
+    from scripts.harness.snapshot import utc_time
+    from scripts.scrape.espn import FINAL_STATUSES
+    games = schedule.get("games") or []
+    current = {g["game_id"]: g for g in slate["games"]}
+    if not any("simulation" in g for g in games + slate["games"]):
+        return  # Previous deployments and an explicitly degraded simulator.
+    stamp, n = utc_time(schedule["updated_utc"]), odds["sims"]
+    if (not stamp or odds["updated_utc"] != schedule["updated_utc"]
+            or schedule["updated_utc"] != slate["updated_utc"]
+            or schedule["season"] != slate["season"] or odds["season"] != schedule["season"]):
+        raise ValidationError("simulation sources differ in period or generation")
+    finished = sum(g.get("status") in FINAL_STATUSES for g in games)
+    identity = set()
+    for g in games:
+        gid = g["game_id"]
+        at = utc_time(g.get("kickoff_utc"))
+        expected = g.get("status") == "STATUS_SCHEDULED" and at and stamp < at
+        row = g.get("simulation")
+        if bool(expected) != bool(row):
+            raise ValidationError(f"simulation eligibility mismatch for {gid}")
+        if g["week"] == slate["week"]:
+            active = current.get(gid, {})
+            if any(active.get(k) != g.get(k) for k in ("home", "away", "kickoff_utc", "probs", "simulation")):
+                raise ValidationError(f"simulation slate mismatch for {gid}")
+        if not row:
+            continue
+        if row.get("sims") != n or row.get("as_of_utc") != schedule["updated_utc"] or (
+                row.get("home_probability") != g["probs"]["home"]):
+            raise ValidationError(f"simulation inputs mismatch for {gid}")
+        fixed, tied = row.get("fixed_finals"), row.get("fixed_ties")
+        if (type(tied) is not int or type(fixed) is not int or not 0 <= tied <= fixed <= len(games)
+                or fixed < finished):
+            raise ValidationError(f"simulation finals mismatch for {gid}")
+        identity.add((row.get("seed"), fixed, tied))
+        hw = row.get("home_wins")
+        if type(hw) is not int or not 0 <= hw <= n:
+            raise ValidationError(f"simulation win count invalid for {gid}")
+        for side, wins in (("home", hw), ("away", n - hw)):
+            yes, no = row.get(side + "_in_win"), row.get(side + "_in_loss")
+            playoff = odds["teams"][g[side]]["playoff"]
+            if (type(yes) is not int or type(no) is not int or not 0 <= yes <= wins
+                    or not 0 <= no <= n - wins or round((yes + no) / n, 4) != playoff):
+                raise ValidationError(f"simulation playoff counts disagree for {gid} {side}")
+    if len(identity) != 1:
+        raise ValidationError("inconsistent simulation seed or finals")
+
+
 def check_parlay_model_independence(parlays, predictions, label="parlays.json",
                                     tol=1.5e-3):
     """Check game legs against the model for their named game and team.
@@ -3851,6 +3900,12 @@ def main():
               % ", ".join(sorted(MARKET_PRICE_FIELDS)))
     except (OSError, ValueError, ValidationError) as exc:
         failures.append(str(exc))
+    try:
+        check_game_simulations(_load(os.path.join(DATA, "schedule_full.json")),
+                               _load(os.path.join(DATA, "game_predictions.json")),
+                               _load(os.path.join(DATA, "playoff_odds.json")))
+    except (KeyError, OSError, ValueError, TypeError, ValidationError) as exc:
+        failures.append("game simulations: " + str(exc))
     try:
         # The other half of the same policy, on the surface the policy names
         # explicitly: a parlay leg's MODEL column. The field-name scan above cannot
