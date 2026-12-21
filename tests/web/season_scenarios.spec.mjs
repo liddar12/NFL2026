@@ -8,6 +8,10 @@ test('Slate shows conditional playoff odds for every future week and removes the
     week: 15 + i, game_id: String(900000000 + i), home: 'KC', away: 'NE',
     kickoff_utc: new Date(+start + 60000 + i * 7 * 86400000).toISOString(),
     probs: { home: 0.6, away: 0.4 }, status: 'STATUS_SCHEDULED', model: 'elo_prior', estimate: true,
+    learning: { method: 'selflearn_platt_home_v1', mode: 'comparison_only', base_home: 0.6,
+      home: 0.55, as_of_utc: start.toISOString(), n_train: 178, last_training_week: 14 },
+    qb_chart: i ? undefined : { home: null, away: { team: 'NE', name: 'Tommy DeVito', status: 'QUESTIONABLE',
+      snapshot: start.toISOString(), report_utc: start.toISOString(), expires_utc: new Date(+start + 30000).toISOString() } },
     simulation: { sims: 10000, seed: 1, as_of_utc: start.toISOString(),
       fixed_finals: 223, fixed_ties: 2, home_probability: 0.6, home_wins: 6000,
       home_in_win: 4900, home_in_loss: 1900, away_in_win: 1100, away_in_loss: 530 },
@@ -28,11 +32,20 @@ test('Slate shows conditional playoff odds for every future week and removes the
     await expect(page.locator('.card.game')).toHaveAttribute('data-game-id', String(900000000 + wk - 15));
     await panel.locator('summary').click();
     await expect(panel.locator('table')).toBeVisible();
+    await expect(panel.locator('.game-learning')).toContainText('NE 45.0% · KC 55.0%');
+    if (wk === 15) {
+      await expect(panel.locator('.game-qb')).toContainText('Tommy DeVito');
+      await expect(panel.locator('.game-qb')).toContainText('QUESTIONABLE');
+      await expect(panel.locator('.game-qb')).toContainText('Starter unconfirmed');
+    } else await expect(panel.locator('.game-qb')).toHaveCount(0);
     await expect(panel.locator('tbody tr').first()).toHaveText('NE27.5%8.8%');
     await expect(panel).toContainText('223 final scores fixed');
     expect(await panel.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
   }
-  await page.clock.fastForward(61000);
+  await page.clock.fastForward(31000);
+  await expect(panel.locator('.game-qb')).toHaveCount(0);
+  await expect(panel).toBeVisible();
+  await page.clock.fastForward(30000);
   await expect(panel).toHaveCount(0);
   await expect(page.locator('.card.game')).toHaveCount(1);
 });

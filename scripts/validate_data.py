@@ -959,6 +959,11 @@ def check_game_simulations(schedule, slate, odds):
             or schedule["season"] != slate["season"] or odds["season"] != schedule["season"]):
         raise ValidationError("simulation sources differ in period or generation")
     finished = sum(g.get("status") in FINAL_STATUSES for g in games)
+    learning = odds.get("game_learning") or {}
+    if learning and (learning.get("mode") != "comparison_only"
+                     or learning.get("as_of_utc") != schedule["updated_utc"]
+                     or learning["n_train"] > learning["verified"]):
+        raise ValidationError("invalid game learning summary")
     identity = set()
     for g in games:
         gid = g["game_id"]
@@ -969,8 +974,23 @@ def check_game_simulations(schedule, slate, odds):
             raise ValidationError(f"simulation eligibility mismatch for {gid}")
         if g["week"] == slate["week"]:
             active = current.get(gid, {})
-            if any(active.get(k) != g.get(k) for k in ("home", "away", "kickoff_utc", "probs", "simulation")):
+            if any(active.get(k) != g.get(k) for k in ("home", "away", "kickoff_utc", "probs", "simulation", "learning", "qb_chart")):
                 raise ValidationError(f"simulation slate mismatch for {gid}")
+        if g.get("qb_chart") is not None:
+            if not expected or g["week"] != slate["week"] or set(g["qb_chart"]) != {"home", "away"}:
+                raise ValidationError(f"misplaced pregame QB context for {gid}")
+            for side, player in g["qb_chart"].items():
+                if player and player.get("team") != g[side]:
+                    raise ValidationError(f"pregame QB on wrong team for {gid}")
+        estimate = g.get("learning")
+        if bool(estimate) != (bool(expected) and learning.get("status") == "active"):
+            raise ValidationError(f"missing or misplaced learning estimate for {gid}")
+        if estimate and (any(estimate.get(k) != learning.get(k)
+                             for k in ("method", "mode", "n_train", "last_training_week", "as_of_utc"))
+                         or estimate["base_home"] != g["probs"]["home"]
+                         or not 0 <= estimate["home"] <= 1
+                         or not 0 < estimate["last_training_week"] < g["week"]):
+            raise ValidationError(f"invalid game learning estimate for {gid}")
         if not row:
             continue
         if row.get("sims") != n or row.get("as_of_utc") != schedule["updated_utc"] or (

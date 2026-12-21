@@ -93,6 +93,10 @@ def week_game_rows(predicted, week):
             row["venue"] = venue
         if p.get("simulation") and p.get("status") == "STATUS_SCHEDULED":
             row["simulation"] = p["simulation"]
+            if p.get("learning"):
+                row["learning"] = p["learning"]
+            if p.get("qb_chart"):
+                row["qb_chart"] = p["qb_chart"]
         rows.append(row)
     return rows
 
@@ -1037,10 +1041,30 @@ def main():
         bound_games = simulate_season.bind_finals(predicted, finals_cur, SEASON)
         podds, scenarios = simulate_season.simulate(
             bound_games, {t: round(r, 2) for t, r in ratings.items()}, hfa_live, SEASON, now)
+        estimates = {}
+        try:
+            from scripts import game_learning
+            summary, estimates = game_learning.analyze(_ROOT, SEASON, bound_games, wk, now)
+            podds["game_learning"] = summary
+            print(f"SelfLearning game comparison: {summary['status']}, "
+                  f"{summary['n_train']} fit, {len(estimates)} scheduled; probability override off")
+        except Exception as exc:  # keep the baseline and simulation usable during a history outage
+            print(f"[warn] game calibration comparison unavailable: {exc}", file=sys.stderr)
         simulate_season.write(podds)
+        chart = {}
+        if identity_chart:
+            try:
+                from scripts.game_roster import quarterback_context
+                chart = quarterback_context(wk, SEASON, depth_doc, injury_document, checked_utc)
+            except Exception as exc:
+                print(f"[warn] QB context unavailable: {exc}", file=sys.stderr)
         for event in predicted:
             if event["game_id"] in scenarios:
                 event["simulation"] = scenarios[event["game_id"]]
+                if event["game_id"] in estimates:
+                    event["learning"] = estimates[event["game_id"]]
+                if event["week"] == wk and any(event[s] in chart for s in ("home", "away")):
+                    event["qb_chart"] = {s: chart.get(event[s]) for s in ("home", "away")}
         feeds["playoff_sim"] = {"rows": len(podds["teams"]), "age_hours": 0.0,
                                 "last_success_utc": now, "status": "ok"}
     except Exception as exc:  # noqa: BLE001 — degrade, never mask (stderr is loud)

@@ -60,6 +60,8 @@ assert set(cases)=={g['game_id'] for g in games if g['status']=='STATUS_SCHEDULE
                    and '_final_points' not in g and sim.utc_time(g['kickoff_utc'])>sim.utc_time(now)}
 for g in schedule['games']:
     g.pop("simulation",None)
+    g.pop("learning",None)
+    g.pop("qb_chart",None)
     if g['game_id'] in cases:
         g["simulation"]=cases[g["game_id"]]
 slate = dict(season=schedule["season"],week=wk,updated_utc=now,
