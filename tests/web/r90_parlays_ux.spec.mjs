@@ -96,6 +96,11 @@ async function selectWeek(page, week) {
 async function mountGraded(page) {
   await mount(page);
   await selectWeek(page, GRADED_WEEK);
+  // The initial card can paint before the independent review request settles.
+  // Measure the graded layout only once the required summary is actually shown.
+  const retro = page.locator('#parlay-retro > summary');
+  await expect(retro).toBeVisible({ timeout: 20000 });
+  await expect(page.locator('#parlay-retro')).toContainText(`WEEK ${GRADED_WEEK}`);
 }
 
 /** The measurement F18 is about: first card's top vs the bottom nav's top. */
