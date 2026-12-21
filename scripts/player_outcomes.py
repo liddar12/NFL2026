@@ -11,11 +11,97 @@ import os
 import re
 
 from scripts.capture_grading_inputs import SourceUnknown, read_rows
-from scripts.resolve_estimates import captured_final_scores, grading_capture_dir, norm_name
+from scripts.resolve_estimates import _week, captured_final_scores, grading_capture_dir, norm_name
 from scripts.scrape.renames import normalize_team
 
 _GAME = re.compile(r"^(\d{4})_(\d{2})_([A-Z0-9]+)_([A-Z0-9]+)$")
 _POS = {"HB": "RB", "FB": "RB"}
+
+
+_SKILL = {"QB", "RB", "WR", "TE"}
+_DEFENSE = {"CB", "DB", "S", "SAF", "FS", "SS", "LB", "ILB", "OLB", "MLB",
+            "DL", "DT", "DE", "NT", "EDGE"}
+
+
+def offensive_rows(rows, ctx, snaps):
+    """Recover a two-way player's measurements without trusting a name or today's depth.
+
+    A weekly stat row can be labelled with the defensive position even when
+    it includes offensive yards and TDs. Require an independent, ID-bound
+    offensive snap sheet for that final fixture. Keep disputed evidence visible
+    to the graders so their no-stat fallback cannot manufacture a zero.
+    """
+    if not rows or not ctx:
+        return rows
+    ids = ctx["ids"]
+    roles = ctx.get("roster_roles", {})
+    sheets, possible_roles = {}, {}
+    for wk, sheet in (snaps or {}).items():
+        for snap in sheet.get("rows", []):
+            if snap.get("norm") and snap.get("pos") in _SKILL:
+                name_key = (wk, normalize_team(snap.get("team")), snap["norm"])
+                possible_roles.setdefault(name_key, set()).add(snap["pos"])
+            for pid in _row_id(snap, ids):
+                sheets.setdefault((wk, pid), []).append(snap)
+    games = {}
+    for (wk, _), game in ctx["games"].items():
+        if game:
+            for team in (game["home"], game["away"]):
+                key = (wk, team)
+                games[key] = game if key not in games else None
+
+    result = []
+    for stat in rows:
+        result.append(stat)
+        if ((stat.get("season_type") or "REG") != "REG"
+                or str(stat.get("position") or "").upper() not in _DEFENSE):
+            continue
+        pid, wk = stat.get("player_id"), _week(stat)
+        if not wk:
+            continue
+        team = normalize_team(stat.get("team") or stat.get("recent_team"))
+        matches = sheets.get((wk, pid), []) if pid else []
+        observed = {r.get("pos") for r in matches} & _SKILL
+        # A season roster can identify a potential conflict. By itself it
+        # can never supply a past game's position or establish participation.
+        # A name may block a zero on missing or conflicting IDs. Only
+        # a sheet joined above by player ID can authorize a measurement.
+        name = norm_name(stat.get("player_display_name") or stat.get("player_name"))
+        candidate = observed or roles.get(pid) or possible_roles.get((wk, team, name))
+        if not candidate:
+            continue
+        if len(candidate) > 1:
+            result.pop()
+            for role in sorted(candidate):
+                result.append(dict(stat, position=role, _two_way=True, _role_error="identity_position_conflict"))
+            continue
+        role = next(iter(candidate))
+        game = games.get((wk, team))
+        source = {"source_game_id": stat.get("game_id"), "team": team,
+                  "opponent": stat.get("opponent_team")}
+        reason = None
+        if len(matches) != 1 or not observed or _row_id(matches[0], ids) != {pid}:
+            reason = "identity_position_conflict"
+        elif (not game or not game["final"] or str(stat.get("season")) != str(game["season"])
+              or not source["source_game_id"] or not matches[0].get("source_game_id")
+              or event_reason(source, game) or event_reason(matches[0], game)
+              or normalize_team(matches[0].get("team")) != team):
+            reason = "player_game_mismatch"
+        else:
+            snap = matches[0]
+            count = snap.get("snaps")
+            if (not snap.get("snaps_valid", True) or type(count) not in (int, float)
+                    or not math.isfinite(count) or count < 0 or not float(count).is_integer()):
+                reason = "snap_count_unknown"
+            elif count == 0:
+                # Preserve the existing absence rule for defense-only games.
+                if not any(stat.get(k) not in (None, "", 0, "0", "0.0") for k in (
+                        "attempts", "carries", "targets", "receptions", "passing_yards",
+                        "rushing_yards", "receiving_yards", "rushing_tds", "receiving_tds")):
+                    continue
+                reason = "snap_count_unknown"
+        result[-1] = dict(stat, position=role, _two_way=True, _role_error=reason)
+    return result
 
 
 def identity_maps(roster_rows=(), players=()):
@@ -87,7 +173,16 @@ def load_context(data_dir, season, finals, cache_dir=None, *, captured=None):
             players = json.load(f).get("players") or []
     except FileNotFoundError:
         players = []
-    return context(schedule.get("games"), finals, season, identity_maps(roster, players))
+    ctx = context(schedule.get("games"), finals, season, identity_maps(roster, players))
+    roles = {}
+    for r in roster:
+        pid = str(r.get("gsis_id") or "").strip()
+        role = str(r.get("position") or "").strip().upper()
+        role = _POS.get(role, role)
+        if pid and role in _SKILL:
+            roles.setdefault(pid, set()).add(role)
+    ctx["roster_roles"] = roles
+    return ctx
 
 
 def game_for(leg, week, ctx):
@@ -146,6 +241,10 @@ def _identity(leg, rows, ids, *, require_stable_id=False):
     if len(hits) > 1:
         return None, "ambiguous"
     if hits:
+        if hits[0].get("_two_way") and (not mapped or _row_id(hits[0], ids) != mapped):
+            return None, "identity_unverified"
+        if hits[0].get("_role_error"):
+            return None, hits[0]["_role_error"]
         return hits[0], None
     # Legacy nickname/abbreviation joins stay within the named team. Unresolved
     # alias evidence elsewhere must not be converted into an absence/DNP.
@@ -170,6 +269,8 @@ def _identity(leg, rows, ids, *, require_stable_id=False):
         return None, "identity_unverified"
     if len(hits) > 1:
         return None, "ambiguous"
+    if hits and hits[0].get("_two_way"):
+        return None, "identity_unverified"
     return (hits[0], None) if hits else (None, "no_stat_line")
 
 

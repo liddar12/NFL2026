@@ -317,6 +317,8 @@ def run(offline=False, cache_dir=None, out_path=OUT_PATH, now=None):
         finals_source = captured["source"]
     else:
         finals, finals_source = load_finals(None, season=season, weeks=weeks, offline=offline)
+    from scripts.player_outcomes import load_context, offensive_rows
+    event_context = load_context(DATA, season, finals, cache_dir, captured=captured)
     recorded = recorded_legs()
     idents = identities(_load(PROJ_PATH), _load(POOL_PATH), recorded)
     stats_by_week = td_by_week = snaps_by_week = None
@@ -326,12 +328,11 @@ def run(offline=False, cache_dir=None, out_path=OUT_PATH, now=None):
         if rows is None:
             stats_note = "stat lines unavailable: %s" % why
         else:
-            stats_by_week, td_by_week = index_stats(rows), index_td(rows)
             snaps_by_week = _snaps(season, cache_dir, None, False)
+            rows = offensive_rows(rows, event_context, snaps_by_week)
+            stats_by_week, td_by_week = index_stats(rows), index_td(rows)
             stats_note = "nflverse stats_player_week (%d weeks)%s" % (
                 len(stats_by_week), "" if snaps_by_week else "; snap counts unavailable")
-    from scripts.player_outcomes import load_context
-    event_context = load_context(DATA, season, finals, cache_dir, captured=captured)
     doc = build(games, finals, idents, stats_by_week, td_by_week, snaps_by_week,
                 excluded_ids(), season, now, "finals: %s; stats: %s" % (finals_source, stats_note),
                 teams_by_week=week_teams(recorded), event_context=event_context, recorded=recorded)

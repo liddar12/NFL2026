@@ -98,3 +98,21 @@ diff -u docs/qa/week15_decisions_20261221.csv /tmp/week15_decisions.csv
 ```
 
 The replay checks event identity, scheduled status, pre-kickoff publication, scores and the original Brier. It checks the base formula against archived team ratings rounded to two decimals and applies only the change in the quarterback penalty to the published probability rounded to four decimals. Rounding can affect the last digit. The only adopted player-availability term in those game probabilities was quarterback absence. This analysis cannot quantify the effects of a different game model or hypothetical player usage.
+
+## Follow-up on two-way players
+
+The December 21 review found a second source of incorrect history. A weekly stat row can identify a player's defensive position and still contain his offensive production. Filtering those rows before matching a player let the snap fallback substitute zero yards. The [Jaguars list Travis Hunter at WR/CB](https://www.jaguars.com/team/players-roster/travis-hunter/logs/). [NFL Pro records four catches for 59 yards and a touchdown in London](https://pro.nfl.com/players/player/58204).
+
+The graders now use the same player ID linked through the roster and an independent snap sheet from that final game. The sheet must show positive offensive snaps at an offensive position with matching team, opponent and fixture. Unverified or contradictory evidence stays unresolved. A defensive appearance with no offensive snaps or production keeps the existing absence rule. The original forecast, offer and capture bytes stay unchanged.
+
+Replaying the same captured files with the original and revised graders covered 44,516 graded MY cards across the season. The comparison kept the same card IDs and found 135 corrected measurements.
+
+| Week | Receiving yards before → after | MY cards | New full hits | New voids | Still lost |
+|---|---|---:|---:|---:|---:|
+| 6 | 0 → 59 | 105 | 14 | 8 | 83 |
+| 11 | 0 → 3 | 28 | 0 | 0 | 28 |
+| 12 | 0 → 29 | 2 | 2 | 0 | 0 |
+
+Those eight voids each had at least one other void leg. They earn no full-hit credit. Separate anytime-TD cards had one Week 9 receiving measurement corrected from zero to −1 with no change in verdict. Week 15 had no change in MY results or game picks. Hunter's Week 15 player review now includes the measured 1.6 PPR points for 16 rushing yards. His 12 additional player scores through Week 14 are historical grading corrections. No prediction was generated from these outcomes in the replay.
+
+A different condition affected Devin Singletary. The [original locked projection](https://github.com/liddar12/NFL2026/blob/ef481ce966b8986d1015e81378323a99813e4986/data/estimates/2026.json) listed Kansas City. The Week 15 event feed placed him with the Giants, consistent with the [Giants' preview](https://www.giants.com/news/numbers-stats-giants-vs-browns-week-15-jj-mccarthy-malik-nabers-isaiah-likely-shedeur-sanders-harold-fannin). The game mismatch prevents his Giants performance from settling a Chiefs forecast. The current roster has him on the Giants.
