@@ -41,7 +41,17 @@ test.describe('R34 — Apple HIG is the only theme', () => {
     }
     // Proof the stylesheet is live, not just the attribute: the topbar is a
     // translucent HIG material (rgba), never the opaque Broadcast bar.
-    expect(await topbarBg(page)).toMatch(/^rgba\(/);
+    // Chromium inherits macOS Reduce Transparency even when headless.
+    // Exercise both CSS branches independently of the machine's setting.
+    const client = await page.context().newCDPSession(page);
+    const transparency = value => client.send('Emulation.setEmulatedMedia', {
+      features: [{ name: 'prefers-reduced-transparency', value }],
+    });
+    await transparency('no-preference');
+    await expect.poll(() => topbarBg(page)).toMatch(/^rgba\(/);
+    await transparency('reduce');
+    await expect.poll(() => topbarBg(page)).toMatch(/^rgb\(/);
+    await client.detach();
   });
 
   test('there is no theme switch in the DOM', async ({ page }) => {
