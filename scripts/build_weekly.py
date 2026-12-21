@@ -650,25 +650,6 @@ def load_depth_chart(path=DEPTH_PATH):
     return doc if isinstance(doc, dict) and isinstance(doc.get("teams"), dict) else None
 
 
-def _proj_ids(p):
-    """The identifiers a projection row can be joined on: its gsis_id, and the
-    bare ESPN id when the pool's id is the `espn-<id>` spelling."""
-    gid = str(p.get("gsis_id") or "")
-    ids = {gid} if gid else set()
-    if gid.startswith("espn-"):
-        ids.add(("espn", gid[5:]))
-    return ids
-
-
-def _depth_row_ids(r):
-    ids = set()
-    if r.get("gsis_id"):
-        ids.add(str(r["gsis_id"]))
-    if r.get("espn_id"):
-        ids.add(("espn", str(r["espn_id"])))
-    return ids
-
-
 INACTIVES_PATH = os.path.join(_ROOT, "data", "inactives.json")
 
 
@@ -811,17 +792,14 @@ def this_week_gate(projections, unavail, injuries, depth_doc, wk, sched_by_team,
                           key=lambda r: (int(r.get("rank") or 99), r.get("name")))
             if not rows:
                 continue
-            projected = by_team.get(team, [])
-            # projected row <-> chart row, by id first, then by (team, name)
-            row_of = {}
-            for p in projected:
-                pids = _proj_ids(p)
-                hit = next((r for r in rows if pids & _depth_row_ids(r)), None)
-                if hit is None:
-                    nm = availability.norm_name(p.get("name"))
-                    hit = next((r for r in rows
-                                if availability.norm_name(r.get("name")) == nm), None)
-                row_of[p["gsis_id"]] = hit
+            projected = [p for p in by_team.get(team, []) if p.get("position") == pos]
+            row_of = {p["gsis_id"]: availability.match_depth_row(p, rows) for p in projected}
+            # A chart row cannot validate two projections, even with no IDs.
+            for r in rows:
+                claimants = [pid for pid, hit in row_of.items() if hit is r]
+                if len(claimants) > 1:
+                    for pid in claimants:
+                        row_of[pid] = None
             pid_of = {id(r): pid for pid, r in row_of.items() if r is not None}
             playable_rows = [r for r in rows if status_ok(team, r, pid_of.get(id(r)))]
             if not playable_rows:

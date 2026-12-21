@@ -372,7 +372,7 @@ def _inactives_doc(now, week_games, week, now_utc=None, fetch=None):
     }
 
 
-def _depth_chart_doc(now, fetch_dc=None):
+def _depth_chart_doc(now, fetch_dc=None, identity_teams=None):
     """R77 -- data/depth_chart.json: each team's LATEST nflverse depth-chart
     snapshot, for the positions the this-week gate reads (QB). Facts only:
     rank, name and ids as listed. Per-TEAM latest `dt`, not the file's, so a
@@ -388,8 +388,19 @@ def _depth_chart_doc(now, fetch_dc=None):
         print(f"[warn] depth chart skipped -- nflverse feed unreachable: {exc}",
               file=sys.stderr)
         return None
-    rows = [r for r in normalize_depth_rows(raw)
-            if r.get("pos") in build_weekly.DEPTH_GATED_POSITIONS]
+    normalized = normalize_depth_rows(raw)
+    rows = [r for r in normalized if r.get("pos") in build_weekly.DEPTH_GATED_POSITIONS]
+    if identity_teams is not None:
+        # Reuse the full feed for identity only. Avoid a second network fetch
+        # or expanding the public, QB-only depth contract.
+        most_recent = {}
+        for r in normalized:
+            key = (r["team"], r["pos"])
+            most_recent[key] = max(str(r["snap"]), most_recent.get(key, ""))
+        for r in normalized:
+            team, pos = r["team"], r["pos"]
+            if str(r["snap"]) == most_recent[team, pos]:
+                identity_teams.setdefault(team, {}).setdefault(pos, []).append(r)
     latest = {}
     for r in rows:
         snap = str(r.get("snap"))
@@ -403,7 +414,7 @@ def _depth_chart_doc(now, fetch_dc=None):
         lst = slot.setdefault(r["pos"], [])
         # one entry per listed player; the BEST (lowest) rank wins a duplicate
         nm = r["name"]
-        dup = next((x for x in lst if x["name"] == nm), None)
+        dup = availability.match_depth_row(r, lst)
         if dup is not None:
             dup["rank"] = min(dup["rank"], int(r["rank"]))
             continue
@@ -637,6 +648,93 @@ def _nflverse_reached(ol_src):
     return "nflverse_snap_counts_2025" in (ol_src or "")
 
 
+def _availability_inputs(now, wk, feeds):
+    """Fetch once before BOTH the game prices and the weekly prop gate."""
+    # R77 -- THE THIS-WEEK GATE. The depth chart is fetched fresh (and written
+    # to data/depth_chart.json so the validator and the app read the same
+    # chart the split used); on a feed failure the last-good file stands in,
+    # its age visible in feed health. Teams whose game this week is already
+    # FINAL are never gated: a played week is not retro-zeroed.
+    identity_teams = {}
+    depth_doc = _depth_chart_doc(now, identity_teams=identity_teams)
+    if depth_doc is not None:
+        _write(os.path.join(DATA, "depth_chart.json"), depth_doc)
+        feeds["depth_chart"] = {"rows": depth_doc["counts"]["rows"], "age_hours": 0.0,
+                                "last_success_utc": now, "status": "ok"}
+    else:
+        depth_doc = build_weekly.load_depth_chart()
+        _age = _hours_since(depth_doc.get("updated_utc")) if depth_doc else None
+        feeds["depth_chart"] = {"rows": (depth_doc or {}).get("counts", {}).get("rows", 0),
+                                "age_hours": _age if depth_doc else 999.0,
+                                "last_success_utc": (depth_doc or {}).get("updated_utc"),
+                                "status": "degraded" if depth_doc else "down"}
+        print(f"[warn] depth chart: {'last-good file' if depth_doc else 'NONE'} -> "
+              f"{'stale' if depth_doc else 'no'} QB depth gate this run", file=sys.stderr)
+
+    injury_document = build_weekly.read_injury_document(os.path.join(DATA, "injuries.json"))
+    try:
+        fetched = espn.fetch_injuries(carry_positions=True, quarantine_unknown=True,
+                                     return_document=True)
+        inj = fetched["injuries"]
+        received = fetched["received_utc"]
+        _inj_doc = availability.enrich_document({"updated_utc": received, "source": "espn",
+                                                 "injuries": inj})
+        _inj_doc.update({"source_updated_utc": fetched["source_updated_utc"],
+                         "received_utc": received, "season": SEASON, "week": wk,
+                         "quarantine": fetched["quarantine"]})
+        # R70 — enrich_document re-shapes every row to the Rel17 key set, which
+        # drops the scraper's `position` / `athlete_id`. Carry them back onto the
+        # same rows (enrich preserves order; null when the payload had none) so
+        # build_line_report.py can tell a lineman from a skill player.
+        for _src, _dst in zip(inj, _inj_doc["injuries"]):
+            _dst["position"] = _src.get("position")
+            _dst["athlete_id"] = _src.get("athlete_id")
+        _write(os.path.join(DATA, "injuries.json"), _inj_doc)
+        injury_document = _inj_doc
+        feeds["injuries"] = injury_feed_record(_inj_doc, received, wk)
+    except Exception as exc:  # noqa: BLE001
+        # age_hours 999.0, never None: the contract types it as a number, and a
+        # null here makes an injuries OUTAGE fail schema validation for the whole
+        # run — turning a feed this builder deliberately degrades around into a
+        # total publish failure (run 166). Same convention as market_feed_record.
+        feeds["injuries"] = injury_feed_record(injury_document, _utc_now(), wk, failure=exc)
+        print(f"[warn] injuries feed failed: {exc}", file=sys.stderr)
+
+    checked = _utc_now()
+    verified = bool(injury_document and injury_document.get("season") == SEASON
+                    and injury_document.get("week") == wk and
+                    build_weekly.injury_source_state(injury_document, checked, wk)["verified"])
+    identity_chart = {"season": SEASON, "teams": identity_teams} if feeds["depth_chart"]["status"] == "ok" else None
+    return depth_doc, injury_document, checked, verified, identity_chart
+
+
+def _refresh_game_injuries(report, chart, checked, wk, verified, path=None):
+    """Replace the current overlay, preserving release history and identity refusals.
+
+    A stale/missing source leaves prior history intact, but it is never permission
+    to move this week's price. Never spread a current injury across future weeks.
+    """
+    from scripts import build_injury_history as history
+    if (not verified or not chart or chart.get("season") != SEASON or not report
+            or report.get("season") != SEASON or report.get("week") != wk
+            or not build_weekly.injury_source_state(report, checked, wk)["verified"]):
+        return False
+    path = path or os.path.join(DATA, "injury_history.json")
+    doc = history._load_opt(path)
+    if not doc or not isinstance(doc.get("seasons"), dict):
+        return False
+    seasons = doc["seasons"]
+    current, _ = history.clear_current_week(seasons.get(str(SEASON)), wk)
+    overlay, count, unknown = history.overlay_current_week(report, chart, wk)
+    seasons[str(SEASON)], _ = history.merge_overlay(current, overlay, wk)
+    doc["generated_utc"] = checked
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(doc, fh, ensure_ascii=True, indent=1, sort_keys=True)
+        fh.write("\n")
+    print(f"Live injury evidence week {wk}: {count} rows, {unknown} without a chart ID")
+    return True
+
+
 def main():
     now = _utc_now()
     feeds = {}
@@ -701,6 +799,11 @@ def main():
 
     schedule = espn.fetch_season_schedule(SEASON)
     feeds["espn_schedule"] = {"rows": len(schedule), "age_hours": 0.0, "last_success_utc": now, "status": "ok"}
+
+    wk = current_week(schedule)
+    depth_doc, injury_document, checked_utc, report_ok, identity_chart = _availability_inputs(
+        now, wk, feeds)
+    live_outs = _refresh_game_injuries(injury_document, identity_chart, checked_utc, wk, report_ok)
 
     # PROMOTED SIGNAL APPLICATION (scripts/promote_signals.py). A venue/cold
     # signal that cleared the NEVER-REGRESS promotion backtest lands in
@@ -883,7 +986,9 @@ def main():
             hfa_eff += float(_epa_hfa["scale"]) * _epa_feats.diff(g, SEASON)
         if _blend_deltas:
             hfa_eff += _blend_deltas.get(g["home"], 0.0) - _blend_deltas.get(g["away"], 0.0)
-        if _qd_params is not None:
+        # Today's depth and report cannot explain a different week's starter.
+        use_injuries = g.get("week") == wk and live_outs and g.get("status") not in espn.FINAL_STATUSES
+        if _qd_params is not None and use_injuries:
             from scripts.promote_signals import (  # noqa: PLC0415 (guarded)
                 qb_depth_delta, qb_depth_row)
             _wkd = int(g.get("week") or 0)
@@ -891,7 +996,7 @@ def main():
                 qb_depth_row(g["home"], _wkd, _qd_orders, _qd_outs, _qd_cap, _qd_rep),
                 qb_depth_row(g["away"], _wkd, _qd_orders, _qd_outs, _qd_cap, _qd_rep),
                 *_qd_params)
-        if _qb_scale:
+        if _qb_scale and use_injuries:
             _wk = int(g.get("week") or 0)
             _hp = _qb_primary.get(g["home"])
             if _hp and _hp in _qb_outs.get((g["home"], _wk), ()):
@@ -903,7 +1008,7 @@ def main():
             _w = _wind_map.get(f"{SEASON}|{g.get('week')}|{g['home']}|{g['away']}")
             if _w is not None and _w >= _wind_thr:
                 hfa_eff += _wind_scale
-        if _skill_scale:
+        if _skill_scale and use_injuries:
             _wk2 = int(g.get("week") or 0)
             _lost_h = sum(_skill_share.get(pid, 0.0)
                           for pid in _skill_outs.get((g["home"], _wk2), ()))
@@ -929,7 +1034,6 @@ def main():
     })
 
     # The single-week contract the slate reads = the current (upcoming) week.
-    wk = current_week(schedule)
     week_games = week_game_rows(predicted, wk)
     _write(os.path.join(DATA, "game_predictions.json"), {
         "season": SEASON, "week": wk, "updated_utc": now, "games": week_games,
@@ -1050,43 +1154,11 @@ def main():
         "season": SEASON, "updated_utc": now, "source": "espn", "teams": teams_fixture,
     })
 
-    # Injuries (display + availability + future signal). Best-effort — don't fail the
-    # whole run. NOT HOISTED, deliberately (Rel17 C1): this is a guarded feed, and
-    # build_weekly already runs after it (see the WEEKLY block below), so the weekly
-    # split — where the season-total reduction actually happens — has always seen the
-    # fresh file. Hoisting the fetch above the N2 block would buy only the projection
-    # band below and would cost the whole run's degrade-don't-die semantics.
-    injury_document = build_weekly.read_injury_document(os.path.join(DATA, "injuries.json"))
-    try:
-        fetched = espn.fetch_injuries(carry_positions=True, quarantine_unknown=True,
-                                     return_document=True)
-        inj = fetched["injuries"]
-        received = fetched["received_utc"]
-        _inj_doc = availability.enrich_document({"updated_utc": received, "source": "espn",
-                                                 "injuries": inj})
-        _inj_doc.update({"source_updated_utc": fetched["source_updated_utc"],
-                         "received_utc": received, "season": SEASON, "week": wk,
-                         "quarantine": fetched["quarantine"]})
-        # R70 — enrich_document re-shapes every row to the Rel17 key set, which
-        # drops the scraper's `position` / `athlete_id`. Carry them back onto the
-        # same rows (enrich preserves order; null when the payload had none) so
-        # build_line_report.py can tell a lineman from a skill player.
-        for _src, _dst in zip(inj, _inj_doc["injuries"]):
-            _dst["position"] = _src.get("position")
-            _dst["athlete_id"] = _src.get("athlete_id")
-        _write(os.path.join(DATA, "injuries.json"), _inj_doc)
-        injury_document = _inj_doc
-        feeds["injuries"] = injury_feed_record(_inj_doc, received, wk)
-        # A successful HTTP/parser response can still contain an old or undated
-        # provider snapshot. Preserve it as evidence, not as projection input.
-        if not build_weekly.injury_source_state(_inj_doc, received, wk)["verified"]:
-            inj = []
-
-        # REL17 (F6) — SECOND, BAND-ONLY PROJECTION PASS. The first pass at the N2
-        # block above ran before this feed existed, so `injury_status` was whatever
-        # ESPN's FANTASY api said (a different vocabulary with different coverage) and
-        # the site-API injury REPORT — the only feed carrying free-text duration — had
-        # no say at all. Re-stamp the canonical status from the report and re-project.
+    if report_ok:
+        _inj_doc = injury_document
+        received = checked_utc
+        # REL17 (F6) — keep the guarded second pass. Fantasy first-pass
+        # fields and the site injury evidence are different sources.
         #
         # Nothing here can move proj_points while every signal weight is 0.0; what
         # changes is `low`/`high` widening for genuinely uncertain players. That is the
@@ -1150,13 +1222,6 @@ def main():
             print(f"[warn] injury re-projection failed (projections left as "
                   f"first-pass; the injuries feed itself is fine): {exc}",
                   file=sys.stderr)
-    except Exception as exc:  # noqa: BLE001
-        # age_hours 999.0, never None: the contract types it as a number, and a
-        # null here makes an injuries OUTAGE fail schema validation for the whole
-        # run — turning a feed this builder deliberately degrades around into a
-        # total publish failure (run 166). Same convention as market_feed_record.
-        feeds["injuries"] = injury_feed_record(injury_document, _utc_now(), wk, failure=exc)
-        print(f"[warn] injuries feed failed: {exc}", file=sys.stderr)
 
     # R49 — record the baseline rule, where it applies, and the walk-forward gate
     # verdict in data/meta.json (a RECORD; weights are never touched here).
@@ -1475,25 +1540,6 @@ def main():
     print(f"league components: {len(components_by_id)} of {len(players_in)} "
           f"players carry a verified stat line ({n_bonus} with measured "
           f"bonus-game counts); absent = unverified, never zero")
-    # R77 -- THE THIS-WEEK GATE. The depth chart is fetched fresh (and written
-    # to data/depth_chart.json so the validator and the app read the same
-    # chart the split used); on a feed failure the last-good file stands in,
-    # its age visible in feed health. Teams whose game this week is already
-    # FINAL are never gated: a played week is not retro-zeroed.
-    depth_doc = _depth_chart_doc(now)
-    if depth_doc is not None:
-        _write(os.path.join(DATA, "depth_chart.json"), depth_doc)
-        feeds["depth_chart"] = {"rows": depth_doc["counts"]["rows"], "age_hours": 0.0,
-                                "last_success_utc": now, "status": "ok"}
-    else:
-        depth_doc = build_weekly.load_depth_chart()
-        _age = _hours_since(depth_doc.get("updated_utc")) if depth_doc else None
-        feeds["depth_chart"] = {"rows": (depth_doc or {}).get("counts", {}).get("rows", 0),
-                                "age_hours": _age if depth_doc else 999.0,
-                                "last_success_utc": (depth_doc or {}).get("updated_utc"),
-                                "status": "degraded" if depth_doc else "down"}
-        print(f"[warn] depth chart: {'last-good file' if depth_doc else 'NONE'} -> "
-              f"{'stale' if depth_doc else 'no'} QB depth gate this run", file=sys.stderr)
     gate_skip = sorted({t for g in predicted if g.get("week") == wk
                         and g.get("status") in espn.FINAL_STATUSES
                         for t in (g.get("home"), g.get("away")) if t})

@@ -218,22 +218,19 @@ def _norm_name(name):
     return " ".join(toks)
 
 
-def depth_ids(depth_doc):
-    """{team: {normalised name: gsis_id}} from data/depth_chart.json. The daily
-    ESPN injury report carries names, not ids; the depth chart carries both, so
-    it is the join that lets a report row name the same player the passer
-    ledger names. A player absent from the chart resolves to no id (honest)."""
-    out = {}
+def chart_players(depth_doc):
+    """Identity candidates from this team's snapshot, with slots deduplicated."""
+    players = {}
     for team, groups in ((depth_doc or {}).get("teams") or {}).items():
-        by = out.setdefault(team, {})
-        for pos, rows in (groups or {}).items():
+        by = {}
+        for rows in (groups or {}).values():
             if not isinstance(rows, list):
                 continue
-            for r in rows:
-                key = _norm_name(r.get("name"))
-                if key and r.get("gsis_id") and key not in by:
-                    by[key] = r["gsis_id"]
-    return out
+            for row in rows:
+                key = (row.get("gsis_id"), row.get("espn_id"), _norm_name(row.get("name")))
+                by[key] = dict(row, team=team)
+        players[team] = list(by.values())
+    return players
 
 
 def overlay_current_week(injuries_doc, depth_doc, week):
@@ -242,16 +239,18 @@ def overlay_current_week(injuries_doc, depth_doc, week):
     [{id, name, position, status, designation?, as_of_utc?}]. Same position
     filter as the release path; the status goes through report_status (G07), so
     an IR / PUP / NFI designation lands as this file's "Out" and keeps the
-    report's own word in `designation`. The id comes from the depth chart by
-    name, else None. `as_of_utc` is the report's own updated_utc, so a reader
+    report's own word in `designation`. Bind to a same-team ESPN ID, then
+    a unique name only if IDs are unavailable. `as_of_utc` is the report's own updated_utc, so a reader
     (and the next run) can see WHICH report a current-week row came from.
     Raises ValueError on a status spelling the canonical vocabulary does not
     know. Returns (teams dict, kept, unresolved)."""
     _assert_canonical_vocab()
-    ids = depth_ids(depth_doc)
+    players = chart_players(depth_doc)
+    scope, trusted = availability.quarantine_inputs(
+        [p for team in players.values() for p in team], injuries_doc)
     as_of = ((injuries_doc or {}).get("updated_utc") or "").strip() or None
     teams, kept, unresolved = {}, 0, 0
-    for r in (injuries_doc or {}).get("injuries") or []:
+    for r in trusted:
         pos = (r.get("position") or "").strip()
         raw = (r.get("status") or "").strip()
         team = RENAMES.get((r.get("team") or "").strip(), (r.get("team") or "").strip())
@@ -260,7 +259,10 @@ def overlay_current_week(injuries_doc, depth_doc, week):
         status = report_status(raw)
         if status is None:
             continue
-        pid = ids.get(team, {}).get(_norm_name(r.get("player")))
+        hit = availability.match_depth_row(r, players.get(team, ()), normalize=_norm_name)
+        pid = hit and hit.get("gsis_id")
+        if pid in scope["players"]:
+            continue
         if pid is None:
             unresolved += 1
         kept += 1
@@ -611,7 +613,7 @@ def main(rebuild=False):
         seasons_out[key] = teams
 
     # R91/G01 — the CURRENT week from the daily ESPN report (data/injuries.json),
-    # ids by name from data/depth_chart.json. The nflverse release publishes
+    # ids by identity from data/depth_chart.json. The nflverse release publishes
     # after the fact; the report the game is priced on is today's. So the week
     # is rebuilt from scratch every run: yesterday's report rows are cleared,
     # today's report replaces every team it covers, and the release's rows stand
@@ -619,7 +621,7 @@ def main(rebuild=False):
     # the walked-forward history and the live week are one file the signal reads.
     feed, depth, preds = _load_opt(INJURIES_PATH), _load_opt(DEPTH_PATH), _load_opt(GAME_PREDICTIONS_PATH)
     wk = current_week(preds, _load_opt(SCHEDULE_PATH))
-    if feed and wk:
+    if feed and wk and feed.get("season", CURRENT_SEASON) == CURRENT_SEASON and feed.get("week", wk) == wk:
         overlay, kept_now, unresolved = overlay_current_week(feed, depth, wk)
         season, cleared = clear_current_week(seasons_out.get(str(CURRENT_SEASON)) or {}, wk)
         merged, replaced = merge_overlay(season, overlay, wk)
@@ -641,7 +643,7 @@ def main(rebuild=False):
         "generated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "source": ("nflverse injuries releases (final report statuses, skill positions "
                    "+ OL + DL front); the CURRENT week is rebuilt every run from "
-                   "data/injuries.json (ESPN daily report, ids by name from "
+                   "data/injuries.json (ESPN daily report, ids by identity from "
                    "data/depth_chart.json, as_of_utc on every row it wrote), which "
                    "replaces the release for every team it covers"),
         "seasons": seasons_out,

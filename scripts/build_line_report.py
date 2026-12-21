@@ -184,13 +184,17 @@ def index_injuries(injury_rows):
         team = norm_team(r.get("team"))
         if not team:
             continue
+        aid, bad = availability._report_identity(r)
+        if bad:
+            continue
         nk = name_key(r.get("player"))
         if nk:
             put((team, nk), code)
+            if aid is not None:
+                idx.setdefault((team, "ids:" + nk), set()).add(aid)
         # R70 — ESPN's athlete id, when the report carries it, is the exact
         # crosswalk to the depth chart's espn_id (no name fuzz at all).
-        aid = r.get("athlete_id")
-        if aid not in (None, ""):
+        if aid is not None:
             put((team, "espn:" + str(aid)), code)
     return idx
 
@@ -199,11 +203,18 @@ def starter_code(inj_idx, team, starter):
     """The starter's availability code from the index: by ESPN id first, then
     by name key; None when the report does not list him (ACTIVE by the
     report's construction)."""
-    if starter.get("espn_id"):
-        code = inj_idx.get((team, "espn:" + starter["espn_id"]))
+    aid, bad = availability._report_identity(starter)
+    if bad:
+        return None
+    key = name_key(starter["name"])
+    known = inj_idx.get((team, "ids:" + key), set())
+    if aid is not None:
+        code = inj_idx.get((team, "espn:" + aid))
         if code is not None:
             return code
-    return inj_idx.get((team, name_key(starter["name"])))
+        if known:
+            return None
+    return inj_idx.get((team, key)) if len(known) <= 1 else None
 
 
 def cross(starters, inj_idx):
@@ -331,9 +342,14 @@ def main(argv):
         preds = _load(PREDS_PATH)
         season = int(preds.get("season") or SEASON)
         week = preds.get("week")
-    injuries = _load(INJURIES_PATH).get("injuries") if os.path.exists(INJURIES_PATH) else []
+    from scripts.build_weekly import injury_source_state
+    report = _load(INJURIES_PATH) if os.path.exists(INJURIES_PATH) else {}
+    state = injury_source_state(report, _now(), week)
+    _, injuries = availability.quarantine_inputs([], report)
     if offline:
         rows, why = None, "offline run (--offline)"
+    elif not state["verified"] or report.get("season") != season or report.get("week") != week:
+        rows, why = None, "Injury source unavailable: " + (state["reason"] or "wrong period")
     else:
         rows, why = fetch_depth_chart(season, cache_dir)
     doc = build(season, week, rows, injuries, snapshot_note=why)
