@@ -10,8 +10,8 @@ Writes, in exactly the committed formats:
       games only (a row without both scores is absent, not zero, and counted).
 
 Sources (release assets, CSV):
-  stats  https://github.com/nflverse/nflverse-data/releases/download/player_stats/stats_player_week_{season}.csv
-         (the `stats_player` release tag is tried second — scripts/build_dvp_positional.py fetches from it)
+  stats  https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_{season}.csv
+         (the older `player_stats` release tag remains a fallback)
   games  https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv
 
 MARKET BOUNDARY: games.csv's spread_line / moneylines ARE carried into
@@ -46,8 +46,8 @@ ACTUALS_NAME = "weekly_actuals.json"
 GAMES_NAME = "games_meta.json"
 
 RELEASE_BASE = "https://github.com/nflverse/nflverse-data/releases/download"
-STATS_URLS = (RELEASE_BASE + "/player_stats/stats_player_week_{season}.csv",
-              RELEASE_BASE + "/stats_player/stats_player_week_{season}.csv")
+STATS_URLS = (RELEASE_BASE + "/stats_player/stats_player_week_{season}.csv",
+              RELEASE_BASE + "/player_stats/stats_player_week_{season}.csv")
 GAMES_URL = RELEASE_BASE + "/schedules/games.csv"
 HTTP_TIMEOUT = 180
 
