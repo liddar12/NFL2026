@@ -93,6 +93,10 @@ def week_game_rows(predicted, week):
             row["venue"] = venue
         if p.get("simulation") and p.get("status") == "STATUS_SCHEDULED":
             row["simulation"] = p["simulation"]
+            if p.get("learning"):
+                row["learning"] = p["learning"]
+            if p.get("qb_chart"):
+                row["qb_chart"] = p["qb_chart"]
         rows.append(row)
     return rows
 
@@ -1037,10 +1041,30 @@ def main():
         bound_games = simulate_season.bind_finals(predicted, finals_cur, SEASON)
         podds, scenarios = simulate_season.simulate(
             bound_games, {t: round(r, 2) for t, r in ratings.items()}, hfa_live, SEASON, now)
+        estimates = {}
+        try:
+            from scripts import game_learning
+            summary, estimates = game_learning.analyze(_ROOT, SEASON, bound_games, wk, now)
+            podds["game_learning"] = summary
+            print(f"SelfLearning game comparison: {summary['status']}, "
+                  f"{summary['n_train']} fit, {len(estimates)} scheduled; probability override off")
+        except Exception as exc:  # keep the baseline and simulation usable during a history outage
+            print(f"[warn] game calibration comparison unavailable: {exc}", file=sys.stderr)
         simulate_season.write(podds)
+        chart = {}
+        if identity_chart:
+            try:
+                from scripts.game_roster import quarterback_context
+                chart = quarterback_context(wk, SEASON, depth_doc, injury_document, checked_utc)
+            except Exception as exc:
+                print(f"[warn] QB context unavailable: {exc}", file=sys.stderr)
         for event in predicted:
             if event["game_id"] in scenarios:
                 event["simulation"] = scenarios[event["game_id"]]
+                if event["game_id"] in estimates:
+                    event["learning"] = estimates[event["game_id"]]
+                if event["week"] == wk and any(event[s] in chart for s in ("home", "away")):
+                    event["qb_chart"] = {s: chart.get(event[s]) for s in ("home", "away")}
         feeds["playoff_sim"] = {"rows": len(podds["teams"]), "age_hours": 0.0,
                                 "last_success_utc": now, "status": "ok"}
     except Exception as exc:  # noqa: BLE001 — degrade, never mask (stderr is loud)
@@ -1143,7 +1167,17 @@ def main():
                                 candidate_weights=cand_weights)
     projected = [p for p in projected if p["proj_points"] > 0]
     projected.sort(key=lambda p: (-p["proj_points"], p["gsis_id"]))
-    n_stamped, n_rookies = _stamp_rookies(projected)
+    # Use one fetch for rookie facts and roster eligibility. The injury feed
+    # routinely omits players already on reserve. Never price on that silence.
+    from scripts import roster_eligibility
+    from scripts.scrape import nflverse
+    try:
+        roster_rows = nflverse.fetch_roster_release(SEASON)
+    except Exception as exc:
+        print(f"[warn] roster check unavailable, holding unverified props: {exc}", file=sys.stderr)
+        roster_rows = []
+    roster_received = _utc_now()
+    n_stamped, n_rookies = _stamp_rookies(projected, fetch=lambda: roster_rows)
     print(f"rookie flags: {n_stamped} of {len(projected)} stamped from nflverse "
           f"rosters ({n_rookies} rookies); unstamped = unknown, never false")
     _write(os.path.join(DATA, "player_projections.json"), {
@@ -1578,6 +1612,8 @@ def main():
         components_by_id=components_by_id, this_week=wk, depth_chart=depth_doc,
         gate_skip_teams=gate_skip, inactives=inact_doc,
         injury_document=injury_document)
+    roster_held = roster_eligibility.apply(weekly_doc, projected[:300], roster_rows, roster_received)
+    print(f"Roster check week {wk}: {len(roster_rows)} source rows, {roster_held} additional holds")
     _write(os.path.join(DATA, "player_weekly.json"), weekly_doc)
     _tw = weekly_doc["model"].get("this_week") or {}
     print(f"this-week gate (wk {wk}): {_tw.get('gated', 0)} player(s) not playable "

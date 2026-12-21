@@ -706,6 +706,30 @@ export function emptyMarketNote(markets) {
     .join('');
 }
 
+function gameLearning(odds) {
+  const l = odds.game_learning;
+  if (!l || l.mode !== 'comparison_only' || l.as_of_utc !== odds.updated_utc) return '';
+  if (l.status !== 'active') {
+    return '<div class="m-explain">SelfLearning is waiting for enough verified game history.</div>';
+  }
+  const v = l.validation;
+  let text = 'SelfLearning compares game probabilities using ' + l.n_train +
+    ' prior games through Week ' + l.last_training_week +
+    '. The main model still sets picks and parlay prices. ';
+  if (v && v.n > 0 && Number.isFinite(v.base_brier) && Number.isFinite(v.new_brier)) {
+    text += 'Looking back over ' + v.weeks + ' weeks, with each week predicted from earlier results, ' +
+      'the original model got ' + v.base_correct + '/' + v.n + ' right and SelfLearning got ' +
+      v.new_correct + '/' + v.n + '. Two-outcome Brier scores were ' + v.base_brier.toFixed(4) +
+      ' and ' + v.new_brier.toFixed(4) + ' respectively. Lower is better.';
+    if (Array.isArray(v.delta_ci95) && v.delta_ci95.length === 2 && v.delta_ci95.every(Number.isFinite)) {
+      text += ' The 95% interval for the difference, resampling whole weeks, was ' +
+        v.delta_ci95[0].toFixed(4) + ' to ' + v.delta_ci95[1].toFixed(4) + '.';
+      if (v.delta_ci95[1] >= 0) text += ' An improvement is unproven.';
+    }
+  }
+  return '<div class="m-explain game-learning">' + esc(text) + '</div>';
+}
+
 export function playoffsCard(odds, markets) {
   if (!odds || !odds.teams) {
     return state('Playoff odds unavailable — the season simulator has not run on this deploy.');
@@ -733,6 +757,7 @@ export function playoffsCard(odds, markets) {
   )).join('');
   return (
     asofLine(odds) +
+    gameLearning(odds) +
     `<div class="m-explain">${esc(`Simulated from OUR fitted Elo (${(odds.sims || 0).toLocaleString()} seasons, simplified tiebreakers) — no market input. `)}` +
       'KALSHI / POLYMKT columns are the markets\' Super Bowl prices for comparison ' +
       '<span class="ms-badge">MARKET · DISPLAY ONLY</span>' +

@@ -67,6 +67,32 @@
             }
           }
         },
+        "roster_source": {
+          "type": "object", "additionalProperties": false,
+          "required": ["season", "week", "fetched_utc", "records"],
+          "properties": {
+            "season": { "type": "integer" },
+            "week": { "type": "integer", "minimum": 1, "maximum": 18 },
+            "fetched_utc": { "type": "string" },
+            "records": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "type": "object", "additionalProperties": false,
+                  "required": ["week", "team", "position", "status", "gsis_id"],
+                  "properties": {
+                    "week": { "type": ["integer", "null"] },
+                    "team": { "type": ["string", "null"] },
+                    "position": { "type": "string" },
+                    "status": { "type": "string" },
+                    "gsis_id": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        },
         "injury_source": {
           "type": "object", "additionalProperties": false,
           "required": ["verified", "reason", "source_updated_utc", "received_utc", "last_success_utc", "checked_utc", "age_hours", "max_age_hours", "source_week", "week", "quarantined_rows"],
@@ -304,10 +330,10 @@
             "required": ["eligible", "reason", "detail", "week", "source", "source_updated_utc"],
             "properties": {
               "eligible": { "enum": [false] },
-              "reason": { "enum": ["source_unverified"] },
+              "reason": { "enum": ["source_unverified", "roster_hold"] },
               "detail": { "type": "string" },
               "week": { "type": "integer", "minimum": 1, "maximum": 18 },
-              "source": { "enum": ["injuries"] },
+              "source": { "enum": ["injuries", "nflverse_roster"] },
               "source_updated_utc": { "type": ["string", "null"] }
             }
           },

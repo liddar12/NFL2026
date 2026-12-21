@@ -14,6 +14,33 @@
     "source": { "type": "string" },
     "method": { "type": "string" },
     "notes": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "game_learning": {
+      "type": "object", "additionalProperties": false,
+      "required": ["engine_commit", "method", "mode", "status", "as_of_utc", "verified", "n_train", "last_training_week", "validation"],
+      "properties": {
+        "engine_commit": { "type": "string", "minLength": 40, "maxLength": 40 },
+        "method": { "type": "string", "enum": ["selflearn_platt_home_v1"] },
+        "mode": { "type": "string", "enum": ["comparison_only"] },
+        "status": { "type": "string", "enum": ["active", "insufficient_history"] },
+        "as_of_utc": { "type": "string" },
+        "verified": { "type": "integer", "minimum": 0 },
+        "n_train": { "type": "integer", "minimum": 0 },
+        "last_training_week": { "type": ["integer", "null"], "minimum": 1, "maximum": 17 },
+        "validation": {
+          "type": ["object", "null"], "additionalProperties": false,
+          "required": ["n", "weeks", "delta_ci95", "base_brier", "new_brier", "base_correct", "new_correct"],
+          "properties": {
+            "n": { "type": "integer", "minimum": 1 },
+            "weeks": { "type": "integer", "minimum": 1 },
+            "delta_ci95": { "type": ["array", "null"], "minItems": 2, "maxItems": 2, "items": { "type": "number" } },
+            "base_brier": { "type": "number", "minimum": 0, "maximum": 2 },
+            "new_brier": { "type": "number", "minimum": 0, "maximum": 2 },
+            "base_correct": { "type": "integer", "minimum": 0 },
+            "new_correct": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
     "teams": {
       "type": "object",
       "minProperties": 30,

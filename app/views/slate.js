@@ -135,7 +135,7 @@ export default async function mountSlate(el) {
     if (!listEl.isConnected) return;
     const now = Date.now();
     let next = Infinity;
-    for (const panel of listEl.querySelectorAll('.game-sim[data-kick]')) {
+    for (const panel of listEl.querySelectorAll('.game-sim[data-kick], .game-qb[data-kick]')) {
       const kick = Number(panel.dataset.kick);
       if (!(kick > now)) panel.remove();
       else next = Math.min(next, kick);

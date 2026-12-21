@@ -235,6 +235,25 @@ export function renderMarketStrip(game, markets) {
  * ------------------------------------------------------------------------ */
 
 /** Counts conditional on which side won this game within each simulated season. */
+function listedQuarterbacks(game, nowMs) {
+  const when = (utc) => new Date(utc).toLocaleString('en-US', {
+    month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/Chicago',
+  }) + ' CT';
+  const lines = ['away', 'home'].map(side => {
+    const q = game.qb_chart?.[side];
+    if (!q || q.team !== game[side] || typeof q.name !== 'string' || !q.name.trim() || !q.status) return '';
+    const chart = Date.parse(q.snapshot);
+    const report = Date.parse(q.report_utc);
+    const until = Math.min(Date.parse(q.expires_utc), report + 12 * 3600000, chart + 7 * 86400000);
+    if (!(chart <= nowMs && report <= nowMs && nowMs < until)) return '';
+    const status = q.status === 'NOT_LISTED' ? 'No injury entry' : 'Report lists ' + esc(q.status);
+    return '<p class="game-qb" data-kick="' + until + '"><strong>' + esc(q.team) + ' · ' + esc(q.name) +
+      '</strong><br>QB1 on ' + when(chart) + ' depth chart. ' + status + ' as of ' + when(report) +
+      '. Starter unconfirmed.</p>';
+  });
+  return lines.join('');
+}
+
 function simulationDetails(game, nowMs) {
   const s = game.simulation;
   if (!s || (game.status && game.status !== 'STATUS_SCHEDULED')) return '';
@@ -258,15 +277,29 @@ function simulationDetails(game, nowMs) {
   const row = (team, win, lose, wins) => '<tr>' +
     '<th scope="row">' + esc(team) + '</th>' +
     '<td>' + rate(win, wins) + '</td><td>' + rate(lose, s.sims - wins) + '</td></tr>';
+  const l = game.learning;
+  const learned = l?.mode === 'comparison_only' && l.method === 'selflearn_platt_home_v1'
+    && l.as_of_utc === s.as_of_utc && l.base_home === s.home_probability
+    && Number.isFinite(l.home) && l.home >= 0 && l.home <= 1
+    && Number.isSafeInteger(l.n_train) && l.n_train >= 60
+    && Number.isSafeInteger(l.last_training_week) && l.last_training_week > 0
+    && l.last_training_week < game.week;
+  const crossCheck = learned
+    ? '<p class="game-learning"><strong>SelfLearning comparison</strong><br>' +
+      esc(game.away) + ' ' + rate(1 - l.home, 1) + ' · ' + esc(game.home) + ' ' + rate(l.home, 1) +
+      '<br>Calibrated on ' + l.n_train.toLocaleString('en-US') + ' earlier games through Week ' +
+      l.last_training_week + '. The original model still sets the pick and parlay prices.</p>'
+    : '';
   return '<details class="game-sim" data-kick="' + kick + '">' +
-    '<summary>Playoff impact · ' + s.sims.toLocaleString('en-US') + ' simulations</summary>' +
+    '<summary>' + (learned ? 'SelfLearning' : 'Playoff impact') + ' · ' +
+    s.sims.toLocaleString('en-US') + ' simulations</summary>' + crossCheck + listedQuarterbacks(game, nowMs) +
     '<table><caption>Estimated chance to reach the playoffs</caption>' +
     '<thead><tr><th scope="col">Team</th><th scope="col">If they win</th><th scope="col">If they lose</th></tr></thead>' +
     '<tbody>' + row(game.away, s.away_in_win, s.away_in_loss, a) +
     row(game.home, s.home_in_win, s.home_in_loss, h) + '</tbody></table>' +
     '<p>Monte Carlo · ' + esc(game.away) + ' won ' + a.toLocaleString('en-US') +
     ' simulated games and ' + esc(game.home) + ' won ' + h.toLocaleString('en-US') +
-    '. Each run uses the win probabilities above and keeps ' + s.fixed_finals +
+    '. Each run uses the original model probabilities and keeps ' + s.fixed_finals +
     ' final scores fixed, including ' + s.fixed_ties + (s.fixed_ties === 1 ? ' tie.' : ' ties.') +
     ' Future games are win or loss only. ' +
     'Simplified tiebreakers. These estimates can change.</p></details>';

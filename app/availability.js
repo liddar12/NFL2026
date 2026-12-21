@@ -81,6 +81,22 @@ function healthy(playable) {
   };
 }
 
+/** A roster hold is separate from a medical diagnosis or predicted score. */
+export function rosterHold(gate) {
+  if (gate?.source !== 'nflverse_roster' || gate.eligible !== false || gate.reason !== 'roster_hold') return null;
+  const labels = new Map([['reserve', 'RESERVE'], ['inactive', 'INACTIVE'],
+    ['released', 'RELEASED'], ['development', 'PRACTICE SQUAD']]);
+  const label = labels.get(gate.detail);
+  return {
+    ...healthy(false), applies: true, unverified: !label, label: label || 'VERIFY ROSTER',
+    tone: label ? 'out' : 'watch', glyph: label ? '⊘' : '⚠',
+    title: (label ? 'nflverse lists ' + label : 'Roster status is unverified') +
+      '. Recommendations withheld for this week. The projection stays on file.',
+    phrase: label ? 'has a roster restriction this week' : 'needs a roster check',
+    evidence: gate.detail,
+  };
+}
+
 /**
  * What the manager should see for ONE player in ONE week.
  *
@@ -109,6 +125,8 @@ export function availabilityOf(weeklyPlayerRow, wk, currentWk) {
   if (eligibility && eligibility.eligible === false
       && (eligibility.week == null ? wkNum === Number(currentWk)
         : wkNum === Number(eligibility.week))) {
+    const roster = rosterHold(eligibility);
+    if (roster) return roster;
     return {
       // Offers are withheld by the producer (playable_this_week); LINEUP and GRADE keep the
       // projection, because `playable:false` is what makes them score 0 and bench.

@@ -16,7 +16,12 @@ import { loadProfile, isDefaultProfile, loadLeagueId, leagueChipText } from './l
 import { renderHealth, healthMod } from './render.js';
 import { ensureUnlocked } from './gate.js';
 import mountSlate from './views/slate.js';
-import mountPlayers from './views/players.js';
+
+// Players, its filters and the draft helpers can all wait for a visit to that tab.
+async function mountPlayers(el) {
+  const { default: mount } = await import('./views/players.js');
+  if (el.isConnected) return mount(el);
+}
 
 /** Lazy PARLAYS mount (R51): the parlay card view rides with the two
  * never-regress annotations now and no longer earns a place on the boot

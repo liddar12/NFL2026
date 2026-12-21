@@ -81,6 +81,36 @@
               "away": { "type": "number", "minimum": 0, "maximum": 1 }
             }
           },
+          "qb_chart": {
+            "description": "Pregame rank-one names on this week's depth chart and their report designations. No starter confirmation.",
+            "type": "object", "required": ["home", "away"],
+            "additionalProperties": {
+              "type": ["object", "null"], "additionalProperties": false,
+              "required": ["name", "team", "snapshot", "report_utc", "status", "expires_utc"],
+              "properties": {
+                "name": { "type": "string", "minLength": 1 },
+                "team": { "type": "string", "minLength": 1 },
+                "snapshot": { "type": "string" },
+                "report_utc": { "type": "string" },
+                "status": { "type": "string" },
+                "expires_utc": { "type": "string" }
+              }
+            }
+          },
+          "learning": {
+            "description": "A separately labeled, pregame SelfLearning comparison. Never used for game pricing, parlay legs or grading the original pick.",
+            "type": "object", "additionalProperties": false,
+            "required": ["method", "mode", "as_of_utc", "base_home", "home", "n_train", "last_training_week"],
+            "properties": {
+              "method": { "type": "string", "enum": ["selflearn_platt_home_v1"] },
+              "mode": { "type": "string", "enum": ["comparison_only"] },
+              "as_of_utc": { "type": "string", "minLength": 1 },
+              "base_home": { "type": "number", "minimum": 0, "maximum": 1 },
+              "home": { "type": "number", "minimum": 0, "maximum": 1 },
+              "n_train": { "type": "integer", "minimum": 60 },
+              "last_training_week": { "type": "integer", "minimum": 1, "maximum": 17 }
+            }
+          },
           "simulation": {
             "description": "Seeded season runs, indexed by this game's outcome. Each *_in_win or *_in_loss counts team playoff berths conditional on that team winning or losing this game. Display only.",
             "type": "object",
