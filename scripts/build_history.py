@@ -1,7 +1,9 @@
 """Assemble data/player_history.json — 5-year history (2021-2025) with trajectories.
 
-Scope: the CURRENT 300 projected players (player_projections.json order, so diffs
-stay minimal). Past seasons 2021-2024 come from scripts.scrape.espn_history; the
+Rank using the whole pool. Only the final projected 300 have display and backtest
+records. Keep the other players' closed seasons for the next outage so falling
+outside the display cutoff cannot erase their prior inputs. Past seasons
+2021-2024 come from scripts.scrape.espn_history; the
 2025 season line is MERGED from the existing N2 pool (espn_players) so history can
 never drift from the prior_season_points the projections were built on — the 2025
 kona pull only contributes targets/games, which the N2 pool does not carry.
@@ -125,7 +127,7 @@ def _estimated_trajectory(position, roster_age, seasons):
 def build_history_document(projected, pool_2025, now, history=None, actuals_2025=None):
     """Pure assembly: projections slice + N2 pool + per-season actuals -> contract doc.
 
-    projected     : player_projections.json's players (the current 300; sets key order)
+    projected     : players to assemble, including candidates before ranking
     pool_2025     : espn_players.build_player_records output (2025 pts/rec + ages)
     history       : {season: {espn_id: rec}} for 2021-2024 (fetched when None)
     actuals_2025  : espn_history season pull for 2025, ONLY for targets/games
@@ -140,7 +142,7 @@ def build_history_document(projected, pool_2025, now, history=None, actuals_2025
         if gid.startswith("espn-"):
             pool_by_id[gid[len("espn-"):]] = rec
 
-    players, pending = {}, 0
+    players = {}
     for proj in projected:
         gid = proj["gsis_id"]
         eid = gid[len("espn-"):] if gid.startswith("espn-") else gid
@@ -183,7 +185,6 @@ def build_history_document(projected, pool_2025, now, history=None, actuals_2025
         else:
             trajectory = _estimated_trajectory(pos, roster_age, seasons)
             if trajectory is None:
-                pending += 1
                 trajectory = {
                     "slope_pts_per_yr": None,
                     "curve_residual_per_yr": None,
@@ -193,27 +194,50 @@ def build_history_document(projected, pool_2025, now, history=None, actuals_2025
         players[gid] = {"name": proj["name"], "position": pos,
                         "seasons": seasons, "trajectory": trajectory}
 
+    doc = {"season_range": list(SEASON_RANGE), "updated_utc": now, "players": players}
+    return doc, _summary(players)
+
+
+def _summary(players):
     matched = sum(1 for p in players.values() if p["seasons"])
     if matched < MIN_MATCHED:
         raise FeedError(
             f"player history joined only {matched}/{len(players)} projected ids "
             f"(< {MIN_MATCHED}) — id join or season pulls look broken, failing loudly."
         )
-    doc = {"season_range": list(SEASON_RANGE), "updated_utc": now, "players": players}
     counts = [len(p["seasons"]) for p in players.values()]
-    summary = {
+    return {
         "players": len(players),
         "seasons_ge3": sum(1 for c in counts if c >= 3),
         "seasons_eq2": sum(1 for c in counts if c == 2),
         "seasons_le1": sum(1 for c in counts if c <= 1),
-        "pending": pending,
+        "pending": sum(p["trajectory"]["source"] == "pending" for p in players.values()),
     }
-    return doc, summary
 
 
-def run(projected, pool_2025, now, out_path=OUT_PATH):
-    """Build + write player_history.json; returns the coverage summary dict."""
-    doc, summary = build_history_document(projected, pool_2025, now)
+def for_publication(pool_doc, projected):
+    """Keep UI and backtests on the final projections, in their exact order."""
+    pool = pool_doc["players"]
+    chosen = {p["gsis_id"]: pool[p["gsis_id"]] for p in projected}
+    if len(chosen) != len(projected):
+        raise FeedError("duplicate projected ID in player history")
+    # These rows supply points and games only. A player outside the cutoff does
+    # not contribute a trajectory or an extra observation to the backtest.
+    remaining = {
+        gid: [{k: row[k] for k in ("yr", "pts", "games") if k in row}
+              for row in pool[gid]["seasons"]]
+        for gid in sorted(pool.keys() - chosen.keys())
+    }
+    return dict(pool_doc, players=chosen, unranked_seasons=remaining), _summary(chosen)
+
+
+def run(projected, pool_2025, now, out_path=OUT_PATH, *, pool_doc=None):
+    """Write the display history without fetching the same seasons twice."""
+    if pool_doc is None:  # standalone run, including older projection snapshots
+        candidates = {p["gsis_id"]: p for p in pool_2025}
+        candidates.update((p["gsis_id"], p) for p in projected)
+        pool_doc, _ = build_history_document(candidates.values(), pool_2025, now)
+    doc, summary = for_publication(pool_doc, projected)
     _write(out_path, doc)
     print(f"history: {summary['players']} players -> {out_path} "
           f"(>=3 seasons: {summary['seasons_ge3']}, ==2: {summary['seasons_eq2']}, "

@@ -139,3 +139,17 @@ PY
 ```
 
 The normal smoke check compares each file against the exact new representation. A partial write or non-finite number leaves the previous complete file in place.
+
+## Why repeated player refreshes changed a ranking
+
+The [December 21 refresh](https://github.com/liddar12/NFL2026/commit/3939e87388225b707e71fa90dfd33a89deed2a84) ranked 367 projection candidates using history saved for the previous 300. Missing the cutoff made earlier seasons disappear from the next calculation. A second defect switched the stadium lookup to a team identity file with no roof fields when applying injuries.
+
+I held the player pool, five completed seasons, injury report and model weights fixed and reran the ranking six times. The old calculation alternated between two lists. Five players entered and five left at each step. Keaton Mitchell alternated between 63.92 and 42.28 projected season PPR points, and Davis Allen alternated between 40.53 and 58.09. The first replay reproduced all 300 published values.
+
+The revised calculation loads the closed seasons for all 367 candidates before ranking. Both passes use the same stadium fixture. Only after applying injuries does it publish history for the final 300, in projection order. The remaining 67 have their past points and games saved for outages. Those rows are excluded from display and backtest counts.
+
+All six corrected runs and one simulated outage returned identical rankings and scores. The independent pipeline run matched all 300 scores. Compared with the linked snapshot, six players entered, six left and 71 remaining season projections changed. All 59 New England–Kansas City lines had the same model probabilities. The three game cards and the original 16 Week 15 game locks were unchanged. This verifies repeatability. Future accuracy still needs pregame validation.
+
+Run `node --test tests/feature/player_history_stability.test.mjs` to exercise the cutoff, outage, final ordering, stadium handoff and historical stats source preference without network access. The weekly backtest now requests the same nflverse release tag used by the grading pipeline first, keeping the older tag as a fallback.
+
+The projection step used to read the previous 2025 backtest before the workflow scored the new cohort. This left two different numbers on the Model page. In the rehearsal the old panel showed a scenario MAE of 52.804. The new cohort measured 54.184 over 230 players. The normal backtest now updates both records together from that measurement. It leaves the model choice, signal weights, locked estimates and graded outcomes intact. The difference between two cohorts is not an accuracy comparison.

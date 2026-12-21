@@ -102,6 +102,7 @@ if _ROOT not in sys.path:
     sys.path.insert(0, _ROOT)
 
 from scripts import build_weekly                                    # noqa: E402
+from scripts import meta_record                                    # noqa: E402
 from scripts.models import player_projection as pp_mod             # noqa: E402
 from scripts.models.player_projection import (                      # noqa: E402
     compute_raw_signals,
@@ -1081,6 +1082,28 @@ def _load(path):
         return json.load(fh)
 
 
+def _publish_measurements(gate, candidate, path=meta_record.META_PATH):
+    """Refresh the two Model panels after the current cohort has been scored.
+
+    The projection pass necessarily saw the previous backtest. Update only
+    its measured fields, preserving the model decision, signals and ledger.
+    """
+    if not os.path.exists(path):
+        return
+    meta = _load(path)
+    baseline = meta.get("projection_baseline")
+    if baseline and baseline.get("shipped"):
+        measured = pp_mod.projection_baseline_record(
+            [], baseline["changed_utc"], gate=gate, backtest_2025=candidate)
+        baseline["gate"] = measured["gate"]
+        baseline["shipped"]["backtest_2025"] = measured["shipped"]["backtest_2025"]
+        meta_record.set_record("projection_baseline", baseline, path=path)
+    learning = meta.get("learning_record")
+    if learning:
+        learning["backtest_2025"] = meta_record.backtest_summary(candidate)
+        meta_record.set_record("learning_record", learning, path=path)
+
+
 def main(argv):
     if not os.path.exists(HISTORY_PATH):
         print("BACKTEST: player_history.json absent (runner-built); nothing to do.",
@@ -1128,6 +1151,8 @@ def main(argv):
     _write(LEGACY_PATH, build_legacy_document(result), 1)
 
     ident = result["path_identity"]
+    if not argv and ident["holds"]:
+        _publish_measurements(gate, candidate)
     print("PLAYER BACKTEST — walk-forward, held-out seasons %s"
           % ", ".join(str(s) for s in EVAL_SEASONS))
     print("  engine: project_player (the deployed projection), weights=%s"

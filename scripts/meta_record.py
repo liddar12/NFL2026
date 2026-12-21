@@ -18,6 +18,23 @@ META_PATH = os.path.join(_ROOT, "data", "meta.json")
 PROTECTED = frozenset({"weights", "season", "models", "optimizer"})
 
 
+def backtest_summary(candidate):
+    """Identical measured fields whether refreshed by backtest or grading."""
+    return {
+        "baseline_mae": candidate.get("baseline_mae"),
+        "candidate_mae": candidate.get("candidate_mae"),
+        "gated_mae": candidate.get("gated_mae"),
+        "shipped_mae": candidate.get("shipped_mae"),
+        "band_coverage": candidate.get("band_coverage"),
+        "players": int(candidate.get("players") or 0),
+        "sleeper_mae": candidate.get("sleeper_mae"),
+        "sleeper_players": candidate.get("sleeper_players"),
+        "sleeper_note": candidate.get("sleeper_note") or "",
+        "signals_evaluated": list(candidate.get("signals_evaluated") or []),
+        "signals_not_evaluable": list(candidate.get("signals_not_evaluable") or []),
+    }
+
+
 def set_record(key, value, path=META_PATH):
     """Set meta[key] = value and rewrite the file. Returns the new document.
     Refuses to touch a protected key — this is a record writer, not a fitter."""

@@ -533,10 +533,26 @@ def _carry_rookie_flags(src_records, dst_records):
 CANDIDATE_INPUTS_FED = ("age_curve", "injury_status", "injury_history", "indoor_outdoor")
 
 
-def _stamp_prior_seasons(records, history_path=None):
+def _prepare_player_history(records, now, feeds, history_path=None):
+    """Fetch the closed seasons once for all candidates before either ranking."""
+    pool_doc = None
+    try:
+        from scripts import build_history
+        pool_doc, _ = build_history.build_history_document(records, records, now)
+    except Exception as exc:  # an unavailable historical feed must not stop game updates
+        feeds["espn_history"] = {"rows": 0, "age_hours": 999.0,
+                                 "last_success_utc": None, "status": "degraded"}
+        print(f"[warn] history unavailable, using saved closed seasons: {exc}",
+              file=sys.stderr)
+    count = _stamp_prior_seasons(records, history_path, history_doc=pool_doc)
+    return pool_doc, count
+
+
+def _stamp_prior_seasons(records, history_path=None, *, history_doc=None):
     """R49 — stamp `prior_seasons` ([{yr, pts, games}], every season <= PRIOR_SEASON)
     and the injury_history candidate input `games_missed_rate` onto the pool
-    records from the committed data/player_history.json.
+    records from the full ESPN history. On an outage, reuse the closed seasons
+    for both the displayed players and everyone outside the previous cutoff.
 
     Prior seasons are closed books, so the previous run's history file is as
     current as today's; the PRIOR_SEASON line itself comes from the pool's own
@@ -547,19 +563,23 @@ def _stamp_prior_seasons(records, history_path=None):
     season (same statId, same feed). Nothing is invented. Returns the number of
     records that received >= 1 older season.
     """
-    path = history_path or os.path.join(DATA, "player_history.json")
-    hist = {}
-    try:
-        with open(path, encoding="utf-8") as fh:
-            hist = (json.load(fh).get("players") or {})
-    except (OSError, ValueError) as exc:
-        print(f"[warn] player_history.json unreadable ({exc}); R49 baseline inputs "
-              f"fall back to the single prior season", file=sys.stderr)
+    if history_doc is None:
+        path = history_path or os.path.join(DATA, "player_history.json")
+        try:
+            with open(path, encoding="utf-8") as fh:
+                history_doc = json.load(fh)
+        except (OSError, ValueError) as exc:
+            print(f"[warn] player_history.json unreadable ({exc}); R49 baseline inputs "
+                  f"fall back to the single prior season", file=sys.stderr)
+            history_doc = {}
+    hist = history_doc.get("players") or {}
+    unranked = history_doc.get("unranked_seasons") or {}
     stamped = 0
     for rec in records:
         seasons = []
-        h = hist.get(rec.get("gsis_id")) or {}
-        last_hist = next((sn for sn in (h.get("seasons") or [])
+        gid = rec.get("gsis_id")
+        past = hist[gid].get("seasons") if gid in hist else unranked.get(gid)
+        last_hist = next((sn for sn in (past or [])
                           if sn.get("yr") == PRIOR_SEASON), None)
         games = rec.get("prior_games")
         if games is None and last_hist and last_hist.get("games"):
@@ -568,7 +588,7 @@ def _stamp_prior_seasons(records, history_path=None):
         seasons.append({"yr": PRIOR_SEASON, "pts": float(rec["prior_season_points"]),
                         "games": games})
         older = [{"yr": int(sn["yr"]), "pts": float(sn["pts"]), "games": sn.get("games")}
-                 for sn in (h.get("seasons") or [])
+                 for sn in (past or [])
                  if sn.get("yr") is not None and int(sn["yr"]) < PRIOR_SEASON]
         if older:
             stamped += 1
@@ -1142,12 +1162,11 @@ def main():
                                                    current_season=SEASON)
     feeds["espn_fantasy"] = {"rows": len(players_in), "age_hours": 0.0,
                              "last_success_utc": now, "status": "ok"}
-    # R49 — prior seasons (games-normalized baseline inputs) + the injury_history
-    # candidate input, from the committed history. See _stamp_prior_seasons.
-    n_hist = _stamp_prior_seasons(players_in)
+    # The top 300 are a result of ranking, never the input universe.
+    pool_history, n_hist = _prepare_player_history(players_in, now, feeds)
     n_games = sum(1 for r in players_in if r.get("prior_games"))
     print(f"R49 baseline inputs: {n_games} of {len(players_in)} records carry a "
-          f"prior game count; {n_hist} carry older seasons from player_history.json "
+          f"prior game count; {n_hist} carry older seasons "
           f"(shipped rule: {pp_mod.SHIPPED_BASELINE_RULE}; candidate always uses "
           f"{pp_mod.BASELINE_RULE_PPG})")
     try:
@@ -1168,8 +1187,8 @@ def main():
     print("player signals: candidate weights %s" % (
         "LEARNED %s (adopted %s)" % (cand_weights, _cw_rec.get("adopted_utc"))
         if cand_weights else "all 1.0 (full strength; nothing adopted yet)"))
-    projected = project_players(players_in, ctx={"teams": teams_fixture},
-                                candidate_weights=cand_weights)
+    player_context = {"teams": teams_fixture}
+    projected = project_players(players_in, ctx=player_context, candidate_weights=cand_weights)
     projected = [p for p in projected if p["proj_points"] > 0]
     projected.sort(key=lambda p: (-p["proj_points"], p["gsis_id"]))
     # Use one fetch for rookie facts and roster eligibility. The injury feed
@@ -1189,23 +1208,9 @@ def main():
         "season": SEASON, "updated_utc": now, "players": projected[:300],
     })
 
-    # 5-year history (2021-2025) -> player_history.json (trajectory / regression
-    # detection for the Fit Engine and future signals). GUARDED: a history failure
-    # degrades loudly — stderr + a degraded feed row — but must never kill the core
-    # pipeline; games/players/parlays above are already written by this point.
-    try:
-        from scripts import build_history  # noqa: PLC0415 (guarded feature import)
-        hist_summary = build_history.run(projected[:300], players_in, now)
-        feeds["espn_history"] = {"rows": hist_summary["players"], "age_hours": 0.0,
-                                 "last_success_utc": now, "status": "ok"}
-    except Exception as exc:  # noqa: BLE001 — degrade, never mask (stderr is loud)
-        feeds["espn_history"] = {"rows": 0, "age_hours": 999.0,
-                                 "last_success_utc": None, "status": "degraded"}
-        print(f"[warn] player history build failed (core pipeline continues): {exc}",
-              file=sys.stderr)
-
-    # Refresh the teams fixture with real ESPN identity (name/location/colors).
-    teams_fixture = {
+    # Display identity lacks stadium roofs. Keep the same venue inputs on
+    # the initial and injury-adjusted passes, even when an injury changes rank.
+    team_identities = {
         ab: {
             "abbrev": ab, "name": t["name"], "location": t["location"],
             "display": t["display"], "color": t["color"], "alt_color": t["alt_color"],
@@ -1213,7 +1218,7 @@ def main():
         for ab, t in sorted(teams.items())
     }
     _write(os.path.join(DATA, "fixtures", "teams_espn.json"), {
-        "season": SEASON, "updated_utc": now, "source": "espn", "teams": teams_fixture,
+        "season": SEASON, "updated_utc": now, "source": "espn", "teams": team_identities,
     })
 
     if report_ok:
@@ -1246,7 +1251,7 @@ def main():
             n_overridden, n_absent = _apply_injury_report(players_in, _inj_doc, received, wk)
             if n_overridden or n_absent:
                 reprojected = [p for p in project_players(players_in,
-                                                          ctx={"teams": teams_fixture},
+                                                          ctx=player_context,
                                                           candidate_weights=cand_weights)
                                if p["proj_points"] > 0]
                 reprojected.sort(key=lambda p: (-p["proj_points"], p["gsis_id"]))
@@ -1284,6 +1289,19 @@ def main():
             print(f"[warn] injury re-projection failed (projections left as "
                   f"first-pass; the injuries feed itself is fine): {exc}",
                   file=sys.stderr)
+
+    # The second pass can move players across the cutoff. Publish the final
+    # cohort from the same observations used to rank every candidate.
+    if pool_history is not None:
+        try:
+            from scripts import build_history
+            hist_summary = build_history.run(projected[:300], players_in, now, pool_doc=pool_history)
+            feeds["espn_history"] = {"rows": hist_summary["players"], "age_hours": 0.0,
+                                     "last_success_utc": now, "status": "ok"}
+        except Exception as exc:  # preserve the existing degraded-feed boundary
+            feeds["espn_history"] = {"rows": 0, "age_hours": 999.0,
+                                     "last_success_utc": None, "status": "degraded"}
+            print(f"[warn] player history publication failed: {exc}", file=sys.stderr)
 
     # R49 — record the baseline rule, where it applies, and the walk-forward gate
     # verdict in data/meta.json (a RECORD; weights are never touched here).
