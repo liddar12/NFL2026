@@ -116,3 +116,26 @@ Replaying the same captured files with the original and revised graders covered 
 Those eight voids each had at least one other void leg. They earn no full-hit credit. Separate anytime-TD cards had one Week 9 receiving measurement corrected from zero to −1 with no change in verdict. Week 15 had no change in MY results or game picks. Hunter's Week 15 player review now includes the measured 1.6 PPR points for 16 rushing yards. His 12 additional player scores through Week 14 are historical grading corrections. No prediction was generated from these outcomes in the replay.
 
 A different condition affected Devin Singletary. The [original locked projection](https://github.com/liddar12/NFL2026/blob/ef481ce966b8986d1015e81378323a99813e4986/data/estimates/2026.json) listed Kansas City. The Week 15 event feed placed him with the Giants, consistent with the [Giants' preview](https://www.giants.com/news/numbers-stats-giants-vs-browns-week-15-jj-mccarthy-malik-nabers-isaiah-likely-shedeur-sanders-harold-fannin). The game mismatch prevents his Giants performance from settling a Chiefs forecast. The current roster has him on the Giants.
+
+## Keeping the score histories publishable
+
+Between November 16 and December 21 the MY score file grew from 56.4 MB to 94.0 MB. Another two weekly increases at that rate would have exceeded [GitHub's 100 MiB limit](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github). Both MY and anytime touchdown results now keep one complete card per line. The schema, field order, leg IDs, results, timestamps and browser paths stay the same.
+
+The migration reruns both resolvers using the release's frozen grading inputs and the saved generation times. To verify that only formatting changed, run the following from the migration commit with its first parent available.
+
+```sh
+python3 - <<'PY'
+import json
+import pathlib
+import subprocess
+
+for kind in ("my", "atd"):
+    path = pathlib.Path(f"data/{kind}_card_scores.json")
+    previous = subprocess.check_output(["git", "show", f"HEAD^:{path}"])
+    current = json.loads(path.read_bytes())
+    assert (json.dumps(current, ensure_ascii=True, indent=2) + "\n").encode("ascii") == previous
+    print(kind, len(current["cards"]), len(previous), path.stat().st_size)
+PY
+```
+
+The normal smoke check compares each file against the exact new representation. A partial write or non-finite number leaves the previous complete file in place.

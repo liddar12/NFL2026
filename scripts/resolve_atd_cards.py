@@ -47,6 +47,7 @@ from scripts.resolve_my_cards import (_snaps, fully_excluded,     # noqa: E402
 from scripts.resolve_parlay_legs import (                         # noqa: E402
     GAME_MARKETS, index_stats, index_td, load_finals)
 from scripts.resolve_estimates import fetch_csv                   # noqa: E402
+from scripts.score_history import write_history                   # noqa: E402
 
 DATA = os.path.join(_ROOT, "data")
 RECORD_GLOB = os.path.join(DATA, "atd_cards", "*_wk*.json")
@@ -157,9 +158,7 @@ def run(cache_dir=None, out_path=OUT_PATH, now=None, offline=False):
            "graded": len(rows), "pending": pending, "by_mode": summarize(rows),
            "excluded": excluded_count(records, excluded),
            "cards": rows}
-    with open(out_path, "w", encoding="utf-8") as fh:
-        json.dump(doc, fh, ensure_ascii=True, indent=2)
-        fh.write("\n")
+    write_history(doc, out_path)
     return doc
 
 
