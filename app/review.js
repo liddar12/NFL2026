@@ -771,10 +771,14 @@ export async function applyParlayReview(listEl, week, sourceCards = []) {
       head.appendChild(chip);
       // R72 — the row's own bucket, never recomputed from its legs here.
       if (BUCKET_LABEL[p.bucket]) {
-        const b = document.createElement('span');
-        b.className = `rv-bchip rv-bchip--${p.bucket}`;
-        b.textContent = BUCKET_LABEL[p.bucket];
-        head.appendChild(b);
+        // PENDING is both a result and a bucket. One accessible label serves both.
+        const label = BUCKET_LABEL[p.bucket];
+        const b = label === chip.textContent ? chip : document.createElement('span');
+        b.classList.add('rv-bchip', `rv-bchip--${p.bucket}`);
+        if (b !== chip) {
+          b.textContent = label;
+          head.appendChild(b);
+        }
         card.dataset.rvBucket = p.bucket;
       }
     }

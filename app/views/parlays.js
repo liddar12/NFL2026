@@ -590,11 +590,17 @@ export function renderCandidateCoverage(coverage, scope, matchupById = new Map()
  * on it). `filtered` is the parlay list in the exact order the cards were
  * painted.
  */
-function annotateLegs(listEl, filtered) {
+function annotateLegs(listEl, filtered, pending) {
   const cards = listEl.querySelectorAll('.card.parlay');
   cards.forEach((card, ci) => {
     const parlay = filtered[ci];
     if (!parlay || !Array.isArray(parlay.legs)) return;
+    // Keep the matchup visible on small screens. The participation warning
+    // belongs above the relevant legs, never above the entire graded slate.
+    if (pending?.has(String(parlay.game_id))) {
+      const note = provisionalPropNote([parlay]);
+      if (note) card.querySelector('.p-head')?.insertAdjacentHTML('afterend', note);
+    }
     const legNodes = card.querySelectorAll('.legs > .leg');
     parlay.legs.forEach((leg, li) => {
       const node = legNodes[li];
@@ -949,16 +955,14 @@ export default async function mountParlays(el) {
     const pending = new Set((sched?.games || [])
       .filter(g => g.status === 'STATUS_SCHEDULED' && Date.parse(g.kickoff_utc) > Date.now())
       .map(g => String(g.game_id)));
-    const availability = selWeek === curWeek
-      ? provisionalPropNote(shown.filter(card => pending.has(String(card.game_id)))) : '';
-    listEl.innerHTML = coverageNote + gameRisk + availability + (shown.length
+    listEl.innerHTML = coverageNote + gameRisk + (shown.length
       ? shown.map((p) => renderParlayCard(p, matchupById)).join('')
       : (bucketOf
         ? '<div class="state">No parlays in that bucket at this scope and leg count.</div>'
         : (activeTier !== 'all'
           ? '<div class="state">No parlays in that tier at this scope and leg count.</div>'
           : '<div class="state">No parlays at this leg count.</div>')));
-    if (shown.length) annotateLegs(listEl, shown);
+    if (shown.length) annotateLegs(listEl, shown, selWeek === curWeek ? pending : null);
     betShown.list = selWeek === curWeek ? shown : [];
     if (betShown.list.length) addBetButtons(listEl, betShown.list);
     // R71 — post-game review marks (✓ / ✗ / – per leg, HIT / MISS / PENDING per
@@ -1421,6 +1425,9 @@ export default async function mountParlays(el) {
   // week is a no-op).
   const bar = el.querySelector('.pw-wkbar');
   if (bar) {
+    // Reveal the actual week on a narrow screen without scrolling the page.
+    const selected = bar.querySelector('.wk-chip[aria-pressed="true"]');
+    if (selected) bar.scrollLeft = selected.offsetLeft - (bar.clientWidth - selected.offsetWidth) / 2;
     bar.addEventListener('click', (e) => {
       const btn = e.target.closest('.wk-chip');
       if (!btn) return;

@@ -29,6 +29,27 @@ async function build(page, scope, market) {
   await expect(page.locator('#atd-list .type-card').first()).toBeVisible();
 }
 
+test('published participation warning sits inside only the unstarted player card, between header and legs', async ({ page }) => {
+  await page.clock.install({ time: new Date(start) });
+  await page.setViewportSize({ width: 402, height: 874 });
+  const leg = { market: 'wr_rec_yds', selection: 'NE Receiver 25+ rec yds', model_prob: 0.7, implied_prob: 0.68 };
+  const card = (id, g, legs) => ({ scope: 'game', parlay_id: id, game_id: g.game_id, legs, model_ev: 0.03 });
+  const parlays = [card('future', games[0], [pool.game_legs[0], leg]),
+    card('past', games[1], [pool.game_legs[1], { ...leg, selection: 'KC Receiver 25+ rec yds' }]),
+    card('side', games[0], [pool.game_legs[0], { ...leg, market: 'spread', selection: 'NE -3.5' }])];
+  await page.route('**/data/schedule_full.json*', route => route.fulfill({
+    json: { season: slate.season, games: [games[0], { ...games[1], kickoff_utc: time(-60000) }] },
+  }));
+  await page.route('**/data/parlays.json*', route => route.fulfill({ json: { ...slate, parlays, candidate_coverage: null } }));
+  await page.goto('/#/parlays');
+  const list = page.locator('#parlays-list');
+  await expect(list.locator('.card.parlay')).toHaveCount(3);
+  await expect(page.locator('.pw-wkbar .wk-chip[aria-pressed="true"]')).toBeInViewport({ ratio: 0.99 });
+  await expect(list.locator('.prop-availability')).toHaveCount(1);
+  await expect(list.locator('[data-parlay-id="future"] .p-head + .prop-availability')).toContainText('Provisional');
+  await expect(list.locator('[data-parlay-id="future"] .prop-availability + .legs')).toHaveCount(1);
+});
+
 test('GAME drops started props without silently switching matchups in an open tab', async ({ page }) => {
   await build(page, 'game', 'rec');
   await expect(page.locator('#atd-list .prop-availability')).toContainText('Provisional');
