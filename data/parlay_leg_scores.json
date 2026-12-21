@@ -1,8 +1,8 @@
 {
   "season": 2026,
-  "generated_utc": "2026-12-21T02:11:23Z",
+  "generated_utc": "2026-12-21T05:04:30Z",
   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv",
-  "finals_source": "ESPN grading capture 2026-12-21T02:08:28.251726Z (manifest identity 733bc8a295f58f34b31f743c3a971251f825a531628c649b03312c2ea5b20549, 222 observed FINAL, 0 verified prior review FINAL retained); captured schedule updated 2026-12-21T01:01:40Z",
+  "finals_source": "ESPN grading capture 2026-12-21T05:02:12.602459Z (manifest identity bc5fb06558e26b5d02f42f2767fcd0a8ee2b62f1524214802cc090e6cb34ab31, 223 observed FINAL, 0 verified prior review FINAL retained); captured schedule updated 2026-12-21T02:08:44Z",
   "ledger": "data/estimates/parlays_2026.json",
   "rule": "prop hit = the market's yards >= the locked line; seed = parlay_builder.seed_prop_prob(locked p_team) on the same legs; only legs locked before kickoff are scored; a player with no stat line, a tie or a push is unresolved with a reason, never a miss",
   "weeks_resolved": 15,
@@ -10,7 +10,7 @@
     "on_file": 1225,
     "locked": 1032,
     "unlocked": 193,
-    "resolved": 943,
+    "resolved": 944,
     "unresolved": 87
   },
   "skipped": null,
@@ -31,10 +31,10 @@
       }
     },
     "moneyline": {
-      "n": 231,
-      "hit_rate": 0.6277,
-      "log_loss": 0.6161,
-      "brier": 0.2149
+      "n": 232,
+      "hit_rate": 0.625,
+      "log_loss": 0.617,
+      "brier": 0.2154
     },
     "spread": {
       "n": 137,
@@ -529,10 +529,10 @@
         }
       },
       "moneyline": {
-        "n": 15,
-        "hit_rate": 0.6,
-        "log_loss": 0.5842,
-        "brier": 0.2018
+        "n": 16,
+        "hit_rate": 0.5625,
+        "log_loss": 0.6005,
+        "brier": 0.2095
       },
       "spread": {
         "n": 0,
@@ -1101,28 +1101,28 @@
       "game_id": "401873138",
       "market": "qb_pass_yds",
       "selection": "J. Goff 225+ pass yds",
-      "reason": "no_final"
+      "reason": "no_stat_line"
     },
     {
       "week": 15,
       "game_id": "401873138",
       "market": "rb_rush_yds",
       "selection": "J. Gibbs 60+ rush yds",
-      "reason": "no_final"
+      "reason": "no_stat_line"
     },
     {
       "week": 15,
       "game_id": "401873138",
       "market": "rb_rush_yds",
       "selection": "J. Mason 60+ rush yds",
-      "reason": "no_final"
+      "reason": "no_stat_line"
     },
     {
       "week": 15,
       "game_id": "401873138",
       "market": "wr_rec_yds",
       "selection": "A. St. Brown 60+ rec yds",
-      "reason": "no_final"
+      "reason": "no_stat_line"
     },
     {
       "week": 15,
@@ -17597,6 +17597,21 @@
       "model_prob": 0.4839,
       "seed_prob": 0.5982,
       "actual": 26.0,
+      "hit": false
+    },
+    {
+      "week": 15,
+      "game_id": "401873138",
+      "market": "moneyline",
+      "selection": "MIN ML",
+      "team": "MIN",
+      "side": "home",
+      "line": null,
+      "model_prob": 0.5702,
+      "actual": {
+        "home_score": 24,
+        "away_score": 27
+      },
       "hit": false
     }
   ],
