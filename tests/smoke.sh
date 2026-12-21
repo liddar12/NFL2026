@@ -147,6 +147,7 @@ echo "smoke: canonical JSON write convention (QA-D9)"
 # write them tight because indent=2 would inflate every cron commit ~25%.
 python3 - <<'PY' || fail "canonical JSON write convention"
 import glob, json, sys
+from scripts.score_history import lines as score_lines
 
 ALLOW = {  # path -> reason (all: compact-writer, size-driven; builder named)
     "data/bet_facts.json": "build_bet_facts.py compact writer, 44 KB at week 4 (118 KB at indent=2, 2.7x) — fetched by the BETS mode on a phone, grows every week",
@@ -171,6 +172,11 @@ for path in sorted(glob.glob("data/*.json")):
     raw = open(path, "rb").read()
     with open(path, encoding="utf-8") as fh:
         doc = json.load(fh)
+    if path in ("data/my_card_scores.json", "data/atd_card_scores.json"):
+        # Require the exact streaming representation for these growing feeds.
+        if raw != "".join(score_lines(doc)).encode("ascii"):
+            problems.append(f"{path}: regenerate with the one-card-per-line score writer")
+        continue
     canonical = (json.dumps(doc, ensure_ascii=True, indent=2) + "\n").encode("utf-8")
     if raw != canonical and path not in ALLOW:
         problems.append(f"{path}: not in the canonical write style "

@@ -81,6 +81,7 @@ from scripts.capture_grading_inputs import SourceUnknown, read_rows  # noqa: E40
 from scripts.excluded_games import VOID_REASON as EXCLUDED_REASON  # noqa: E402
 from scripts.excluded_games import excluded_ids  # noqa: E402
 from scripts.models.my_cards import LEG_COUNTS  # noqa: E402
+from scripts.score_history import write_history  # noqa: E402
 from scripts.resolve_estimates import (  # noqa: E402
     RELEASE_URL, fetch_csv, grading_capture_dir, norm_name,
 )
@@ -518,9 +519,7 @@ def score(rows, by_week, finals, atd=None, excluded=None):
 # --------------------------------------------------------------------------- #
 
 def write(doc, path=OUT_PATH):
-    with open(path, "w", encoding="utf-8") as fh:
-        json.dump(doc, fh, ensure_ascii=True, indent=2, sort_keys=False)
-        fh.write("\n")
+    write_history(doc, path)
 
 
 def _snaps(season, cache_dir, dry_run_csv, offline):
