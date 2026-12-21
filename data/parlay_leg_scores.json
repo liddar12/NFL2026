@@ -1,16 +1,16 @@
 {
   "season": 2026,
-  "generated_utc": "2026-12-20T22:28:02Z",
+  "generated_utc": "2026-12-21T01:03:48Z",
   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv",
-  "finals_source": "ESPN grading capture 2026-12-20T22:25:08.049420Z (manifest identity b3f1ace2cd6bc4013c65fd39eca5fe21df02c9af61c086f4fb1c60a4524e8ba5, 219 observed FINAL, 0 verified prior review FINAL retained); captured schedule updated 2026-12-20T21:18:31Z",
+  "finals_source": "ESPN grading capture 2026-12-21T01:01:37.346062Z (manifest identity bcec8afcfdad11cd79fd28dcbd0f22a92be41a4a68a8d451888f5ccd4deb1428, 222 observed FINAL, 0 verified prior review FINAL retained); captured schedule updated 2026-12-20T22:25:24Z",
   "ledger": "data/estimates/parlays_2026.json",
   "rule": "prop hit = the market's yards >= the locked line; seed = parlay_builder.seed_prop_prob(locked p_team) on the same legs; only legs locked before kickoff are scored; a player with no stat line, a tie or a push is unresolved with a reason, never a miss",
   "weeks_resolved": 15,
   "legs": {
-    "on_file": 1223,
+    "on_file": 1224,
     "locked": 1032,
-    "unlocked": 191,
-    "resolved": 932,
+    "unlocked": 192,
+    "resolved": 936,
     "unresolved": 94
   },
   "skipped": null,
@@ -31,10 +31,10 @@
       }
     },
     "moneyline": {
-      "n": 227,
-      "hit_rate": 0.6256,
-      "log_loss": 0.6188,
-      "brier": 0.2162
+      "n": 231,
+      "hit_rate": 0.6277,
+      "log_loss": 0.6161,
+      "brier": 0.2149
     },
     "spread": {
       "n": 137,
@@ -529,10 +529,10 @@
         }
       },
       "moneyline": {
-        "n": 11,
-        "hit_rate": 0.5455,
-        "log_loss": 0.6298,
-        "brier": 0.2242
+        "n": 15,
+        "hit_rate": 0.6,
+        "log_loss": 0.5842,
+        "brier": 0.2018
       },
       "spread": {
         "n": 0,
@@ -1101,49 +1101,49 @@
       "game_id": "401873135",
       "market": "qb_pass_yds",
       "selection": "G. Smith 225+ pass yds",
-      "reason": "no_final"
+      "reason": "no_stat_line"
     },
     {
       "week": 15,
       "game_id": "401873135",
       "market": "rb_rush_yds",
       "selection": "B. Hall 60+ rush yds",
-      "reason": "no_final"
+      "reason": "no_stat_line"
     },
     {
       "week": 15,
       "game_id": "401873135",
       "market": "wr_rec_yds",
       "selection": "G. Wilson 60+ rec yds",
-      "reason": "no_final"
+      "reason": "no_stat_line"
     },
     {
       "week": 15,
       "game_id": "401873136",
       "market": "rb_rush_yds",
       "selection": "K. Williams 60+ rush yds",
-      "reason": "no_final"
+      "reason": "no_stat_line"
     },
     {
       "week": 15,
       "game_id": "401873136",
       "market": "wr_rec_yds",
       "selection": "G. Pickens 60+ rec yds",
-      "reason": "no_final"
+      "reason": "no_stat_line"
     },
     {
       "week": 15,
       "game_id": "401873137",
       "market": "qb_pass_yds",
       "selection": "B. Nix 225+ pass yds",
-      "reason": "no_final"
+      "reason": "no_stat_line"
     },
     {
       "week": 15,
       "game_id": "401873137",
       "market": "wr_rec_yds",
       "selection": "C. Sutton 60+ rec yds",
-      "reason": "no_final"
+      "reason": "no_stat_line"
     },
     {
       "week": 15,
@@ -17453,6 +17453,66 @@
       "model_prob": 0.3825,
       "seed_prob": 0.423,
       "actual": 104.0,
+      "hit": true
+    },
+    {
+      "week": 15,
+      "game_id": "401873135",
+      "market": "moneyline",
+      "selection": "ARI ML",
+      "team": "ARI",
+      "side": "home",
+      "line": null,
+      "model_prob": 0.5115,
+      "actual": {
+        "home_score": 14,
+        "away_score": 35
+      },
+      "hit": false
+    },
+    {
+      "week": 15,
+      "game_id": "401873135",
+      "market": "moneyline",
+      "selection": "NYJ ML",
+      "team": "NYJ",
+      "side": "away",
+      "line": null,
+      "model_prob": 0.5952,
+      "actual": {
+        "home_score": 14,
+        "away_score": 35
+      },
+      "hit": true
+    },
+    {
+      "week": 15,
+      "game_id": "401873136",
+      "market": "moneyline",
+      "selection": "LAR ML",
+      "team": "LAR",
+      "side": "home",
+      "line": null,
+      "model_prob": 0.7355,
+      "actual": {
+        "home_score": 30,
+        "away_score": 23
+      },
+      "hit": true
+    },
+    {
+      "week": 15,
+      "game_id": "401873137",
+      "market": "moneyline",
+      "selection": "DEN ML",
+      "team": "DEN",
+      "side": "away",
+      "line": null,
+      "model_prob": 0.7455,
+      "actual": {
+        "home_score": 30,
+        "away_score": 31
+      },
       "hit": true
     }
   ],
