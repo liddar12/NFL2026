@@ -231,8 +231,21 @@ test.describe('R20-B4 — Sleeper roster sync', () => {
 });
 
 test.describe('R20-B4 — market auction value on the draft board', () => {
+  async function auctionFeed(page, available) {
+    const board = readData('adp.json');
+    board.auction_source = available ? 'ESPN fixture' : null;
+    board.auction_budget = available ? 200 : null;
+    board.auction_join_rate = available ? 1 : null;
+    board.players.forEach((player, i) => {
+      if (available) player.auction_value = Math.max(0.29, 60 - i / 2);
+      else delete player.auction_value;
+    });
+    await page.route('**/data/adp.json*', (route) => route.fulfill({ json: board }));
+  }
+
   test('finder rows carry OURS vs AUC with an over/under flag and the policy badge',
     async ({ page }) => {
+      await auctionFeed(page, true);
       await page.goto('/#/team');
       await page.waitForSelector('.cand', { timeout: 10000 });
 
@@ -252,6 +265,16 @@ test.describe('R20-B4 — market auction value on the draft board', () => {
       const flags = await page.locator('.cand .cv-flag').allInnerTexts();
       for (const f of flags) expect(['OVER', 'UNDER', 'FAIR']).toContain(f.trim());
     });
+
+  test('an unavailable ESPN auction feed never implies a free player or a value comparison', async ({ page }) => {
+    await auctionFeed(page, false);
+    await page.goto('/#/team');
+    const values = page.locator('.cand .cd-val');
+    await expect(values.first()).toContainText('OURS');
+    await expect(values.first()).toContainText('AUC');
+    await expect(values.first().locator('.cv-none').last()).toHaveText('—');
+    await expect(page.locator('.cand .cv-flag')).toHaveCount(0);
+  });
 
   test('the BEST PICK NOW strip carries the same cell and badge', async ({ page }) => {
     await page.goto('/#/team');
