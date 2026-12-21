@@ -102,3 +102,36 @@ assert not estimates([dict(stat,position="RB")])
 `);
 });
 
+test('a missing or contradictory stat ID cannot turn a visible two-way measurement into a snap-only zero', () => {
+  check(`
+peer=dict(stat,player_id="00-02",position="WR",player_display_name="Away Receiver",team="SF",opponent_team="DAL")
+for pid in ("","00-03"):
+    rows=[peer,dict(stat,player_id=pid)]
+    assert grade(rows)[0]=="pending"
+    assert not estimates(rows)
+assert grade([peer,dict(stat,player_display_name="")])==("hit",59,None)
+`);
+});
+
+test('the MY pipeline grades the archived contract from the captured two-way evidence', () => {
+  check(`
+import json, tempfile
+from pathlib import Path
+from unittest.mock import patch
+from scripts import resolve_my_cards as my
+card=my._card("two-way", "value", [leg,td_leg])
+original=deepcopy(card)
+with tempfile.TemporaryDirectory() as tmp, \\
+     patch.object(my,"load_cards",return_value=[(1,card)]), \\
+     patch.object(my,"load_finals",return_value=({"a":1},"fixture")), \\
+     patch.object(my,"fetch_csv",return_value=([stat],None)), \\
+     patch.object(my,"_snaps",return_value=sheet), \\
+     patch("scripts.player_outcomes.load_context",return_value=ctx):
+    path=Path(tmp)/"scores.json"
+    my.run(season=2026,out_path=path)
+    result,=json.loads(path.read_text())["cards"]
+assert card==original
+assert result["result"]=="hit" and result["card_id"]==card["card_id"]
+assert [l["actual"] for l in result["legs"]]==[59,{"tds":1}]
+`);
+});

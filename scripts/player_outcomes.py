@@ -34,9 +34,12 @@ def offensive_rows(rows, ctx, snaps):
         return rows
     ids = ctx["ids"]
     roles = ctx.get("roster_roles", {})
-    sheets = {}
+    sheets, possible_roles = {}, {}
     for wk, sheet in (snaps or {}).items():
         for snap in sheet.get("rows", []):
+            if snap.get("norm") and snap.get("pos") in _SKILL:
+                name_key = (wk, normalize_team(snap.get("team")), snap["norm"])
+                possible_roles.setdefault(name_key, set()).add(snap["pos"])
             for pid in _row_id(snap, ids):
                 sheets.setdefault((wk, pid), []).append(snap)
     games = {}
@@ -53,13 +56,17 @@ def offensive_rows(rows, ctx, snaps):
                 or str(stat.get("position") or "").upper() not in _DEFENSE):
             continue
         pid, wk = stat.get("player_id"), _week(stat)
-        if not pid or not wk:
+        if not wk:
             continue
-        matches = sheets.get((wk, pid), [])
+        team = normalize_team(stat.get("team") or stat.get("recent_team"))
+        matches = sheets.get((wk, pid), []) if pid else []
         observed = {r.get("pos") for r in matches} & _SKILL
         # A season roster can identify a potential conflict. By itself it
         # can never supply a past game's position or establish participation.
-        candidate = observed or roles.get(pid, set())
+        # A name may block a zero on missing or conflicting IDs. Only
+        # a sheet joined above by player ID can authorize a measurement.
+        name = norm_name(stat.get("player_display_name") or stat.get("player_name"))
+        candidate = observed or roles.get(pid) or possible_roles.get((wk, team, name))
         if not candidate:
             continue
         if len(candidate) > 1:
@@ -68,7 +75,6 @@ def offensive_rows(rows, ctx, snaps):
                 result.append(dict(stat, position=role, _two_way=True, _role_error="identity_position_conflict"))
             continue
         role = next(iter(candidate))
-        team = normalize_team(stat.get("team") or stat.get("recent_team"))
         game = games.get((wk, team))
         source = {"source_game_id": stat.get("game_id"), "team": team,
                   "opponent": stat.get("opponent_team")}

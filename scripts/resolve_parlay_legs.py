@@ -141,7 +141,7 @@ def index_stats(csv_rows):
             continue
         name = r.get("player_display_name") or r.get("player_name") or ""
         n = norm_name(name)
-        if not n:
+        if not n and not r.get("_two_way"):
             continue
         team = normalize_team(r.get("team") or r.get("recent_team"))
         yards = {p: _finite_yards(r.get(c)) for p, c in YARDS_COL.items()}
@@ -224,7 +224,7 @@ def index_td(csv_rows):
             continue
         name = r.get("player_display_name") or r.get("player_name") or ""
         n = norm_name(name)
-        if not n:
+        if not n and not r.get("_two_way"):
             continue
         role = _role_fields(r, touchdown=True)
         tds = 0 if role.get("_role_error") else int(_yards(r, "rushing_tds") + _yards(r, "receiving_tds"))
