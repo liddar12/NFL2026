@@ -122,8 +122,27 @@ test.describe('R78 — MODEL tab passphrase gate (obscurity, not security)', () 
         const iso = new Date(Date.parse(odds.updated_utc)).toISOString();
         expect(txt).toContain(`as of ${iso.slice(0, 10)} ${iso.slice(11, 16)} UTC`);
       }
-      // The honesty copy and the display-only badge survive the addition.
-      await expect(page.locator('.mcard.m-playoffs .m-explain')).toContainText('no market input');
+      // The market explanation and the optional SelfLearning comparison each
+      // have their own disclosure. Check both without assuming paragraph order.
+      const copy = page.locator('.mcard.m-playoffs .m-explain');
+      const market = copy.filter({ hasText: 'Simulated from OUR fitted Elo' });
+      await expect(market).toHaveCount(1);
+      await expect(market).toBeVisible();
+      await expect(market).toContainText('no market input');
+      const learning = odds.game_learning;
+      const comparison = copy.filter({ hasText: 'SelfLearning' });
+      if (learning?.mode === 'comparison_only' && learning.as_of_utc === odds.updated_utc) {
+        await expect(comparison).toHaveCount(1);
+        await expect(comparison).toBeVisible();
+        if (learning.status === 'active') {
+          await expect(comparison).toContainText(`${learning.n_train} prior games through Week ${learning.last_training_week}`);
+          await expect(comparison).toContainText('The main model still sets picks and parlay prices');
+        } else {
+          await expect(comparison).toContainText('waiting for enough verified game history');
+        }
+      } else {
+        await expect(comparison).toHaveCount(0);
+      }
       await expect(page.locator('.mcard.m-playoffs .ms-badge').first())
         .toContainText('MARKET · DISPLAY ONLY');
     });
