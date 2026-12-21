@@ -146,6 +146,7 @@ const BOOT_DEPTH_CEILING = 3; // measured 2.
 // players.js's post-boot idle warm). A static edge to any of these is the
 // R25-F3 defect, whatever the reason it was added.
 const LAZY_ONLY_MODULES = [
+  'app/views/players.js', // The player list is loaded on navigation.
   'app/views/team.js', // 175 kB, the draft builder — needed by #/team only
   'app/views/lineup.js',
   'app/views/model.js',
