@@ -1,7 +1,7 @@
 {
   "season": 2026,
   "week": 15,
-  "updated_utc": "2026-12-21T16:55:30Z",
+  "updated_utc": "2026-12-21T17:53:47Z",
   "games": [
     {
       "game_id": "401873139",
@@ -16,7 +16,47 @@
       },
       "model": "elo_prior",
       "estimate": true,
-      "venue": "Arrowhead Stadium"
+      "venue": "Arrowhead Stadium",
+      "simulation": {
+        "sims": 10000,
+        "seed": 20260901,
+        "fixed_finals": 223,
+        "fixed_ties": 2,
+        "as_of_utc": "2026-12-21T17:53:47Z",
+        "home_probability": 0.5961,
+        "home_wins": 5928,
+        "home_in_win": 5928,
+        "home_in_loss": 3694,
+        "away_in_win": 3437,
+        "away_in_loss": 2966
+      },
+      "learning": {
+        "method": "selflearn_platt_home_v1",
+        "mode": "comparison_only",
+        "base_home": 0.5961,
+        "home": 0.585153,
+        "n_train": 178,
+        "last_training_week": 14,
+        "as_of_utc": "2026-12-21T17:53:47Z"
+      },
+      "qb_chart": {
+        "home": {
+          "name": "Patrick Mahomes",
+          "team": "KC",
+          "snapshot": "2026-12-21T17:01:35Z",
+          "report_utc": "2026-12-21T17:53:52Z",
+          "status": "ACTIVE",
+          "expires_utc": "2026-12-22T05:53:52+00:00"
+        },
+        "away": {
+          "name": "Tommy DeVito",
+          "team": "NE",
+          "snapshot": "2026-12-21T17:01:35Z",
+          "report_utc": "2026-12-21T17:53:52Z",
+          "status": "QUESTIONABLE",
+          "expires_utc": "2026-12-22T05:53:52+00:00"
+        }
+      }
     },
     {
       "game_id": "401873124",
@@ -41,8 +81,8 @@
       "kickoff_utc": "2026-12-19T22:00Z",
       "roof": "outdoor",
       "probs": {
-        "home": 0.1349,
-        "away": 0.8651
+        "home": 0.1937,
+        "away": 0.8063
       },
       "model": "elo_prior",
       "estimate": true,
@@ -131,8 +171,8 @@
       "kickoff_utc": "2026-12-20T18:00Z",
       "roof": "outdoor",
       "probs": {
-        "home": 0.6913,
-        "away": 0.3087
+        "home": 0.5925,
+        "away": 0.4075
       },
       "model": "elo_prior",
       "estimate": true,
@@ -174,10 +214,10 @@
       "away": "JAX",
       "week": 15,
       "kickoff_utc": "2026-12-20T18:00Z",
-      "roof": "indoor",
+      "roof": "retractable",
       "probs": {
-        "home": 0.4592,
-        "away": 0.5408
+        "home": 0.3554,
+        "away": 0.6446
       },
       "model": "elo_prior",
       "estimate": true,
@@ -189,7 +229,7 @@
       "away": "NYJ",
       "week": 15,
       "kickoff_utc": "2026-12-20T21:05Z",
-      "roof": "indoor",
+      "roof": "retractable",
       "probs": {
         "home": 0.4209,
         "away": 0.5791
