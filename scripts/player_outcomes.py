@@ -19,7 +19,8 @@ _POS = {"HB": "RB", "FB": "RB"}
 
 
 _SKILL = {"QB", "RB", "WR", "TE"}
-_DEFENSE = {"CB", "DB", "S", "FS", "SS", "LB", "ILB", "OLB", "DL", "DT", "DE", "NT", "EDGE"}
+_DEFENSE = {"CB", "DB", "S", "SAF", "FS", "SS", "LB", "ILB", "OLB", "MLB",
+            "DL", "DT", "DE", "NT", "EDGE"}
 
 
 def offensive_rows(rows, ctx, snaps):

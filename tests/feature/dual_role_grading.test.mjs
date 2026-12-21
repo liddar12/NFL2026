@@ -48,7 +48,8 @@ before=deepcopy((stat, sheet, ctx))
 rows=offensive_rows([stat],ctx,sheet)
 assert rows[0]["position"]=="WR"
 assert before==(stat, sheet, ctx)
-assert grade([stat])==("hit",59,None)
+for primary in ("CB", "DB", "S", "SAF", "FS", "SS", "LB", "ILB", "OLB", "MLB", "DL", "DT", "DE", "NT", "EDGE"):
+    assert grade([dict(stat, position=primary)])==("hit",59,None), primary
 assert grade([dict(stat,receiving_yards="3")])==("miss",3,None)
 assert grade([dict(stat,receiving_yards="0")])==("miss",0,None)
 assert grade_atd(td_leg,1,index_td(rows),sheet,ctx)==("hit", {"tds":1},None)
