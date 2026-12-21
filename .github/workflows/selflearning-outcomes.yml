@@ -52,7 +52,7 @@ jobs:
         github.event.workflow_run.head_repository.id == github.event.repository.id &&
         (github.event.workflow_run.event == 'schedule' || github.event.workflow_run.event == 'workflow_dispatch'))) }}
     runs-on: ubuntu-latest
-    timeout-minutes: ${{ github.event_name == 'workflow_dispatch' && inputs.game_id != '' && 23 || 10 }}
+    timeout-minutes: ${{ github.event_name == 'workflow_dispatch' && (inputs.game_id != '' || inputs.source_run_id != '') && 23 || 10 }}
     steps:
       - name: Checkout trusted main source
         uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
@@ -127,7 +127,7 @@ jobs:
           OUTCOME_SOURCE_RUN_ID: ${{ inputs.source_run_id }}
           OUTCOME_SOURCE_RUN_ATTEMPT: ${{ inputs.source_run_attempt }}
           OUTCOME_SOURCE_GAME_ID: ${{ inputs.source_game_id }}
-        run: timeout 200s python3 -B scripts/run_scheduled_outcomes.py recover
+        run: timeout 1170s python3 -B scripts/run_scheduled_outcomes.py recover
 
   select-scoped-outcomes:
     if: ${{ github.repository == 'liddar12/NFL2026' && github.ref == 'refs/heads/main' &&

@@ -310,7 +310,12 @@ def run(mode, *, env=os.environ):
             try:
                 result = application.resume_registered(pointer["application_id"], pointer["request_id"], env[TOKEN], **expected)
             except application.ApplicationExportError as error:
-                return report({"status": "pending", "reason": str(error)})
+                result = {"status": "pending", "reason": str(error)}
+            # A retained pointer can describe more than one HTTP window's work.
+            # Recheck the original request on every attempt, with no new capture.
+            if result["status"] == "pending" and result.get("reason") in CONTINUABLE_REASONS:
+                result = continue_registered(pointer, selected or None, env[TOKEN], result,
+                                             MAX_SCOPED_CONTINUATIONS)
             return report(result)
         run_id, attempt = env["GITHUB_RUN_ID"], env["GITHUB_RUN_ATTEMPT"]
         if mode in ("prepare", "select"):

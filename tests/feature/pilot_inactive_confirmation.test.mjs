@@ -278,7 +278,12 @@ test('only the scoped collection workflow steps may reach the disabled pilot too
   assert.match(retry, /ref: \$\{\{ github.sha \}\}\n          fetch-depth: 0\n          persist-credentials: false/);
   assert.match(retry, /name: published-data-\$\{\{ github.event.workflow_run.id \}\}-\$\{\{ github.event.workflow_run.run_attempt \}\}/);
   assert.match(retry, /if: \$\{\{ steps.receipt.outcome == 'success' \}\}/);
+  assert.match(retry, /if: \$\{\{ !cancelled\(\) && steps.receipt.outcome != 'success' \}\}/);
+  assert.match(retry, /publisher_receipt_unavailable[^\n]+GITHUB_STEP_SUMMARY/);
+  assert.equal([...retry.matchAll(/continue-on-error: true/g)].length, 1);
+  assert.match(retry, /Retry observation after the publisher run\n        if: \$\{\{ !cancelled\(\) \}\}/);
   assert.deepEqual([...retry.matchAll(/^        run: (.+)$/gm)].map(match => match[1]), [
+    '|',
     'timeout 45s python3 -B scripts/run_scheduled_collection.py recover-published',
     'timeout 35s python3 -B scripts/run_scheduled_collection.py observe-publication daily.yml',
   ]);
@@ -296,7 +301,8 @@ test('only the scoped collection workflow steps may reach the disabled pilot too
     '230s python3 -B scripts/run_scheduled_outcomes.py deliver',
     '1170s python3 -B scripts/run_scheduled_outcomes.py deliver-scoped',
   ]);
-  assert.match(outcomes, /- name: Resume the registered application\n(?:(?!      - name:)[\s\S])*?run: timeout 200s python3 -B scripts\/run_scheduled_outcomes.py recover/);
+  assert.match(outcomes, /timeout-minutes: .*github.event_name == 'workflow_dispatch' && \(inputs.game_id != '' \|\| inputs.source_run_id != ''\) && 23 \|\| 10/);
+  assert.match(outcomes, /- name: Resume the registered application\n(?:(?!      - name:)[\s\S])*?run: timeout 1170s python3 -B scripts\/run_scheduled_outcomes.py recover\n/);
   assert.match(outcomes, /vars.NFL_SELFLEARN_OUTCOME_MODE == 'record'/);
   assert.match(outcomes, /github.repository == 'liddar12\/NFL2026' && github.ref == 'refs\/heads\/main'/);
   assert.match(outcomes, /workflows: \[daily-pipeline\]/);

@@ -275,6 +275,47 @@ with tempfile.TemporaryDirectory() as tmp:
   assert.deepEqual(r.methods, ['GET']);
 });
 
+test('manual recovery retries only a transient stop on the same retained application', () => {
+  const r = py(`
+from scripts import run_scheduled_outcomes as scheduled
+with tempfile.TemporaryDirectory() as tmp:
+ root = pathlib.Path(tmp)
+ plan, _, _ = fixture(root)
+ pointer = scheduled.capture_pointer(plan, '101', '2')
+ folder = root/'selflearning-outcome-pointer'
+ folder.mkdir()
+ (folder/'pointer.json').write_text(json.dumps(pointer))
+ env = {'RUNNER_TEMP': tmp, 'NFL_SELFLEARN_OUTCOME_MODE': 'record',
+        'GITHUB_REPOSITORY': 'liddar12/NFL2026', 'GITHUB_REF': 'refs/heads/main',
+        'OUTCOME_SOURCE_RUN_ID': '101', 'OUTCOME_SOURCE_RUN_ATTEMPT': '2',
+        scheduled.TOKEN: TOKEN}
+ terminal = {'status':'terminal_original', 'result':{
+   'status':'processed', 'application_id':pointer['application_id'], 'processing_complete':True,
+   'complete_success':True, 'counts':{'accepted_members':359, 'withheld_members':0}}}
+ busy = A.ApplicationBudgetExceeded('application_pending_budget')
+ denied = A.ApplicationExportError('application_http_refused')
+ outcomes = []
+ with mock.patch.object(scheduled.handoff.forecast.capture, 'disabled_config'), mock.patch.object(A,'send') as send:
+  for game, steps, count in (('G1',[busy,terminal],2), ('',[busy,busy,busy,busy,terminal],4),
+                              ('G1',[busy,denied,terminal],2), ('',[denied,terminal],1)):
+   with mock.patch.object(A,'resume_registered',side_effect=steps) as resume, redirect_stdout(io.StringIO()) as stream:
+    code = scheduled.run('recover',env={**env,'OUTCOME_SOURCE_GAME_ID':game})
+   assert TOKEN not in stream.getvalue()
+   assert resume.call_count == count
+   for i, call in enumerate(resume.call_args_list):
+    assert call.args == (pointer['application_id'],pointer['request_id'],TOKEN)
+    assert call.kwargs.get('game_id') == (game or None)
+    if i: assert call.kwargs['max_run_seconds'] == 285
+   result = json.loads(stream.getvalue().splitlines()[-1])
+   assert result['adoption_approved'] is False
+   outcomes.append([code,result.get('accepted_members',result.get('reason'))])
+  send.assert_not_called()
+ print(json.dumps(outcomes))
+`);
+  assert.deepEqual(r, [[0, 359], [1, 'application_pending_budget'],
+    [1, 'application_http_refused'], [1, 'application_http_refused']]);
+});
+
 test('one scoped outcome application keeps legacy authority, distinct identities and pinned recovery', () => {
   const r = py(`
 from scripts import run_scheduled_outcomes as scheduled
