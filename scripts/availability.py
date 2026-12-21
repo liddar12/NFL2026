@@ -441,6 +441,35 @@ def _report_identity(row, projection=False):
     return (next(iter(ids)) if len(ids) == 1 else None), invalid
 
 
+def match_depth_row(player, rows, normalize=norm_name):
+    """Match within one team's chart only. Never rescue conflicting IDs by name."""
+    def ids(row):
+        eid, invalid = _report_identity(row, projection=True)
+        gid = row.get("gsis_id")
+        if isinstance(gid, str) and gid.startswith("espn-"):
+            gid = None
+        return eid, gid, invalid
+
+    eid, gid, bad = ids(player)
+    if bad:
+        return None
+    key = normalize(player.get("name") or player.get("player"))
+    hits, candidates = [], []
+    for row in rows:
+        row_eid, row_gid, invalid = ids(row)
+        common = [(a, b) for a, b in ((eid, row_eid), (gid, row_gid)) if a and b]
+        if common and any(a == b for a, b in common):
+            if invalid or not all(a == b for a, b in common):
+                return None
+            hits.append(row)
+        elif key and normalize(row.get("name")) == key:
+            # A same-name row with an incompatible ID also prevents a fuzzy
+            # join to a second same-name row which has no ID.
+            candidates.append(None if invalid or common else row)
+    matches = hits or candidates
+    return matches[0] if len(matches) == 1 else None
+
+
 def resolve_report(records, injuries):
     """ID-first report binding for current producer consumers, without mutation.
 

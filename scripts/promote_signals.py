@@ -2598,9 +2598,10 @@ def depth_chart_qb1(depth_doc):
     a passer who no longer plays for the team can never fire."""
     out = {}
     for team, groups in ((depth_doc or {}).get("teams") or {}).items():
-        rows = [r for r in ((groups or {}).get("QB") or []) if isinstance(r, dict) and r.get("gsis_id")]
-        if rows:
-            out[team] = min(rows, key=lambda r: int(r.get("rank") or 99))["gsis_id"]
+        rows = [r for r in ((groups or {}).get("QB") or [])
+                if isinstance(r, dict) and str(r.get("rank")) == "1"]
+        if len(rows) == 1 and rows[0].get("gsis_id"):
+            out[team] = rows[0]["gsis_id"]
     return out
 
 
@@ -2633,6 +2634,11 @@ def qb_out_current(season, epa_path=None, injury_path=None, depth_path=None):
             primary[team] = max(cum.items(), key=lambda kv: kv[1])[0]
     depth = _load_json(depth_path or DEPTH_PATH, "teams")
     if depth:
+        # A chart with ambiguous, incomplete or tied QB1 evidence must never
+        # become a claim that the previous year's volume leader starts.
+        for team, group in depth.items():
+            if "QB" in (group or {}):
+                primary.pop(team, None)
         primary.update(depth_chart_qb1({"teams": depth}))
     outs = {}
     for team, weeks in (injuries.get(str(season)) or {}).items():
@@ -2730,10 +2736,11 @@ def qb_depth_current(season, epa_path=None, injury_path=None, depth_path=None):
         return None
     from scripts.build_line_report import name_key  # noqa: PLC0415 (guarded)
     orders = {}
+    primary = depth_chart_qb1({"teams": depth})
     for team, groups in depth.items():
         rows = [r for r in ((groups or {}).get("QB") or [])
                 if isinstance(r, dict) and r.get("gsis_id")]
-        if rows:
+        if team in primary and len({r.get("rank") for r in rows}) == len(rows):
             orders[team] = [r["gsis_id"]
                             for r in sorted(rows, key=lambda r: int(r.get("rank") or 99))]
     capability = {}

@@ -1966,6 +1966,52 @@ def _trusted_injury_rows(records, document):
     return [r for i, r in enumerate(rows) if "report:%s" % i not in excluded]
 
 
+def _evidence_ids(row, pool):
+    fields = [row.get(k) for k in ("athlete_id", "espn_id") if row.get(k) not in (None, "")]
+    gid = row.get("gsis_id")
+    if pool and isinstance(gid, str) and gid.startswith("espn-"):
+        fields.append(gid[5:])
+    tokens, damaged = set(), False
+    for value in fields:
+        if type(value) is int and value >= 0:
+            value = str(value)
+        if type(value) is str and re.fullmatch(r"[0-9]+", value):
+            tokens.add(value)
+        else:
+            damaged = True
+    return tokens, damaged or len(tokens) > 1
+
+
+def _depth_rank_audit(record, peers, listed):
+    """Confirm the rank using an independent, same-team identity cross-check."""
+    def resolve(player):
+        ids, bad = _evidence_ids(player, True)
+        pid = str(player.get("gsis_id") or "")
+        if bad:
+            return None
+        exact, possible = [], []
+        key = _norm_name(player.get("name"))
+        for row in listed:
+            others, damaged = _evidence_ids(row, True)
+            gid = str(row.get("gsis_id") or "")
+            comparable = bool(gid and pid and not pid.startswith("espn-") and not gid.startswith("espn-"))
+            if (ids & others) or (comparable and gid == pid):
+                if damaged or (ids and others and ids != others) or (comparable and gid != pid):
+                    return None
+                exact.append(row)
+            elif key and _norm_name(row.get("name")) == key:
+                possible.append(None if damaged or comparable or (ids and others) else row)
+        matches = exact or possible
+        return matches[0] if len(matches) == 1 else None
+
+    mine = resolve(record)
+    if mine is None:
+        return None
+    claims = sum(1 for p in peers if p.get("team") == record.get("team")
+                 and p.get("position") == record.get("position") and resolve(p) is mine)
+    return mine.get("rank") if claims == 1 else None
+
+
 def _injury_identity_audit(records, rows):
     """Independent ID/name authority audit, not the producer's view/merger.
 
@@ -1974,22 +2020,8 @@ def _injury_identity_audit(records, rows):
     exemption from an OUT row, but a genuine duration-first winner is preserved.
     An explicit different ESPN ID can never justify another player's badge.
     """
-    def identity(row, pool):
-        fields = [row.get(k) for k in ("athlete_id", "espn_id") if row.get(k) not in (None, "")]
-        gid = row.get("gsis_id")
-        if pool and isinstance(gid, str) and gid.startswith("espn-"):
-            fields.append(gid[5:])
-        tokens, damaged = set(), False
-        for value in fields:
-            if type(value) is int and value >= 0:
-                value = str(value)
-            if type(value) is str and re.fullmatch(r"[0-9]+", value):
-                tokens.add(value)
-            else:
-                damaged = True
-        return tokens, damaged or len(tokens) > 1
-    pool = [(p, *identity(p, True)) for p in records]
-    report = [(r, *identity(r, False)) for r in rows]
+    pool = [(p, *_evidence_ids(p, True)) for p in records]
+    report = [(r, *_evidence_ids(r, False)) for r in rows]
     codes, refusals = {}, {}
     for p, ids, damaged in pool:
         pid, team, name = p.get("gsis_id"), p.get("team"), _norm_name(p.get("name"))
@@ -2266,12 +2298,7 @@ def check_weekly_availability(weekly, projections, injuries, depth_chart=None,
                                     "lists no QB for %s — a depth claim needs its chart"
                                     % (pid, reason, team))
                 else:
-                    eid = str(pid)[5:] if str(pid).startswith("espn-") else None
-                    mine = [r for r in listed
-                            if (eid and str(r.get("espn_id")) == eid)
-                            or str(r.get("gsis_id")) == str(pid)
-                            or _norm_name(r.get("name")) == _norm_name((record or {}).get("name"))]
-                    rank = mine[0].get("rank") if mine else None
+                    rank = _depth_rank_audit(record or {}, proj.values(), listed)
                     if tw.get("depth") != rank:
                         problems.append("%s: this_week.depth %r but the chart ranks him %r"
                                         % (pid, tw.get("depth"), rank))
