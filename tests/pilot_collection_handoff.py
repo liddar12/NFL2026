@@ -5,6 +5,7 @@ import argparse
 from contextlib import redirect_stdout
 from datetime import datetime, timedelta, timezone
 import io
+import json
 from pathlib import Path
 import runpy
 import shutil
@@ -296,9 +297,12 @@ class HandoffAcceptance(unittest.TestCase):
               redirect_stdout(io.StringIO()) as output):
             self.assertEqual(scheduled.run("before-publish", RUN[0], env={
                 **env, "NFL_SELFLEARN_COLLECTION_MODE": "record"
-            }), 0)
+            }), 1)
         prepare.assert_called_once()
-        self.assertIn("collection_phase_held", output.getvalue())
+        self.assertEqual(json.loads(output.getvalue().splitlines()[-1]), {
+            "status": "collection_phase_held", "phase": "before-publish",
+            "reason": "collection_operation_refused", "adoption_approved": False,
+        })
         self.assertNotIn("fixture private transport detail", output.getvalue())
 
     def test_noop_receipt(self):
@@ -309,6 +313,61 @@ class HandoffAcceptance(unittest.TestCase):
 
     def test_unchanged_commit_pool(self):
         self.disposition("unchanged")
+
+    def test_partial_forecast_is_held_on_the_publisher_only_runner(self):
+        from scripts import run_scheduled_collection as scheduled
+
+        upstream_env = {"NFL_SELFLEARN_COLLECTION_MODE": "record", "GITHUB_REPOSITORY": H.REPOSITORY,
+                        "GITHUB_REF": "refs/heads/main", "RUNNER_TEMP": str(self.base),
+                        "GITHUB_RUN_ID": RUN[1], "GITHUB_RUN_ATTEMPT": RUN[2], H.TOKEN_ENV: COLLECTION,
+                        "SELFLEARN_NFL_INGEST_TOKEN": INGEST}
+        original_workspace = self.base / "selflearning-forecast"
+        self.workspace.rename(original_workspace)
+        with self.server() as first:
+            client = H.Client(COLLECTION, transport=self.transport(first, COLLECTION), attempts=1)
+            ingest = self.transport(first, INGEST)
+
+            def partial_send(method, route, body):
+                if any(prior_route == E.OBJECT_ROUTE for _, prior_route, _, _ in self.calls):
+                    raise TimeoutError("interrupted after the first stored object")
+                return ingest(method, route, body)
+
+            with (patch.object(H, "Client", return_value=client), patch.object(H, "_https", return_value=partial_send),
+                  patch.object(D, "prepare", return_value={"ok": True}) as prepare, redirect_stdout(io.StringIO()) as output):
+                self.assertEqual(scheduled.run("before-publish", RUN[0], env=upstream_env), 0)
+            prepare.assert_called_once_with(scheduled.ROOT / "data", original_workspace.resolve(), execute=True)
+            self.assertEqual(json.loads(output.getvalue()), {"status": "awaiting_objects", "adoption_approved": False})
+            partial = client.read(*RUN)
+            self.assertEqual(len(partial["missing_object_ids"]), 3)
+
+        downstream_temp = self.base / "independent-runner"
+        retained_receipt = downstream_temp / "selflearning-publisher" / "published-data.txt"
+        retained_receipt.parent.mkdir(parents=True)
+        shutil.copyfile(self.receipt("match"), retained_receipt)
+        downstream_env = {**upstream_env, "PUBLISHER_WORKFLOW": "daily-pipeline", "PUBLISHER_RUN_ID": RUN[1],
+                          "PUBLISHER_RUN_ATTEMPT": RUN[2], "RUNNER_TEMP": str(downstream_temp)}
+        del downstream_env["SELFLEARN_NFL_INGEST_TOKEN"]
+        with self.server() as second:
+            client = H.Client(COLLECTION, transport=self.transport(second, COLLECTION), attempts=1)
+            earlier = len(self.calls)
+            with (patch.object(H, "Client", return_value=client), patch.object(scheduled, "ROOT", self.checkout),
+                  patch.object(D, "prepare", side_effect=AssertionError("recovery must never recapture")) as prepare,
+                  redirect_stdout(io.StringIO()) as output):
+                self.assertEqual(scheduled.run("recover-published", None, env=downstream_env), 1)
+                self.assertEqual(scheduled.run("recover-published", None, env=downstream_env), 1)
+            prepare.assert_not_called()
+            self.assertEqual([json.loads(line) for line in output.getvalue().splitlines() if line.startswith("{")], [{
+                "status": "collection_phase_held", "phase": "recover-published",
+                "reason": "collection_original_forecast_objects_unavailable", "adoption_approved": False,
+            }] * 2)
+            self.assertEqual([(method, route.rsplit("/", 1)[-1]) for method, route, _, _ in self.calls[earlier:]],
+                             [("GET", "1"), ("GET", "1"), ("POST", "publisher"), ("GET", "1")])
+            held = client.read(*RUN)
+            self.assertEqual(held["publisher_receipt"]["disposition"], "match")
+            self.assertEqual(held["missing_object_ids"], partial["missing_object_ids"])
+            resumed = client.send(original_workspace, *RUN, INGEST, intake_transport=self.transport(second, INGEST))
+            self.assertEqual(resumed["intent"]["intent_id"], partial["intent"]["intent_id"])
+            self.assertEqual(resumed["state"], "publication_ready")
 
     def test_missing_original_then_late_recovery_is_read_only(self):
         with self.server() as server:

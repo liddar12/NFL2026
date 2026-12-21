@@ -24,7 +24,8 @@ jobs:
       github.event.workflow_run.head_repository.id == github.event.repository.id &&
       (github.event.workflow_run.event == 'schedule' || github.event.workflow_run.event == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    # A full history checkout can take several minutes before the two bounded requests.
+    timeout-minutes: 10
     steps:
       - name: Checkout trusted recovery code and commit history
         uses: actions/checkout@v4
@@ -44,9 +45,14 @@ jobs:
           repository: ${{ github.repository }}
           run-id: ${{ github.event.workflow_run.id }}
 
+      - name: Report an unavailable publisher receipt
+        if: ${{ !cancelled() && steps.receipt.outcome != 'success' }}
+        run: |
+          printf '%s\n\n' '### SelfLearning · Original publisher attempt' \
+            'The publisher receipt is unavailable (`publisher_receipt_unavailable`).' >> "$GITHUB_STEP_SUMMARY"
+
       - name: Recover the original publication handoff
         if: ${{ steps.receipt.outcome == 'success' }}
-        continue-on-error: true
         env:
           NFL_SELFLEARN_COLLECTION_MODE: ${{ vars.NFL_SELFLEARN_COLLECTION_MODE }}
           SELFLEARN_NFL_COLLECTION_TOKEN: ${{ secrets.SELFLEARN_NFL_COLLECTION_TOKEN }}
@@ -56,7 +62,7 @@ jobs:
         run: timeout 45s python3 -B scripts/run_scheduled_collection.py recover-published
 
       - name: Retry observation after the publisher run
-        continue-on-error: true
+        if: ${{ !cancelled() }}
         env:
           NFL_SELFLEARN_COLLECTION_MODE: ${{ vars.NFL_SELFLEARN_COLLECTION_MODE }}
           SELFLEARN_NFL_PUBLICATION_WORKER_TOKEN: ${{ secrets.SELFLEARN_NFL_PUBLICATION_WORKER_TOKEN }}

@@ -49,6 +49,25 @@ VIEW = {"version", "observed_utc", "intent", "publisher_receipt", "missing_objec
 class HandoffError(ValueError):
     """Static error codes for an untrusted response or refused operation."""
 
+    def __init__(self, reason, *, operation=None, http_status=None):
+        super().__init__(reason)
+        self.operation = operation
+        self.http_status = http_status
+
+
+TRANSPORT_OPERATIONS = frozenset({"register_intent", "read_intent", "list_pending",
+                                  "finalize_generation", "record_publisher", "read_publication", "enqueue_publication"})
+
+
+def _operation(method, route):
+    if method == "GET":
+        if route.startswith(BASE + "/pending?"):
+            return "list_pending"
+        return "read_publication" if route.endswith("/publication") else "read_intent"
+    tail = route.rsplit("/", 1)[-1]
+    return {"recover": "finalize_generation", "publisher": "record_publisher",
+            "publication": "enqueue_publication"}.get(tail, "register_intent")
+
 
 def need(condition, reason="collection_protocol_refused"):
     if not condition:
@@ -345,13 +364,16 @@ class Client:
     def _exchange(self, method, route, request=None):
         body = None if request is None else export.encoded(request)
         export._reject_credentials(request, (self.token,))
+        operation = _operation(method, route)
         for attempt in range(self._attempts):
             try:
                 status, raw = self._transport(method, route, body)
-            except OSError:
-                pass
+            except OSError as error:
+                status = None
+                timeout = isinstance(error, TimeoutError) or isinstance(getattr(error, "reason", None), TimeoutError)
+                reason = "collection_transport_timeout" if timeout else "collection_transport_exhausted"
             except Exception:
-                raise HandoffError("collection_transport_refused") from None
+                raise HandoffError("collection_transport_refused", operation=operation) from None
             else:
                 need(type(status) is int)
                 if status == 200:
@@ -359,16 +381,14 @@ class Client:
                     result = export._json(raw)
                     export._reject_credentials(result, (self.token,))
                     return result
-                if 300 <= status < 400:
-                    raise HandoffError("collection_redirect_refused")
-                if status == 404:
-                    raise HandoffError("collection_intent_not_found")
-                if status == 409:
-                    raise HandoffError("collection_intent_conflict")
-                need(status == 429 or 500 <= status < 600, "collection_http_refused")
+                if status != 429 and not 500 <= status < 600:
+                    reason = {404: "collection_intent_not_found", 409: "collection_intent_conflict"}.get(
+                        status, "collection_redirect_refused" if 300 <= status < 400 else "collection_http_refused")
+                    raise HandoffError(reason, operation=operation, http_status=status)
+                reason = "collection_retry_exhausted"
             if attempt + 1 < self._attempts:
                 self._sleep(0.5 * 2 ** attempt)
-        raise HandoffError("collection_retry_exhausted")
+        raise HandoffError(reason, operation=operation, http_status=status)
 
     def read(self, workflow, run_id, run_attempt, *, expected=None, receipt_ids=None):
         key = scope(workflow, run_id, run_attempt)
