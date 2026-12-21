@@ -128,6 +128,22 @@ export default async function mountSlate(el) {
 
   const listEl = el.querySelector('#slate-list');
   const titleEl = el.querySelector('.view-title');
+  let cutoffTimer;
+
+  function expireSimulations() {
+    clearTimeout(cutoffTimer);
+    if (!listEl.isConnected) return;
+    const now = Date.now();
+    let next = Infinity;
+    for (const panel of listEl.querySelectorAll('.game-sim[data-kick]')) {
+      const kick = Number(panel.dataset.kick);
+      if (!(kick > now)) panel.remove();
+      else next = Math.min(next, kick);
+    }
+    if (Number.isFinite(next)) {
+      cutoffTimer = setTimeout(expireSimulations, Math.min(next - now, 2147483647));
+    }
+  }
 
   function paintGames(games) {
     if (!games.length) {
@@ -135,7 +151,8 @@ export default async function mountSlate(el) {
       return;
     }
     // Card + its market-comparison strip (when this game has a priced market).
-    const card = (g) => renderGameCard(g) + renderMarketStrip(g, marketGames[g.game_id]);
+    const now = Date.now();
+    const card = (g) => renderGameCard(g, now) + renderMarketStrip(g, marketGames[g.game_id]);
     // Group by broadcast day (THU/SUN/MON…) so the day isn't repeated on every
     // card. Preserve the incoming order; a new key opens a new .slate-day header.
     const sorted = [...games].sort(
@@ -152,6 +169,7 @@ export default async function mountSlate(el) {
       html += card(g);
     }
     listEl.innerHTML = html;
+    expireSimulations();
     reviewSlate(listEl, active, sorted);
   }
 

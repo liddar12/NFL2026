@@ -91,6 +91,8 @@ def week_game_rows(predicted, week):
         venue = p.get("venue")
         if isinstance(venue, str) and venue.strip():
             row["venue"] = venue
+        if p.get("simulation") and p.get("status") == "STATUS_SCHEDULED":
+            row["simulation"] = p["simulation"]
         rows.append(row)
     return rows
 
@@ -1027,6 +1029,27 @@ def main():
         pred["status"] = g.get("status")
         predicted.append(pred)
 
+    # === PLAYOFF ODDS (season simulator — OUR MODEL ONLY) =========================
+    # Deterministic Monte Carlo from the exact schedule and rounded Elo published below.
+    # No market input anywhere; the MODEL tab shows markets NEXT TO these odds.
+    try:
+        from scripts import simulate_season  # noqa: PLC0415 (guarded feature import)
+        bound_games = simulate_season.bind_finals(predicted, finals_cur, SEASON)
+        podds, scenarios = simulate_season.simulate(
+            bound_games, {t: round(r, 2) for t, r in ratings.items()}, hfa_live, SEASON, now)
+        simulate_season.write(podds)
+        for event in predicted:
+            if event["game_id"] in scenarios:
+                event["simulation"] = scenarios[event["game_id"]]
+        feeds["playoff_sim"] = {"rows": len(podds["teams"]), "age_hours": 0.0,
+                                "last_success_utc": now, "status": "ok"}
+    except Exception as exc:  # noqa: BLE001 — degrade, never mask (stderr is loud)
+        feeds["playoff_sim"] = {"rows": 0, "age_hours": 999.0,
+                                "last_success_utc": None, "status": "degraded"}
+        print(f"[warn] playoff simulation failed (core pipeline continues): {exc}",
+              file=sys.stderr)
+    # === end PLAYOFF ODDS block ===================================================
+
     # Full season (all weeks) for later use.
     _write(os.path.join(DATA, "schedule_full.json"), {
         "season": SEASON, "updated_utc": now, "source": "espn", "model": "elo_prior",
@@ -1462,21 +1485,6 @@ def main():
         print(f"[warn] market prices build failed (core pipeline continues): {exc}",
               file=sys.stderr)
     # === end MARKET PRICES block ==================================================
-
-    # === PLAYOFF ODDS (season simulator — OUR MODEL ONLY) =========================
-    # Deterministic Monte Carlo from the schedule probs + Elo written above.
-    # No market input anywhere; the MODEL tab shows markets NEXT TO these odds.
-    try:
-        from scripts import simulate_season  # noqa: PLC0415 (guarded feature import)
-        podds = simulate_season.main()
-        feeds["playoff_sim"] = {"rows": len(podds["teams"]), "age_hours": 0.0,
-                                "last_success_utc": now, "status": "ok"}
-    except Exception as exc:  # noqa: BLE001 — degrade, never mask (stderr is loud)
-        feeds["playoff_sim"] = {"rows": 0, "age_hours": 999.0,
-                                "last_success_utc": None, "status": "degraded"}
-        print(f"[warn] playoff simulation failed (core pipeline continues): {exc}",
-              file=sys.stderr)
-    # === end PLAYOFF ODDS block ===================================================
 
     # Weekly split (weekly_split_v2) — pure math lives in scripts.build_weekly;
     # this call just feeds it the artifacts already in hand. Player order mirrors

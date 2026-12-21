@@ -1,0 +1,38 @@
+import { test, expect } from '@playwright/test';
+
+test('Slate shows conditional playoff odds for every future week and removes them at kickoff', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  const start = new Date('2026-12-21T17:00:00Z');
+  await page.clock.install({ time: start });
+  const games = Array.from({ length: 4 }, (unused, i) => ({
+    week: 15 + i, game_id: String(900000000 + i), home: 'KC', away: 'NE',
+    kickoff_utc: new Date(+start + 60000 + i * 7 * 86400000).toISOString(),
+    probs: { home: 0.6, away: 0.4 }, status: 'STATUS_SCHEDULED', model: 'elo_prior', estimate: true,
+    simulation: { sims: 10000, seed: 1, as_of_utc: start.toISOString(),
+      fixed_finals: 223, fixed_ties: 2, home_probability: 0.6, home_wins: 6000,
+      home_in_win: 4900, home_in_loss: 1900, away_in_win: 1100, away_in_loss: 530 },
+  }));
+  const mock = (file, json) => page.route('**/data/' + file + '.json*', route => route.fulfill({ json }));
+  await mock('game_predictions', { season: 2026, week: 15, games: [games[0]] });
+  await mock('schedule_full', { season: 2026, games });
+  await mock('review', { season: 2026, weeks: {} });
+  await mock('market_prices', { games: {} });
+  const requests = [];
+  page.on('request', req => requests.push(req.url()));
+  await page.goto('/#/');
+  const panel = page.locator('.game-sim');
+  await expect(panel.locator('summary')).toContainText('10,000 simulations');
+  expect(requests.some(url => /\/(schedule_full|playoff_odds)\.json/.test(url))).toBe(false);
+  for (const wk of [15, 16, 17, 18, 15]) {
+    await page.locator(`.wkbar [data-wk="${wk}"]`).click();
+    await expect(page.locator('.card.game')).toHaveAttribute('data-game-id', String(900000000 + wk - 15));
+    await panel.locator('summary').click();
+    await expect(panel.locator('table')).toBeVisible();
+    await expect(panel.locator('tbody tr').first()).toHaveText('NE27.5%8.8%');
+    await expect(panel).toContainText('223 final scores fixed');
+    expect(await panel.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+  }
+  await page.clock.fastForward(61000);
+  await expect(panel).toHaveCount(0);
+  await expect(page.locator('.card.game')).toHaveCount(1);
+});

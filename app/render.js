@@ -234,8 +234,46 @@ export function renderMarketStrip(game, markets) {
  * Game card (slate)
  * ------------------------------------------------------------------------ */
 
-/** One .card.game article from a game_predictions[] entry. */
-export function renderGameCard(game) {
+/** Counts conditional on which side won this game within each simulated season. */
+function simulationDetails(game, nowMs) {
+  const s = game.simulation;
+  if (!s || (game.status && game.status !== 'STATUS_SCHEDULED')) return '';
+  const kick = Date.parse(game.kickoff_utc);
+  const stamp = Date.parse(s.as_of_utc);
+  if (!(stamp <= nowMs && nowMs < kick) || s.home_probability !== game.probs?.home) return '';
+  const count = (v, total) => Number.isSafeInteger(v) && v >= 0 && v <= total;
+  if (!Number.isSafeInteger(s.sims) || s.sims < 1000 ||
+      !count(s.fixed_finals, 272) || !count(s.fixed_ties, s.fixed_finals) ||
+      !count(s.home_wins, s.sims)) return '';
+  const h = s.home_wins, a = s.sims - h;
+  if (!count(s.home_in_win, h) || !count(s.home_in_loss, a) ||
+      !count(s.away_in_win, a) || !count(s.away_in_loss, h)) return '';
+  const rate = (n, d) => {
+    if (!d) return 'No draws';
+    const pct = 100 * n / d;
+    if (pct < 0.1) return '&lt;0.1%';
+    if (pct > 99.9) return '&gt;99.9%';
+    return pct.toFixed(1) + '%';
+  };
+  const row = (team, win, lose, wins) => '<tr>' +
+    '<th scope="row">' + esc(team) + '</th>' +
+    '<td>' + rate(win, wins) + '</td><td>' + rate(lose, s.sims - wins) + '</td></tr>';
+  return '<details class="game-sim" data-kick="' + kick + '">' +
+    '<summary>Playoff impact · ' + s.sims.toLocaleString('en-US') + ' simulations</summary>' +
+    '<table><caption>Estimated chance to reach the playoffs</caption>' +
+    '<thead><tr><th scope="col">Team</th><th scope="col">If they win</th><th scope="col">If they lose</th></tr></thead>' +
+    '<tbody>' + row(game.away, s.away_in_win, s.away_in_loss, a) +
+    row(game.home, s.home_in_win, s.home_in_loss, h) + '</tbody></table>' +
+    '<p>Monte Carlo · ' + esc(game.away) + ' won ' + a.toLocaleString('en-US') +
+    ' simulated games and ' + esc(game.home) + ' won ' + h.toLocaleString('en-US') +
+    '. Each run uses the win probabilities above and keeps ' + s.fixed_finals +
+    ' final scores fixed, including ' + s.fixed_ties + (s.fixed_ties === 1 ? ' tie.' : ' ties.') +
+    ' Future games are win or loss only. ' +
+    'Simplified tiebreakers. These estimates can change.</p></details>';
+}
+
+/** The slate supplies the display clock so closed games never show a new forecast. */
+export function renderGameCard(game, nowMs) {
   const home = game.home;
   const away = game.away;
   const homePct = Math.round((game.probs && game.probs.home) * 100);
@@ -288,6 +326,7 @@ export function renderGameCard(game) {
           est +
         '</div>' +
       '</div>' +
+    simulationDetails(game, nowMs) +
     '</article>'
   );
 }

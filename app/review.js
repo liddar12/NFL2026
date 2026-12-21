@@ -455,6 +455,7 @@ export async function applySlateReview(listEl, week, ctx = {}) {
     const g = byId.get(id);
     // F13 first: a graded card's headline is its LOCK, before anything grades it.
     applyHistoricalTruth(card, g, { past, status: statuses ? statuses.get(id) : '' });
+    if (past || g?.final || g?.result) card.querySelector('.game-sim')?.remove();
     if (!g || (!g.result && !g.final) || card.querySelector('.rv-why-btn')) return;
     if (g.result && !card.querySelector('.rv-dot')) {
       const side = g.picked === g.home ? '.team--home' : '.team--away';
