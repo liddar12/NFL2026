@@ -506,7 +506,9 @@ test('wiring pins: the dry-run flag, the honest live note, the doc, and the fit 
   const res = read('scripts/resolve_estimates.py');
   assert.match(res, /"--dry-run-with"/);
   assert.match(res, /"--ledger"/);
-  assert.match(res, /def build_document\(ledger, rows, season, ledger_rel, now\)/);
+  assert.match(res, /def build_document\(ledger, rows, season, ledger_rel, now, \*, evidence=None\)/);
+  assert.match(res, /doc = build_document\(ledger, rows, season, ledger_rel, now, evidence=evidence\)/);
+  assert.match(res, /doc = build_document\(_load\(lpath\), rows, season, ledger_rel, now\)/);
   assert.ok(res.indexOf('doc = build_document(') < res.indexOf('def dry_run('), 'run() uses the shared path');
   assert.match(res, /"unmatched": list\(unmatched\)/);
   const bw = read('scripts/backtest_weekly.py');
