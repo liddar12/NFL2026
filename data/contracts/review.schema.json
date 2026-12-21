@@ -67,6 +67,37 @@
         "type": "object",
         "required": ["games", "parlays", "players", "summary"],
         "properties": {
+          "pregame": {
+            "type": "object",
+            "description": "Last committed GAME selections strictly before kickoff and WEEK selections before the first kickoff. Historical source evidence, separate from the full set of review rows. A partial set cannot support a headline.",
+            "required": ["policy", "targets", "upcoming_games", "sources", "hit", "miss", "void", "pending", "excluded", "brier_n", "brier"],
+            "properties": {
+              "policy": {"enum": ["last_committed_pregame_v1"]},
+              "targets": {"type": "integer", "minimum": 1},
+              "upcoming_games": {"type": "integer", "minimum": 0},
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["game_id", "commit", "committed_utc", "cutoff_utc", "cards"],
+                  "properties": {
+                    "game_id": {"type": ["string", "null"]},
+                    "commit": {"type": "string", "minLength": 40},
+                    "committed_utc": {"type": "string", "minLength": 1},
+                    "cutoff_utc": {"type": "string", "minLength": 1},
+                    "cards": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 12}}
+                  }
+                }
+              },
+              "hit": {"type": "integer", "minimum": 0},
+              "miss": {"type": "integer", "minimum": 0},
+              "void": {"type": "integer", "minimum": 0},
+              "pending": {"type": "integer", "minimum": 0},
+              "excluded": {"type": "integer", "minimum": 0},
+              "brier_n": {"type": "integer", "minimum": 0},
+              "brier": {"type": ["number", "null"], "minimum": 0, "maximum": 1}
+            }
+          },
           "excluded_cards": {
             "type": "array",
             "description": "R108: card_ids of the week's cards made ONLY of legs of owner-excluded games (config/excluded_games.json). They are not bets: no row in `parlays`, and never in the summary, the buckets, stake_100 or any row's money. A card with SOME excluded legs keeps its row; those legs are result 'void', why 'excluded game (owner)', and drop out at 1.0. Sorted, unique; absent when none.",

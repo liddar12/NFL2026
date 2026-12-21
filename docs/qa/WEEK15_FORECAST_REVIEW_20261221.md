@@ -72,6 +72,22 @@ The separate Monte Carlo calculation holds all completed games fixed, including 
 
 The roster cross-check caught two Kansas City players missing from the ESPN injury feed. The [Chiefs’ transaction history](https://www.chiefs.com/team/transactions/2026) records both Brashard Smith and Tyquan Thornton on reserve. The replay withheld seven lines across those two players. Previously recorded offers remain in history.
 
+## Pregame parlay check
+
+At 1:08 p.m. CST on December 21, 2026, 15 games had started. The last saved
+GAME slates before those kickoffs and the WEEK slate before the first game
+contained 63 cards. There were 16 full hits, 46 losses and one void. Three
+more GAME cards for New England at Kansas City could still change. The
+single-outcome parlay Brier was 0.225131 across 50 cards with a saved joint
+probability and only binary leg outcomes. The other 13 had at least one
+void leg. Twelve of those already lost on another leg.
+
+The 25 hits in 95 review rows include replacements. For example, the
+[last pregame Detroit at Minnesota revision](https://github.com/liddar12/NFL2026/blob/23f5b3be8765fb58512092918f684f09771504d7/data/parlays.json)
+precedes kickoff. Later combinations cannot earn credit in that matchup.
+The [record definition](../POST_GAME_REVIEW.md#pregame-parlay-record)
+explains the checks and gives the distinction between saved and delivered cards.
+
 ## Reproduce the analysis
 
 The [CSV](week15_decisions_20261221.csv) contains every probability, per-game Brier, pick, result, input timestamp and source revision. The [replay](probes/week15.py) uses the [December 21 data revision](https://github.com/liddar12/NFL2026/commit/352cc48b1fb23feffe1ba5d27acef9be98eaee2e). Run from a full checkout of the fixed source with Python 3.12.

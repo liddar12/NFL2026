@@ -609,15 +609,39 @@ export function renderParlayBuckets(week, buckets, active) {
   );
 }
 
-export function renderParlaySummary(week, summary) {
+function pregameStrip(week, p, r) {
+  const n = r.hit + r.miss + r.void + r.pending;
+  const complete = r.sources.length === r.targets;
+  if (!complete || n === 0) {
+    return `<div>WK ${esc(week)} · Pregame record unavailable</div>` +
+      `<div>${esc(r.sources.length)}/${esc(r.targets)} slates verified · ${esc(p.n)} review rows</div>`;
+  }
+  const outcomes = [`${r.hit} hit`, `${r.miss} lost`];
+  if (r.void) outcomes.push(`${r.void} void`);
+  if (r.pending) outcomes.push(`${r.pending} pending`);
+  const score = isNum(r.brier) && r.brier_n > 0
+    ? `Single-outcome Brier ${r.brier.toFixed(4)} on ${esc(r.brier_n)} card${r.brier_n === 1 ? '' : 's'} with a saved probability and a hit or miss on every leg. Lower is better. `
+    : '';
+  const next = r.upcoming_games > 0
+    ? `${esc(r.upcoming_games)} game${r.upcoming_games === 1 ? '' : 's'} still to start. ` : '';
+  return '<details class="rv-pregame">' +
+    `<summary>WK ${esc(week)} · ${esc(n)} pregame cards<br>${esc(outcomes.join(' · '))}</summary>` +
+    `<p>${next}GAME uses the last saved picks before each kickoff. WEEK uses the last picks before the first kickoff. Both count once per card. ` +
+    'A full hit requires every leg. A push or an absent player can void a leg. ' +
+    (r.excluded ? `${esc(r.excluded)} cards excluded by the owner. ` : '') +
+    `${score}</p><p>The full review covers ${esc(p.n)} rows, including any replacements. The displayed cards and simulated totals can differ from the pregame record.</p></details>`;
+}
+
+export function renderParlaySummary(week, summary, pregame) {
   const p = summary && summary.parlays;
   if (!p || !p.n) return '';
-  return (
-    `<div class="rv-strip rv-strip--parlay" role="status" data-week="${esc(week)}">` +
-      `WK ${esc(week)} PARLAYS: ${esc(p.hit)}/${esc(p.n)} hit · legs ${esc(p.legs_hit)}/${esc(p.legs_n)}` +
-      (p.pending ? ` · ${esc(p.pending)} pending` : '') +
-    '</div>'
-  );
+  const strip = `<div class="rv-strip rv-strip--parlay" role="status" data-week="${esc(week)}">`;
+  if (pregame?.policy === 'last_committed_pregame_v1' && Array.isArray(pregame.sources)) {
+    return strip + pregameStrip(week, p, pregame) + '</div>';
+  }
+  return strip + 'Review rows including revisions<br>' +
+    `WK ${esc(week)} PARLAYS: ${esc(p.hit)}/${esc(p.n)} hit · legs ${esc(p.legs_hit)}/${esc(p.legs_n)}` +
+    (p.pending ? ` · ${esc(p.pending)} pending` : '') + '</div>';
 }
 
 /* R73 — the $100 flat-stake P&L line (display only) ----------------------- */
@@ -809,7 +833,7 @@ export async function applyParlayReview(listEl, week, sourceCards = []) {
       node.dataset.rvResult = leg.result;
     });
   });
-  placeStrip(listEl, '.rv-strip--parlay', renderParlaySummary(week, blk.summary));
+  placeStrip(listEl, '.rv-strip--parlay', renderParlaySummary(week, blk.summary, blk.pregame));
 }
 
 /** Reprice legacy review money from the actual displayed card, never old -110 totals.

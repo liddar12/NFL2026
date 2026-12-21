@@ -368,6 +368,32 @@ test('F18: on the committed graded week the first card is legible on the opening
   expect(errors).toEqual([]);
 });
 
+test('the pregame record separates the original cards from replacements on a phone', async ({ page }) => {
+  const errors = errorsOf(page);
+  const review = structuredClone(REVIEW);
+  const block = review.weeks[String(GRADED_WEEK)];
+  const n = block.summary.parlays.n;
+  block.pregame = {
+    policy: 'last_committed_pregame_v1', targets: 2, upcoming_games: 1,
+    sources: [{ game_id: null, cards: ['a', 'b'] }, { game_id: '1', cards: ['c', 'd'] }],
+    hit: 1, miss: 2, void: 1, pending: 0, excluded: 0, brier: 0.225131, brier_n: 3,
+  };
+  await page.route('**/data/review.json*', route => route.fulfill({ json: review }));
+  await page.setViewportSize(PHONE);
+  await mountGraded(page);
+  const summary = page.locator('.rv-strip--parlay .rv-pregame > summary');
+  await expect(summary).toContainText('4 pregame cards');
+  await expect(summary).toContainText('1 hit · 2 lost · 1 void');
+  await expect(summary).not.toContainText(`/${n} hit`);
+  await expect(page.locator('#parlays-list .card.parlay .p-head').first()).toBeInViewport({ ratio: 1 });
+  await summary.click();
+  const details = page.locator('.rv-pregame p');
+  await expect(details.first()).toContainText('Brier 0.2251 on 3 cards');
+  await expect(details.last()).toContainText(`${n} rows, including any replacements`);
+  await expect(details.last()).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
 test('F18: the collapsed retrospective still carries every bucket count, and opens', async ({ page }) => {
   const errors = errorsOf(page);
   expect(CUR_GRADED).toBeGreaterThan(0);

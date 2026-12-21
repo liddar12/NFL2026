@@ -130,7 +130,7 @@ _ROOT = os.path.abspath(os.path.join(_THIS, ".."))
 if _ROOT not in sys.path:
     sys.path.insert(0, _ROOT)
 
-from scripts import estimate_facts, estimate_history, review_weather  # noqa: E402
+from scripts import estimate_facts, estimate_history, pregame_cards, review_weather  # noqa: E402
 from scripts.build_parlay_archive import card_id as parlay_card_id  # noqa: E402
 from scripts.weather_source_contract import display_roof  # noqa: E402
 from scripts.harness import metrics, snapshot  # noqa: E402
@@ -1428,9 +1428,12 @@ def build(inputs, now):
         # rule is one rule) and then left out of `parlays`, listed instead.
         dropped = set()
 
+        def grade(p):
+            return review_parlay(p, wk, outcomes, ledger_legs, games_by_team,
+                                 game_by_id, direct, excluded)
+
         def review(p):
-            row = review_parlay(p, wk, outcomes, ledger_legs, games_by_team,
-                                game_by_id, direct, excluded)
+            row = grade(p)
             if fully_excluded(row, excluded):
                 dropped.add(row["card_id"])
             else:
@@ -1471,6 +1474,12 @@ def build(inputs, now):
         # the footer sums, so the card and the footer cannot disagree.
         stamp_parlay_money(parlays, wk, price_index)
         blk = {"games": games, "parlays": parlays}
+        if "pregame_sources" in inputs:
+            record = pregame_cards.record(season, wk, wk_games, now, inputs["pregame_sources"],
+                                         inputs.get("parlay_ledger"), grade,
+                                         lambda row: fully_excluded(row, excluded))
+            if record:
+                blk["pregame"] = record
         if dropped:
             blk["excluded_cards"] = sorted(dropped)
         voided = [sum(1 for l in r["legs"] if l["why"] == EXCLUDED_WHY) for r in parlays]
@@ -1681,7 +1690,7 @@ def load_inputs(root=_ROOT, offline=False, finals_path=None, stats_csv=None, sea
                              "Review only until the full week is graded." % len(partial))
 
     return {"season": season, "schedule": sched, "predictions": gp, "tuning": tuning,
-            "archives": archives, "snaps": snaps,
+            "archives": archives, "snaps": snaps, "pregame_sources": pregame_cards.load(root, sched),
             "locks": locks, "finals": finals, "captured_finals": captured is not None,
             "finals_reason": finals_reason, "estimate_scores": es, "weekly": weekly,
             "projections": proj, "injuries": inj, "forecast": fc, "parlays": parlays,
