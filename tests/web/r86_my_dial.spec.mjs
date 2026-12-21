@@ -325,8 +325,28 @@ test('MY removes stale player props even when the page stays open', async ({ pag
   await openMy(page, PHONE);
   const playerProps = page.locator('#mp-list .leg-nm').filter({ hasText: /yds$/ });
   await expect(playerProps.first()).toBeVisible();
+  await expect(page.locator('#mp-list .prop-availability')).toContainText('Provisional');
   await page.clock.fastForward(61000);
   await expect(playerProps).toHaveCount(0);
+  await expect(page.locator('#mp-list .prop-availability')).toHaveCount(0);
   await expect(page.locator('#mp-freshness')).toContainText('props are on hold');
+  await expect(page.locator('#mp-freshness')).toBeVisible();
+});
+
+test('MY rechecks injury expiry when offline resume preserves the existing tab', async ({ page }) => {
+  const pool = JSON.parse(readFileSync(new URL('../../data/leg_pool.json', import.meta.url), 'utf8'));
+  const now = Date.now();
+  await page.clock.install({ time: new Date(now) });
+  await page.route('**/data/leg_pool.json*', r => r.fulfill({
+    json: { ...pool, prop_injury_expires_utc: new Date(now + 60000).toISOString() },
+  }));
+  await openMy(page, PHONE);
+  await expect(page.locator('#mp-list .prop-availability')).toBeVisible();
+  // Online the app shell reloads the whole route. Offline it deliberately
+  // preserves the last render, so MY has to expire its own cached cards.
+  await page.context().setOffline(true);
+  await page.clock.setSystemTime(new Date(now + 61000));
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  await expect(page.locator('#mp-list .prop-availability')).toHaveCount(0);
   await expect(page.locator('#mp-freshness')).toBeVisible();
 });

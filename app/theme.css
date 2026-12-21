@@ -4276,7 +4276,14 @@ body.gate-locked { overflow: hidden; }
 /* The parlays glossary restores block flow, exactly as .legend--players does:
    the .legend:not(.legend--team) flex rule above was written for the old
    always-open inline row and would lay a <details> out sideways. */
-.legend.legend--parlays { display: block; }
+.legend.legend--parlays { display: block; padding-block: 0; }
+/* The model feed summary uses the same class. Keep the filter controls at
+   full touch height and the matchup above the mobile tab bar. */
+.pfilters > .pf-sum { margin-bottom: 0; }
+.portfolio-risk > summary { min-height: 44px; align-content: center; cursor: pointer; }
+@media (max-width: 600px) {
+  .view:has(> #parlays-list) { gap: 10px; }
+}
 
 /* The FILTERS panel. Same surface/border vocabulary as .legend so the two
    collapsed rows under the scope segment read as one pair, not two designs. */

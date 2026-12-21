@@ -81,7 +81,7 @@ import {
   getJointBacktest,
 } from '../data.js';
 import { summarizePortfolio, renderPortfolioRisk } from '../portfolio-risk.js';
-import { propInjuryDeadline, PROP_INJURY_HOLD } from '../prop-freshness.js';
+import { propInjuryDeadline, PROP_INJURY_HOLD, provisionalPropNote } from '../prop-freshness.js';
 import { kickoffPending } from '../render.js';
 import { simulateMoney, simulationBreakdown } from '../parlay-simulation.js';
 import {
@@ -932,7 +932,7 @@ function paint(el) {
     const details = riskHost.querySelector('details');
     if (details) details.open = wasRiskOpen;
   }
-  list.innerHTML = html.join('');
+  list.innerHTML = provisionalPropNote(cards) + html.join('');
   // R110 — I BET THIS on every card; the sheet (app/views/mybets.js) loads on the tap.
   state.shown = cards;
   list.querySelectorAll('.mp-card[data-mp]').forEach((node) => node.insertAdjacentHTML(
@@ -1027,7 +1027,10 @@ export default async function mountMyParlays(el) {
     + `<div class="state" id="mp-freshness" hidden>${PROP_INJURY_HOLD}</div>`
     + '<div id="mp-shared-risk" hidden></div><div id="mp-list" class="card-list"></div>';
   const mpList = el.querySelector('#mp-list');
-  if (mpList) mpList.addEventListener('click', onBetTap);
+  if (mpList) mpList.addEventListener('click', e => {
+    if (Date.now() >= recheckAt) { refreshCutoff(); return; }
+    onBetTap(e);
+  });
 
   /* R89 — the type-ahead. The whole list is re-rendered on every keystroke:
    * matchSeeds over 246 options is one pass of string work, far below a frame,
@@ -1245,19 +1248,39 @@ export default async function mountMyParlays(el) {
   });
   // Recheck open cards at kickoff or when the injury evidence expires.
   let timer;
-  const scheduleCutoff = () => {
+  let recheckAt = Infinity;
+  function refreshCutoff() {
+    clearTimeout(timer);
+    if (!el.isConnected) return;
+    paint(el);
+    scheduleCutoff();
+  }
+  function onResume() {
+    if (Date.now() >= recheckAt) refreshCutoff();
+  }
+  function scheduleCutoff() {
     const now = Date.now();
-    const next = Math.min(...[propInjuryDeadline(state.pool), ...state.games.map((g) => Date.parse(g.kickoff_utc))]
+    const starts = state.games.filter(g => g.status === 'STATUS_SCHEDULED' &&
+      Number(g.week) === Number(state.pool.week) && !kickoffPending(g)).map(g => Date.parse(g.kickoff_utc));
+    recheckAt = Math.min(...[propInjuryDeadline(state.pool), ...starts]
       .filter((t) => t > now));
-    if (Number.isFinite(next)) timer = setTimeout(() => {
-      if (el.isConnected) { paint(el); scheduleCutoff(); }
-    }, Math.min(next - Date.now() + 25, 2147483647));
-  };
-  scheduleCutoff();
-  const observer = new MutationObserver(() => {
-    if (!el.isConnected) { clearTimeout(timer); observer.disconnect(); }
-  });
-  observer.observe(document.body, { childList: true, subtree: true });
+    if (Number.isFinite(recheckAt)) timer = setTimeout(refreshCutoff,
+      Math.max(0, Math.min(recheckAt - Date.now() + 25, 2147483647)));
+  }
+  if (el.isConnected) {
+    scheduleCutoff();
+    document.addEventListener('visibilitychange', onResume);
+    window.addEventListener('pageshow', onResume);
+    const observer = new MutationObserver(() => {
+      if (!el.isConnected) {
+        clearTimeout(timer);
+        document.removeEventListener('visibilitychange', onResume);
+        window.removeEventListener('pageshow', onResume);
+        observer.disconnect();
+      }
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+  }
   // R82 — the pool's own week, for the MY-mode subtitle the header paints.
   const wk = Number(state.pool.week);
   return Number.isFinite(wk) ? wk : null;

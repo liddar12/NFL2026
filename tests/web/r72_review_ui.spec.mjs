@@ -276,6 +276,10 @@ test.describe('R72 — PARLAYS outcome buckets', () => {
       const c = page.locator(`.card.parlay[data-parlay-id="${p.parlay_id}"]`);
       await expect(c.locator('.rv-bchip')).toHaveText(p.bucket === 'partial' ? 'PARTIAL · LOSS' : p.bucket.replace('_', ' ').toUpperCase());
       await expect(c).toHaveAttribute('data-rv-bucket', p.bucket);
+      if (p.bucket === 'pending') {
+        await expect(c.locator('.p-head').getByText('PENDING', { exact: true })).toHaveCount(1);
+        await expect(c.locator('.rv-pchip.rv-bchip')).toHaveCount(1);
+      }
     }
     // tap ALL HIT: only that bucket in the active scope
     await page.click('.rv-bucket[data-bucket="all_hit"]');

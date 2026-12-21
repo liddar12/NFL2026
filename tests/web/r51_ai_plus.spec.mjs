@@ -18,7 +18,7 @@ const weeklyDoc = JSON.parse(
  * the rest are the this-week gate naming WHY he is not playable (status code, or
  * his depth-chart rung), a projected promotion or a roster hold. */
 const GATE_TAG = /· (OUT|D|SUSP|IR|PUP|NFI|QB[23]|NOT STARTING)$/;
-const WK_TAG = /^WK \d+ · (MATCHUP|PROJECTED QB1|BYE|NO WEEKLY ROW|INACTIVE|OUT|D|SUSP|IR|PUP|NFI|QB[23]|NOT STARTING|RESERVE|RELEASED|PRACTICE SQUAD|VERIFY ROSTER)$/;
+const WK_TAG = /^WK \d+ · (MATCHUP|PROJECTED QB1|BYE|NO WEEKLY ROW|INACTIVE|ESPN HOLD|OUT|D|SUSP|IR|PUP|NFI|QB[23]|NOT STARTING|RESERVE|RELEASED|PRACTICE SQUAD|VERIFY ROSTER)$/;
 
 async function waitForPlayers(page) {
   await page.waitForFunction(

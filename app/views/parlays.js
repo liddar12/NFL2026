@@ -119,7 +119,7 @@ import {
 import { renderParlayCard } from '../render.js';
 import { summarizePortfolio, renderPortfolioRisk, renderGameSelectionRisk } from '../portfolio-risk.js';
 import { confChip, confClass } from '../bet-types.js';
-import { propInjuryDeadline, PROP_INJURY_HOLD } from '../prop-freshness.js';
+import { propInjuryDeadline, PROP_INJURY_HOLD, provisionalPropNote } from '../prop-freshness.js';
 
 const PROP_MARKETS = new Set(['qb_pass_yds', 'rb_rush_yds', 'wr_rec_yds']);
 const esc = (value) => String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
@@ -590,11 +590,17 @@ export function renderCandidateCoverage(coverage, scope, matchupById = new Map()
  * on it). `filtered` is the parlay list in the exact order the cards were
  * painted.
  */
-function annotateLegs(listEl, filtered) {
+function annotateLegs(listEl, filtered, pending) {
   const cards = listEl.querySelectorAll('.card.parlay');
   cards.forEach((card, ci) => {
     const parlay = filtered[ci];
     if (!parlay || !Array.isArray(parlay.legs)) return;
+    // Keep the matchup visible on small screens. The participation warning
+    // belongs above the relevant legs, never above the entire graded slate.
+    if (pending?.has(String(parlay.game_id))) {
+      const note = provisionalPropNote([parlay]);
+      if (note) card.querySelector('.p-head')?.insertAdjacentHTML('afterend', note);
+    }
     const legNodes = card.querySelectorAll('.legs > .leg');
     parlay.legs.forEach((leg, li) => {
       const node = legNodes[li];
@@ -946,6 +952,9 @@ export default async function mountParlays(el) {
     const coverageNote = selWeek === curWeek && parlays === curParlays
       ? renderCandidateCoverage(data.candidate_coverage, active, matchupById) : '';
     const gameRisk = active === 'game' ? renderGameSelectionRisk(shown, sched?.games, selWeek) : '';
+    const pending = new Set((sched?.games || [])
+      .filter(g => g.status === 'STATUS_SCHEDULED' && Date.parse(g.kickoff_utc) > Date.now())
+      .map(g => String(g.game_id)));
     listEl.innerHTML = coverageNote + gameRisk + (shown.length
       ? shown.map((p) => renderParlayCard(p, matchupById)).join('')
       : (bucketOf
@@ -953,7 +962,7 @@ export default async function mountParlays(el) {
         : (activeTier !== 'all'
           ? '<div class="state">No parlays in that tier at this scope and leg count.</div>'
           : '<div class="state">No parlays at this leg count.</div>')));
-    if (shown.length) annotateLegs(listEl, shown);
+    if (shown.length) annotateLegs(listEl, shown, selWeek === curWeek ? pending : null);
     betShown.list = selWeek === curWeek ? shown : [];
     if (betShown.list.length) addBetButtons(listEl, betShown.list);
     // R71 — post-game review marks (✓ / ✗ / – per leg, HIT / MISS / PENDING per
@@ -1104,8 +1113,34 @@ export default async function mountParlays(el) {
   }
 
   let propExpiryTimer;
-  async function paintAtd() {
+  let recheckAt = Infinity;
+  function clearCutoff() {
     clearTimeout(propExpiryTimer);
+    recheckAt = Infinity;
+    document.removeEventListener('visibilitychange', recheckAfterResume);
+    window.removeEventListener('pageshow', recheckAfterResume);
+  }
+  function recheckAfterResume() {
+    if (Date.now() >= recheckAt && el.isConnected && atdActive()) paintTd();
+  }
+  el.addEventListener('nfl2026:unmount', clearCutoff, { once: true });
+
+  function scheduleCutoff(games, expiry, now) {
+    clearCutoff();
+    if (!el.isConnected || !atdActive()) return;
+    const starts = btMod.openGames((games || []).filter(g => Number(g.week) === Number(curWeek)), now);
+    recheckAt = Math.min(expiry > now ? expiry : Infinity,
+      starts.length ? Date.parse(starts[0].kickoff_utc) : Infinity);
+    if (!Number.isFinite(recheckAt)) return;
+    document.addEventListener('visibilitychange', recheckAfterResume);
+    window.addEventListener('pageshow', recheckAfterResume);
+    propExpiryTimer = setTimeout(() => {
+      if (el.isConnected && atdActive()) paintTd();
+    }, Math.max(0, Math.min(recheckAt - Date.now() + 25, 2147483647)));
+  }
+
+  async function paintAtd() {
+    clearCutoff();
     const on = atdActive();
     setAtdMode(!!on);
     if (!on) return;
@@ -1119,7 +1154,10 @@ export default async function mountParlays(el) {
           loadJson('/data/parlay_backtest.json').catch(() => null),
         ]);
       } catch { typePool = null; }
-      if (!atdActive() || active !== scope) return;
+      if (!el.isConnected || !atdActive() || active !== scope) return;
+      // The pool fetch may itself span a kickoff. Rebuild the picker against
+      // the same clock as the legs before rendering the first results.
+      return paintTd();
     }
     if (!typePool) {
       listEl.innerHTML = '<div class="state">The model’s leg pool is unavailable, so no cards can be built.</div>';
@@ -1137,7 +1175,11 @@ export default async function mountParlays(el) {
     const n = btMod.stepValue({ ...typeState, types }, scope, legCountsForScope());
     let cards = [];
     let html = '';
-    if (scope === 'game') {
+    if (scope === 'game' && typeGame === null) {
+      html = '<div class="state" role="status">No more games with a confirmed kickoff this week.</div>';
+    } else if (scope === 'game' && typeGame === '') {
+      html = '<div class="state" role="status">The selected game closed. Choose another game.</div>';
+    } else if (scope === 'game') {
       const res = btMod.gameMixCards(legs, n, btMod.typeTable(typeCalib, typePool), typeGame);
       cards = btMod.sortCards(res.cards, typeState.sort);
       html = cards.length
@@ -1161,18 +1203,14 @@ export default async function mountParlays(el) {
     }
     const freshnessNote = usesProps && expiry <= now
       ? `<div class="state" role="status">${PROP_INJURY_HOLD}</div>` : '';
-    listEl.innerHTML = freshnessNote + html;
-    clearTimeout(propExpiryTimer);
-    if (usesProps && Number.isFinite(expiry) && expiry > now) {
-      propExpiryTimer = setTimeout(() => {
-        if (listEl.isConnected && atdActive()) paintAtd();
-      }, Math.min(expiry - now + 25, 2147483647));
-    }
+    listEl.innerHTML = freshnessNote + provisionalPropNote(cards) + html;
+    scheduleCutoff(games, usesProps ? expiry : Infinity, now);
     betShown.atd = cards;
     if (cards.length) addBetButtons(listEl, cards);
   }
 
   async function paintTd() {
+    clearCutoff();
     const host = el.querySelector('#td-controls');
     const legBox = el.querySelector('#leg-controls');
     if (legBox) legBox.hidden = true;
@@ -1197,7 +1235,11 @@ export default async function mountParlays(el) {
     }
     // the picker offers this week's games still to play (later weeks have no legs yet)
     const open = btMod.openGames(((sched && sched.games) || []).filter((g) => Number(g.week) === Number(curWeek)));
-    if (!open.some((g) => String(g.game_id) === String(typeGame))) typeGame = open.length ? String(open[0].game_id) : null;
+    if (!open.some((g) => String(g.game_id) === String(typeGame))) {
+      // Do not replace a viewer's selected matchup after kickoff.
+      const expired = typeGame !== null && active === 'game' && eff.types.length;
+      typeGame = !open.length ? null : expired ? '' : String(open[0].game_id);
+    }
     host.hidden = false;
     host.innerHTML = btMod.typeControls(eff, active, counts,
       { types: selWeek === curWeek, games: open, gameId: typeGame });
@@ -1357,6 +1399,10 @@ export default async function mountParlays(el) {
     const node = btn.closest('.card');
     const i = node ? Number(node.dataset.betI) : NaN;
     const atd = e.currentTarget.id === 'atd-list';
+    if (atd && Date.now() >= recheckAt) {
+      paintTd();
+      return;
+    }
     const card = (atd ? betShown.atd : betShown.list)[i];
     if (!card) return;
     const legs = (card.legs || []).map((l) => ({ ...l, game_id: l.game_id != null ? l.game_id : card.game_id }));
@@ -1379,6 +1425,9 @@ export default async function mountParlays(el) {
   // week is a no-op).
   const bar = el.querySelector('.pw-wkbar');
   if (bar) {
+    // Reveal the actual week on a narrow screen without scrolling the page.
+    const selected = bar.querySelector('.wk-chip[aria-pressed="true"]');
+    if (selected) bar.scrollLeft = selected.offsetLeft - (bar.clientWidth - selected.offsetWidth) / 2;
     bar.addEventListener('click', (e) => {
       const btn = e.target.closest('.wk-chip');
       if (!btn) return;

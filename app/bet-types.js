@@ -167,6 +167,7 @@ export function typeControls(state, scope, slateCounts, opts = {}) {
   if (showTypes && built && scope === 'game') {
     html += '<div class="td-seg game-pick-row"><span class="lbl">GAME</span>'
       + '<select id="game-pick" class="game-pick" aria-label="Game">'
+      + (gameId === '' ? '<option value="" disabled selected>Choose another game</option>' : '')
       + games.map((g) => `<option value="${esc(g.game_id)}"${String(g.game_id) === String(gameId) ? ' selected' : ''}>`
         + `${esc(`${g.away} @ ${g.home}`)}</option>`).join('')
       + '</select></div>';

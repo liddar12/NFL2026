@@ -689,8 +689,8 @@ def this_week_gate(projections, unavail, injuries, depth_doc, wk, sched_by_team,
     THE ONE PLACE "does he play this week?" is decided (R77). Three sources, in
     priority order, all of them facts a feed stated -- never a guess:
 
-      inactive -- (R79) his ESPN athlete id is on his team's posted game-day
-                 inactive list (data/inactives.json, fetched from kickoff-3h
+      inactive -- (R79) ESPN marks his athlete ID didNotPlay for his team.
+                 This is a conservative hold (data/inactives.json, fetched from kickoff-3h
                  until FINAL). The most authoritative fact there is: a healthy
                  scratch at any position is caught here and nowhere else.
       status  -- his canonical injury status is in availability.NOT_PLAYABLE
@@ -770,7 +770,7 @@ def this_week_gate(projections, unavail, injuries, depth_doc, wk, sched_by_team,
         binding; the chart row's own espn_id checks the inactive list."""
         hit = inact.get(str(row.get("espn_id") or ""))
         if hit is not None and hit[0] == team:
-            return False      # the posted list names him, for THIS team
+            return False      # the game roster flags him for this team
         if pid is not None:
             if pid in gates and gates[pid]["playable"] is False:
                 return False
@@ -1055,7 +1055,7 @@ def build_weekly_document(projections, schedule_games, elos, receptions_by_id,
     mults = injury_multipliers(projections, injuries, resolved=resolved)
     unavail = unavailability(projections, injuries, resolved=resolved)
     # Duplicate understood rows cannot convert quarantined participation into
-    # a medical zero. Keep independent posted inactives and depth facts intact.
+    # a medical zero. Keep independent roster observations and depth facts intact.
     for pid in quarantine["players"]:
         mults.pop(pid, None)
         unavail.pop(pid, None)
