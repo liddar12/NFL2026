@@ -637,6 +637,12 @@ def read_application(request, transport, attempts, sleep, check, *, request_id=N
         else:
             raise ApplicationExportError("application_protocol_refused")
         output[view] = rows
+    return _report_from_pages(output, meta, request, request_id)
+
+
+def _report_from_pages(output, meta, request, request_id):
+    """Use the same full report checks for delivery and read-only selector audits."""
+    aid, fence = request["application_id"], meta[0]
     need(len(output["registration"]) == len(output["status"]) == 1 and len(output["terminal"]) <= 1)
     header = output["registration"][0];keys(header, {"request", "seal_header", "registration"})
     need(type(header["request"]) is dict)
@@ -655,7 +661,7 @@ def read_application(request, transport, attempts, sleep, check, *, request_id=N
 
 def registered_progress(application_id, request_id, expected_scope, token, *, transport=None, deadline=None,
                         sleep=time.sleep, monotonic=time.monotonic):
-    """Read authenticated progress for scheduling. Delivery still verifies the full report."""
+    """Read progress for scheduling. Only a full, pinned, empty audit can finish here."""
     O._hash(application_id)
     O._hash(request_id)
     need(type(token) is str and 32 <= len(token) <= 8192 and all(0x21 <= ord(c) <= 0x7e for c in token))
@@ -668,7 +674,7 @@ def registered_progress(application_id, request_id, expected_scope, token, *, tr
         if monotonic() >= deadline:
             raise ApplicationBudgetExceeded("application_pending_budget")
 
-    def page(view, original=None):
+    def page(view, original=None, *, expected=1):
         fence = original["ledger_watermark"] if original is not None else None
         response = exchange(channel, "GET", route(application_id, view, fence=fence), None, 2, sleep,
                             check, missing=view == "registration")
@@ -678,8 +684,8 @@ def registered_progress(application_id, request_id, expected_scope, token, *, tr
         need(type(response["version"]) is int and response["version"] == 2
              and response["kind"] == "nfl.capture_application_page.v2" and response["found"] is True
              and response["application_id"] == application_id and response["view"] == view
-             and type(response["records"]) is list and len(response["records"]) == 1
-             and type(response["total_records"]) is int and response["total_records"] == 1
+             and type(response["records"]) is list and len(response["records"]) == expected
+             and type(response["total_records"]) is int and response["total_records"] == expected
              and response["next_after"] is None)
         for key in ("registration_id", "seal_id"):
             O._hash(response[key])
@@ -731,6 +737,16 @@ def registered_progress(application_id, request_id, expected_scope, token, *, tr
          and type(terminal["processing_complete"]) is bool
          and terminal["processing_complete"] == (terminal["status"] in NORMAL)
          and (not terminal["processing_complete"] or batches == status["batch_count"]))
+    if terminal["status"] == "no_supported_membership":
+        # A zero batch count alone can also mean that real members were withheld.
+        # Require the actual empty pages under the original fence and validate the
+        # seal, counts, group commitment and terminal just as resume_registered does.
+        pages = {"registration": [header], "status": [status], "terminal": [terminal]}
+        for view in ("groups", "batches"):
+            pages[view] = page(view, first, expected=0)["records"]
+        meta = (first["ledger_watermark"], first["registration_id"], first["seal_id"])
+        _report_from_pages(pages, meta, request, request_id)
+        return "verified_empty", 0
     return ("processed" if terminal["processing_complete"] else "stopped"), batches
 
 

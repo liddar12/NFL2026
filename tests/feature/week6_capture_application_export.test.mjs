@@ -995,6 +995,63 @@ with tempfile.TemporaryDirectory() as tmp:
   assert.deepEqual(r, { resume_exact: true, replay_read_only: true, raw_capture_calls: 0 });
 });
 
+test('automatic selector audits all five pinned pages before reporting zero coverage, probes still dispatch', () => {
+  const r = py(`
+from datetime import timedelta
+from scripts import run_scheduled_outcomes as S
+with tempfile.TemporaryDirectory() as tmp:
+ root=pathlib.Path(tmp);_,_,path=fixture(root,include_roster=True)
+ now=C._instant(f['KICKOFF'])+timedelta(days=1)
+ schedule={'season':2026,'games':[{'game_id':'G1','week':6,'home':'SEA','away':'LAR','status':'STATUS_FINAL','kickoff_utc':f['KICKOFF']}]}
+ scope,_=S.recent_game(schedule,now,'G1')
+ plan=A.plan(path,A.ORIGIN,scope=scope);pointer=S.capture_pointer(plan,'701','1')
+ source=mock.Mock();source.download.return_value=pointer
+ artifacts=[(1,'701','1','unused',1)]
+ def select(server,probe='',suffix='original'):
+  output=root/('selection-'+suffix);summary=root/('summary-'+suffix)
+  env={'OUTCOME_GITHUB_TOKEN':'synthetic',S.TOKEN:TOKEN,'GITHUB_RUN_ID':'704','GITHUB_OUTPUT':str(output),
+       'GITHUB_STEP_SUMMARY':str(summary),'OUTCOME_PROBE_GAME_ID':probe}
+  with mock.patch.object(S.history,'GitHubHistory',return_value=source),mock.patch.object(S.history,'pointer_candidates',return_value={'G1':artifacts}),mock.patch.object(A,'http_transport',return_value=server),mock.patch.object(C,'capture',side_effect=AssertionError('unexpected capture')) as raw,redirect_stdout(io.StringIO()) as log:
+   assert S.select_scoped(schedule,now,env,root)==0
+   raw.assert_not_called()
+  assert all(m=='GET' for m,_,_ in server.calls)
+  rows=dict(line.split('=',1)for line in output.read_text().splitlines())
+  return rows,[json.loads(l)for l in log.getvalue().splitlines()],summary.read_text()if summary.exists()else''
+ empty=Server(sizes=());empty.register(plan['request'])
+ rows,logs,note=select(empty)
+ assert rows['entries']=='[]'and rows['verified_empty_count']=='1'and rows['fresh_count']==rows['recovery_held_count']=='0'
+ assert logs[0]['status']=='no_supported_membership'and logs[0]['accepted_members']==logs[0]['withheld_members']==0
+ assert logs[0]['complete_success']is False and logs[0]['adoption_approved']is False and logs[1]['verified_empty_games']==1
+ assert 'G1' in note and 'zero grades' in note
+ views=[dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(p).query))for _,p,_ in empty.calls]
+ assert len(views)==5 and {v['view'] for v in views}=={'registration','groups','batches','status','terminal'}
+ assert {v['ledger_watermark']for v in views[1:]}=={empty.app['ledger_watermark']}
+ rows,_,note=select(empty,'G1','probe')
+ assert json.loads(rows['entries'])==[{'mode':'resume','game_id':'G1',**pointer}]and not note
+ held=Server(sizes=(1,),held=(0,));held.register(plan['request'])
+ rows,_,note=select(held,suffix='withheld')
+ assert rows['recovery_count']=='1'and rows['verified_empty_count']=='0'and not note
+ prior={**pointer,'run_id':'700','application_id':ex.fingerprint('prior')}
+ found=S.recoverable_application(scope,artifacts+[(0,'700','1','unused',1)],lambda row:pointer if row[1]=='701'else prior,
+   lambda aid,rid,sc:('verified_empty',0)if aid==pointer['application_id']else('active',1))
+ assert found=={'mode':'resume','game_id':'G1',**prior}
+ for view,changes in [('groups',{'total_records':1}),('batches',{'ledger_watermark':'99'}),('groups',{'next_after':'unexpected'})]:
+  empty.mutate=lambda page:page.update(changes)if page['view']==view else None
+  rows,logs,note=select(empty,suffix=next(iter(changes)))
+  assert rows['recovery_held_count']=='1'and rows['verified_empty_count']=='0'and not note
+  assert logs[0]['status']=='outcome_recovery_authority_held'
+ # A self-consistent terminal hash still cannot contradict the underlying groups.
+ empty.mutate=None
+ record=empty.history[empty.app['ledger_watermark']]
+ record['terminal']['counts']['accepted_members']=1
+ record['status']['terminal_result_id']=hashit(record['terminal'],'terminal_result_id')['terminal_result_id']
+ rows,logs,note=select(empty,suffix='tamper')
+ assert rows['recovery_held_count']=='1'and rows['verified_empty_count']=='0'and not note
+ print(json.dumps({'pinned_views':len(views),'guarded':True}))
+`);
+  assert.deepEqual(r, { pinned_views: 5, guarded: true });
+});
+
 test('automatic outcome recovery holds failed authority and an empty isolated probe without recapturing', () => {
   const r = py(`
 from datetime import timedelta
