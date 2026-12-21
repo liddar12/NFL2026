@@ -285,6 +285,19 @@ with tempfile.TemporaryDirectory() as tmp:
  now=C._instant('2026-09-05T00:00:00Z')
  scope,game=scheduled.recent_game(schedule,now,'G1')
  scheduled._verify_selected_final(bundle,scope,game)
+ later=C._instant('2026-12-21T16:00:00Z')
+ assert scheduled.recent_period(schedule,later)==(2026,[])
+ assert error(lambda:scheduled.recent_game(schedule,later,'G1'))
+ archived,source=scheduled.recent_game(schedule,later,'G1',manual=True)
+ assert archived==scope and source==game
+ scheduled._verify_selected_final(bundle,archived,source)
+ assert error(lambda:scheduled._verify_selected_final(bundle,archived,{**source,'away':'CHI'}))
+ for changed in [{'status':'STATUS_CANCELED'},{'week':19},{'kickoff_utc':'2027-01-01T20:00Z'},
+                 {'season':2025},{'kickoff_utc':'2025-09-03T20:00Z'}]:
+    assert error(lambda:scheduled.recent_game({**schedule,'games':[{**game,**changed}]},later,'G1',manual=True))
+ assert error(lambda:scheduled.recent_game({**schedule,'games':[game,game]},later,'G1',manual=True))
+ overtime={**schedule,'games':[{**game,'status':'STATUS_FINAL_OVERTIME'}]}
+ assert scheduled.recent_game(overtime,now,'G1')[0]==scope
  missing={**game,'game_id':'G2'}
  assert scheduled.automatic_selection([game,missing],bundle)==(['G1'],1)
  assert error(lambda:scheduled.automatic_selection([game,game],bundle))
