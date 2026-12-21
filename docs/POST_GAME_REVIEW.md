@@ -8,6 +8,30 @@ actual stat line — why. Builder: `scripts/build_review.py`. Contract:
 PLAYERS). Selftests: `python3 scripts/build_review.py --selftest`,
 `python3 scripts/build_review_narrative.py --selftest`.
 
+## Pregame parlay record
+
+The headline uses `weeks[week].pregame`. For each GAME matchup that has
+started, the pipeline reads the last change to `data/parlays.json` on the
+first-parent Git history strictly before kickoff. WEEK cards use one cutoff
+at the first kickoff. Unstarted games can still change. A source commit
+shows what was saved in Git. It cannot establish which cards a visitor saw.
+
+The source must match the season, week, fixtures, sides and kickoff times.
+A prop requires a unique player ID and line in the event ledger. Where the
+earliest cards lack an ID, the identity must also resolve uniquely in the
+same commit’s projections. The record lists the source commits and card IDs.
+If any required slate cannot be verified, the app withholds the headline.
+
+The usual game evidence, exclusions and grading rules apply. Only a card
+with every leg correct is a full hit. A miss settles a loss even with another
+leg pending or void. The single-outcome Brier averages squared errors for
+cards carrying an original joint probability and fully binary leg results.
+It excludes contracts with any void or pending leg. It uses a different
+scale from the two-outcome game Brier. Repeated legs make cards dependent.
+
+The full review, buckets and simulated totals can include replacements.
+This comparison leaves those rows and the learning ledger unchanged.
+
 ## The contract
 
 ```

@@ -1648,6 +1648,44 @@ def review_captured_finals(review):
     return finals
 
 
+def check_pregame_record(review):
+    """A replacement, future game, or missing source must never improve the headline."""
+    from scripts.harness.snapshot import utc_time
+    if not review:
+        return
+    generated = utc_time(review.get("generated_utc"))
+    for week, block in review.get("weeks", {}).items():
+        if "pregame" not in block:
+            continue
+        r = block["pregame"]
+        try:
+            starts = {str(g["game_id"]): utc_time(g["kickoff_utc"]) for g in block["games"]}
+            reached = {gid for gid, t in starts.items() if t and t <= generated}
+            first = min(starts[g] for g in reached)
+            seen, cards = set(), set()
+            for source in r["sources"]:
+                game = source["game_id"]
+                cutoff = utc_time(source["cutoff_utc"])
+                if (game in seen or (game is not None and game not in reached)
+                        or cutoff != (first if game is None else starts[game])
+                        or not utc_time(source["committed_utc"]) < cutoff
+                        or not re.fullmatch("[0-9a-f]{40}", source["commit"])
+                        or not source["cards"] or cards.intersection(source["cards"])
+                        or len(set(source["cards"])) != len(source["cards"])
+                        or any(not re.fullmatch("[0-9a-f]{12}", c) for c in source["cards"])):
+                    raise ValueError
+                seen.add(game)
+                cards.update(source["cards"])
+            if (len(starts) != len(block["games"]) or len(reached) + 1 != r["targets"]
+                    or len(starts) - len(reached) != r["upcoming_games"]
+                    or len(cards) != sum(r[k] for k in ("hit", "miss", "void", "pending", "excluded"))
+                    or r["brier_n"] > r["hit"] + r["miss"]
+                    or (r["brier_n"] == 0) != (r["brier"] is None)):
+                raise ValueError
+        except (KeyError, TypeError, ValueError, AttributeError) as exc:
+            raise ValidationError("review.json week %s has inconsistent pregame evidence" % week) from exc
+
+
 def check_review_learning_join(review, tuning, snapshot_dir):
     """review.json's learning block must be what scripts/build_review.py derives
     from the model_tuning.json and lock snapshots it is published WITH.
@@ -3865,7 +3903,9 @@ def main():
         failures.append(str(exc))
     try:
         _review = os.path.join(DATA, "review.json")
-        check_review_learning_join(_load(_review) if os.path.exists(_review) else None,
+        _review_doc = _load(_review) if os.path.exists(_review) else None
+        check_pregame_record(_review_doc)
+        check_review_learning_join(_review_doc,
                                    _load(os.path.join(DATA, "model_tuning.json")),
                                    os.path.join(DATA, "snapshots"))
         print("ok    review.json learning block joins model_tuning.json + lock snapshots")
