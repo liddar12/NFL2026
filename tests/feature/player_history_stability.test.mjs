@@ -120,3 +120,37 @@ with patch.object(corpus,'fetch_text',side_effect=[corpus.CorpusError('down'),'b
     assert fetch.call_args_list[1].args[0].endswith('/player_stats/stats_player_week_2025.csv')
 `);
 });
+
+test('both Model panels refresh their measurements without rewriting decisions or forecasts', () => {
+  run(`
+from scripts import backtest_player as bp, meta_record
+import json, tempfile, copy
+from pathlib import Path
+with tempfile.TemporaryDirectory() as folder:
+    path=Path(folder)/'meta.json'
+    before=json.loads(Path('data/meta.json').read_text())
+    path.write_text(json.dumps(before))
+    evidence=json.loads(Path('data/player_backtest.json').read_text())
+    gate=dict(evidence['baseline_gate'], measured_utc='2026-12-21T21:00:00Z', pooled_mae_ppg_rule=9.123)
+    result=dict(evidence['candidate_2025'], gated_mae=3.456, candidate_mae=4.567,
+                band_coverage=0.655, players=222)
+    bp._publish_measurements(gate, result, path)
+    updated=json.loads(path.read_text())
+    pb=updated['projection_baseline']
+    assert pb["shipped"]["backtest_2025"]==dict(gated_mae=3.456,candidate_mae=4.567,
+                                                band_coverage_after_calibration=0.655)
+    assert pb["gate"]["pooled_mae_ppg_rule"]==9.123
+    assert pb["gate"]["measured_utc"]==gate["measured_utc"]
+    lr=updated["learning_record"]
+    assert lr["backtest_2025"]==meta_record.backtest_summary(result)
+    assert lr["backtest_2025"]["players"]==222
+    expected=copy.deepcopy(before)
+    expected["projection_baseline"]["gate"]=pb["gate"]
+    expected["projection_baseline"]["shipped"]["backtest_2025"]=pb["shipped"]["backtest_2025"]
+    expected["learning_record"]["backtest_2025"]=lr["backtest_2025"]
+    assert updated==expected
+    bytes1=path.read_bytes()
+    bp._publish_measurements(gate,result,path)
+    assert path.read_bytes()==bytes1
+`);
+});

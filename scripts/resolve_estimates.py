@@ -366,19 +366,7 @@ def learning_record(doc, weights, backtest_2025=None, margin_mae=0.10, tuning_hi
         "last_proposal": last_proposal(tuning_history),
     }
     if backtest_2025:
-        rec["backtest_2025"] = {
-            "baseline_mae": backtest_2025.get("baseline_mae"),
-            "candidate_mae": backtest_2025.get("candidate_mae"),
-            "gated_mae": backtest_2025.get("gated_mae"),
-            "shipped_mae": backtest_2025.get("shipped_mae"),
-            "band_coverage": backtest_2025.get("band_coverage"),
-            "players": int(backtest_2025.get("players") or 0),
-            "sleeper_mae": backtest_2025.get("sleeper_mae"),
-            "sleeper_players": backtest_2025.get("sleeper_players"),
-            "sleeper_note": backtest_2025.get("sleeper_note") or "",
-            "signals_evaluated": list(backtest_2025.get("signals_evaluated") or []),
-            "signals_not_evaluable": list(backtest_2025.get("signals_not_evaluable") or []),
-        }
+        rec["backtest_2025"] = meta_record.backtest_summary(backtest_2025)
     return rec
 
 
