@@ -21,6 +21,12 @@
     "unmatched"
   ],
   "properties": {
+    "grading_policy": {"type": "string", "enum": ["fixture_bound_estimates_v1"]},
+    "withheld": {
+      "type": "object",
+      "description": "Counts of unscored locked estimates by evidence refusal, including byes.",
+      "additionalProperties": {"type": "integer", "minimum": 0}
+    },
     "season": {
       "type": "integer",
       "minimum": 2026
@@ -53,11 +59,11 @@
     "unmatched_players": {
       "type": "integer",
       "minimum": 0,
-      "description": "Ledger players whose name+position never joined a stats row this season - skipped, never scored as 0."
+      "description": "Players with eligible locks but no supported match in the available weeks."
     },
     "unmatched": {
       "type": "array",
-      "description": "R53 - every unmatched ledger player BY NAME (never dropped silently): the ledger players whose name+position joined no stats row this season. len == unmatched_players.",
+      "description": "Unmatched ledger players by name. Count equals unmatched_players.",
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -381,9 +387,11 @@
           "actual": {
             "type": "number"
           },
+          "team": {"type": "string", "minLength": 2},
+          "game_id": {"type": "string", "minLength": 1},
           "dnp": {
             "type": "boolean",
-            "description": "True when the player joined the season's stats but had no row that week (did not play) - actual is 0.0 by that fact, not by assumption."
+            "description": "In fixture-bound captures this requires a final, a verified player and published snap sheets for both teams. A bye never counts as DNP."
           },
           "signals": {
             "type": "object",

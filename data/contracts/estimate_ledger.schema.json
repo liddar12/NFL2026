@@ -298,6 +298,15 @@
                   "type": "string",
                   "description": "The last as-of BEFORE the week's first kickoff - the estimate that gets scored."
                 },
+                "team": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Team in the estimate generation at lock time, when retained."
+                },
+                "position": {
+                  "type": "string",
+                  "enum": ["QB", "RB", "WR", "TE"]
+                },
                 "baseline": {
                   "type": "number",
                   "minimum": 0

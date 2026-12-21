@@ -212,7 +212,7 @@ stat line (`stats_player_week_<season>.csv`):
 | `turnovers` | −2 × (INT − exp) − 2 × (fumbles lost − exp) |
 | `two_point` | 2 × (2-pt conversions − exp) |
 | `model_factor` | what the weekly split applied this week vs an even split of the playable weeks (DvP × Elo tilt × weather × venue, combined) |
-| `availability` | injury-report status (`injuries.json`, as-of stamped); DNP = the whole projection |
+| `availability` | Evidence of no participation in a finished game. A bye has no grade. |
 | `game_script` | the final margin when a score is on file (context, no points) |
 
 volume + efficiency is an exact decomposition of the yardage/reception delta. The
@@ -221,19 +221,31 @@ volume + efficiency is an exact decomposition of the yardage/reception delta. Th
 reconciles to `actual − projected`. Every line carries its numbers
 (`"2 rushing TD vs 0.6 expected (+8.4)"`).
 
-**Games.** `confidence` (pick %, lock time, model in force, estimate flag), `margin`
-(final score and home margin; "blowout" at ≥ 17), `qb1_home` / `qb1_away` (the team's
-highest-projected QB and his `injuries.json` status at the stamped as-of; "no
-injury-report row" is reported as exactly that, not as healthy), `venue_weather` (roof
-and the `weather_forecast.json` row when one exists).
+**Games.** The confidence line uses the locked pick, time and model. The margin
+lists the winner's score first. The home margin remains signed. A tie has no
+two-way grade. `qb_passing_home` and `qb_passing_away` list observed nflverse QB
+pass attempts in the exact game. Multiple passers remain visible. Attempts do
+not establish the starter. Missing evidence leaves the line blank.
+
+**Players.** The grading capture joins stable player IDs, event, team and
+position. A legacy name match requires a unique player at the same position
+on that team. Evidence of conflicting IDs blocks the join. Pre-game team and
+weekly factors come from the original ledger generation. The review omits
+unsupported factors. Both teams must have published snap sheets to infer
+absence. Completed games in an unfinished week can appear in the review.
+Only complete weeks enter the player scoring and fitting dataset.
+
+**Weather.** The latest available forecast at lock is labeled as context.
+Legacy archive rows identify only the matchup and week. New observations also
+record venue, game ID and kickoff. A retractable roof has no inferred game-day
+state. These fields do not establish that a forecast changed the model.
 
 **Where an expectation cannot be derived, the factor is omitted and the row's
 `omitted[]` and the document's `notes[]` say so.** Known gaps: no stat line on file
 (offline, or nflverse not yet published) → no touchdowns/volume/efficiency/turnovers;
 no `league_components` for a player → no expectations; `player_weekly.json` stores the
 combined weekly multiplier only, so DvP / weather / venue / tilt are reported combined,
-never split; the game model (`elo_prior`) applies no weather factor, so the game row
-reports roof and forecast as facts only; a lock receipt without an ESPN score reports
+never split. A lock receipt without an ESPN score reports
 the winner and `home_score: null`.
 
 ## The P10 exception — optional AI narrative (opt-in, labeled, display-only)

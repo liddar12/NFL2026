@@ -100,9 +100,25 @@ function weekBlock(doc, week) {
 const signed1 = (n) => (n >= 0 ? `+${Number(n).toFixed(1)}` : `−${Math.abs(Number(n)).toFixed(1)}`);
 
 /** The measured why + optional labeled narrative, as a .rv-why panel. */
-export function renderWhy(why, narrative, { hidden = true, id = '' } = {}) {
+export function renderWhy(why, narrative, { hidden = true, id = '', game = null } = {}) {
   if (!why) return '';
-  const reasons = Array.isArray(why.reasons) ? why.reasons : [];
+  // An old review may still be cached during a rolling data refresh. It joined
+  // yesterday's results to today's injury feed and printed home score first.
+  const original = Array.isArray(why.reasons) ? why.reasons : [];
+  const reasons = original.filter((r) => r && typeof r.text === 'string'
+    && r.factor !== 'qb1_home' && r.factor !== 'qb1_away'
+    && !(r.factor === 'availability' && /^injury report /i.test(r.text)));
+  if (reasons.length !== original.length) narrative = null;
+  const { winner, home_score: home, away_score: away } = game?.final || {};
+  if (winner && isNum(home) && isNum(away) && home !== away) {
+    const i = reasons.findIndex((r) => r.factor === 'margin');
+    if (i >= 0) {
+      const text = reasons[i].text.replace(/^\S+ won \d+-\d+/,
+        () => `${winner} won ${Math.max(home, away)}-${Math.min(home, away)}`);
+      if (text !== reasons[i].text) narrative = null;
+      reasons[i] = { ...reasons[i], text };
+    }
+  }
   const items = reasons.map((r) => {
     const pts = (r.points == null) ? '' : `<b class="rv-pts">${esc(signed1(r.points))}</b> `;
     return `<li class="rv-reason" data-factor="${esc(r.factor)}">${pts}${esc(r.text)}</li>`;
@@ -439,23 +455,25 @@ export async function applySlateReview(listEl, week, ctx = {}) {
     const g = byId.get(id);
     // F13 first: a graded card's headline is its LOCK, before anything grades it.
     applyHistoricalTruth(card, g, { past, status: statuses ? statuses.get(id) : '' });
-    if (!g || !g.result || card.querySelector('.rv-dot')) return;
-    const side = g.picked === g.home ? '.team--home' : '.team--away';
-    const team = card.querySelector(side);
-    if (!team) return;
-    const dot = document.createElement('span');
-    dot.className = `rv-dot rv-dot--${g.result}`;
-    dot.setAttribute('role', 'img');
-    dot.setAttribute('aria-label', `${g.picked} pick ${g.result}`);
-    team.appendChild(dot);
-    card.classList.add('rv-graded', `rv-graded--${g.result}`);
-    card.dataset.rvResult = g.result;
+    if (!g || (!g.result && !g.final) || card.querySelector('.rv-why-btn')) return;
+    if (g.result && !card.querySelector('.rv-dot')) {
+      const side = g.picked === g.home ? '.team--home' : '.team--away';
+      const team = card.querySelector(side);
+      if (!team) return;
+      const dot = document.createElement('span');
+      dot.className = `rv-dot rv-dot--${g.result}`;
+      dot.setAttribute('role', 'img');
+      dot.setAttribute('aria-label', `${g.picked} pick ${g.result}`);
+      team.appendChild(dot);
+      card.classList.add('rv-graded', `rv-graded--${g.result}`);
+      card.dataset.rvResult = g.result;
+    }
     // F20 — a real button owns the expansion: Enter/Space come free, the focus
     // ring is the existing :focus-visible rule, and the name is this game's own
     // ("Why this result: NE at SEA") so a screen reader never hears 16 of the
     // same label. The ARTICLE no longer claims aria-expanded.
     const whyId = `rv-why-${id}`;
-    const whyHtml = renderWhy(g.why, g.narrative, { id: whyId });
+    const whyHtml = renderWhy(g.why, g.narrative, { id: whyId, game: g });
     if (!whyHtml) return;
     card.insertAdjacentHTML('beforeend',
       '<button type="button" class="rv-why-btn leg-chip" aria-expanded="false" ' +

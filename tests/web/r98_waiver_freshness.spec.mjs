@@ -17,6 +17,7 @@
 
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { releaseFromOtherRoster } from './_waiver_fixture.mjs';
 
 const FIX = new URL('../fixtures/sleeper_pti/', import.meta.url);
 const file = (n) => readFileSync(new URL(n, FIX), 'utf8');
@@ -44,7 +45,7 @@ async function mockSleeper(page, { index = true } = {}) {
     const u = route.request().url();
     let body = '[]';
     if (/\/league\/\d+$/.test(u)) body = file('league.json');
-    else if (/\/rosters$/.test(u)) body = file('rosters.json');
+    else if (/\/rosters$/.test(u)) body = releaseFromOtherRoster(file('rosters.json'));
     else if (/\/users$/.test(u)) body = file('users.json');
     else if (/\/players\/nfl$/.test(u)) body = file('player_index_trimmed.json');
     else if (/\/state\/nfl$/.test(u)) body = STATE;

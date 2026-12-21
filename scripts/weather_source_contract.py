@@ -26,7 +26,12 @@ SNAPSHOT_MAX_ROWS = 4096  # pure archived callers may carry multiple full season
 # Exact identity alias only, not fuzzy venue matching or permission to fall back
 # to a team's home. The Chiefs identify both names as the same physical venue:
 # https://www.chiefs.com/news/chiefs-unveil-vision-and-concepts-for-a-reimagined-arrowhead-stadium
-REVIEWED_VENUE_ALIASES = {'KC': {'Arrowhead Stadium': 'GEHA Field at Arrowhead Stadium'}}
+# Houston reverted to the Reliant name at the same address in 2026.
+# https://www.houstontexans.com/stadium/
+REVIEWED_VENUE_ALIASES = {
+    'KC': {'Arrowhead Stadium': 'GEHA Field at Arrowhead Stadium'},
+    'HOU': {'Reliant Stadium': 'NRG Stadium'},
+}
 ROOT_KEYS = {'version', 'profile', 'generated_utc', 'source', 'games',
     'climatology', 'sources', 'refusals'}
 ROW_KEYS = {'wind_kph', 'temp_c', 'precip_mm', 'source', 'fetched_utc',
@@ -113,6 +118,17 @@ def snapshot_document(document):
 
 def key_for(season, game):
     return '%s|%s|%s|%s' % (season, game.get('week'), game.get('home'), game.get('away'))
+
+
+def display_roof(game):
+    """Static roof type for an exact venue, never inferred from the host alone."""
+    home, actual = game.get("home"), game.get("venue")
+    if isinstance(home, str) and isinstance(actual, str) and actual:
+        venue = STADIUMS.get(home, {})
+        canonical = REVIEWED_VENUE_ALIASES.get(home, {}).get(actual, actual)
+        if venue.get("venue") == canonical and venue.get("roof") == "retractable":
+            return "retractable"
+    return game.get("roof")
 
 
 def target(season, game):

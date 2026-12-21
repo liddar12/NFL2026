@@ -43,6 +43,8 @@ _ROOT = os.path.abspath(os.path.join(_THIS, ".."))
 if _ROOT not in sys.path:
     sys.path.insert(0, _ROOT)
 
+from scripts.harness.snapshot import utc_time  # noqa: E402
+
 DATA = os.path.join(_ROOT, "data")
 LEDGER_DIR = os.path.join(DATA, "estimates")
 PROJECTIONS_PATH = os.path.join(DATA, "player_projections.json")
@@ -69,9 +71,9 @@ def kickoffs_by_week(schedule_games):
     out = {}
     for g in schedule_games or []:
         wk, k = g.get("week"), g.get("kickoff_utc")
-        if not isinstance(wk, int) or not k:
+        if not isinstance(wk, int) or utc_time(k) is None:
             continue
-        if wk not in out or k < out[wk]:
+        if wk not in out or utc_time(k) < utc_time(out[wk]):
             out[wk] = k
     return out
 
@@ -122,8 +124,9 @@ def append(ledger, projections, weekly, kickoffs, weights, season, generated_utc
     bytes in that case).
     """
     as_of = projections.get("updated_utc")
-    if not as_of:
-        raise ValueError("player_projections.json has no updated_utc")
+    current = utc_time(as_of)
+    if current is None:
+        raise ValueError("player_projections.json has no valid updated_utc")
     weekly_by_id = {p["gsis_id"]: p for p in (weekly or {}).get("players") or []}
     rule = None
     mode = None
@@ -161,9 +164,15 @@ def append(ledger, projections, weekly, kickoffs, weights, season, generated_utc
             p_latest = prev["latest"]
             for week, kick in kickoffs.items():
                 key = str(week)
-                if key in locked or kick > as_of or p_latest["as_of_utc"] >= kick:
+                start, prior = utc_time(kick), utc_time(p_latest["as_of_utc"])
+                if key in locked or not start or not prior or not prior < start <= current:
                     continue
                 locked[key] = week_estimate(p_latest, int(week))
+                # Both identity and price belong to the same pre-kickoff build.
+                # Today's projection can already be for a different team.
+                for field in ("team", "position"):
+                    if prev.get(field):
+                        locked[key][field] = prev[field]
                 locked_now.add(int(week))
         players_out[pid] = {
             "name": row.get("name", ""),
@@ -217,23 +226,42 @@ def append(ledger, projections, weekly, kickoffs, weights, season, generated_utc
 def lock_eligible(rec, week_kick, ledger_as_of):
     """True iff the builder MUST hold a lock for this week (R105b): the ledger has
     appended since the kickoff, the player was projected before it and after it,
-    and no recorded absence (gap) straddles it. Same string comparisons as
-    append(), so the rule and the builder can never disagree on an edge."""
-    if week_kick > ledger_as_of:
-        return False                      # no append since the kickoff yet
-    if not rec["first"]["as_of_utc"] < week_kick or week_kick > rec["latest"]["as_of_utc"]:
-        return False                      # not projected on both sides of it
-    return not any(g["last_seen"] < week_kick and not week_kick > g["back"]
-                   for g in rec.get("gaps") or [])
+    and no recorded absence (gap) straddles it. Parse UTC instants just as
+    append() does, including feeds that omit the seconds field."""
+    start, through = utc_time(week_kick), utc_time(ledger_as_of)
+    first, last = utc_time(rec["first"]["as_of_utc"]), utc_time(rec["latest"]["as_of_utc"])
+    if not (start and through and first and last and first < start <= min(through, last)):
+        return False
+    for gap in rec.get("gaps") or []:
+        left, back = utc_time(gap["last_seen"]), utc_time(gap["back"])
+        if not left or not back or left < start <= back:
+            return False
+    return True
 
 
 def lock_violations(doc, kickoffs):
-    """[(pid, week, why)] where a player's locks disagree with lock_eligible."""
+    """Audit historical lock obligations without manufacturing missing estimates.
+
+    Older runs could miss the first append in the kickoff minute. An absence
+    between kickoff and the actual locking run prevented that player locking
+    then. The scorer checks each saved estimate against the real game time.
+    """
     out = []
+    runs = {}
+    for run in doc.get("runs") or []:
+        at = utc_time(run.get("as_of_utc"))
+        for wk in run.get("weeks_locked") or []:
+            if at:
+                runs[wk] = min(runs.get(wk, at), at)
     for pid, rec in (doc.get("players") or {}).items():
         for week, kick in sorted(kickoffs.items()):
             has = str(week) in (rec.get("locked") or {})
             want = lock_eligible(rec, kick, doc.get("as_of_utc") or "")
+            if want and week in runs:
+                for gap in rec.get("gaps") or []:
+                    if utc_time(kick) <= utc_time(gap["last_seen"]) < runs[week] <= utc_time(gap["back"]):
+                        want = False
+                        break
             if want and not has:
                 out.append((pid, int(week), "lock missing"))
             elif has and not want:
@@ -348,7 +376,8 @@ def selftest():
     p5, w5 = _fixture("2026-09-20T06:00:00Z")
     d5 = append(None, p5, w5, kick, weights, 2026, "2026-09-20T06:00:01Z")
     assert d5["players"]["espn-1"]["locked"] == {}, "no estimate existed before kickoff"
-    assert kickoffs_by_week([{"week": 1, "kickoff_utc": "b"}, {"week": 1, "kickoff_utc": "a"}]) == {1: "a"}
+    assert kickoffs_by_week([{"week": 1, "kickoff_utc": "2026-10-16T00:15:13Z"},
+                             {"week": 1, "kickoff_utc": "2026-10-16T00:15Z"}]) == {1: "2026-10-16T00:15Z"}
     # R103 — append-only: a player who leaves the projections (IR, demoted out of
     # the top 300) keeps his record verbatim, and no new week is locked for him.
     gone = {"season": 2026, "updated_utc": "2026-09-24T06:00:00Z", "players": []}
