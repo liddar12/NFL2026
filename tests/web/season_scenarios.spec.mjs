@@ -1,5 +1,48 @@
 import { test, expect } from '@playwright/test';
 
+test('a slate leaves no kickoff timer on another tab or on a week with no games', async ({ page }) => {
+  // Track only long-lived timers scheduled by the slate, leaving browser and
+  // test-runner timers untouched. Check cleanup before the old timer can fire.
+  await page.addInitScript(() => {
+    const timers = new Set();
+    const start = window.setTimeout.bind(window);
+    const cancel = window.clearTimeout.bind(window);
+    window.setTimeout = (fn, ms, ...args) => {
+      const id = start(fn, ms, ...args);
+      if (fn?.name === 'expireSimulations') timers.add(id);
+      return id;
+    };
+    window.clearTimeout = id => { timers.delete(id); cancel(id); };
+    window.slateTimers = () => timers.size;
+  });
+  const now = Date.now();
+  const game = {
+    week: 15, game_id: '900000001', home: 'KC', away: 'NE', status: 'STATUS_SCHEDULED',
+    kickoff_utc: new Date(now + 3600000).toISOString(), probs: { home: 0.6, away: 0.4 },
+    simulation: { sims: 10000, seed: 1, as_of_utc: new Date(now).toISOString(),
+      fixed_finals: 223, fixed_ties: 2, home_probability: 0.6, home_wins: 6000,
+      home_in_win: 4900, home_in_loss: 1900, away_in_win: 1100, away_in_loss: 530 },
+  };
+  const mock = (file, json) => page.route('**/data/' + file + '.json*', r => r.fulfill({ json }));
+  await mock('game_predictions', { season: 2026, week: 15, games: [game] });
+  await mock('schedule_full', { season: 2026, games: [game] });
+  await mock('review', { season: 2026, weeks: {} });
+  await mock('market_prices', { games: {} });
+  const count = () => page.evaluate(() => window.slateTimers());
+  await page.goto('/#/');
+  await expect.poll(count).toBe(1);
+  await page.locator('.wkbar [data-wk="16"]').click();
+  await expect.poll(count).toBe(0);
+  await page.locator('.wkbar [data-wk="15"]').click();
+  await expect.poll(count).toBe(1);
+  for (let i = 0; i < 3; i++) {
+    await page.evaluate(() => { location.hash = '#/team'; });
+    await expect.poll(count).toBe(0);
+    await page.evaluate(() => { location.hash = '#/'; });
+    await expect.poll(count).toBe(1);
+  }
+});
+
 test('Slate shows conditional playoff odds for every future week and removes them at kickoff', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
   const start = new Date('2026-12-21T17:00:00Z');

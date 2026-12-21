@@ -172,6 +172,7 @@ async function renderRoute() {
   // Each navigation owns a separate node. A stalled old mount may finish only
   // into its detached node, never block or overwrite the current destination.
   const el = previous.cloneNode(false);
+  previous.dispatchEvent(new Event('nfl2026:unmount'));
   previous.replaceWith(el);
 
   // Strip any query string (#/compare?a=..&b=..) before the route lookup; the

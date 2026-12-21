@@ -129,6 +129,12 @@ export default async function mountSlate(el) {
   const listEl = el.querySelector('#slate-list');
   const titleEl = el.querySelector('.view-title');
   let cutoffTimer;
+  // A kickoff can be weeks away. Release this mount and its delegated
+  // listeners as soon as navigation or a refresh replaces the view.
+  el.addEventListener('nfl2026:unmount', () => {
+    ++paintSeq;
+    clearTimeout(cutoffTimer);
+  }, { once: true });
 
   function expireSimulations() {
     clearTimeout(cutoffTimer);
@@ -192,6 +198,7 @@ export default async function mountSlate(el) {
 
   /** Select a week: sync chips/title/topbar, then repaint the list. */
   async function selectWeek(week) {
+    clearTimeout(cutoffTimer);
     active = week;
     el.querySelectorAll('.wkbar .wk-chip').forEach((b) => {
       const on = Number(b.dataset.wk) === week;

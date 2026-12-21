@@ -613,6 +613,7 @@ test('navigating away and back does not leak event listeners', async ({ browser 
   await ctx.close();
 
   const perLap = (after - before) / LISTENER_LAPS;
+  console.info(`Listeners after GC · ${before} to ${after} in ${LISTENER_LAPS} Team–Slate laps`);
   expect(perLap, `live JSEventListeners went ${before} -> ${after} over `
     + `${LISTENER_LAPS} laps of #/team -> #/ (${perLap.toFixed(2)}/lap). Views `
     + 'register delegated listeners on the PERMANENT #view element; without a '
