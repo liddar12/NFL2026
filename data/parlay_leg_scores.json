@@ -1,40 +1,40 @@
 {
   "season": 2026,
-  "generated_utc": "2026-12-22T03:57:17Z",
+  "generated_utc": "2026-12-22T05:56:07Z",
   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv",
-  "finals_source": "ESPN grading capture 2026-12-22T03:54:36.245809Z (manifest identity ee495a960cf1c7877b51a68a1fad5331787578256084185bb0f77164b36e71bd, 223 observed FINAL, 0 verified prior review FINAL retained); captured schedule updated 2026-12-22T03:16:27Z",
+  "finals_source": "ESPN grading capture 2026-12-22T05:53:13.386160Z (manifest identity 4aad8059f22543ea97bf807d344602b55a1d4239a56147ec0738830a46dc7a68, 224 observed FINAL, 0 verified prior review FINAL retained); captured schedule updated 2026-12-22T03:54:54Z",
   "ledger": "data/estimates/parlays_2026.json",
   "rule": "prop hit = the market's yards >= the locked line; seed = parlay_builder.seed_prop_prob(locked p_team) on the same legs; only legs locked before kickoff are scored; a player with no stat line, a tie or a push is unresolved with a reason, never a miss",
   "weeks_resolved": 15,
   "legs": {
-    "on_file": 1226,
-    "locked": 1032,
+    "on_file": 1279,
+    "locked": 1085,
     "unlocked": 194,
-    "resolved": 948,
-    "unresolved": 83
+    "resolved": 952,
+    "unresolved": 80
   },
   "skipped": null,
   "pooled": {
     "props": {
-      "n": 579,
-      "hit_rate": 0.5423,
+      "n": 582,
+      "hit_rate": 0.5412,
       "model": {
-        "log_loss": 0.6719,
-        "brier": 0.2395
+        "log_loss": 0.6718,
+        "brier": 0.2394
       },
       "seed": {
-        "log_loss": 0.69,
-        "brier": 0.2484
+        "log_loss": 0.6901,
+        "brier": 0.2485
       },
       "by_pricing": {
-        "calibrated": 579
+        "calibrated": 582
       }
     },
     "moneyline": {
-      "n": 232,
-      "hit_rate": 0.625,
-      "log_loss": 0.617,
-      "brier": 0.2154
+      "n": 233,
+      "hit_rate": 0.6223,
+      "log_loss": 0.6183,
+      "brier": 0.216
     },
     "spread": {
       "n": 137,
@@ -45,48 +45,48 @@
   },
   "by_position": {
     "QB": {
-      "n": 187,
-      "hit_rate": 0.5882,
+      "n": 188,
+      "hit_rate": 0.5851,
       "model": {
-        "log_loss": 0.7044,
-        "brier": 0.2549
+        "log_loss": 0.7039,
+        "brier": 0.2546
       },
       "seed": {
-        "log_loss": 0.6686,
-        "brier": 0.2378
+        "log_loss": 0.6691,
+        "brier": 0.2381
       },
       "by_pricing": {
-        "calibrated": 187
+        "calibrated": 188
       }
     },
     "RB": {
-      "n": 182,
-      "hit_rate": 0.5,
+      "n": 183,
+      "hit_rate": 0.5027,
       "model": {
-        "log_loss": 0.6558,
-        "brier": 0.232
+        "log_loss": 0.6564,
+        "brier": 0.2323
       },
       "seed": {
-        "log_loss": 0.6947,
-        "brier": 0.2507
+        "log_loss": 0.6943,
+        "brier": 0.2505
       },
       "by_pricing": {
-        "calibrated": 182
+        "calibrated": 183
       }
     },
     "WR": {
-      "n": 210,
-      "hit_rate": 0.5381,
+      "n": 211,
+      "hit_rate": 0.5355,
       "model": {
-        "log_loss": 0.6569,
-        "brier": 0.2322
+        "log_loss": 0.6564,
+        "brier": 0.232
       },
       "seed": {
-        "log_loss": 0.7049,
-        "brier": 0.2558
+        "log_loss": 0.7052,
+        "brier": 0.2559
       },
       "by_pricing": {
-        "calibrated": 210
+        "calibrated": 211
       }
     }
   },
@@ -514,25 +514,25 @@
     {
       "week": 15,
       "props": {
-        "n": 36,
-        "hit_rate": 0.5,
+        "n": 39,
+        "hit_rate": 0.4872,
         "model": {
-          "log_loss": 0.7594,
-          "brier": 0.2806
+          "log_loss": 0.7503,
+          "brier": 0.2763
         },
         "seed": {
-          "log_loss": 0.7398,
-          "brier": 0.2728
+          "log_loss": 0.7384,
+          "brier": 0.2722
         },
         "by_pricing": {
-          "calibrated": 36
+          "calibrated": 39
         }
       },
       "moneyline": {
-        "n": 16,
-        "hit_rate": 0.5625,
-        "log_loss": 0.6005,
-        "brier": 0.2095
+        "n": 17,
+        "hit_rate": 0.5294,
+        "log_loss": 0.6185,
+        "brier": 0.2181
       },
       "spread": {
         "n": 0,
@@ -1099,30 +1099,9 @@
     {
       "week": 15,
       "game_id": "401873139",
-      "market": "qb_pass_yds",
-      "selection": "P. Mahomes 225+ pass yds",
-      "reason": "no_final"
-    },
-    {
-      "week": 15,
-      "game_id": "401873139",
-      "market": "rb_rush_yds",
-      "selection": "K. Walker III 60+ rush yds",
-      "reason": "no_final"
-    },
-    {
-      "week": 15,
-      "game_id": "401873139",
       "market": "wr_rec_yds",
       "selection": "A. Brown 60+ rec yds",
-      "reason": "no_final"
-    },
-    {
-      "week": 15,
-      "game_id": "401873139",
-      "market": "wr_rec_yds",
-      "selection": "R. Rice 60+ rec yds",
-      "reason": "no_final"
+      "reason": "no_stat_line"
     }
   ],
   "resolved": [
@@ -17660,6 +17639,78 @@
       "model_prob": 0.5169,
       "seed_prob": 0.4719,
       "actual": 34.0,
+      "hit": false
+    },
+    {
+      "week": 15,
+      "game_id": "401873139",
+      "market": "moneyline",
+      "selection": "KC ML",
+      "team": "KC",
+      "side": "home",
+      "line": null,
+      "model_prob": 0.5961,
+      "actual": {
+        "home_score": 20,
+        "away_score": 23
+      },
+      "hit": false
+    },
+    {
+      "week": 15,
+      "game_id": "401873139",
+      "market": "qb_pass_yds",
+      "position": "QB",
+      "selection": "P. Mahomes 225+ pass yds",
+      "player": "Patrick Mahomes",
+      "team": "KC",
+      "line": 224.5,
+      "mu": 215.82,
+      "sd": 76.66,
+      "z": -0.1132,
+      "p_team": 0.5961,
+      "pricing": "calibrated",
+      "model_prob": 0.4582,
+      "seed_prob": 0.5384,
+      "actual": 109.0,
+      "hit": false
+    },
+    {
+      "week": 15,
+      "game_id": "401873139",
+      "market": "rb_rush_yds",
+      "position": "RB",
+      "selection": "K. Walker III 60+ rush yds",
+      "player": "Kenneth Walker III",
+      "team": "KC",
+      "line": 59.5,
+      "mu": 60.26,
+      "sd": 38.87,
+      "z": 0.0196,
+      "p_team": 0.5961,
+      "pricing": "calibrated",
+      "model_prob": 0.4707,
+      "seed_prob": 0.5384,
+      "actual": 113.0,
+      "hit": true
+    },
+    {
+      "week": 15,
+      "game_id": "401873139",
+      "market": "wr_rec_yds",
+      "position": "WR",
+      "selection": "R. Rice 60+ rec yds",
+      "player": "Rashee Rice",
+      "team": "KC",
+      "line": 59.5,
+      "mu": 53.83,
+      "sd": 41.58,
+      "z": -0.1364,
+      "p_team": 0.5961,
+      "pricing": "calibrated",
+      "model_prob": 0.427,
+      "seed_prob": 0.5384,
+      "actual": 7.0,
       "hit": false
     }
   ],
