@@ -1,6 +1,6 @@
 {
   "kind": "learning_loops",
-  "generated_utc": "2026-12-22T06:02:35Z",
+  "generated_utc": "2026-12-22T15:03:21Z",
   "policy": "state is the latest unambiguous timestamped decision; effective separately reports the current configuration where established. Holds do not undo an earlier adoption. Invalid/conflicting history is flagged. Reasons are verbatim; transitions records decision-state changes and is append-only.",
   "summary": {
     "adopted": 5,
@@ -18,9 +18,9 @@
       "moves": "every game win probability",
       "source": "data/model_tuning.json",
       "state": "held",
-      "why": "NEVER REGRESS: best off-grid candidate {'hfa_elo': 10.5, 'revert': 0.22875} scores 0.655537 HELD-OUT vs incumbent (hfa_elo=45.0 revert=0.450) at 0.653323 across 5 folds over n=222 resolved locks; the 0.0015 margin is not cleared, so the incumbent params are kept unchanged. should_adopt == false.",
-      "last_run_utc": "2026-12-22T05:53:14Z",
-      "runs": 223,
+      "why": "NEVER REGRESS: best backtest grid candidate hfa_elo=45 revert=0.45 k=25 scores 0.6369 vs incumbent (hfa_elo=45 revert=0.45 k=20) at 0.6371 over 1084 real FINAL games (seasons 2022-2023-2024-2025); the 0.0015 margin is not cleared, so the incumbent params are kept unchanged. should_adopt == false.",
+      "last_run_utc": "2026-12-22T14:53:27Z",
+      "runs": 224,
       "live": "hfa 45.0 \u00b7 revert 0.45 \u00b7 k 25.0",
       "live_since_utc": "2026-07-17T17:16:18Z",
       "chronology": {
@@ -45,8 +45,8 @@
       "source": "data/model_tuning.json",
       "state": "held",
       "why": "incumbent retained: no family's improvement was large relative to its own fold-clustered uncertainty",
-      "last_run_utc": "2026-12-16T02:54:10Z",
-      "runs": 37,
+      "last_run_utc": "2026-12-22T14:53:35Z",
+      "runs": 38,
       "chronology": {
         "invalid_timestamps": 0,
         "latest_conflict": false
@@ -68,9 +68,9 @@
       "moves": "every player projection",
       "source": "data/model_tuning.json",
       "state": "held",
-      "why": "the refit is worse on held-out week(s) [6, 9, 12, 14]",
-      "last_run_utc": "2026-12-16T02:54:37Z",
-      "runs": 21,
+      "why": "the refit is worse on held-out week(s) [9, 12, 13, 14]",
+      "last_run_utc": "2026-12-22T14:53:58Z",
+      "runs": 22,
       "live": "every signal at full strength",
       "chronology": {
         "invalid_timestamps": 0,
@@ -113,7 +113,7 @@
       "source": "data/kdst_backtest.json",
       "state": "adopted",
       "why": "split beats flat by 0.1191, 95% CI [-0.1624, -0.0758] excludes 0",
-      "last_run_utc": "2026-12-16T02:53:12Z",
+      "last_run_utc": "2026-12-22T14:52:41Z",
       "effective": {
         "state": "unknown",
         "source": "data/kdst_backtest.json",
@@ -131,8 +131,8 @@
       "moves": "every MY PARLAYS leg probability",
       "source": "data/leg_pool_backtest.json",
       "state": "adopted",
-      "why": "wide refit is better calibrated (ECE 0.0066 vs 0.0723, margin 0.005), keeps skill (0.1758 vs 0.1427) and carries information (skill > 0.02)",
-      "last_run_utc": "2026-12-16T02:53:20Z",
+      "why": "wide refit is better calibrated (ECE 0.0064 vs 0.0724, margin 0.005), keeps skill (0.1762 vs 0.1430) and carries information (skill > 0.02)",
+      "last_run_utc": "2026-12-22T14:52:49Z",
       "effective": {
         "state": "unknown",
         "source": "data/leg_pool_backtest.json",
@@ -150,15 +150,15 @@
       "moves": "every MY PARLAYS leg probability",
       "source": "data/leg_pool_backtest.json",
       "state": "held",
-      "why": "hold: the layer is worse on held-out week(s) [7, 8, 13]",
-      "last_run_utc": "2026-12-16T02:53:20Z",
+      "why": "hold: 0 graded legs, the layer needs >= 100",
+      "last_run_utc": "2026-12-22T14:52:49Z",
       "effective": {
         "state": "disabled",
         "source": "data/leg_pool_backtest.json:live_2026",
         "since_utc": null,
         "version": "config:5153dc173a57ad52",
         "note": "The pool reads this applied flag and adjustment; a held decision is not proof a prior layer remains active.",
-        "observed_utc": "2026-12-16T02:53:20Z"
+        "observed_utc": "2026-12-22T14:52:49Z"
       }
     },
     {
@@ -208,7 +208,7 @@
       "source": "data/atd_backtest.json",
       "state": "adopted",
       "why": "ADOPTED \u2014 beats the position base rate and opportunity-only share on log loss and Brier in every held-out season (2023, 2024, 2025), calibration slope inside [0.9, 1.1] in each; team TDs within 5% over 2024-25",
-      "last_run_utc": "2026-12-16T02:54:54Z",
+      "last_run_utc": "2026-12-22T14:54:13Z",
       "effective": {
         "state": "unknown",
         "source": "data/atd_backtest.json",
@@ -226,8 +226,8 @@
       "moves": "GAME anytime-TD card prices and sizes",
       "source": "data/joint_backtest.json",
       "state": "held",
-      "why": "held-out log-loss joint 0.095200 vs independent 0.095184 over 43514 cards \u2014 the independent product keeps pricing them",
-      "last_run_utc": "2026-12-16T03:12:31Z",
+      "why": "held-out log-loss joint 0.096274 vs independent 0.096146 over 43513 cards \u2014 the independent product keeps pricing them",
+      "last_run_utc": "2026-12-22T15:03:21Z",
       "effective": {
         "state": "unknown",
         "source": "data/joint_backtest.json",
@@ -246,7 +246,7 @@
       "source": "data/backup_qb_backtest.json",
       "state": "measuring",
       "why": "phase 1 measures only; 3 of 10 candidates clear never-regress (best by pooled MAE: cap_gap_RB)",
-      "last_run_utc": "2026-12-16T02:54:36Z",
+      "last_run_utc": "2026-12-22T14:53:57Z",
       "effective": {
         "state": "measure_only",
         "source": "data/backup_qb_backtest.json",
@@ -265,7 +265,7 @@
       "source": "data/weather_backtest.json",
       "state": "measuring",
       "why": "not powered: 1 of 10 measured effects have the sample to detect the effect of interest; 0 candidate(s) adoptable",
-      "last_run_utc": "2026-12-16T02:54:43Z",
+      "last_run_utc": "2026-12-22T14:54:04Z",
       "effective": {
         "state": "measure_only",
         "source": "data/weather_backtest.json",
@@ -284,7 +284,7 @@
       "source": "data/qb_depth_backtest.json",
       "state": "measuring",
       "why": "verdict none: no candidate clears the one-sided test at alpha 0.05 over 4 families",
-      "last_run_utc": "2026-12-16T02:54:22Z",
+      "last_run_utc": "2026-12-22T14:53:47Z",
       "effective": {
         "state": "measure_only",
         "source": "data/qb_depth_backtest.json",
