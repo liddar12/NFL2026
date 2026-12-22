@@ -2,7 +2,7 @@
 """Standalone NFL client against actual engine ASGI with a temporary SQLite journal."""
 
 import argparse
-from contextlib import redirect_stdout
+from contextlib import redirect_stdout, redirect_stderr
 from datetime import datetime, timedelta, timezone
 import io
 import json
@@ -294,7 +294,7 @@ class HandoffAcceptance(unittest.TestCase):
         self.assertIn('"status": "outside_collection_scope"', output.getvalue())
         with (patch.object(D, "prepare", return_value={"ok": True}) as prepare,
               patch.object(H, "Client", side_effect=OSError("fixture private transport detail")),
-              redirect_stdout(io.StringIO()) as output):
+              redirect_stdout(io.StringIO()) as output, redirect_stderr(io.StringIO()) as notices):
             self.assertEqual(scheduled.run("before-publish", RUN[0], env={
                 **env, "NFL_SELFLEARN_COLLECTION_MODE": "record"
             }), 1)
@@ -304,6 +304,8 @@ class HandoffAcceptance(unittest.TestCase):
             "reason": "collection_operation_refused", "adoption_approved": False,
         })
         self.assertNotIn("fixture private transport detail", output.getvalue())
+        self.assertIn("::error::", notices.getvalue())
+        self.assertNotIn("fixture private transport detail", notices.getvalue())
 
     def test_noop_receipt(self):
         self.disposition("noop")
@@ -333,8 +335,11 @@ class HandoffAcceptance(unittest.TestCase):
                 return ingest(method, route, body)
 
             with (patch.object(H, "Client", return_value=client), patch.object(H, "_https", return_value=partial_send),
-                  patch.object(D, "prepare", return_value={"ok": True}) as prepare, redirect_stdout(io.StringIO()) as output):
+                  patch.object(D, "prepare", return_value={"ok": True}) as prepare, redirect_stdout(io.StringIO()) as output,
+                  redirect_stderr(io.StringIO()) as notices):
                 self.assertEqual(scheduled.run("before-publish", RUN[0], env=upstream_env), 0)
+            self.assertIn("::warning::", notices.getvalue())
+            self.assertIn("awaiting_objects", notices.getvalue())
             prepare.assert_called_once_with(scheduled.ROOT / "data", original_workspace.resolve(), execute=True)
             self.assertEqual(json.loads(output.getvalue()), {"status": "awaiting_objects", "adoption_approved": False})
             partial = client.read(*RUN)
@@ -352,10 +357,11 @@ class HandoffAcceptance(unittest.TestCase):
             earlier = len(self.calls)
             with (patch.object(H, "Client", return_value=client), patch.object(scheduled, "ROOT", self.checkout),
                   patch.object(D, "prepare", side_effect=AssertionError("recovery must never recapture")) as prepare,
-                  redirect_stdout(io.StringIO()) as output):
+                  redirect_stdout(io.StringIO()) as output, redirect_stderr(io.StringIO()) as notices):
                 self.assertEqual(scheduled.run("recover-published", None, env=downstream_env), 1)
                 self.assertEqual(scheduled.run("recover-published", None, env=downstream_env), 1)
             prepare.assert_not_called()
+            self.assertEqual(notices.getvalue().count("::error::"), 2)
             self.assertEqual([json.loads(line) for line in output.getvalue().splitlines() if line.startswith("{")], [{
                 "status": "collection_phase_held", "phase": "recover-published",
                 "reason": "collection_original_forecast_objects_unavailable", "adoption_approved": False,

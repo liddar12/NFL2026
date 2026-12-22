@@ -15,6 +15,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts import capture_outcome_evidence as capture, export_capture_application as application
+from scripts import learning_alerts as alerts
 from scripts import run_collection_handoff as handoff
 from scripts import outcome_recovery_history as history
 from scripts.scrape.espn import FINAL_STATUSES
@@ -114,13 +115,17 @@ def _selection_outputs(env, entries, unverified, held, empty=()):
     with open(env["GITHUB_OUTPUT"], "a", encoding="utf-8") as stream:
         stream.write("entries=" + json.dumps(entries, separators=(",", ":")) + "\n")
         stream.write(f"selected_count={len(entries)}\nfresh_count={fresh}\nrecovery_count={recover}\n"
-                     f"unverified_count={unverified}\nrecovery_held_count={held}\nverified_empty_count={len(empty)}\n")
-    if empty and env.get("GITHUB_STEP_SUMMARY"):
-        with open(env["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as stream:
-            stream.write(f"### Outcome coverage\n\n{len(empty)} final games had no eligible pregame forecasts "
-                         "in their saved applications. All five report pages were verified for each. "
-                         "These games added zero grades and had no effect on model adoption.\n\n"
-                         f"Game IDs — {', '.join(empty)}\n")
+                     f"unverified_count={unverified}\nrecovery_held_count={held}\n"
+                     f"verified_empty_count={len(empty)}\n")
+    if empty:
+        # These games will not get a matrix job. Report their gap here, once per run.
+        gap = (f"no_supported_membership — finals without eligible pregame forecasts in saved "
+               f"applications · {len(empty)}. These games added zero grades.")
+        alerts.annotate("warning", gap)
+        alerts.summary(env.get("GITHUB_STEP_SUMMARY"), "Outcome coverage", [
+            f"**Warning** — {gap}", "All five report pages were verified for each game. "
+            "Check pregame capture and publication. Model adoption remains off.",
+            f"Game IDs — {', '.join(empty)}"])
     print(json.dumps({"status": "scoped_games_selected", "selected_games": len(entries), "fresh_games": fresh,
                       "recovery_games": recover, "unverified_games": unverified,
                       "recovery_held_games": held, "verified_empty_games": len(empty), "adoption_approved": False}))
@@ -202,18 +207,22 @@ def select_scoped(schedule, now, env, temp):
         scope = {"policy": application.GAME_SCOPE_POLICY, "season": season,
                  "week": game["week"], "game_id": game_id}
         try:
-            return recoverable_application(scope, candidates[game_id], github.download,
+            entry = recoverable_application(scope, candidates[game_id], github.download,
                 lambda aid, rid, scope: application.registered_progress(
-                    aid, rid, scope, env[TOKEN], deadline=deadline)), False
+                    aid, rid, scope, env[TOKEN], deadline=deadline))
+        except application.ApplicationExportError as failure:
+            reason = str(failure)
+            return None, reason if reason in application.SAFE else "application_protocol_refused"
         except Exception:
-            print(json.dumps({"status": "outcome_recovery_authority_held", "game_id": game_id,
-                              "adoption_approved": False}))
-            return None, True
+            return None, "saved_pointer_unverified"
+        if entry is None and probe:
+            return None, "probe_no_registration" if candidates[game_id] else "probe_no_pointer"
+        return entry, None
 
     with ThreadPoolExecutor(max_workers=6) as pool:
         decisions = list(pool.map(inspect, games))
     recovery, fresh, held, empty = [], [], 0, []
-    for game, (entry, blocked) in zip(games, decisions):
+    for game, (entry, reason) in zip(games, decisions):
         if entry is not None and entry["mode"] == "verified_empty" and not probe:
             empty.append(game["game_id"])
             print(json.dumps({"status": "no_supported_membership", "game_id": game["game_id"],
@@ -223,8 +232,10 @@ def select_scoped(schedule, now, env, temp):
         elif entry is not None:
             # An explicit probe still exercises the end-to-end read-only replay.
             recovery.append({**entry, "mode": "resume"})
-        elif blocked or probe:
+        elif reason:
             held += 1
+            print(json.dumps({"status": "outcome_recovery_authority_held", "game_id": game["game_id"],
+                              "reason": reason, "adoption_approved": False}))
         else:
             fresh.append(game)
     unverified = 0
@@ -232,6 +243,10 @@ def select_scoped(schedule, now, env, temp):
         weeks = sorted({game["week"] for game in fresh})
         bundle = capture.capture(season, weeks, fetcher=capture.http_fetcher, include_roster=True)
         ids, unverified = automatic_selection(fresh, bundle)
+        for game in fresh:
+            if game["game_id"] not in ids:
+                print(json.dumps({"status": "outcome_final_unverified", "game_id": game["game_id"],
+                                  "adoption_approved": False}))
         if ids:
             capture.save_capture(bundle, temp / SHARED_CAPTURE_DIR)
         recovery.extend({"mode": "fresh", "game_id": game_id} for game_id in ids)
@@ -239,21 +254,48 @@ def select_scoped(schedule, now, env, temp):
     return 0
 
 
-def report(result):
+def _outcome_notice(summary_path, message, level=None):
+    if level:
+        alerts.annotate(level, message)
+    alerts.summary(summary_path, "Outcome grading", [
+        (f"**{level.title()}** — " if level else "") + message,
+        "This check grants no model adoption approval."])
+
+
+def report(result, *, summary_path=None):
     if result["status"] != "terminal_original":
         reason = result.get("reason")
         if not isinstance(reason, str) or reason not in application.SAFE:
             reason = "application_protocol_refused"
         print(json.dumps({"status": "pending", "reason": reason, "adoption_approved": False}))
+        _outcome_notice(summary_path, f"Grading pending ({reason}). Check the original application before retrying.", "error")
         return 1
     terminal = result["result"]
-    print(json.dumps({"status": terminal["status"], "application_id": terminal["application_id"],
-                      "accepted_members": terminal["counts"]["accepted_members"],
-                      "withheld_members": terminal["counts"]["withheld_members"],
+    status = terminal["status"]
+    accepted = terminal["counts"]["accepted_members"]
+    withheld = terminal["counts"]["withheld_members"]
+    application.need(status in application.NORMAL | {"processed", "incomplete_membership_changed",
+                                                      "incomplete_integrity_or_capacity"})
+    application.need(all(type(n) is int and n >= 0 for n in (accepted, withheld)))
+    application.need(type(terminal["processing_complete"]) is bool and type(terminal["complete_success"]) is bool)
+    print(json.dumps({"status": status, "application_id": handoff.export._hash(terminal["application_id"]),
+                      "accepted_members": accepted, "withheld_members": withheld,
                       "processing_complete": terminal["processing_complete"],
                       "complete_success": terminal["complete_success"],
                       "adoption_approved": False}))
-    return 0 if terminal["processing_complete"] else 1
+    counts = f"{status} — {accepted} accepted, {withheld} withheld."
+    if not terminal["processing_complete"] or status.startswith("incomplete_"):
+        _outcome_notice(summary_path, f"Grading incomplete. {counts}", "error")
+        return 1
+    if status == "no_supported_membership":
+        _outcome_notice(summary_path, "no_supported_membership — final game evidence was processed "
+                        "but there were no eligible pregame forecasts. Zero grades. Check capture and publication.",
+                        "warning")
+    elif not accepted or withheld or not terminal["complete_success"]:
+        _outcome_notice(summary_path, f"Grading coverage is incomplete. {counts}", "warning")
+    else:
+        _outcome_notice(summary_path, counts)
+    return 0
 
 
 def deliver_scoped(plan, pointer, out_dir, token):
@@ -280,8 +322,9 @@ def deliver_scoped(plan, pointer, out_dir, token):
 def continue_registered(pointer, game_id, token, result, windows, *, expected_scope=None):
     """Use only a verified saved registration, including in a later workflow."""
     for continuation in range(1, windows + 1):
+        application.need(result["reason"] in CONTINUABLE_REASONS | {"saved_registered_application"})
         print(json.dumps({"status": "resuming_registered_application", "reason": result["reason"],
-                          "application_id": pointer["application_id"], "continuation": continuation,
+                          "application_id": handoff.export._hash(pointer["application_id"]), "continuation": continuation,
                           "adoption_approved": False}))
         try:
             scope = {"expected_scope": expected_scope} if expected_scope is not None else {}
@@ -300,6 +343,7 @@ def run(mode, *, env=os.environ):
             or env.get("GITHUB_REPOSITORY", "").lower() != handoff.REPOSITORY
             or env.get("GITHUB_REF") != "refs/heads/main"):
         return 0
+    summary_path = env.get("GITHUB_STEP_SUMMARY")
     try:
         handoff.forecast.capture.disabled_config()
         temp = Path(env["RUNNER_TEMP"]).resolve(strict=True)
@@ -316,7 +360,7 @@ def run(mode, *, env=os.environ):
             }, env["OUTCOME_SOURCE_RUN_ID"], env["OUTCOME_SOURCE_RUN_ATTEMPT"])
             return report(continue_registered(pointer, selected, env[TOKEN],
                 {"status": "pending", "reason": "saved_registered_application"},
-                1 + MAX_SCOPED_CONTINUATIONS, expected_scope=scope))
+                1 + MAX_SCOPED_CONTINUATIONS, expected_scope=scope), summary_path=summary_path)
         if mode == "recover":
             pointer = read_pointer(temp / "selflearning-outcome-pointer" / "pointer.json",
                                    env["OUTCOME_SOURCE_RUN_ID"], env["OUTCOME_SOURCE_RUN_ATTEMPT"])
@@ -331,7 +375,7 @@ def run(mode, *, env=os.environ):
             if result["status"] == "pending" and result.get("reason") in CONTINUABLE_REASONS:
                 result = continue_registered(pointer, selected or None, env[TOKEN], result,
                                              MAX_SCOPED_CONTINUATIONS)
-            return report(result)
+            return report(result, summary_path=summary_path)
         run_id, attempt = env["GITHUB_RUN_ID"], env["GITHUB_RUN_ATTEMPT"]
         if mode in ("prepare", "select"):
             handoff.scope("daily.yml", run_id, attempt)
@@ -361,6 +405,7 @@ def run(mode, *, env=os.environ):
                     season, weeks = recent_period(schedule, now)
                 if not weeks:
                     print('{"status":"no_recent_finals","adoption_approved":false}')
+                    _outcome_notice(summary_path, "No recent finals. There is nothing to grade.")
                     return 0
                 bundle = capture.capture(season, weeks, fetcher=capture.http_fetcher, include_roster=True)
                 if scoped is not None:
@@ -374,16 +419,22 @@ def run(mode, *, env=os.environ):
         if mode not in ("deliver", "deliver-scoped"):
             raise ValueError("invalid_outcome_mode")
         if not (root / "pointer.json").is_file():
-            handoff.need(mode == "deliver")
+            # Only a confirmed no-game window can legitimately skip delivery.
+            handoff.need(mode == "deliver" and not (root / "plan.json").exists())
+            schedule = handoff.forecast.capture.read_input(ROOT / "data/schedule_full.json")
+            handoff.need(not recent_finals(schedule, datetime.now(timezone.utc))[1])
             return 0
         pointer = read_pointer(root / "pointer.json", run_id, attempt)
         plan = handoff.queue.read(root / "plan.json")
         handoff.need(capture_pointer(plan, run_id, attempt) == pointer)
         if mode == "deliver-scoped":
-            return report(deliver_scoped(plan, pointer, root / "outbox", env[TOKEN]))
-        return report(application.send(plan, root / "outbox", env[TOKEN], max_run_seconds=210))
+            return report(deliver_scoped(plan, pointer, root / "outbox", env[TOKEN]), summary_path=summary_path)
+        return report(application.send(plan, root / "outbox", env[TOKEN], max_run_seconds=210),
+                      summary_path=summary_path)
     except Exception:
         print('{"status":"outcome_collection_held","adoption_approved":false}')
+        _outcome_notice(summary_path, "outcome_collection_held — could not verify the capture or its original "
+                        "application. Check this step and the saved evidence.", "error")
         return 1
 
 

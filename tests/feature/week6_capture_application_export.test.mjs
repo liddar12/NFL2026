@@ -261,10 +261,10 @@ with tempfile.TemporaryDirectory() as tmp:
  results = []
  with mock.patch.object(scheduled.handoff.forecast.capture, 'disabled_config'):
   for side_effect in (lambda *args: resume(*args, transport=server), A.ApplicationExportError(TOKEN)):
-   with mock.patch.object(A, 'resume_registered', side_effect=side_effect), redirect_stdout(io.StringIO()) as stream:
+   with mock.patch.object(A, 'resume_registered', side_effect=side_effect), redirect_stdout(io.StringIO()) as stream, redirect_stderr(io.StringIO()) as notices:
     exit_code = scheduled.run('recover', env=env)
    content = stream.getvalue()
-   assert TOKEN not in content
+   assert TOKEN not in content + notices.getvalue() and notices.getvalue().startswith('::error::')
    results.append([exit_code, json.loads(content)])
  print(json.dumps({'results': results, 'methods': [method for method, _, _ in server.calls]}))
 `);
@@ -298,9 +298,10 @@ with tempfile.TemporaryDirectory() as tmp:
  with mock.patch.object(scheduled.handoff.forecast.capture, 'disabled_config'), mock.patch.object(A,'send') as send:
   for game, steps, count in (('G1',[busy,terminal],2), ('',[busy,busy,busy,busy,terminal],4),
                               ('G1',[busy,denied,terminal],2), ('',[denied,terminal],1)):
-   with mock.patch.object(A,'resume_registered',side_effect=steps) as resume, redirect_stdout(io.StringIO()) as stream:
+   with mock.patch.object(A,'resume_registered',side_effect=steps) as resume, redirect_stdout(io.StringIO()) as stream, redirect_stderr(io.StringIO()) as notices:
     code = scheduled.run('recover',env={**env,'OUTCOME_SOURCE_GAME_ID':game})
-   assert TOKEN not in stream.getvalue()
+   assert TOKEN not in stream.getvalue() + notices.getvalue()
+   assert notices.getvalue().startswith('::error::') == (code == 1)
    assert resume.call_count == count
    for i, call in enumerate(resume.call_args_list):
     assert call.args == (pointer['application_id'],pointer['request_id'],TOKEN)
@@ -1011,18 +1012,23 @@ with tempfile.TemporaryDirectory() as tmp:
   output=root/('selection-'+suffix);summary=root/('summary-'+suffix)
   env={'OUTCOME_GITHUB_TOKEN':'synthetic',S.TOKEN:TOKEN,'GITHUB_RUN_ID':'704','GITHUB_OUTPUT':str(output),
        'GITHUB_STEP_SUMMARY':str(summary),'OUTCOME_PROBE_GAME_ID':probe}
-  with mock.patch.object(S.history,'GitHubHistory',return_value=source),mock.patch.object(S.history,'pointer_candidates',return_value={'G1':artifacts}),mock.patch.object(A,'http_transport',return_value=server),mock.patch.object(C,'capture',side_effect=AssertionError('unexpected capture')) as raw,redirect_stdout(io.StringIO()) as log:
+  with mock.patch.object(S.history,'GitHubHistory',return_value=source),mock.patch.object(S.history,'pointer_candidates',return_value={'G1':artifacts}),mock.patch.object(A,'http_transport',return_value=server),mock.patch.object(C,'capture',side_effect=AssertionError('unexpected capture')) as raw,redirect_stdout(io.StringIO()) as log,redirect_stderr(io.StringIO()) as notices:
    assert S.select_scoped(schedule,now,env,root)==0
    raw.assert_not_called()
   assert all(m=='GET' for m,_,_ in server.calls)
   rows=dict(line.split('=',1)for line in output.read_text().splitlines())
+  if rows['verified_empty_count']!='0':
+   assert notices.getvalue().startswith('::warning::') and 'no_supported_membership' in notices.getvalue()
+   assert len(notices.getvalue().splitlines())==1 and TOKEN not in notices.getvalue()
+  else:
+   assert not notices.getvalue()
   return rows,[json.loads(l)for l in log.getvalue().splitlines()],summary.read_text()if summary.exists()else''
  empty=Server(sizes=());empty.register(plan['request'])
  rows,logs,note=select(empty)
  assert rows['entries']=='[]'and rows['verified_empty_count']=='1'and rows['fresh_count']==rows['recovery_held_count']=='0'
  assert logs[0]['status']=='no_supported_membership'and logs[0]['accepted_members']==logs[0]['withheld_members']==0
  assert logs[0]['complete_success']is False and logs[0]['adoption_approved']is False and logs[1]['verified_empty_games']==1
- assert 'G1' in note and 'zero grades' in note
+ assert 'G1' in note and 'zero grades' in note and 'no_supported_membership' in note
  views=[dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(p).query))for _,p,_ in empty.calls]
  assert len(views)==5 and {v['view'] for v in views}=={'registration','groups','batches','status','terminal'}
  assert {v['ledger_watermark']for v in views[1:]}=={empty.app['ledger_watermark']}
