@@ -1,7 +1,7 @@
 {
   "season": 2026,
-  "generated_utc": "2026-12-22T05:56:07Z",
-  "as_of_utc": "2026-12-22T05:53:17Z",
+  "generated_utc": "2026-12-22T17:37:16Z",
+  "as_of_utc": "2026-12-22T17:33:40Z",
   "source": "scripts/build_parlay_ledger.py over data/parlays.json (legs as shipped), data/game_predictions.json (game, kickoff, p_team) and data/player_projections.json (the player behind a prop selection)",
   "note": "one entry per (season, week, game_id, market, selection), written the first time the leg is seen and never rewritten; `locked` is true only when that first sight preceded the game's kickoff \u2014 unlocked legs are kept for the record and excluded from scoring. p_team is the side's win probability the leg was priced with, so the seed pricing can be recomputed on identical legs. implied_prob is a yardstick, never an input.",
   "runs": [
@@ -9618,6 +9618,19 @@
       "legs_seen": 53,
       "legs_added": 53,
       "locked_added": 53,
+      "unlocked_added": 0,
+      "skipped": {
+        "unknown_market": 0,
+        "no_game": 0,
+        "bad_selection": 0
+      }
+    },
+    {
+      "as_of_utc": "2026-12-22T17:33:40Z",
+      "week": 16,
+      "legs_seen": 52,
+      "legs_added": 1,
+      "locked_added": 1,
       "unlocked_added": 0,
       "skipped": {
         "unknown_market": 0,
@@ -42724,6 +42737,32 @@
       "seen_utc": "2026-12-22T05:53:17Z",
       "locked": true,
       "locked_utc": "2026-12-22T05:53:17Z"
+    },
+    {
+      "season": 2026,
+      "week": 16,
+      "market": "qb_pass_yds",
+      "selection": "T. Lawrence 225+ pass yds",
+      "position": "QB",
+      "player": "Trevor Lawrence",
+      "gsis_id": "espn-4360310",
+      "team": "JAX",
+      "side": "away",
+      "line": 224.5,
+      "mu": 221.58,
+      "sd": 76.66,
+      "z": -0.0381,
+      "game_id": "401873154",
+      "home": "DAL",
+      "away": "JAX",
+      "kickoff_utc": "2026-12-28T01:20Z",
+      "p_team": 0.7247,
+      "model_prob": 0.5097,
+      "implied_prob": 0.5326,
+      "pricing": "calibrated",
+      "seen_utc": "2026-12-22T17:33:40Z",
+      "locked": true,
+      "locked_utc": "2026-12-22T17:33:40Z"
     },
     {
       "season": 2026,
