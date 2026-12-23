@@ -24,7 +24,7 @@ on:
         required: false
         type: string
       probe_recovery_game_id:
-        description: Run automatic exact recovery for one game without capturing fresh evidence
+        description: Resume a saved automatic game. Requires a registered application and cannot create a first capture.
         required: false
         type: string
       dispatch_scoped_outcomes:
@@ -150,6 +150,7 @@ jobs:
       recovery_count: ${{ steps.select.outputs.recovery_count }}
       recovery_held_count: ${{ steps.select.outputs.recovery_held_count }}
       unverified_count: ${{ steps.select.outputs.unverified_count }}
+      verified_empty_count: ${{ steps.select.outputs.verified_empty_count }}
     steps:
       - name: Checkout trusted main source
         uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
@@ -277,12 +278,46 @@ jobs:
           RECOVERY_COUNT: ${{ needs.select-scoped-outcomes.outputs.recovery_count }}
           RECOVERY_HELD_COUNT: ${{ needs.select-scoped-outcomes.outputs.recovery_held_count }}
           UNVERIFIED_COUNT: ${{ needs.select-scoped-outcomes.outputs.unverified_count }}
+          VERIFIED_EMPTY_COUNT: ${{ needs.select-scoped-outcomes.outputs.verified_empty_count }}
           SCOPED_RESULT: ${{ needs.scoped-outcomes.result }}
         run: |
-          for count in "$SELECTED_COUNT" "$FRESH_COUNT" "$RECOVERY_COUNT" "$RECOVERY_HELD_COUNT" "$UNVERIFIED_COUNT"; do
-            [[ "$count" =~ ^[0-9]+$ ]]
+          fail() {
+            echo "::error::SelfLearning $1"
+            printf '\n**Error** — %s\n' "$1" >> "$GITHUB_STEP_SUMMARY"
+            failed=1
+          }
+          failed=0
+          echo '### SelfLearning · Final games' >> "$GITHUB_STEP_SUMMARY"
+          for count in "$SELECTED_COUNT" "$FRESH_COUNT" "$RECOVERY_COUNT" "$RECOVERY_HELD_COUNT" "$UNVERIFIED_COUNT" "$VERIFIED_EMPTY_COUNT"; do
+            if [[ ! "$count" =~ ^(0|[1-9][0-9]?)$ ]]; then
+              fail "Missing or malformed selection counts. Check the selection step."
+              exit 1
+            fi
           done
-          printf 'Selected final games: %s\nFresh captures: %s\nVerified original applications: %s (includes read-only terminal replay)\nHeld recovery decisions: %s\nUnverified final games: %s\nApplication jobs: %s\n' \
-            "$SELECTED_COUNT" "$FRESH_COUNT" "$RECOVERY_COUNT" "$RECOVERY_HELD_COUNT" "$UNVERIFIED_COUNT" "$SCOPED_RESULT" >> "$GITHUB_STEP_SUMMARY"
-          [[ "$RECOVERY_HELD_COUNT" == 0 && "$UNVERIFIED_COUNT" == 0 &&
-             ( "$SELECTED_COUNT" == 0 || "$SCOPED_RESULT" == success ) ]]
+          reviewed=$((SELECTED_COUNT + RECOVERY_HELD_COUNT + UNVERIFIED_COUNT + VERIFIED_EMPTY_COUNT))
+          if (( SELECTED_COUNT != FRESH_COUNT + RECOVERY_COUNT || reviewed > 48 )); then
+            fail "Inconsistent game counts. Check the selection step."
+            exit 1
+          fi
+          {
+            echo "Reviewed $reviewed finals. Selected $SELECTED_COUNT ($FRESH_COUNT fresh, $RECOVERY_COUNT saved)."
+            echo
+            echo "Held recoveries $RECOVERY_HELD_COUNT · Unverified finals $UNVERIFIED_COUNT"
+            if (( VERIFIED_EMPTY_COUNT )); then
+              echo
+              echo "**Coverage warning** — $VERIFIED_EMPTY_COUNT finals reported no_supported_membership and added zero grades. See the selection summary for game IDs."
+            fi
+            echo
+            echo "The separate outcomes job normally skips in this mode. No model adoption was approved."
+          } >> "$GITHUB_STEP_SUMMARY"
+          if (( RECOVERY_HELD_COUNT )); then
+            fail "$RECOVERY_HELD_COUNT recoveries held. Check outcome_recovery_authority_held in the selection log for game IDs and reasons."
+          fi
+          if (( UNVERIFIED_COUNT )); then
+            fail "$UNVERIFIED_COUNT finals could not be matched to the scoreboard. See outcome_final_unverified in the selection log."
+          fi
+          if [[ "$SELECTED_COUNT" == 0 && "$SCOPED_RESULT" != skipped ]] ||
+             [[ "$SELECTED_COUNT" != 0 && "$SCOPED_RESULT" != success ]]; then
+            fail "Per-game processing did not match the selection. Check the failed or skipped game jobs."
+          fi
+          exit "$failed"

@@ -6,7 +6,7 @@ const cwd = fileURLToPath(new URL('../..', import.meta.url));
 
 test('a held production collection distinguishes read, finalize, and publisher failures', () => {
   execFileSync('python3', ['-B', '-'], { cwd, input: `
-from contextlib import redirect_stdout
+from contextlib import redirect_stdout, redirect_stderr
 import io
 import json
 from urllib.error import HTTPError, URLError
@@ -25,10 +25,13 @@ cases = [
 
 def render(failure, phase='recover-published'):
     output = io.StringIO()
-    with redirect_stdout(output):
+    with redirect_stdout(output), redirect_stderr(io.StringIO()) as annotations:
         assert scheduled.report_hold(phase, failure) == 1
     raw = output.getvalue()
-    assert PRIVATE not in raw and token not in raw and base not in raw
+    notice = annotations.getvalue()
+    assert notice.startswith('::error::') and 'collection_phase_held' in notice
+    assert len(notice.splitlines()) == 1
+    assert all(value not in raw + notice for value in (PRIVATE, token, base))
     return json.loads(raw.splitlines()[-1])
 
 for method, route, value, operation, reason, status in cases:
@@ -61,7 +64,7 @@ assert worker['http_status'] == 429 and worker['reason'] == 'collection_worker_h
 
 test('GitHub summarizes the exact publisher recovery independently of the worker queue', () => {
   execFileSync('python3', ['-B', '-'], { cwd, input: `
-from contextlib import redirect_stdout
+from contextlib import redirect_stdout, redirect_stderr
 import io
 import json
 from pathlib import Path
@@ -89,7 +92,7 @@ with TemporaryDirectory() as temporary:
     worker = scheduled.worker_status(worker_body)
     with patch.object(scheduled, "publish_original", return_value=terminal) as publish, \\
          patch.object(scheduled, "invoke_worker", return_value=worker) as invoke, \\
-         redirect_stdout(captured):
+         redirect_stdout(captured), redirect_stderr(io.StringIO()) as notices:
         assert scheduled.run("recover-published", None, env=env) == 0
         assert scheduled.run("observe-publication", "daily.yml", env=env) == 0
         assert publish.call_args.args[1] == ("daily.yml", "1234", "2")
@@ -102,24 +105,27 @@ with TemporaryDirectory() as temporary:
     assert "Original publisher attempt" in original and "verified · **no**" in original
     assert "verified · **yes**" in queue and "accepted 3 pool receipts and rejected 1" in queue
     assert "different publisher attempt" in queue
+    assert notices.getvalue().count("::warning::") == 2 and private not in notices.getvalue()
     assert "grants no approval" in original and "grants no approval" in queue
     assert private not in captured.getvalue() and private not in summary_path.read_text()
 
-    with redirect_stdout(io.StringIO()):
+    with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()) as errors:
         assert scheduled.report_hold("recover-published", handoff.HandoffError(
             "collection_http_refused", operation="read_intent", http_status=402), summary_path=summary_path) == 1
         assert scheduled.report_hold("observe-publication", HTTPError(
             "https://example.com", 402, private, {}, None), summary_path=summary_path) == 1
     summary = summary_path.read_text()
     assert summary.count("collection_provider_restricted") == 2
+    assert errors.getvalue().count("::error::") == 2 and private not in errors.getvalue()
     assert summary.count("HTTP status · \`402\`") == 2
-    with redirect_stdout(io.StringIO()):
+    with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()) as errors:
         assert scheduled.report("held", phase="observe-publication") == 1
         assert scheduled.report("held_intake_rejected", phase="recover-published") == 1
         assert scheduled.report("held_publisher_mismatch", phase="recover-published") == 1
         assert scheduled.report("held_publisher_unchanged", phase="recover-published") == 0
         assert scheduled.report("held_publisher_noop", phase="recover-published") == 0
         assert scheduled.report("idle", phase="observe-publication") == 0
+    assert errors.getvalue().count("::error::") == 3 and "::warning::" not in errors.getvalue()
     assert private not in summary
 
     for bad in ({**worker_body, "version": True}, {**worker_body, "publication_verified": False},

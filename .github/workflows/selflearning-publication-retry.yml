@@ -48,8 +48,10 @@ jobs:
       - name: Report an unavailable publisher receipt
         if: ${{ !cancelled() && steps.receipt.outcome != 'success' }}
         run: |
+          echo '::error::SelfLearning publisher_receipt_unavailable. The original publication cannot be verified. A worker result cannot replace its receipt.'
           printf '%s\n\n' '### SelfLearning · Original publisher attempt' \
-            'The publisher receipt is unavailable (`publisher_receipt_unavailable`).' >> "$GITHUB_STEP_SUMMARY"
+            'The publisher receipt is unavailable (`publisher_receipt_unavailable`). Check the upstream publish and artifact steps.' >> "$GITHUB_STEP_SUMMARY"
+          exit 1
 
       - name: Recover the original publication handoff
         if: ${{ steps.receipt.outcome == 'success' }}
