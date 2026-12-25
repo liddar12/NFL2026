@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "generated_utc": "2026-12-25T03:49:29Z",
+  "generated_utc": "2026-12-25T17:24:29Z",
   "review_through_week": 17,
   "weeks": {
     "1": {
@@ -236351,19 +236351,43 @@
           "kickoff_utc": "2026-12-25T01:15Z",
           "picked": "HOU",
           "pick_prob": 0.7345,
-          "final": null,
-          "status": "STATUS_IN_PROGRESS",
-          "final_source": null,
-          "result": null,
-          "brier": null,
+          "final": {
+            "home_score": 13,
+            "away_score": 17,
+            "winner": "HOU"
+          },
+          "status": "STATUS_FINAL",
+          "final_source": "espn_final",
+          "result": "won",
+          "brier": 0.141,
           "why": {
             "source": "measured",
-            "summary": "not final \u2014 no result yet",
+            "summary": "WON: picked HOU at 73%, HOU won",
             "reasons": [
               {
                 "factor": "confidence",
                 "points": null,
                 "text": "picked HOU at 73% (lock 2026-12-22T05:53:17Z, model elo_prior)"
+              },
+              {
+                "factor": "margin",
+                "points": null,
+                "text": "HOU won 17-13 (home margin -4)"
+              },
+              {
+                "factor": "qb_passing_home",
+                "points": null,
+                "text": "PHI QB pass attempts: Tanner McKee (26) (nflverse)"
+              },
+              {
+                "factor": "qb_passing_away",
+                "points": null,
+                "text": "HOU QB pass attempts: C.J. Stroud (28) (nflverse)"
+              },
+              {
+                "factor": "venue_weather",
+                "points": null,
+                "text": "roof outdoor; forecast 12.0 C, wind 12.5 kph, precip 0.0 mm (venue- and kickoff-bound archived pre-lock forecast; fetched 2026-12-22T03:54:37Z; context only)"
               }
             ]
           }
@@ -236735,24 +236759,27 @@
           "card_id": "8634ed5687b0",
           "scope": "game",
           "game_id": "401873140",
-          "result": "pending",
-          "bucket": "pending",
+          "result": "miss",
+          "bucket": "partial",
           "legs": [
             {
               "selection": "HOU ML",
               "market": "moneyline",
               "game_id": "401873140",
-              "result": "pending",
-              "actual": null,
-              "why": "not in the leg ledger yet"
+              "result": "hit",
+              "actual": {
+                "home_score": 13,
+                "away_score": 17
+              },
+              "why": "ledger: hit"
             },
             {
               "selection": "N. Collins 60+ rec yds",
               "market": "wr_rec_yds",
               "game_id": "401873140",
-              "result": "pending",
-              "actual": null,
-              "why": "pending: no_final"
+              "result": "miss",
+              "actual": 8.0,
+              "why": "ledger: miss"
             }
           ],
           "joint_model_prob": 0.33918620823363094,
@@ -236763,9 +236790,9 @@
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
           "money": {
-            "kind": "potential",
-            "net_fair": 154.85,
-            "net_vig2": null,
+            "kind": "settled",
+            "net_fair": -100.0,
+            "net_vig2": -100.0,
             "assumed_price_legs": 1
           }
         },
@@ -236774,24 +236801,27 @@
           "card_id": "1e1c2482f1ba",
           "scope": "game",
           "game_id": "401873140",
-          "result": "pending",
-          "bucket": "pending",
+          "result": "miss",
+          "bucket": "partial",
           "legs": [
             {
               "selection": "HOU ML",
               "market": "moneyline",
               "game_id": "401873140",
-              "result": "pending",
-              "actual": null,
-              "why": "not in the leg ledger yet"
+              "result": "hit",
+              "actual": {
+                "home_score": 13,
+                "away_score": 17
+              },
+              "why": "ledger: hit"
             },
             {
               "selection": "C. Stroud 225+ pass yds",
               "market": "qb_pass_yds",
               "game_id": "401873140",
-              "result": "pending",
-              "actual": null,
-              "why": "pending: no_final"
+              "result": "miss",
+              "actual": 114.0,
+              "why": "ledger: miss"
             }
           ],
           "joint_model_prob": 0.2719534432222555,
@@ -236802,9 +236832,9 @@
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
           "money": {
-            "kind": "potential",
-            "net_fair": 154.85,
-            "net_vig2": null,
+            "kind": "settled",
+            "net_fair": -100.0,
+            "net_vig2": -100.0,
             "assumed_price_legs": 1
           }
         },
@@ -236813,24 +236843,24 @@
           "card_id": "c698e098a263",
           "scope": "game",
           "game_id": "401873140",
-          "result": "pending",
-          "bucket": "pending",
+          "result": "miss",
+          "bucket": "all_missed",
           "legs": [
             {
               "selection": "C. Stroud 225+ pass yds",
               "market": "qb_pass_yds",
               "game_id": "401873140",
-              "result": "pending",
-              "actual": null,
-              "why": "pending: no_final"
+              "result": "miss",
+              "actual": 114.0,
+              "why": "ledger: miss"
             },
             {
               "selection": "N. Collins 60+ rec yds",
               "market": "wr_rec_yds",
               "game_id": "401873140",
-              "result": "pending",
-              "actual": null,
-              "why": "pending: no_final"
+              "result": "miss",
+              "actual": 8.0,
+              "why": "ledger: miss"
             }
           ],
           "joint_model_prob": 0.26650275825348,
@@ -236841,9 +236871,9 @@
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
           "money": {
-            "kind": "potential",
-            "net_fair": 264.47,
-            "net_vig2": null,
+            "kind": "settled",
+            "net_fair": -100.0,
+            "net_vig2": -100.0,
             "assumed_price_legs": 2
           }
         },
@@ -236907,9 +236937,12 @@
               "selection": "HOU ML",
               "market": "moneyline",
               "game_id": "401873140",
-              "result": "pending",
-              "actual": null,
-              "why": "not in the leg ledger yet"
+              "result": "hit",
+              "actual": {
+                "home_score": 13,
+                "away_score": 17
+              },
+              "why": "ledger: hit"
             }
           ],
           "joint_model_prob": 0.07840103668536592,
@@ -236948,13 +236981,13 @@
               "game_id": "401873141",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
           "joint_model_prob": 0.32012183725543975,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -236987,13 +237020,13 @@
               "game_id": "401873141",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
           "joint_model_prob": 0.3109773116751163,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -237018,7 +237051,7 @@
               "game_id": "401873141",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             },
             {
               "selection": "R. Odunze 60+ rec yds",
@@ -237026,13 +237059,13 @@
               "game_id": "401873141",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
           "joint_model_prob": 0.2406975021156137,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -237065,13 +237098,13 @@
               "game_id": "401873142",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
           "joint_model_prob": 0.40817229219569545,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -237096,7 +237129,7 @@
               "game_id": "401873142",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             },
             {
               "selection": "C. Sutton 60+ rec yds",
@@ -237104,13 +237137,13 @@
               "game_id": "401873142",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
-          "joint_model_prob": 0.23032489036006387,
+          "joint_model_prob": 0.23062738233446628,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -237143,13 +237176,13 @@
               "game_id": "401873142",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
-          "joint_model_prob": 0.20578786700566304,
+          "joint_model_prob": 0.206061272993906,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -237182,13 +237215,13 @@
               "game_id": "401873143",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
           "joint_model_prob": 0.45291788055311866,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -237213,7 +237246,7 @@
               "game_id": "401873143",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             },
             {
               "selection": "J. Smith-Njigba 60+ rec yds",
@@ -237221,13 +237254,13 @@
               "game_id": "401873143",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
           "joint_model_prob": 0.27033364730060777,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -237260,13 +237293,13 @@
               "game_id": "401873143",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
           "joint_model_prob": 0.21637720759002613,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -237299,13 +237332,13 @@
               "game_id": "401873145",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
-          "joint_model_prob": 0.4544330716942914,
+          "joint_model_prob": 0.45385832073231924,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -237330,7 +237363,7 @@
               "game_id": "401873145",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             },
             {
               "selection": "J. Chase 60+ rec yds",
@@ -237338,13 +237371,13 @@
               "game_id": "401873145",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
-          "joint_model_prob": 0.4494937584532076,
+          "joint_model_prob": 0.44807109835439984,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -237377,13 +237410,13 @@
               "game_id": "401873145",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
-          "joint_model_prob": 0.39627403487933105,
+          "joint_model_prob": 0.39530202141306,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -237416,13 +237449,13 @@
               "game_id": "401873147",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
           "joint_model_prob": 0.46352155180089466,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -237455,13 +237488,13 @@
               "game_id": "401873147",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
           "joint_model_prob": 0.13042308442956124,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -237486,7 +237519,7 @@
               "game_id": "401873147",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             },
             {
               "selection": "J. Jefferson 60+ rec yds",
@@ -237494,13 +237527,13 @@
               "game_id": "401873147",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
           "joint_model_prob": 0.12007377476138778,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -237525,7 +237558,7 @@
               "game_id": "401873146",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             },
             {
               "selection": "B. Robinson 60+ rush yds",
@@ -237533,13 +237566,13 @@
               "game_id": "401873146",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
           "joint_model_prob": 0.38169572639337984,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -237572,13 +237605,13 @@
               "game_id": "401873146",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
           "joint_model_prob": 0.38115931051686747,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -237603,7 +237636,7 @@
               "game_id": "401873146",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             },
             {
               "selection": "D. London 60+ rec yds",
@@ -237611,13 +237644,13 @@
               "game_id": "401873146",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
           "joint_model_prob": 0.3568848091497055,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -237650,13 +237683,13 @@
               "game_id": "401873150",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
-          "joint_model_prob": 0.38515035802219905,
+          "joint_model_prob": 0.38562062997444957,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -237681,7 +237714,7 @@
               "game_id": "401873150",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             },
             {
               "selection": "L. McConkey 60+ rec yds",
@@ -237689,13 +237722,13 @@
               "game_id": "401873150",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
-          "joint_model_prob": 0.342431049956262,
+          "joint_model_prob": 0.3427438321287497,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -237728,13 +237761,13 @@
               "game_id": "401873150",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
           "joint_model_prob": 0.26141225666436596,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -237767,13 +237800,13 @@
               "game_id": "401873148",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
           "joint_model_prob": 0.33020396916548833,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -237806,13 +237839,13 @@
               "game_id": "401873148",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
           "joint_model_prob": 0.2898980800464808,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -237837,7 +237870,7 @@
               "game_id": "401873148",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             },
             {
               "selection": "C. Olave 60+ rec yds",
@@ -237845,13 +237878,13 @@
               "game_id": "401873148",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
           "joint_model_prob": 0.23098554166454868,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -237884,13 +237917,13 @@
               "game_id": "401873151",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
           "joint_model_prob": 0.21477444440492277,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -237923,13 +237956,13 @@
               "game_id": "401873151",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
-          "joint_model_prob": 0.21083392777350374,
+          "joint_model_prob": 0.21013819062554556,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -237954,7 +237987,7 @@
               "game_id": "401873151",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             },
             {
               "selection": "G. Wilson 60+ rec yds",
@@ -237962,13 +237995,13 @@
               "game_id": "401873151",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
-          "joint_model_prob": 0.1776921807807611,
+          "joint_model_prob": 0.17728370329879903,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -238001,13 +238034,13 @@
               "game_id": "401873144",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
           "joint_model_prob": 0.3442245767521908,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -238040,13 +238073,13 @@
               "game_id": "401873144",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
           "joint_model_prob": 0.27879319003390723,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -238071,7 +238104,7 @@
               "game_id": "401873144",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             },
             {
               "selection": "D. Metcalf 60+ rec yds",
@@ -238079,13 +238112,13 @@
               "game_id": "401873144",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
           "joint_model_prob": 0.22661603921718892,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -238110,7 +238143,7 @@
               "game_id": "401873149",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             },
             {
               "selection": "Z. Flowers 60+ rec yds",
@@ -238118,13 +238151,13 @@
               "game_id": "401873149",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
-          "joint_model_prob": 0.2634608621007274,
+          "joint_model_prob": 0.2631622232777516,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -238157,13 +238190,13 @@
               "game_id": "401873149",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
-          "joint_model_prob": 0.234159211964407,
+          "joint_model_prob": 0.233837207369786,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -238196,13 +238229,13 @@
               "game_id": "401873149",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
           "joint_model_prob": 0.197523418024297,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -238235,13 +238268,13 @@
               "game_id": "401873152",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
           "joint_model_prob": 0.33580199420546003,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -238274,13 +238307,13 @@
               "game_id": "401873152",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
           "joint_model_prob": 0.23834692826956433,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -238305,7 +238338,7 @@
               "game_id": "401873152",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             },
             {
               "selection": "T. Tucker 60+ rec yds",
@@ -238313,13 +238346,13 @@
               "game_id": "401873152",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
           "joint_model_prob": 0.18786833573883047,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -238352,13 +238385,13 @@
               "game_id": "401873153",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
           "joint_model_prob": 0.27440259101013953,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -238391,13 +238424,13 @@
               "game_id": "401873153",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
           "joint_model_prob": 0.23732077194349088,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -238422,7 +238455,7 @@
               "game_id": "401873153",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             },
             {
               "selection": "R. Rice 60+ rec yds",
@@ -238430,13 +238463,13 @@
               "game_id": "401873153",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
           "joint_model_prob": 0.1891159675660476,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -238469,13 +238502,13 @@
               "game_id": "401873154",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
-          "joint_model_prob": 0.4134554601002056,
+          "joint_model_prob": 0.414032337817049,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -238508,13 +238541,13 @@
               "game_id": "401873154",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
           "joint_model_prob": 0.3495179704326099,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -238539,7 +238572,7 @@
               "game_id": "401873154",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             },
             {
               "selection": "G. Pickens 60+ rec yds",
@@ -238547,13 +238580,13 @@
               "game_id": "401873154",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
-          "joint_model_prob": 0.30173402469599225,
+          "joint_model_prob": 0.30214129870951284,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -238586,13 +238619,13 @@
               "game_id": "401873155",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
           "joint_model_prob": 0.5883970043138486,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -238617,7 +238650,7 @@
               "game_id": "401873155",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             },
             {
               "selection": "A. St. Brown 60+ rec yds",
@@ -238625,13 +238658,13 @@
               "game_id": "401873155",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
           "joint_model_prob": 0.5561635316014107,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -238664,13 +238697,13 @@
               "game_id": "401873155",
               "result": "pending",
               "actual": null,
-              "why": "pending: no_final"
+              "why": "ledger: no_final"
             }
           ],
           "joint_model_prob": 0.49884252418082486,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -238709,7 +238742,7 @@
           "joint_model_prob": 0.5469310900000001,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:6a574cdff2e0cbc7acc21a987f11bdb218446a1fc998b1dd8f606f93cb140cff",
             "joint_model_version": "sha256:daf893437b239dbaf1f367cad7621a21c27e1379c18b03e916d30fff3eb112f0"
           },
@@ -238748,7 +238781,7 @@
           "joint_model_prob": 0.5456481,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:6a574cdff2e0cbc7acc21a987f11bdb218446a1fc998b1dd8f606f93cb140cff",
             "joint_model_version": "sha256:daf893437b239dbaf1f367cad7621a21c27e1379c18b03e916d30fff3eb112f0"
           },
@@ -238787,7 +238820,7 @@
           "joint_model_prob": 0.5446669900000001,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:6a574cdff2e0cbc7acc21a987f11bdb218446a1fc998b1dd8f606f93cb140cff",
             "joint_model_version": "sha256:daf893437b239dbaf1f367cad7621a21c27e1379c18b03e916d30fff3eb112f0"
           },
@@ -238834,7 +238867,7 @@
           "joint_model_prob": 0.39543117807000006,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:6a574cdff2e0cbc7acc21a987f11bdb218446a1fc998b1dd8f606f93cb140cff",
             "joint_model_version": "sha256:daf893437b239dbaf1f367cad7621a21c27e1379c18b03e916d30fff3eb112f0"
           },
@@ -238881,7 +238914,7 @@
           "joint_model_prob": 0.39472016765300005,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:6a574cdff2e0cbc7acc21a987f11bdb218446a1fc998b1dd8f606f93cb140cff",
             "joint_model_version": "sha256:daf893437b239dbaf1f367cad7621a21c27e1379c18b03e916d30fff3eb112f0"
           },
@@ -238928,7 +238961,7 @@
           "joint_model_prob": 0.39379423377,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:6a574cdff2e0cbc7acc21a987f11bdb218446a1fc998b1dd8f606f93cb140cff",
             "joint_model_version": "sha256:daf893437b239dbaf1f367cad7621a21c27e1379c18b03e916d30fff3eb112f0"
           },
@@ -238983,7 +239016,7 @@
           "joint_model_prob": 0.28538268121311905,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:6a574cdff2e0cbc7acc21a987f11bdb218446a1fc998b1dd8f606f93cb140cff",
             "joint_model_version": "sha256:daf893437b239dbaf1f367cad7621a21c27e1379c18b03e916d30fff3eb112f0"
           },
@@ -238995,117 +239028,7 @@
           }
         },
         {
-          "parlay_id": "week-4leg-2",
-          "card_id": "7385ff29d68e",
-          "scope": "week",
-          "game_id": null,
-          "result": "pending",
-          "bucket": "pending",
-          "legs": [
-            {
-              "selection": "MIN ML",
-              "market": "moneyline",
-              "game_id": "401873147",
-              "result": "pending",
-              "actual": null,
-              "why": "not in the leg ledger yet"
-            },
-            {
-              "selection": "JAX ML",
-              "market": "moneyline",
-              "game_id": "401873154",
-              "result": "pending",
-              "actual": null,
-              "why": "not in the leg ledger yet"
-            },
-            {
-              "selection": "CHI ML",
-              "market": "moneyline",
-              "game_id": "401873141",
-              "result": "pending",
-              "actual": null,
-              "why": "not in the leg ledger yet"
-            },
-            {
-              "selection": "CIN ML",
-              "market": "moneyline",
-              "game_id": "401873145",
-              "result": "pending",
-              "actual": null,
-              "why": "not in the leg ledger yet"
-            }
-          ],
-          "joint_model_prob": 0.25884924916462204,
-          "offer_lineage": {
-            "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
-            "selection_policy_version": "sha256:6a574cdff2e0cbc7acc21a987f11bdb218446a1fc998b1dd8f606f93cb140cff",
-            "joint_model_version": "sha256:daf893437b239dbaf1f367cad7621a21c27e1379c18b03e916d30fff3eb112f0"
-          },
-          "money": {
-            "kind": "potential",
-            "net_fair": 362.34,
-            "net_vig2": null,
-            "assumed_price_legs": 0
-          }
-        },
-        {
-          "parlay_id": "week-4leg-3",
-          "card_id": "65aa5e91ba72",
-          "scope": "week",
-          "game_id": null,
-          "result": "pending",
-          "bucket": "pending",
-          "legs": [
-            {
-              "selection": "MIN ML",
-              "market": "moneyline",
-              "game_id": "401873147",
-              "result": "pending",
-              "actual": null,
-              "why": "not in the leg ledger yet"
-            },
-            {
-              "selection": "JAX ML",
-              "market": "moneyline",
-              "game_id": "401873154",
-              "result": "pending",
-              "actual": null,
-              "why": "not in the leg ledger yet"
-            },
-            {
-              "selection": "DET ML",
-              "market": "moneyline",
-              "game_id": "401873155",
-              "result": "pending",
-              "actual": null,
-              "why": "not in the leg ledger yet"
-            },
-            {
-              "selection": "CIN ML",
-              "market": "moneyline",
-              "game_id": "401873145",
-              "result": "pending",
-              "actual": null,
-              "why": "not in the leg ledger yet"
-            }
-          ],
-          "joint_model_prob": 0.25838382174565383,
-          "offer_lineage": {
-            "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
-            "selection_policy_version": "sha256:6a574cdff2e0cbc7acc21a987f11bdb218446a1fc998b1dd8f606f93cb140cff",
-            "joint_model_version": "sha256:daf893437b239dbaf1f367cad7621a21c27e1379c18b03e916d30fff3eb112f0"
-          },
-          "money": {
-            "kind": "potential",
-            "net_fair": 310.92,
-            "net_vig2": null,
-            "assumed_price_legs": 0
-          }
-        },
-        {
-          "parlay_id": "week-5leg-1",
+          "parlay_id": "week-5leg-2",
           "card_id": "66f31d3770ea",
           "scope": "week",
           "game_id": null,
@@ -239156,7 +239079,7 @@
           "joint_model_prob": 0.18681150312210773,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:6a574cdff2e0cbc7acc21a987f11bdb218446a1fc998b1dd8f606f93cb140cff",
             "joint_model_version": "sha256:daf893437b239dbaf1f367cad7621a21c27e1379c18b03e916d30fff3eb112f0"
           },
@@ -239168,7 +239091,7 @@
           }
         },
         {
-          "parlay_id": "week-5leg-2",
+          "parlay_id": "week-5leg-3",
           "card_id": "745beb0eeefc",
           "scope": "week",
           "game_id": null,
@@ -239219,7 +239142,7 @@
           "joint_model_prob": 0.18644050563653067,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:6a574cdff2e0cbc7acc21a987f11bdb218446a1fc998b1dd8f606f93cb140cff",
             "joint_model_version": "sha256:daf893437b239dbaf1f367cad7621a21c27e1379c18b03e916d30fff3eb112f0"
           },
@@ -239231,8 +239154,205 @@
           }
         },
         {
-          "parlay_id": "week-5leg-3",
-          "card_id": "f9ac999f7fd2",
+          "parlay_id": "401873140-g2",
+          "card_id": "68aadc26ad09",
+          "scope": "game",
+          "game_id": "401873140",
+          "result": "void",
+          "bucket": "push",
+          "legs": [
+            {
+              "selection": "HOU ML",
+              "market": "moneyline",
+              "game_id": "401873140",
+              "result": "hit",
+              "actual": {
+                "home_score": 13,
+                "away_score": 17
+              },
+              "why": "ledger: hit"
+            },
+            {
+              "selection": "S. Barkley 60+ rush yds",
+              "market": "rb_rush_yds",
+              "game_id": "401873140",
+              "result": "void",
+              "actual": null,
+              "why": "graded: did_not_play"
+            }
+          ],
+          "joint_model_prob": 0.245530457230662,
+          "offer_lineage": {
+            "version": 1,
+            "generated_utc": "2026-12-25T17:14:07Z",
+            "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
+            "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
+          },
+          "money": {
+            "kind": "settled",
+            "net_fair": 33.49,
+            "net_vig2": 30.88,
+            "assumed_price_legs": 1
+          }
+        },
+        {
+          "parlay_id": "401873140-g3",
+          "card_id": "4e459f15af08",
+          "scope": "game",
+          "game_id": "401873140",
+          "result": "miss",
+          "bucket": "all_missed",
+          "legs": [
+            {
+              "selection": "S. Barkley 60+ rush yds",
+              "market": "rb_rush_yds",
+              "game_id": "401873140",
+              "result": "void",
+              "actual": null,
+              "why": "graded: did_not_play"
+            },
+            {
+              "selection": "N. Collins 60+ rec yds",
+              "market": "wr_rec_yds",
+              "game_id": "401873140",
+              "result": "miss",
+              "actual": 8.0,
+              "why": "ledger: miss"
+            }
+          ],
+          "joint_model_prob": 0.20467988085839048,
+          "offer_lineage": {
+            "version": 1,
+            "generated_utc": "2026-12-25T17:14:07Z",
+            "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
+            "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
+          },
+          "money": {
+            "kind": "settled",
+            "net_fair": -100.0,
+            "net_vig2": -100.0,
+            "assumed_price_legs": 2
+          }
+        },
+        {
+          "parlay_id": "week-4leg-2",
+          "card_id": "69ec7a58e2ea",
+          "scope": "week",
+          "game_id": null,
+          "result": "pending",
+          "bucket": "pending",
+          "legs": [
+            {
+              "selection": "MIN ML",
+              "market": "moneyline",
+              "game_id": "401873147",
+              "result": "pending",
+              "actual": null,
+              "why": "not in the leg ledger yet"
+            },
+            {
+              "selection": "JAX ML",
+              "market": "moneyline",
+              "game_id": "401873154",
+              "result": "pending",
+              "actual": null,
+              "why": "not in the leg ledger yet"
+            },
+            {
+              "selection": "CHI ML",
+              "market": "moneyline",
+              "game_id": "401873141",
+              "result": "pending",
+              "actual": null,
+              "why": "not in the leg ledger yet"
+            },
+            {
+              "selection": "HOU ML",
+              "market": "moneyline",
+              "game_id": "401873140",
+              "result": "hit",
+              "actual": {
+                "home_score": 13,
+                "away_score": 17
+              },
+              "why": "ledger: hit"
+            }
+          ],
+          "joint_model_prob": 0.2653343204849701,
+          "offer_lineage": {
+            "version": 1,
+            "generated_utc": "2026-12-25T17:14:07Z",
+            "selection_policy_version": "sha256:6a574cdff2e0cbc7acc21a987f11bdb218446a1fc998b1dd8f606f93cb140cff",
+            "joint_model_version": "sha256:daf893437b239dbaf1f367cad7621a21c27e1379c18b03e916d30fff3eb112f0"
+          },
+          "money": {
+            "kind": "potential",
+            "net_fair": 352.83,
+            "net_vig2": null,
+            "assumed_price_legs": 0
+          }
+        },
+        {
+          "parlay_id": "week-4leg-3",
+          "card_id": "302c96fcff4c",
+          "scope": "week",
+          "game_id": null,
+          "result": "pending",
+          "bucket": "pending",
+          "legs": [
+            {
+              "selection": "MIN ML",
+              "market": "moneyline",
+              "game_id": "401873147",
+              "result": "pending",
+              "actual": null,
+              "why": "not in the leg ledger yet"
+            },
+            {
+              "selection": "JAX ML",
+              "market": "moneyline",
+              "game_id": "401873154",
+              "result": "pending",
+              "actual": null,
+              "why": "not in the leg ledger yet"
+            },
+            {
+              "selection": "DET ML",
+              "market": "moneyline",
+              "game_id": "401873155",
+              "result": "pending",
+              "actual": null,
+              "why": "not in the leg ledger yet"
+            },
+            {
+              "selection": "HOU ML",
+              "market": "moneyline",
+              "game_id": "401873140",
+              "result": "hit",
+              "actual": {
+                "home_score": 13,
+                "away_score": 17
+              },
+              "why": "ledger: hit"
+            }
+          ],
+          "joint_model_prob": 0.2648572324951631,
+          "offer_lineage": {
+            "version": 1,
+            "generated_utc": "2026-12-25T17:14:07Z",
+            "selection_policy_version": "sha256:6a574cdff2e0cbc7acc21a987f11bdb218446a1fc998b1dd8f606f93cb140cff",
+            "joint_model_version": "sha256:daf893437b239dbaf1f367cad7621a21c27e1379c18b03e916d30fff3eb112f0"
+          },
+          "money": {
+            "kind": "potential",
+            "net_fair": 302.48,
+            "net_vig2": null,
+            "assumed_price_legs": 0
+          }
+        },
+        {
+          "parlay_id": "week-5leg-1",
+          "card_id": "af9a25300b16",
           "scope": "week",
           "game_id": null,
           "result": "pending",
@@ -239271,31 +239391,34 @@
               "why": "not in the leg ledger yet"
             },
             {
-              "selection": "SF ML",
+              "selection": "HOU ML",
               "market": "moneyline",
-              "game_id": "401873153",
-              "result": "pending",
-              "actual": null,
-              "why": "not in the leg ledger yet"
+              "game_id": "401873140",
+              "result": "hit",
+              "actual": {
+                "home_score": 13,
+                "away_score": 17
+              },
+              "why": "ledger: hit"
             }
           ],
-          "joint_model_prob": 0.18592681681034706,
+          "joint_model_prob": 0.1914917790940029,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:6a574cdff2e0cbc7acc21a987f11bdb218446a1fc998b1dd8f606f93cb140cff",
             "joint_model_version": "sha256:daf893437b239dbaf1f367cad7621a21c27e1379c18b03e916d30fff3eb112f0"
           },
           "money": {
             "kind": "potential",
-            "net_fair": 700.65,
+            "net_fair": 541.5,
             "net_vig2": null,
             "assumed_price_legs": 0
           }
         },
         {
           "parlay_id": "week-6leg-1",
-          "card_id": "d09fe7d3cb09",
+          "card_id": "3d1119742386",
           "scope": "week",
           "game_id": null,
           "result": "pending",
@@ -239334,39 +239457,42 @@
               "why": "not in the leg ledger yet"
             },
             {
+              "selection": "HOU ML",
+              "market": "moneyline",
+              "game_id": "401873140",
+              "result": "hit",
+              "actual": {
+                "home_score": 13,
+                "away_score": 17
+              },
+              "why": "ledger: hit"
+            },
+            {
               "selection": "CIN ML",
               "market": "moneyline",
               "game_id": "401873145",
               "result": "pending",
               "actual": null,
               "why": "not in the leg ledger yet"
-            },
-            {
-              "selection": "NE ML",
-              "market": "moneyline",
-              "game_id": "401873151",
-              "result": "pending",
-              "actual": null,
-              "why": "not in the leg ledger yet"
             }
           ],
-          "joint_model_prob": 0.12204395498967298,
+          "joint_model_prob": 0.1253505185949343,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:6a574cdff2e0cbc7acc21a987f11bdb218446a1fc998b1dd8f606f93cb140cff",
             "joint_model_version": "sha256:daf893437b239dbaf1f367cad7621a21c27e1379c18b03e916d30fff3eb112f0"
           },
           "money": {
             "kind": "potential",
-            "net_fair": 1332.24,
+            "net_fair": 774.34,
             "net_vig2": null,
             "assumed_price_legs": 0
           }
         },
         {
           "parlay_id": "week-6leg-2",
-          "card_id": "7ac9cc2f04e7",
+          "card_id": "2a9ffaad7463",
           "scope": "week",
           "game_id": null,
           "result": "pending",
@@ -239405,39 +239531,42 @@
               "why": "not in the leg ledger yet"
             },
             {
-              "selection": "CIN ML",
+              "selection": "HOU ML",
               "market": "moneyline",
-              "game_id": "401873145",
-              "result": "pending",
-              "actual": null,
-              "why": "not in the leg ledger yet"
+              "game_id": "401873140",
+              "result": "hit",
+              "actual": {
+                "home_score": 13,
+                "away_score": 17
+              },
+              "why": "ledger: hit"
             },
             {
-              "selection": "SF ML",
+              "selection": "NE ML",
               "market": "moneyline",
-              "game_id": "401873153",
+              "game_id": "401873151",
               "result": "pending",
               "actual": null,
               "why": "not in the leg ledger yet"
             }
           ],
-          "joint_model_prob": 0.12170769428405318,
+          "joint_model_prob": 0.12510157928211207,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:6a574cdff2e0cbc7acc21a987f11bdb218446a1fc998b1dd8f606f93cb140cff",
             "joint_model_version": "sha256:daf893437b239dbaf1f367cad7621a21c27e1379c18b03e916d30fff3eb112f0"
           },
           "money": {
             "kind": "potential",
-            "net_fair": 991.24,
+            "net_fair": 1302.8,
             "net_vig2": null,
             "assumed_price_legs": 0
           }
         },
         {
           "parlay_id": "week-6leg-3",
-          "card_id": "c9813e0870c1",
+          "card_id": "84a4bf61e86b",
           "scope": "week",
           "game_id": null,
           "result": "pending",
@@ -239476,12 +239605,15 @@
               "why": "not in the leg ledger yet"
             },
             {
-              "selection": "NE ML",
+              "selection": "HOU ML",
               "market": "moneyline",
-              "game_id": "401873151",
-              "result": "pending",
-              "actual": null,
-              "why": "not in the leg ledger yet"
+              "game_id": "401873140",
+              "result": "hit",
+              "actual": {
+                "home_score": 13,
+                "away_score": 17
+              },
+              "why": "ledger: hit"
             },
             {
               "selection": "SF ML",
@@ -239492,102 +239624,23 @@
               "why": "not in the leg ledger yet"
             }
           ],
-          "joint_model_prob": 0.12146598942219973,
+          "joint_model_prob": 0.12475689407974287,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:6a574cdff2e0cbc7acc21a987f11bdb218446a1fc998b1dd8f606f93cb140cff",
             "joint_model_version": "sha256:daf893437b239dbaf1f367cad7621a21c27e1379c18b03e916d30fff3eb112f0"
           },
           "money": {
             "kind": "potential",
-            "net_fair": 1650.81,
-            "net_vig2": null,
-            "assumed_price_legs": 0
-          }
-        },
-        {
-          "parlay_id": "week-7leg-1",
-          "card_id": "e0579cef1e6c",
-          "scope": "week",
-          "game_id": null,
-          "result": "pending",
-          "bucket": "pending",
-          "legs": [
-            {
-              "selection": "MIN ML",
-              "market": "moneyline",
-              "game_id": "401873147",
-              "result": "pending",
-              "actual": null,
-              "why": "not in the leg ledger yet"
-            },
-            {
-              "selection": "JAX ML",
-              "market": "moneyline",
-              "game_id": "401873154",
-              "result": "pending",
-              "actual": null,
-              "why": "not in the leg ledger yet"
-            },
-            {
-              "selection": "CHI ML",
-              "market": "moneyline",
-              "game_id": "401873141",
-              "result": "pending",
-              "actual": null,
-              "why": "not in the leg ledger yet"
-            },
-            {
-              "selection": "DET ML",
-              "market": "moneyline",
-              "game_id": "401873155",
-              "result": "pending",
-              "actual": null,
-              "why": "not in the leg ledger yet"
-            },
-            {
-              "selection": "CIN ML",
-              "market": "moneyline",
-              "game_id": "401873145",
-              "result": "pending",
-              "actual": null,
-              "why": "not in the leg ledger yet"
-            },
-            {
-              "selection": "NE ML",
-              "market": "moneyline",
-              "game_id": "401873151",
-              "result": "pending",
-              "actual": null,
-              "why": "not in the leg ledger yet"
-            },
-            {
-              "selection": "SF ML",
-              "market": "moneyline",
-              "game_id": "401873153",
-              "result": "pending",
-              "actual": null,
-              "why": "not in the leg ledger yet"
-            }
-          ],
-          "joint_model_prob": 0.07951163667577194,
-          "offer_lineage": {
-            "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
-            "selection_policy_version": "sha256:6a574cdff2e0cbc7acc21a987f11bdb218446a1fc998b1dd8f606f93cb140cff",
-            "joint_model_version": "sha256:daf893437b239dbaf1f367cad7621a21c27e1379c18b03e916d30fff3eb112f0"
-          },
-          "money": {
-            "kind": "potential",
-            "net_fair": 2286.28,
+            "net_fair": 968.81,
             "net_vig2": null,
             "assumed_price_legs": 0
           }
         },
         {
           "parlay_id": "week-7leg-2",
-          "card_id": "3382d9660a46",
+          "card_id": "1ddfde15c453",
           "scope": "week",
           "game_id": null,
           "result": "pending",
@@ -239626,12 +239679,97 @@
               "why": "not in the leg ledger yet"
             },
             {
+              "selection": "HOU ML",
+              "market": "moneyline",
+              "game_id": "401873140",
+              "result": "hit",
+              "actual": {
+                "home_score": 13,
+                "away_score": 17
+              },
+              "why": "ledger: hit"
+            },
+            {
               "selection": "CIN ML",
               "market": "moneyline",
               "game_id": "401873145",
               "result": "pending",
               "actual": null,
               "why": "not in the leg ledger yet"
+            },
+            {
+              "selection": "SF ML",
+              "market": "moneyline",
+              "game_id": "401873153",
+              "result": "pending",
+              "actual": null,
+              "why": "not in the leg ledger yet"
+            }
+          ],
+          "joint_model_prob": 0.08166586286459969,
+          "offer_lineage": {
+            "version": 1,
+            "generated_utc": "2026-12-25T17:14:07Z",
+            "selection_policy_version": "sha256:6a574cdff2e0cbc7acc21a987f11bdb218446a1fc998b1dd8f606f93cb140cff",
+            "joint_model_version": "sha256:daf893437b239dbaf1f367cad7621a21c27e1379c18b03e916d30fff3eb112f0"
+          },
+          "money": {
+            "kind": "potential",
+            "net_fair": 1356.74,
+            "net_vig2": null,
+            "assumed_price_legs": 0
+          }
+        },
+        {
+          "parlay_id": "week-7leg-3",
+          "card_id": "6479f6d0ee21",
+          "scope": "week",
+          "game_id": null,
+          "result": "pending",
+          "bucket": "pending",
+          "legs": [
+            {
+              "selection": "MIN ML",
+              "market": "moneyline",
+              "game_id": "401873147",
+              "result": "pending",
+              "actual": null,
+              "why": "not in the leg ledger yet"
+            },
+            {
+              "selection": "JAX ML",
+              "market": "moneyline",
+              "game_id": "401873154",
+              "result": "pending",
+              "actual": null,
+              "why": "not in the leg ledger yet"
+            },
+            {
+              "selection": "CHI ML",
+              "market": "moneyline",
+              "game_id": "401873141",
+              "result": "pending",
+              "actual": null,
+              "why": "not in the leg ledger yet"
+            },
+            {
+              "selection": "DET ML",
+              "market": "moneyline",
+              "game_id": "401873155",
+              "result": "pending",
+              "actual": null,
+              "why": "not in the leg ledger yet"
+            },
+            {
+              "selection": "HOU ML",
+              "market": "moneyline",
+              "game_id": "401873140",
+              "result": "hit",
+              "actual": {
+                "home_score": 13,
+                "away_score": 17
+              },
+              "why": "ledger: hit"
             },
             {
               "selection": "NE ML",
@@ -239642,24 +239780,24 @@
               "why": "not in the leg ledger yet"
             },
             {
-              "selection": "SEA ML",
+              "selection": "SF ML",
               "market": "moneyline",
-              "game_id": "401873143",
+              "game_id": "401873153",
               "result": "pending",
               "actual": null,
               "why": "not in the leg ledger yet"
             }
           ],
-          "joint_model_prob": 0.07854748943135352,
+          "joint_model_prob": 0.08150367890229601,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-25T03:41:47Z",
+            "generated_utc": "2026-12-25T17:14:07Z",
             "selection_policy_version": "sha256:6a574cdff2e0cbc7acc21a987f11bdb218446a1fc998b1dd8f606f93cb140cff",
             "joint_model_version": "sha256:daf893437b239dbaf1f367cad7621a21c27e1379c18b03e916d30fff3eb112f0"
           },
           "money": {
             "kind": "potential",
-            "net_fair": 2156.21,
+            "net_fair": 2237.22,
             "net_vig2": null,
             "assumed_price_legs": 0
           }
@@ -239709,37 +239847,844 @@
           }
         ],
         "hit": 0,
-        "miss": 0,
+        "miss": 3,
         "void": 0,
-        "pending": 21,
+        "pending": 18,
         "excluded": 0,
-        "brier_n": 0,
-        "brier": null
+        "brier_n": 3,
+        "brier": 0.086677
       },
-      "players": [],
+      "players": [
+        {
+          "gsis_id": "espn-15835",
+          "name": "Zach Ertz",
+          "position": "TE",
+          "team": "PHI",
+          "week": 16,
+          "projected": 6.82,
+          "low": 1.53,
+          "high": 12.11,
+          "actual": 0.0,
+          "verdict": "under",
+          "delta": -6.82,
+          "why": {
+            "source": "measured",
+            "summary": "UNDER by 6.8 (actual 0.0 vs 6.8 projected, band 1.5-12.1)",
+            "reasons": [
+              {
+                "factor": "model_factor",
+                "points": -0.08,
+                "text": "weekly split applied x0.99 for wk 16 (opp HOU, home): -0.1 pts vs an even split \u2014 DvP, Elo tilt, weather and venue combined (per-factor split not stored in player_weekly.json)",
+                "factor_value": 0.989
+              }
+            ],
+            "expected_basis": "season components x 0.0582 (shipped / season projection)",
+            "unattributed": null,
+            "omitted": [
+              "stat line absent for this player-week: touchdowns/volume/efficiency/turnovers omitted"
+            ]
+          }
+        },
+        {
+          "gsis_id": "espn-3117256",
+          "name": "Dalton Schultz",
+          "position": "TE",
+          "team": "HOU",
+          "week": 16,
+          "projected": 7.84,
+          "low": 3.61,
+          "high": 12.07,
+          "actual": 0.0,
+          "verdict": "under",
+          "delta": -7.84,
+          "why": {
+            "source": "measured",
+            "summary": "UNDER by 7.8 (actual 0.0 vs 7.8 projected, band 3.6-12.1); volume -5.5, efficiency -1.5, touchdowns -0.8",
+            "reasons": [
+              {
+                "factor": "volume",
+                "points": -5.54,
+                "text": "1 targets vs 4.7 expected (-5.5)"
+              },
+              {
+                "factor": "efficiency",
+                "points": -1.51,
+                "text": "0.00 vs 1.51 pts per target (-1.5)"
+              },
+              {
+                "factor": "touchdowns",
+                "points": -0.79,
+                "text": "0 receiving TD vs 0.1 expected (-0.8)"
+              },
+              {
+                "factor": "model_factor",
+                "points": -1.32,
+                "text": "weekly split applied x0.86 for wk 16 (opp PHI, away): -1.3 pts vs an even split \u2014 DvP, Elo tilt, weather and venue combined (per-factor split not stored in player_weekly.json)",
+                "factor_value": 0.856
+              },
+              {
+                "factor": "game_script",
+                "points": null,
+                "text": "final 13-17 (home margin -4)"
+              }
+            ],
+            "expected_basis": "season components x 0.0504 (shipped / season projection)",
+            "unattributed": 0.0,
+            "omitted": []
+          }
+        },
+        {
+          "gsis_id": "espn-3121023",
+          "name": "Dallas Goedert",
+          "position": "TE",
+          "team": "PHI",
+          "week": 16,
+          "projected": 9.9,
+          "low": 4.16,
+          "high": 15.63,
+          "actual": 6.9,
+          "verdict": "met",
+          "delta": -3.0,
+          "why": {
+            "source": "measured",
+            "summary": "MET by 3.0 (actual 6.9 vs 9.9 projected, band 4.2-15.6); touchdowns -3.5, efficiency +2.5, volume -2.0",
+            "reasons": [
+              {
+                "factor": "touchdowns",
+                "points": -3.52,
+                "text": "0 receiving TD vs 0.6 expected (-3.5)"
+              },
+              {
+                "factor": "efficiency",
+                "points": 2.54,
+                "text": "2.30 vs 1.45 pts per target (+2.5)"
+              },
+              {
+                "factor": "volume",
+                "points": -2.01,
+                "text": "3 targets vs 4.4 expected (-2.0)"
+              },
+              {
+                "factor": "model_factor",
+                "points": -0.11,
+                "text": "weekly split applied x0.99 for wk 16 (opp HOU, home): -0.1 pts vs an even split \u2014 DvP, Elo tilt, weather and venue combined (per-factor split not stored in player_weekly.json)",
+                "factor_value": 0.989
+              },
+              {
+                "factor": "game_script",
+                "points": null,
+                "text": "final 13-17 (home margin -4)"
+              }
+            ],
+            "expected_basis": "season components x 0.0582 (shipped / season projection)",
+            "unattributed": -0.01,
+            "omitted": []
+          }
+        },
+        {
+          "gsis_id": "espn-3929630",
+          "name": "Saquon Barkley",
+          "position": "RB",
+          "team": "PHI",
+          "week": 16,
+          "projected": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "actual": null,
+          "verdict": "dnp",
+          "delta": null,
+          "why": {
+            "source": "measured",
+            "summary": "DNP: projected 0.0, no played row",
+            "reasons": [
+              {
+                "factor": "availability",
+                "points": -0.0,
+                "text": "did not play: the whole 0.0 projection is lost"
+              },
+              {
+                "factor": "model_factor",
+                "points": -13.14,
+                "text": "weekly split applied x0.00 for wk 16 (opp HOU, home): -13.1 pts vs an even split \u2014 DvP, Elo tilt, weather and venue combined (per-factor split not stored in player_weekly.json)",
+                "factor_value": 0.0
+              }
+            ],
+            "expected_basis": "season components x 0.0000 (shipped / season projection)",
+            "unattributed": null,
+            "omitted": []
+          }
+        },
+        {
+          "gsis_id": "espn-4035538",
+          "name": "David Montgomery",
+          "position": "RB",
+          "team": "HOU",
+          "week": 16,
+          "projected": 9.45,
+          "low": 3.5,
+          "high": 15.4,
+          "actual": null,
+          "verdict": "dnp",
+          "delta": null,
+          "why": {
+            "source": "measured",
+            "summary": "DNP: projected 9.4, no played row",
+            "reasons": [
+              {
+                "factor": "availability",
+                "points": -9.45,
+                "text": "did not play: the whole 9.4 projection is lost"
+              },
+              {
+                "factor": "model_factor",
+                "points": -0.28,
+                "text": "weekly split applied x0.97 for wk 16 (opp PHI, away): -0.3 pts vs an even split \u2014 DvP, Elo tilt, weather and venue combined (per-factor split not stored in player_weekly.json)",
+                "factor_value": 0.971
+              }
+            ],
+            "expected_basis": "season components x 0.0571 (shipped / season projection)",
+            "unattributed": null,
+            "omitted": []
+          }
+        },
+        {
+          "gsis_id": "espn-4040715",
+          "name": "Jalen Hurts",
+          "position": "QB",
+          "team": "PHI",
+          "week": 16,
+          "projected": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "actual": null,
+          "verdict": "dnp",
+          "delta": null,
+          "why": {
+            "source": "measured",
+            "summary": "DNP: projected 0.0, no played row",
+            "reasons": [
+              {
+                "factor": "availability",
+                "points": -0.0,
+                "text": "did not play: the whole 0.0 projection is lost"
+              },
+              {
+                "factor": "model_factor",
+                "points": -18.66,
+                "text": "weekly split applied x0.00 for wk 16 (opp HOU, home): -18.7 pts vs an even split \u2014 DvP, Elo tilt, weather and venue combined (per-factor split not stored in player_weekly.json)",
+                "factor_value": 0.0
+              }
+            ],
+            "expected_basis": "season components x 0.0000 (shipped / season projection)",
+            "unattributed": null,
+            "omitted": []
+          }
+        },
+        {
+          "gsis_id": "espn-4241478",
+          "name": "DeVonta Smith",
+          "position": "WR",
+          "team": "PHI",
+          "week": 16,
+          "projected": 12.1,
+          "low": 6.65,
+          "high": 17.54,
+          "actual": 7.4,
+          "verdict": "met",
+          "delta": -4.7,
+          "why": {
+            "source": "measured",
+            "summary": "MET by 4.7 (actual 7.4 vs 12.1 projected, band 6.7-17.5); efficiency -3.6, touchdowns -1.4, volume +0.3",
+            "reasons": [
+              {
+                "factor": "efficiency",
+                "points": -3.61,
+                "text": "1.06 vs 1.57 pts per target (-3.6)"
+              },
+              {
+                "factor": "touchdowns",
+                "points": -1.45,
+                "text": "0 receiving TD vs 0.2 expected (-1.5)"
+              },
+              {
+                "factor": "volume",
+                "points": 0.35,
+                "text": "7 targets vs 6.8 expected (+0.3)"
+              },
+              {
+                "factor": "model_factor",
+                "points": -0.54,
+                "text": "weekly split applied x0.96 for wk 16 (opp HOU, home): -0.5 pts vs an even split \u2014 DvP, Elo tilt, weather and venue combined (per-factor split not stored in player_weekly.json)",
+                "factor_value": 0.957
+              },
+              {
+                "factor": "game_script",
+                "points": null,
+                "text": "final 13-17 (home margin -4)"
+              }
+            ],
+            "expected_basis": "season components x 0.0563 (shipped / season projection)",
+            "unattributed": 0.01,
+            "omitted": []
+          }
+        },
+        {
+          "gsis_id": "espn-4242546",
+          "name": "Davis Mills",
+          "position": "QB",
+          "team": "HOU",
+          "week": 16,
+          "projected": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "actual": null,
+          "verdict": "dnp",
+          "delta": null,
+          "why": {
+            "source": "measured",
+            "summary": "DNP: projected 0.0, no played row",
+            "reasons": [
+              {
+                "factor": "availability",
+                "points": -0.0,
+                "text": "did not play: the whole 0.0 projection is lost"
+              },
+              {
+                "factor": "model_factor",
+                "points": -6.41,
+                "text": "weekly split applied x0.00 for wk 16 (opp PHI, away): -6.4 pts vs an even split \u2014 DvP, Elo tilt, weather and venue combined (per-factor split not stored in player_weekly.json)",
+                "factor_value": 0.0
+              }
+            ],
+            "expected_basis": "season components x 0.0000 (shipped / season projection)",
+            "unattributed": null,
+            "omitted": []
+          }
+        },
+        {
+          "gsis_id": "espn-4258173",
+          "name": "Nico Collins",
+          "position": "WR",
+          "team": "HOU",
+          "week": 16,
+          "projected": 12.95,
+          "low": 7.12,
+          "high": 18.78,
+          "actual": 4.3,
+          "verdict": "under",
+          "delta": -8.65,
+          "why": {
+            "source": "measured",
+            "summary": "UNDER by 8.7 (actual 4.3 vs 12.9 projected, band 7.1-18.8); efficiency -4.0, touchdowns -2.4, volume -2.2",
+            "reasons": [
+              {
+                "factor": "efficiency",
+                "points": -4.05,
+                "text": "0.50 vs 0.74 pts per carry (-0.2); 0.76 vs 1.52 pts per target (-3.8)"
+              },
+              {
+                "factor": "touchdowns",
+                "points": -2.42,
+                "text": "0 rushing TD vs 0.1 expected (-0.4); 0 receiving TD vs 0.3 expected (-2.1)"
+              },
+              {
+                "factor": "volume",
+                "points": -2.2,
+                "text": "1 carries vs 0.1 expected (+0.7); 5 targets vs 6.9 expected (-2.8)"
+              },
+              {
+                "factor": "model_factor",
+                "points": -1.39,
+                "text": "weekly split applied x0.90 for wk 16 (opp PHI, away): -1.4 pts vs an even split \u2014 DvP, Elo tilt, weather and venue combined (per-factor split not stored in player_weekly.json)",
+                "factor_value": 0.903
+              },
+              {
+                "factor": "game_script",
+                "points": null,
+                "text": "final 13-17 (home margin -4)"
+              }
+            ],
+            "expected_basis": "season components x 0.0531 (shipped / season projection)",
+            "unattributed": 0.02,
+            "omitted": []
+          }
+        },
+        {
+          "gsis_id": "espn-4362478",
+          "name": "Emari Demercado",
+          "position": "RB",
+          "team": "HOU",
+          "week": 16,
+          "projected": 3.81,
+          "low": 1.92,
+          "high": 5.69,
+          "actual": 7.2,
+          "verdict": "over",
+          "delta": 3.39,
+          "why": {
+            "source": "measured",
+            "summary": "OVER by 3.4 (actual 7.2 vs 3.8 projected, band 1.9-5.7); volume +8.7, efficiency -5.0, touchdowns -0.4",
+            "reasons": [
+              {
+                "factor": "volume",
+                "points": 8.68,
+                "text": "14 carries vs 2.9 expected (+7.9); 2 targets vs 1.3 expected (+0.8)"
+              },
+              {
+                "factor": "efficiency",
+                "points": -5.03,
+                "text": "0.39 vs 0.71 pts per carry (-4.5); 0.90 vs 1.15 pts per target (-0.5)"
+              },
+              {
+                "factor": "touchdowns",
+                "points": -0.38,
+                "text": "0 receiving TD vs 0.1 expected (-0.4)"
+              },
+              {
+                "factor": "model_factor",
+                "points": -0.11,
+                "text": "weekly split applied x0.97 for wk 16 (opp PHI, away): -0.1 pts vs an even split \u2014 DvP, Elo tilt, weather and venue combined (per-factor split not stored in player_weekly.json)",
+                "factor_value": 0.972
+              },
+              {
+                "factor": "game_script",
+                "points": null,
+                "text": "final 13-17 (home margin -4)"
+              }
+            ],
+            "expected_basis": "season components x 0.0572 (shipped / season projection)",
+            "unattributed": 0.12,
+            "omitted": []
+          }
+        },
+        {
+          "gsis_id": "espn-4372414",
+          "name": "Elijah Moore",
+          "position": "WR",
+          "team": "PHI",
+          "week": 16,
+          "projected": 3.92,
+          "low": 2.16,
+          "high": 5.68,
+          "actual": -0.2,
+          "verdict": "under",
+          "delta": -4.12,
+          "why": {
+            "source": "measured",
+            "summary": "UNDER by 4.1 (actual -0.2 vs 3.9 projected, band 2.2-5.7); volume -2.7, touchdowns -0.8, efficiency -0.6",
+            "reasons": [
+              {
+                "factor": "volume",
+                "points": -2.7,
+                "text": "1 carries vs 0.8 expected (+0.1); 0 targets vs 2.3 expected (-2.8)"
+              },
+              {
+                "factor": "touchdowns",
+                "points": -0.81,
+                "text": "0 rushing TD vs 0.1 expected (-0.8)"
+              },
+              {
+                "factor": "efficiency",
+                "points": -0.6,
+                "text": "-0.20 vs 0.40 pts per carry (-0.6); 0.00 vs 1.19 pts per target (-0.0)"
+              },
+              {
+                "factor": "model_factor",
+                "points": -0.17,
+                "text": "weekly split applied x0.96 for wk 16 (opp HOU, home): -0.2 pts vs an even split \u2014 DvP, Elo tilt, weather and venue combined (per-factor split not stored in player_weekly.json)",
+                "factor_value": 0.958
+              },
+              {
+                "factor": "game_script",
+                "points": null,
+                "text": "final 13-17 (home margin -4)"
+              }
+            ],
+            "expected_basis": "season components x 0.0563 (shipped / season projection)",
+            "unattributed": -0.01,
+            "omitted": []
+          }
+        },
+        {
+          "gsis_id": "espn-4428850",
+          "name": "Dontayvion Wicks",
+          "position": "WR",
+          "team": "PHI",
+          "week": 16,
+          "projected": 5.0,
+          "low": 2.08,
+          "high": 7.93,
+          "actual": null,
+          "verdict": "dnp",
+          "delta": null,
+          "why": {
+            "source": "measured",
+            "summary": "DNP: projected 5.0, no played row",
+            "reasons": [
+              {
+                "factor": "availability",
+                "points": -5.0,
+                "text": "did not play: the whole 5.0 projection is lost"
+              },
+              {
+                "factor": "model_factor",
+                "points": -0.22,
+                "text": "weekly split applied x0.96 for wk 16 (opp HOU, home): -0.2 pts vs an even split \u2014 DvP, Elo tilt, weather and venue combined (per-factor split not stored in player_weekly.json)",
+                "factor_value": 0.958
+              }
+            ],
+            "expected_basis": "season components x 0.0564 (shipped / season projection)",
+            "unattributed": null,
+            "omitted": []
+          }
+        },
+        {
+          "gsis_id": "espn-4429013",
+          "name": "Tank Bigsby",
+          "position": "RB",
+          "team": "PHI",
+          "week": 16,
+          "projected": 4.7,
+          "low": 2.37,
+          "high": 7.03,
+          "actual": 13.7,
+          "verdict": "over",
+          "delta": 9.0,
+          "why": {
+            "source": "measured",
+            "summary": "OVER by 9.0 (actual 13.7 vs 4.7 projected, band 2.4-7.0); volume +6.2, touchdowns +5.0, efficiency -2.2",
+            "reasons": [
+              {
+                "factor": "volume",
+                "points": 6.23,
+                "text": "12 carries vs 5.5 expected (+3.7); 2 targets vs 0.3 expected (+2.6)"
+              },
+              {
+                "factor": "touchdowns",
+                "points": 4.95,
+                "text": "1 rushing TD vs 0.2 expected (+5.0)"
+              },
+              {
+                "factor": "efficiency",
+                "points": -2.18,
+                "text": "0.58 vs 0.56 pts per carry (+0.1); 0.40 vs 1.55 pts per target (-2.3)"
+              },
+              {
+                "factor": "model_factor",
+                "points": -0.05,
+                "text": "weekly split applied x0.99 for wk 16 (opp HOU, home): -0.0 pts vs an even split \u2014 DvP, Elo tilt, weather and venue combined (per-factor split not stored in player_weekly.json)",
+                "factor_value": 0.99
+              },
+              {
+                "factor": "game_script",
+                "points": null,
+                "text": "final 13-17 (home margin -4)"
+              }
+            ],
+            "expected_basis": "season components x 0.0582 (shipped / season projection)",
+            "unattributed": 0.0,
+            "omitted": []
+          }
+        },
+        {
+          "gsis_id": "espn-4429022",
+          "name": "Kayshon Boutte",
+          "position": "WR",
+          "team": "HOU",
+          "week": 16,
+          "projected": 6.59,
+          "low": 3.03,
+          "high": 10.15,
+          "actual": 0.0,
+          "verdict": "under",
+          "delta": -6.59,
+          "why": {
+            "source": "measured",
+            "summary": "UNDER by 6.6 (actual 0.0 vs 6.6 projected, band 3.0-10.2)",
+            "reasons": [
+              {
+                "factor": "model_factor",
+                "points": -0.7,
+                "text": "weekly split applied x0.90 for wk 16 (opp PHI, away): -0.7 pts vs an even split \u2014 DvP, Elo tilt, weather and venue combined (per-factor split not stored in player_weekly.json)",
+                "factor_value": 0.904
+              }
+            ],
+            "expected_basis": "season components x 0.0532 (shipped / season projection)",
+            "unattributed": null,
+            "omitted": [
+              "stat line absent for this player-week: touchdowns/volume/efficiency/turnovers omitted"
+            ]
+          }
+        },
+        {
+          "gsis_id": "espn-4429059",
+          "name": "Woody Marks",
+          "position": "RB",
+          "team": "HOU",
+          "week": 16,
+          "projected": 8.9,
+          "low": 4.5,
+          "high": 13.31,
+          "actual": 9.9,
+          "verdict": "met",
+          "delta": 1.0,
+          "why": {
+            "source": "measured",
+            "summary": "MET by 1.0 (actual 9.9 vs 8.9 projected, band 4.5-13.3)",
+            "reasons": [
+              {
+                "factor": "model_factor",
+                "points": -0.26,
+                "text": "weekly split applied x0.97 for wk 16 (opp PHI, away): -0.3 pts vs an even split \u2014 DvP, Elo tilt, weather and venue combined (per-factor split not stored in player_weekly.json)",
+                "factor_value": 0.971
+              },
+              {
+                "factor": "game_script",
+                "points": null,
+                "text": "final 13-17 (home margin -4)"
+              }
+            ],
+            "expected_basis": null,
+            "unattributed": null,
+            "omitted": [
+              "no season components in player_weekly.json: expectations omitted"
+            ]
+          }
+        },
+        {
+          "gsis_id": "espn-4429939",
+          "name": "Jawhar Jordan",
+          "position": "RB",
+          "team": "HOU",
+          "week": 16,
+          "projected": 4.45,
+          "low": 1.85,
+          "high": 7.06,
+          "actual": null,
+          "verdict": "dnp",
+          "delta": null,
+          "why": {
+            "source": "measured",
+            "summary": "DNP: projected 4.5, no played row",
+            "reasons": [
+              {
+                "factor": "availability",
+                "points": -4.45,
+                "text": "did not play: the whole 4.5 projection is lost"
+              },
+              {
+                "factor": "model_factor",
+                "points": -0.13,
+                "text": "weekly split applied x0.97 for wk 16 (opp PHI, away): -0.1 pts vs an even split \u2014 DvP, Elo tilt, weather and venue combined (per-factor split not stored in player_weekly.json)",
+                "factor_value": 0.971
+              }
+            ],
+            "expected_basis": "season components x 0.0571 (shipped / season projection)",
+            "unattributed": null,
+            "omitted": []
+          }
+        },
+        {
+          "gsis_id": "espn-4432577",
+          "name": "C.J. Stroud",
+          "position": "QB",
+          "team": "HOU",
+          "week": 16,
+          "projected": 13.26,
+          "low": 7.77,
+          "high": 18.75,
+          "actual": 14.06,
+          "verdict": "met",
+          "delta": 0.8,
+          "why": {
+            "source": "measured",
+            "summary": "MET by 0.8 (actual 14.1 vs 13.3 projected, band 7.8-18.8); efficiency -4.2, touchdowns +2.8, volume +1.2",
+            "reasons": [
+              {
+                "factor": "efficiency",
+                "points": -4.17,
+                "text": "0.16 vs 0.29 pts per attempt (-3.5); 0.30 vs 0.44 pts per carry (-0.7)"
+              },
+              {
+                "factor": "touchdowns",
+                "points": 2.8,
+                "text": "2 passing TD vs 1.2 expected (+3.2); 0 rushing TD vs 0.1 expected (-0.4)"
+              },
+              {
+                "factor": "volume",
+                "points": 1.17,
+                "text": "28 pass attempts vs 26.9 expected (+0.3); 5 carries vs 3.1 expected (+0.8)"
+              },
+              {
+                "factor": "model_factor",
+                "points": 0.71,
+                "text": "weekly split applied x1.06 for wk 16 (opp PHI, away): +0.7 pts vs an even split \u2014 DvP, Elo tilt, weather and venue combined (per-factor split not stored in player_weekly.json)",
+                "factor_value": 1.057
+              },
+              {
+                "factor": "game_script",
+                "points": null,
+                "text": "final 13-17 (home margin -4)"
+              }
+            ],
+            "expected_basis": "season components x 0.0622 (shipped / season projection)",
+            "unattributed": 1.0,
+            "omitted": []
+          }
+        },
+        {
+          "gsis_id": "espn-4432708",
+          "name": "Marvin Harrison Jr.",
+          "position": "WR",
+          "team": "HOU",
+          "week": 16,
+          "projected": 9.31,
+          "low": 5.12,
+          "high": 13.5,
+          "actual": 18.6,
+          "verdict": "over",
+          "delta": 9.29,
+          "why": {
+            "source": "measured",
+            "summary": "OVER by 9.3 (actual 18.6 vs 9.3 projected, band 5.1-13.5); touchdowns +4.2, volume +3.7, efficiency +1.4",
+            "reasons": [
+              {
+                "factor": "touchdowns",
+                "points": 4.25,
+                "text": "1 receiving TD vs 0.3 expected (+4.2)"
+              },
+              {
+                "factor": "volume",
+                "points": 3.74,
+                "text": "8 targets vs 5.3 expected (+3.7)"
+              },
+              {
+                "factor": "efficiency",
+                "points": 1.44,
+                "text": "1.58 vs 1.40 pts per target (+1.4)"
+              },
+              {
+                "factor": "model_factor",
+                "points": -0.99,
+                "text": "weekly split applied x0.90 for wk 16 (opp PHI, away): -1.0 pts vs an even split \u2014 DvP, Elo tilt, weather and venue combined (per-factor split not stored in player_weekly.json)",
+                "factor_value": 0.904
+              },
+              {
+                "factor": "game_script",
+                "points": null,
+                "text": "final 13-17 (home margin -4)"
+              }
+            ],
+            "expected_basis": "season components x 0.0532 (shipped / season projection)",
+            "unattributed": -0.14,
+            "omitted": []
+          }
+        },
+        {
+          "gsis_id": "espn-4586312",
+          "name": "Jaylin Noel",
+          "position": "WR",
+          "team": "HOU",
+          "week": 16,
+          "projected": 3.69,
+          "low": 2.03,
+          "high": 5.35,
+          "actual": null,
+          "verdict": "dnp",
+          "delta": null,
+          "why": {
+            "source": "measured",
+            "summary": "DNP: projected 3.7, no played row",
+            "reasons": [
+              {
+                "factor": "availability",
+                "points": -3.69,
+                "text": "did not play: the whole 3.7 projection is lost"
+              },
+              {
+                "factor": "model_factor",
+                "points": -0.39,
+                "text": "weekly split applied x0.90 for wk 16 (opp PHI, away): -0.4 pts vs an even split \u2014 DvP, Elo tilt, weather and venue combined (per-factor split not stored in player_weekly.json)",
+                "factor_value": 0.903
+              }
+            ],
+            "expected_basis": "season components x 0.0531 (shipped / season projection)",
+            "unattributed": null,
+            "omitted": []
+          }
+        },
+        {
+          "gsis_id": "espn-4686422",
+          "name": "Xavier Hutchinson",
+          "position": "WR",
+          "team": "HOU",
+          "week": 16,
+          "projected": 3.9,
+          "low": 2.14,
+          "high": 5.65,
+          "actual": 3.5,
+          "verdict": "met",
+          "delta": -0.4,
+          "why": {
+            "source": "measured",
+            "summary": "MET by 0.4 (actual 3.5 vs 3.9 projected, band 2.1-5.7); volume +5.0, efficiency -4.7, touchdowns -0.7",
+            "reasons": [
+              {
+                "factor": "volume",
+                "points": 5.0,
+                "text": "0 carries vs 0.1 expected (-0.1); 6 targets vs 2.3 expected (+5.1)"
+              },
+              {
+                "factor": "efficiency",
+                "points": -4.68,
+                "text": "0.00 vs 0.75 pts per carry (-0.0); 0.58 vs 1.36 pts per target (-4.7)"
+              },
+              {
+                "factor": "touchdowns",
+                "points": -0.7,
+                "text": "0 receiving TD vs 0.1 expected (-0.7)"
+              },
+              {
+                "factor": "model_factor",
+                "points": -0.42,
+                "text": "weekly split applied x0.90 for wk 16 (opp PHI, away): -0.4 pts vs an even split \u2014 DvP, Elo tilt, weather and venue combined (per-factor split not stored in player_weekly.json)",
+                "factor_value": 0.904
+              },
+              {
+                "factor": "game_script",
+                "points": null,
+                "text": "final 13-17 (home margin -4)"
+              }
+            ],
+            "expected_basis": "season components x 0.0532 (shipped / season projection)",
+            "unattributed": -0.02,
+            "omitted": []
+          }
+        }
+      ],
       "summary": {
         "picks": {
-          "n": 0,
-          "won": 0,
-          "pct": null,
-          "brier": null,
-          "right": 0,
+          "n": 1,
+          "won": 1,
+          "pct": 1.0,
+          "brier": 0.141,
+          "right": 1,
           "wrong": 0,
-          "tbd": 16
+          "tbd": 15
         },
         "parlays": {
-          "n": 66,
+          "n": 68,
           "hit": 0,
-          "miss": 0,
-          "pending": 66,
-          "legs_n": 177,
-          "legs_hit": 0,
+          "miss": 4,
+          "pending": 63,
+          "legs_n": 181,
+          "legs_hit": 12,
           "buckets": {
             "all_hit": 0,
-            "push": 0,
-            "partial": 0,
-            "all_missed": 0,
-            "pending": 66
+            "push": 1,
+            "partial": 2,
+            "all_missed": 2,
+            "pending": 63
           },
           "stake_100": {
             "week": {
@@ -239754,30 +240699,35 @@
               "note": "$100 flat on each of the 18 week-scope parlays: 0 graded (0 all_hit paid, 0 push with pushed legs at 1.0, 0 lost -100), 18 pending excluded; leg decimal = 1/implied_prob of the as-made R58 ledger row (moneyline/spread), 0 leg(s) with no book price (props, or no ledger row) assumed at -110 (1.9091); net_vig2 re-prices every leg at implied x 1.02 capped at 0.99. Display-only money, never a model input."
             },
             "game": {
-              "n": 48,
-              "graded": 0,
+              "n": 50,
+              "graded": 5,
               "hit": 0,
-              "push": 0,
-              "staked": 0.0,
-              "net_fair": null,
-              "net_vig2": null,
-              "assumed_price_legs": 0,
-              "note": "$100 flat on each of the 48 game-scope parlays: 0 graded (0 all_hit paid, 0 push with pushed legs at 1.0, 0 lost -100), 48 pending excluded; leg decimal = 1/implied_prob of the as-made R58 ledger row (moneyline/spread), 0 leg(s) with no book price (props, or no ledger row) assumed at -110 (1.9091); net_vig2 re-prices every leg at implied x 1.02 capped at 0.99. Display-only money, never a model input."
+              "push": 1,
+              "staked": 500.0,
+              "net_fair": -366.51,
+              "net_vig2": -369.12,
+              "assumed_price_legs": 7,
+              "note": "$100 flat on each of the 50 game-scope parlays: 5 graded (0 all_hit paid, 1 push with pushed legs at 1.0, 4 lost -100), 45 pending excluded; leg decimal = 1/implied_prob of the as-made R58 ledger row (moneyline/spread), 7 leg(s) with no book price (props, or no ledger row) assumed at -110 (1.9091); net_vig2 re-prices every leg at implied x 1.02 capped at 0.99. Display-only money, never a model input."
             }
           }
         },
         "learning": {
-          "graded_locks": 0,
-          "refit": null,
-          "note": "no graded receipts in this week's lock file yet (0 rows pending)"
+          "graded_locks": 1,
+          "refit": {
+            "archived_utc": "2026-12-25T03:41:45Z",
+            "n_resolved": 222,
+            "adopted": false,
+            "verdict": "held"
+          },
+          "note": "1 receipts agree with the captured FINAL scores. The newest refit archive records its count without identifying its receipt set."
         },
         "players": {
-          "n": 0,
-          "over": 0,
-          "under": 0,
-          "met": 0,
-          "dnp": 0,
-          "band_coverage": null
+          "n": 20,
+          "over": 3,
+          "under": 5,
+          "met": 5,
+          "dnp": 7,
+          "band_coverage": 0.3846
         }
       }
     },
@@ -240140,7 +241090,7 @@
     }
   },
   "learning": {
-    "graded_locks_total": 222,
+    "graded_locks_total": 223,
     "refit": {
       "archived_utc": "2026-12-25T03:41:45Z",
       "n_resolved": 222,
@@ -240148,7 +241098,7 @@
       "verdict": "held"
     },
     "consumed_all": null,
-    "note": "222 receipts agree with the captured FINAL scores. The newest refit recorded 222 receipts without identifying their membership."
+    "note": "223 receipts agree with the captured FINAL scores. The newest refit recorded 222 receipts without identifying their membership."
   },
   "players_season": {
     "espn-11252": {
@@ -240701,12 +241651,12 @@
       "name": "Zach Ertz",
       "position": "TE",
       "team": "WAS",
-      "weeks": 14,
+      "weeks": 15,
       "over": 0,
       "met": 4,
-      "under": 4,
+      "under": 5,
       "dnp": 6,
-      "met_rate": 0.2857,
+      "met_rate": 0.2667,
       "by_week": {
         "1": {
           "verdict": "dnp",
@@ -240791,6 +241741,12 @@
           "delta": -3.9,
           "actual": 3.2,
           "projected": 7.1
+        },
+        "16": {
+          "verdict": "under",
+          "delta": -6.82,
+          "actual": 0.0,
+          "projected": 6.82
         }
       }
     },
@@ -244194,12 +245150,12 @@
       "name": "Dalton Schultz",
       "position": "TE",
       "team": "HOU",
-      "weeks": 14,
+      "weeks": 15,
       "over": 1,
       "met": 10,
-      "under": 3,
+      "under": 4,
       "dnp": 0,
-      "met_rate": 0.7143,
+      "met_rate": 0.6667,
       "by_week": {
         "1": {
           "verdict": "met",
@@ -244284,6 +245240,12 @@
           "delta": -0.84,
           "actual": 8.6,
           "projected": 9.44
+        },
+        "16": {
+          "verdict": "under",
+          "delta": -7.84,
+          "actual": 0.0,
+          "projected": 7.84
         }
       }
     },
@@ -244291,12 +245253,12 @@
       "name": "Dallas Goedert",
       "position": "TE",
       "team": "PHI",
-      "weeks": 14,
+      "weeks": 15,
       "over": 1,
-      "met": 6,
+      "met": 7,
       "under": 2,
       "dnp": 5,
-      "met_rate": 0.4286,
+      "met_rate": 0.4667,
       "by_week": {
         "1": {
           "verdict": "over",
@@ -244381,6 +245343,12 @@
           "delta": null,
           "actual": null,
           "projected": 9.97
+        },
+        "16": {
+          "verdict": "met",
+          "delta": -3.0,
+          "actual": 6.9,
+          "projected": 9.9
         }
       }
     },
@@ -246554,12 +247522,12 @@
       "name": "Saquon Barkley",
       "position": "RB",
       "team": "PHI",
-      "weeks": 14,
+      "weeks": 15,
       "over": 0,
       "met": 9,
       "under": 3,
-      "dnp": 2,
-      "met_rate": 0.6429,
+      "dnp": 3,
+      "met_rate": 0.6,
       "by_week": {
         "1": {
           "verdict": "met",
@@ -246644,6 +247612,12 @@
           "delta": -6.3,
           "actual": 7.6,
           "projected": 13.9
+        },
+        "16": {
+          "verdict": "dnp",
+          "delta": null,
+          "actual": null,
+          "projected": 0.0
         }
       }
     },
@@ -247033,12 +248007,12 @@
       "name": "David Montgomery",
       "position": "RB",
       "team": "HOU",
-      "weeks": 13,
+      "weeks": 14,
       "over": 1,
       "met": 6,
       "under": 1,
-      "dnp": 5,
-      "met_rate": 0.4615,
+      "dnp": 6,
+      "met_rate": 0.4286,
       "by_week": {
         "1": {
           "verdict": "over",
@@ -247117,6 +248091,12 @@
           "delta": null,
           "actual": null,
           "projected": 9.35
+        },
+        "16": {
+          "verdict": "dnp",
+          "delta": null,
+          "actual": null,
+          "projected": 9.45
         }
       }
     },
@@ -248155,12 +249135,12 @@
       "name": "Jalen Hurts",
       "position": "QB",
       "team": "PHI",
-      "weeks": 14,
+      "weeks": 15,
       "over": 0,
       "met": 5,
       "under": 0,
-      "dnp": 9,
-      "met_rate": 0.3571,
+      "dnp": 10,
+      "met_rate": 0.3333,
       "by_week": {
         "1": {
           "verdict": "met",
@@ -248241,6 +249221,12 @@
           "projected": 0.0
         },
         "15": {
+          "verdict": "dnp",
+          "delta": null,
+          "actual": null,
+          "projected": 0.0
+        },
+        "16": {
           "verdict": "dnp",
           "delta": null,
           "actual": null,
@@ -249672,12 +250658,12 @@
       "name": "DeVonta Smith",
       "position": "WR",
       "team": "PHI",
-      "weeks": 14,
+      "weeks": 15,
       "over": 4,
-      "met": 4,
+      "met": 5,
       "under": 1,
       "dnp": 5,
-      "met_rate": 0.2857,
+      "met_rate": 0.3333,
       "by_week": {
         "1": {
           "verdict": "met",
@@ -249762,6 +250748,12 @@
           "delta": 7.74,
           "actual": 19.9,
           "projected": 12.16
+        },
+        "16": {
+          "verdict": "met",
+          "delta": -4.7,
+          "actual": 7.4,
+          "projected": 12.1
         }
       }
     },
@@ -250388,11 +251380,11 @@
       "name": "Davis Mills",
       "position": "QB",
       "team": "HOU",
-      "weeks": 14,
+      "weeks": 15,
       "over": 1,
       "met": 0,
       "under": 0,
-      "dnp": 13,
+      "dnp": 14,
       "met_rate": 0.0,
       "by_week": {
         "1": {
@@ -250474,6 +251466,12 @@
           "projected": 0.0
         },
         "15": {
+          "verdict": "dnp",
+          "delta": null,
+          "actual": null,
+          "projected": 0.0
+        },
+        "16": {
           "verdict": "dnp",
           "delta": null,
           "actual": null,
@@ -250873,12 +251871,12 @@
       "name": "Nico Collins",
       "position": "WR",
       "team": "HOU",
-      "weeks": 14,
+      "weeks": 15,
       "over": 3,
       "met": 7,
-      "under": 2,
+      "under": 3,
       "dnp": 2,
-      "met_rate": 0.5,
+      "met_rate": 0.4667,
       "by_week": {
         "1": {
           "verdict": "over",
@@ -250963,6 +251961,12 @@
           "delta": -5.46,
           "actual": 8.7,
           "projected": 14.16
+        },
+        "16": {
+          "verdict": "under",
+          "delta": -8.65,
+          "actual": 4.3,
+          "projected": 12.95
         }
       }
     },
@@ -253554,12 +254558,12 @@
       "name": "Emari Demercado",
       "position": "RB",
       "team": "DAL",
-      "weeks": 11,
-      "over": 0,
+      "weeks": 12,
+      "over": 1,
       "met": 1,
       "under": 4,
       "dnp": 6,
-      "met_rate": 0.0909,
+      "met_rate": 0.0833,
       "by_week": {
         "1": {
           "verdict": "under",
@@ -253626,6 +254630,12 @@
           "delta": null,
           "actual": null,
           "projected": 3.76
+        },
+        "16": {
+          "verdict": "over",
+          "delta": 3.39,
+          "actual": 7.2,
+          "projected": 3.81
         }
       }
     },
@@ -254585,10 +255595,10 @@
       "name": "Elijah Moore",
       "position": "WR",
       "team": "PHI",
-      "weeks": 5,
+      "weeks": 6,
       "over": 2,
       "met": 0,
-      "under": 3,
+      "under": 4,
       "dnp": 0,
       "met_rate": 0.0,
       "by_week": {
@@ -254621,6 +255631,12 @@
           "delta": 1.86,
           "actual": 4.2,
           "projected": 2.34
+        },
+        "16": {
+          "verdict": "under",
+          "delta": -4.12,
+          "actual": -0.2,
+          "projected": 3.92
         }
       }
     },
@@ -257079,12 +258095,12 @@
       "name": "Dontayvion Wicks",
       "position": "WR",
       "team": "PHI",
-      "weeks": 14,
+      "weeks": 15,
       "over": 3,
       "met": 3,
       "under": 0,
-      "dnp": 8,
-      "met_rate": 0.2143,
+      "dnp": 9,
+      "met_rate": 0.2,
       "by_week": {
         "1": {
           "verdict": "over",
@@ -257169,6 +258185,12 @@
           "delta": null,
           "actual": null,
           "projected": 5.02
+        },
+        "16": {
+          "verdict": "dnp",
+          "delta": null,
+          "actual": null,
+          "projected": 5.0
         }
       }
     },
@@ -257176,12 +258198,12 @@
       "name": "Tank Bigsby",
       "position": "RB",
       "team": "PHI",
-      "weeks": 14,
-      "over": 2,
+      "weeks": 15,
+      "over": 3,
       "met": 1,
       "under": 3,
       "dnp": 8,
-      "met_rate": 0.0714,
+      "met_rate": 0.0667,
       "by_week": {
         "1": {
           "verdict": "under",
@@ -257266,6 +258288,12 @@
           "delta": -3.37,
           "actual": 1.3,
           "projected": 4.67
+        },
+        "16": {
+          "verdict": "over",
+          "delta": 9.0,
+          "actual": 13.7,
+          "projected": 4.7
         }
       }
     },
@@ -257273,12 +258301,12 @@
       "name": "Kayshon Boutte",
       "position": "WR",
       "team": "HOU",
-      "weeks": 14,
+      "weeks": 15,
       "over": 2,
       "met": 6,
-      "under": 2,
+      "under": 3,
       "dnp": 4,
-      "met_rate": 0.4286,
+      "met_rate": 0.4,
       "by_week": {
         "1": {
           "verdict": "under",
@@ -257363,6 +258391,12 @@
           "delta": null,
           "actual": null,
           "projected": 7.2
+        },
+        "16": {
+          "verdict": "under",
+          "delta": -6.59,
+          "actual": 0.0,
+          "projected": 6.59
         }
       }
     },
@@ -257467,12 +258501,12 @@
       "name": "Woody Marks",
       "position": "RB",
       "team": "HOU",
-      "weeks": 14,
+      "weeks": 15,
       "over": 0,
-      "met": 13,
+      "met": 14,
       "under": 0,
       "dnp": 1,
-      "met_rate": 0.9286,
+      "met_rate": 0.9333,
       "by_week": {
         "1": {
           "verdict": "met",
@@ -257557,6 +258591,12 @@
           "delta": -4.2,
           "actual": 4.6,
           "projected": 8.8
+        },
+        "16": {
+          "verdict": "met",
+          "delta": 1.0,
+          "actual": 9.9,
+          "projected": 8.9
         }
       }
     },
@@ -258340,12 +259380,12 @@
       "name": "Jawhar Jordan",
       "position": "RB",
       "team": "HOU",
-      "weeks": 14,
+      "weeks": 15,
       "over": 1,
       "met": 2,
       "under": 0,
-      "dnp": 11,
-      "met_rate": 0.1429,
+      "dnp": 12,
+      "met_rate": 0.1333,
       "by_week": {
         "1": {
           "verdict": "dnp",
@@ -258430,6 +259470,12 @@
           "delta": -2.4,
           "actual": 2.0,
           "projected": 4.4
+        },
+        "16": {
+          "verdict": "dnp",
+          "delta": null,
+          "actual": null,
+          "projected": 4.45
         }
       }
     },
@@ -260135,12 +261181,12 @@
       "name": "C.J. Stroud",
       "position": "QB",
       "team": "HOU",
-      "weeks": 14,
+      "weeks": 15,
       "over": 7,
-      "met": 7,
+      "met": 8,
       "under": 0,
       "dnp": 0,
-      "met_rate": 0.5,
+      "met_rate": 0.5333,
       "by_week": {
         "1": {
           "verdict": "over",
@@ -260225,6 +261271,12 @@
           "delta": -1.16,
           "actual": 8.9,
           "projected": 10.06
+        },
+        "16": {
+          "verdict": "met",
+          "delta": 0.8,
+          "actual": 14.06,
+          "projected": 13.26
         }
       }
     },
@@ -260426,12 +261478,12 @@
       "name": "Marvin Harrison Jr.",
       "position": "WR",
       "team": "ARI",
-      "weeks": 14,
-      "over": 2,
+      "weeks": 15,
+      "over": 3,
       "met": 6,
       "under": 3,
       "dnp": 3,
-      "met_rate": 0.4286,
+      "met_rate": 0.4,
       "by_week": {
         "1": {
           "verdict": "under",
@@ -260516,6 +261568,12 @@
           "delta": 5.63,
           "actual": 15.8,
           "projected": 10.17
+        },
+        "16": {
+          "verdict": "over",
+          "delta": 9.29,
+          "actual": 18.6,
+          "projected": 9.31
         }
       }
     },
@@ -262453,12 +263511,12 @@
       "name": "Jaylin Noel",
       "position": "WR",
       "team": "HOU",
-      "weeks": 14,
+      "weeks": 15,
       "over": 4,
       "met": 2,
       "under": 1,
-      "dnp": 7,
-      "met_rate": 0.1429,
+      "dnp": 8,
+      "met_rate": 0.1333,
       "by_week": {
         "1": {
           "verdict": "over",
@@ -262543,6 +263601,12 @@
           "delta": null,
           "actual": null,
           "projected": 4.03
+        },
+        "16": {
+          "verdict": "dnp",
+          "delta": null,
+          "actual": null,
+          "projected": 3.69
         }
       }
     },
@@ -264831,12 +265895,12 @@
       "name": "Xavier Hutchinson",
       "position": "WR",
       "team": "HOU",
-      "weeks": 14,
+      "weeks": 15,
       "over": 10,
-      "met": 3,
+      "met": 4,
       "under": 1,
       "dnp": 0,
-      "met_rate": 0.2143,
+      "met_rate": 0.2667,
       "by_week": {
         "1": {
           "verdict": "over",
@@ -264921,6 +265985,12 @@
           "delta": 2.28,
           "actual": 6.4,
           "projected": 4.12
+        },
+        "16": {
+          "verdict": "met",
+          "delta": -0.4,
+          "actual": 3.5,
+          "projected": 3.9
         }
       }
     },
@@ -267461,8 +268531,8 @@
     }
   },
   "sources": {
-    "schedule_full": "2026-12-25T03:04:18Z",
-    "game_predictions": "2026-12-25T03:41:47Z",
+    "schedule_full": "2026-12-25T03:41:47Z",
+    "game_predictions": "2026-12-25T17:14:07Z",
     "locks": [
       "data/snapshots/2026_wk01_games_open.json",
       "data/snapshots/2026_wk02_games_open.json",
@@ -267482,16 +268552,16 @@
       "data/snapshots/2026_wk16_games_open.json"
     ],
     "model_tuning": "2026-07-15T12:00:00Z",
-    "estimate_scores": "2026-12-25T03:44:37Z",
-    "player_weekly": "2026-12-25T03:43:39Z",
-    "player_projections": "2026-12-25T03:41:47Z",
-    "injuries": "2026-12-25T03:41:56Z",
-    "weather_forecast": "2026-12-25T03:03:59Z",
-    "weather_forecast_archive": "2026-12-25T03:04:03Z",
-    "parlays": "2026-12-25T03:41:47Z",
-    "estimate_ledger": "2026-12-25T03:07:37Z",
-    "parlay_ledger": "2026-12-25T03:44:41Z",
-    "parlay_leg_scores": "2026-12-25T03:44:42Z",
+    "estimate_scores": "2026-12-25T17:17:57Z",
+    "player_weekly": "2026-12-25T17:16:18Z",
+    "player_projections": "2026-12-25T17:14:07Z",
+    "injuries": "2026-12-25T17:14:21Z",
+    "weather_forecast": "2026-12-25T17:13:49Z",
+    "weather_forecast_archive": "2026-12-25T17:13:51Z",
+    "parlays": "2026-12-25T17:14:07Z",
+    "estimate_ledger": "2026-12-25T17:17:38Z",
+    "parlay_ledger": "2026-12-25T17:18:02Z",
+    "parlay_leg_scores": "2026-12-25T17:18:02Z",
     "parlay_archives": [
       1,
       2,
@@ -267510,11 +268580,12 @@
       15,
       16
     ],
-    "finals": "ESPN grading capture 2026-12-25T03:41:45.037499Z (manifest identity 004cdc49282d08937cedad652bc92d0dfa941ac0dcb267a7622341de3d7fd577, 224 observed FINAL, 0 verified prior review FINAL retained); captured schedule updated 2026-12-25T03:04:18Z",
+    "finals": "ESPN grading capture 2026-12-25T17:13:48.734052Z (manifest identity bc215ed8de58ab85b229d31323edf5c6d105c4197b75372ad300fc1cd4426cd4, 225 observed FINAL, 0 verified prior review FINAL retained); captured schedule updated 2026-12-25T03:41:47Z",
     "stats": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv",
     "snaps": "nflverse snap_counts"
   },
   "notes": [
+    "20 player results from verified finals in incomplete weeks. Review only until the full week is graded.",
     "wk 4: owner-excluded game(s) 401872965, 401872981 (config/excluded_games.json, R108) \u2014 0 leg(s) voided on 0 kept card(s); 3 card(s) made only of excluded legs dropped from the parlays, summary and $100 P&L",
     "wk 5: owner-excluded game(s) 401872965, 401872981 (config/excluded_games.json, R108) \u2014 19 leg(s) voided on 19 kept card(s); 3 card(s) made only of excluded legs dropped from the parlays, summary and $100 P&L",
     "wk 17: no parlays on file (parlays.json holds week 16)"
