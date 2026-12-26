@@ -1,17 +1,17 @@
 {
   "season": 2026,
-  "generated_utc": "2026-12-25T17:18:02Z",
+  "generated_utc": "2026-12-26T02:17:20Z",
   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv",
-  "finals_source": "ESPN grading capture 2026-12-25T17:13:48.734052Z (manifest identity bc215ed8de58ab85b229d31323edf5c6d105c4197b75372ad300fc1cd4426cd4, 225 observed FINAL, 0 verified prior review FINAL retained); captured schedule updated 2026-12-25T03:41:47Z",
+  "finals_source": "ESPN grading capture 2026-12-26T02:13:23.755804Z (manifest identity 75ed85e48b975eb96a3ece21df4f8b1e832883484b9607f85f1c1324ecda3670, 227 observed FINAL, 0 verified prior review FINAL retained); captured schedule updated 2026-12-25T17:14:07Z",
   "ledger": "data/estimates/parlays_2026.json",
   "rule": "prop hit = the market's yards >= the locked line; seed = parlay_builder.seed_prop_prob(locked p_team) on the same legs; only legs locked before kickoff are scored; a player with no stat line, a tie or a push is unresolved with a reason, never a miss",
   "weeks_resolved": 16,
   "legs": {
-    "on_file": 1282,
-    "locked": 1087,
-    "unlocked": 195,
-    "resolved": 955,
-    "unresolved": 116
+    "on_file": 1285,
+    "locked": 1089,
+    "unlocked": 196,
+    "resolved": 957,
+    "unresolved": 118
   },
   "skipped": null,
   "pooled": {
@@ -31,10 +31,10 @@
       }
     },
     "moneyline": {
-      "n": 234,
-      "hit_rate": 0.6239,
-      "log_loss": 0.617,
-      "brier": 0.2154
+      "n": 236,
+      "hit_rate": 0.6271,
+      "log_loss": 0.6156,
+      "brier": 0.2147
     },
     "spread": {
       "n": 137,
@@ -559,10 +559,10 @@
         }
       },
       "moneyline": {
-        "n": 1,
+        "n": 3,
         "hit_rate": 1.0,
-        "log_loss": 0.3086,
-        "brier": 0.0705
+        "log_loss": 0.407,
+        "brier": 0.115
       },
       "spread": {
         "n": 0,
@@ -1138,28 +1138,28 @@
       "game_id": "401873141",
       "market": "qb_pass_yds",
       "selection": "C. Williams 225+ pass yds",
-      "reason": "no_final"
+      "reason": "no_stat_line"
     },
     {
       "week": 16,
       "game_id": "401873141",
       "market": "wr_rec_yds",
       "selection": "R. Odunze 60+ rec yds",
-      "reason": "no_final"
+      "reason": "no_stat_line"
     },
     {
       "week": 16,
       "game_id": "401873142",
       "market": "rb_rush_yds",
       "selection": "J. Cook III 60+ rush yds",
-      "reason": "no_final"
+      "reason": "no_stat_line"
     },
     {
       "week": 16,
       "game_id": "401873142",
       "market": "wr_rec_yds",
       "selection": "C. Sutton 60+ rec yds",
-      "reason": "no_final"
+      "reason": "no_stat_line"
     },
     {
       "week": 16,
@@ -1220,8 +1220,22 @@
     {
       "week": 16,
       "game_id": "401873146",
+      "market": "rb_rush_yds",
+      "selection": "B. Robinson Jr. 60+ rush yds",
+      "reason": "no_final"
+    },
+    {
+      "week": 16,
+      "game_id": "401873146",
       "market": "wr_rec_yds",
       "selection": "D. London 60+ rec yds",
+      "reason": "no_final"
+    },
+    {
+      "week": 16,
+      "game_id": "401873146",
+      "market": "wr_rec_yds",
+      "selection": "E. Egbuka 60+ rec yds",
       "reason": "no_final"
     },
     {
@@ -18047,6 +18061,36 @@
       "seed_prob": 0.5938,
       "actual": 8.0,
       "hit": false
+    },
+    {
+      "week": 16,
+      "game_id": "401873141",
+      "market": "moneyline",
+      "selection": "CHI ML",
+      "team": "CHI",
+      "side": "home",
+      "line": null,
+      "model_prob": 0.723,
+      "actual": {
+        "home_score": 21,
+        "away_score": 19
+      },
+      "hit": true
+    },
+    {
+      "week": 16,
+      "game_id": "401873142",
+      "market": "moneyline",
+      "selection": "BUF ML",
+      "team": "BUF",
+      "side": "away",
+      "line": null,
+      "model_prob": 0.5554,
+      "actual": {
+        "home_score": 20,
+        "away_score": 24
+      },
+      "hit": true
     }
   ],
   "grading_policy": "event_bound_v1"
