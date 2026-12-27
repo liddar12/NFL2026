@@ -99297,6 +99297,78 @@
       "on_boundary": {},
       "adopted": false,
       "reason": "NEVER REGRESS: best off-grid candidate {'hfa_elo': 6.25, 'revert': 0.23125} scores 0.656466 HELD-OUT vs incumbent (hfa_elo=45.0 revert=0.450) at 0.655835 across 5 folds over n=228 resolved locks; the 0.0015 margin is not cleared, so the incumbent params are kept unchanged. should_adopt == false."
+    },
+    {
+      "generated_utc": "2026-12-27T23:36:16Z",
+      "kind": "game_params",
+      "objective": "log_loss",
+      "search": "coarse-to-fine box refinement (scripts/refit.search_axes)",
+      "axes": [
+        {
+          "name": "hfa_elo",
+          "lo": 0.0,
+          "hi": 120.0,
+          "min_step": 0.5
+        },
+        {
+          "name": "revert",
+          "lo": 0.0,
+          "hi": 0.9,
+          "min_step": 0.005
+        }
+      ],
+      "folds": 5,
+      "fold_candidates": [
+        {
+          "hfa_elo": 0.0,
+          "revert": 0.20375,
+          "n_train": 187,
+          "n_held": 47
+        },
+        {
+          "hfa_elo": 0.0,
+          "revert": 0.24875,
+          "n_train": 187,
+          "n_held": 47
+        },
+        {
+          "hfa_elo": 24.375,
+          "revert": 0.2,
+          "n_train": 187,
+          "n_held": 47
+        },
+        {
+          "hfa_elo": 9.375,
+          "revert": 0.34375,
+          "n_train": 187,
+          "n_held": 47
+        },
+        {
+          "hfa_elo": 30.5,
+          "revert": 0.355,
+          "n_train": 188,
+          "n_held": 46
+        }
+      ],
+      "evals": 3160,
+      "margin": 0.0015,
+      "n_resolved": 234,
+      "current": {
+        "hfa_elo": 45.0,
+        "revert": 0.45
+      },
+      "candidate": {
+        "hfa_elo": 6.75,
+        "revert": 0.2675
+      },
+      "current_loss": 0.658526,
+      "candidate_loss": 0.650562,
+      "heldout_current_loss": 0.658526,
+      "heldout_candidate_loss": 0.661276,
+      "improvement": -0.00275,
+      "on_boundary": {},
+      "adopted": false,
+      "reason": "NEVER REGRESS: best off-grid candidate {'hfa_elo': 6.75, 'revert': 0.2675} scores 0.661276 HELD-OUT vs incumbent (hfa_elo=45.0 revert=0.450) at 0.658526 across 5 folds over n=234 resolved locks; the 0.0015 margin is not cleared, so the incumbent params are kept unchanged. should_adopt == false."
     }
   ],
   "game_params": {
