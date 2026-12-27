@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-27T16:56:35Z",
+  "updated_utc": "2026-12-27T18:47:38Z",
   "default": "off",
   "players": {
     "espn-3918298": {
@@ -2079,35 +2079,6 @@
         "weeks": []
       }
     },
-    "espn-15864": {
-      "trajectory_adj": {
-        "value": 0.1007,
-        "source": "measured",
-        "why": "OLS slope +20.1 pts/yr over 5 seasons; QB age-curve residual +1.0553/yr (measured 2021-2025)",
-        "slope_pts_per_yr": 20.14,
-        "seasons_observed": 5
-      },
-      "stack_synergy": {
-        "value": 0.06,
-        "source": "ai_estimated",
-        "pair": "QB+WR",
-        "why": "QB+WR stacks compound in spike weeks; position-pair default, no measured stack data this build (AI estimate)"
-      },
-      "cold_adj": {
-        "value": -0.0559,
-        "source": "measured",
-        "why": "NYJ won 25% of sub-32F games vs 31% overall (4 cold games, measured 2021-2025) - low sample, treat gently",
-        "n": 4,
-        "weeks": [
-          8,
-          10,
-          14,
-          16,
-          17,
-          18
-        ]
-      }
-    },
     "espn-3915416": {
       "trajectory_adj": {
         "value": -0.092,
@@ -2366,6 +2337,35 @@
           14,
           16,
           17
+        ]
+      }
+    },
+    "espn-15864": {
+      "trajectory_adj": {
+        "value": 0.1007,
+        "source": "measured",
+        "why": "OLS slope +20.1 pts/yr over 5 seasons; QB age-curve residual +1.0553/yr (measured 2021-2025)",
+        "slope_pts_per_yr": 20.14,
+        "seasons_observed": 5
+      },
+      "stack_synergy": {
+        "value": 0.06,
+        "source": "ai_estimated",
+        "pair": "QB+WR",
+        "why": "QB+WR stacks compound in spike weeks; position-pair default, no measured stack data this build (AI estimate)"
+      },
+      "cold_adj": {
+        "value": -0.0559,
+        "source": "measured",
+        "why": "NYJ won 25% of sub-32F games vs 31% overall (4 cold games, measured 2021-2025) - low sample, treat gently",
+        "n": 4,
+        "weeks": [
+          8,
+          10,
+          14,
+          16,
+          17,
+          18
         ]
       }
     },
