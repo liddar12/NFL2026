@@ -1,8 +1,8 @@
 {
   "season": 2026,
-  "generated_utc": "2026-12-26T16:20:23Z",
+  "generated_utc": "2026-12-27T01:26:39Z",
   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv",
-  "finals_source": "ESPN grading capture 2026-12-26T16:16:45.471898Z (manifest identity 89a425733030394d5a294d5e87eddc33d86604659a3a174f6695baa781afc71b, 228 observed FINAL, 0 verified prior review FINAL retained); captured schedule updated 2026-12-26T02:13:44Z",
+  "finals_source": "ESPN grading capture 2026-12-27T01:23:06.994062Z (manifest identity d6d64966dadb6343b76c6f753f5c1017eb0d6025a124f7eeb1910e8d5d2bf576, 229 observed FINAL, 0 verified prior review FINAL retained); captured schedule updated 2026-12-26T16:17:04Z",
   "ledger": "data/estimates/parlays_2026.json",
   "rule": "prop hit = the market's yards >= the locked line; seed = parlay_builder.seed_prop_prob(locked p_team) on the same legs; only legs locked before kickoff are scored; a player with no stat line, a tie or a push is unresolved with a reason, never a miss",
   "weeks_resolved": 16,
@@ -10,7 +10,7 @@
     "on_file": 1285,
     "locked": 1089,
     "unlocked": 196,
-    "resolved": 964,
+    "resolved": 965,
     "unresolved": 112
   },
   "skipped": null,
@@ -31,10 +31,10 @@
       }
     },
     "moneyline": {
-      "n": 237,
-      "hit_rate": 0.6287,
-      "log_loss": 0.6149,
-      "brier": 0.2143
+      "n": 238,
+      "hit_rate": 0.6303,
+      "log_loss": 0.6141,
+      "brier": 0.2139
     },
     "spread": {
       "n": 137,
@@ -559,10 +559,10 @@
         }
       },
       "moneyline": {
-        "n": 4,
+        "n": 5,
         "hit_rate": 1.0,
-        "log_loss": 0.4154,
-        "brier": 0.118
+        "log_loss": 0.4171,
+        "brier": 0.1182
       },
       "spread": {
         "n": 0,
@@ -1152,14 +1152,14 @@
       "game_id": "401873145",
       "market": "qb_pass_yds",
       "selection": "J. Burrow 225+ pass yds",
-      "reason": "no_final"
+      "reason": "no_stat_line"
     },
     {
       "week": 16,
       "game_id": "401873145",
       "market": "wr_rec_yds",
       "selection": "J. Chase 60+ rec yds",
-      "reason": "no_final"
+      "reason": "no_stat_line"
     },
     {
       "week": 16,
@@ -18177,6 +18177,21 @@
       "model_prob": 0.6687,
       "seed_prob": 0.5574,
       "actual": 121.0,
+      "hit": true
+    },
+    {
+      "week": 16,
+      "game_id": "401873145",
+      "market": "moneyline",
+      "selection": "CIN ML",
+      "team": "CIN",
+      "side": "away",
+      "line": null,
+      "model_prob": 0.6546,
+      "actual": {
+        "home_score": 23,
+        "away_score": 41
+      },
       "hit": true
     }
   ],
