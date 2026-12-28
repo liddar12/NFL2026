@@ -2,7 +2,7 @@
   "kind": "atd_week",
   "season": 2026,
   "week": 16,
-  "generated_utc": "2026-12-28T02:57:05Z",
+  "generated_utc": "2026-12-28T20:48:56Z",
   "adopted": true,
   "verdict": "ADOPTED \u2014 beats the position base rate and opportunity-only share on log loss and Brier in every held-out season (2023, 2024, 2025), calibration slope inside [0.9, 1.1] in each; team TDs within 5% over 2024-25",
   "backtest_generated_utc": "2026-12-22T14:54:13Z",
@@ -16,11 +16,11 @@
   },
   "counts": {
     "app_players": 300,
-    "not_playable": 9,
+    "not_playable": 4,
     "no_game": 0,
     "no_history_id": 0,
     "presumed_active_non_app": 245,
-    "priced": 291
+    "priced": 296
   },
   "players": [
     {
@@ -3191,7 +3191,8 @@
       "raw_prob": 0.1403,
       "lambda_team": 2.013,
       "share": 0.0751,
-      "has_history": true
+      "has_history": true,
+      "availability": "QUESTIONABLE"
     },
     {
       "gsis_id": "espn-4569603",
@@ -4196,10 +4197,10 @@
       "game_id": "401873154",
       "side": "home",
       "selection": "J. Williams anytime TD",
-      "model_prob": 0.5798,
-      "raw_prob": 0.5798,
+      "model_prob": 0.422,
+      "raw_prob": 0.422,
       "lambda_team": 2.5657,
-      "share": 0.3379,
+      "share": 0.2137,
       "has_history": true
     },
     {
@@ -4212,11 +4213,12 @@
       "game_id": "401873154",
       "side": "home",
       "selection": "C. Lamb anytime TD",
-      "model_prob": 0.3277,
-      "raw_prob": 0.3277,
+      "model_prob": 0.2904,
+      "raw_prob": 0.2904,
       "lambda_team": 2.5657,
-      "share": 0.1547,
-      "has_history": true
+      "share": 0.1337,
+      "has_history": true,
+      "availability": "QUESTIONABLE"
     },
     {
       "gsis_id": "espn-4426354",
@@ -4228,10 +4230,42 @@
       "game_id": "401873154",
       "side": "home",
       "selection": "G. Pickens anytime TD",
-      "model_prob": 0.2871,
-      "raw_prob": 0.2871,
+      "model_prob": 0.2536,
+      "raw_prob": 0.2536,
       "lambda_team": 2.5657,
-      "share": 0.1319,
+      "share": 0.114,
+      "has_history": true
+    },
+    {
+      "gsis_id": "espn-4599739",
+      "nflverse_id": "00-0038551",
+      "player": "Kendre Miller",
+      "team": "DAL",
+      "position": "RB",
+      "market": "anytime_td",
+      "game_id": "401873154",
+      "side": "home",
+      "selection": "K. Miller anytime TD",
+      "model_prob": 0.2173,
+      "raw_prob": 0.2173,
+      "lambda_team": 2.5657,
+      "share": 0.0955,
+      "has_history": true
+    },
+    {
+      "gsis_id": "espn-4242355",
+      "nflverse_id": "00-0038041",
+      "player": "Jake Ferguson",
+      "team": "DAL",
+      "position": "TE",
+      "market": "anytime_td",
+      "game_id": "401873154",
+      "side": "home",
+      "selection": "J. Ferguson anytime TD",
+      "model_prob": 0.1891,
+      "raw_prob": 0.1891,
+      "lambda_team": 2.5657,
+      "share": 0.0817,
       "has_history": true
     },
     {
@@ -4244,10 +4278,26 @@
       "game_id": "401873154",
       "side": "home",
       "selection": "R. Flournoy anytime TD",
-      "model_prob": 0.1563,
-      "raw_prob": 0.1563,
+      "model_prob": 0.1366,
+      "raw_prob": 0.1366,
       "lambda_team": 2.5657,
-      "share": 0.0662,
+      "share": 0.0572,
+      "has_history": true
+    },
+    {
+      "gsis_id": "espn-4240603",
+      "nflverse_id": "00-0037563",
+      "player": "Malik Davis",
+      "team": "DAL",
+      "position": "RB",
+      "market": "anytime_td",
+      "game_id": "401873154",
+      "side": "home",
+      "selection": "M. Davis anytime TD",
+      "model_prob": 0.1295,
+      "raw_prob": 0.1295,
+      "lambda_team": 2.5657,
+      "share": 0.0541,
       "has_history": true
     },
     {
@@ -4260,10 +4310,10 @@
       "game_id": "401873154",
       "side": "home",
       "selection": "D. Prescott anytime TD",
-      "model_prob": 0.1436,
-      "raw_prob": 0.1436,
+      "model_prob": 0.1254,
+      "raw_prob": 0.1254,
       "lambda_team": 2.5657,
-      "share": 0.0604,
+      "share": 0.0522,
       "has_history": true
     },
     {
@@ -4276,10 +4326,10 @@
       "game_id": "401873154",
       "side": "home",
       "selection": "K. Turpin anytime TD",
-      "model_prob": 0.1159,
-      "raw_prob": 0.1159,
+      "model_prob": 0.101,
+      "raw_prob": 0.101,
       "lambda_team": 2.5657,
-      "share": 0.048,
+      "share": 0.0415,
       "has_history": true
     },
     {
@@ -4315,22 +4365,6 @@
       "has_history": true
     },
     {
-      "gsis_id": "espn-4432620",
-      "nflverse_id": "00-0038606",
-      "player": "Parker Washington",
-      "team": "JAX",
-      "position": "WR",
-      "market": "anytime_td",
-      "game_id": "401873154",
-      "side": "away",
-      "selection": "P. Washington anytime TD",
-      "model_prob": 0.3523,
-      "raw_prob": 0.3523,
-      "lambda_team": 3.5047,
-      "share": 0.1239,
-      "has_history": true
-    },
-    {
       "gsis_id": "espn-4362619",
       "nflverse_id": "00-0038611",
       "player": "Chris Rodriguez Jr.",
@@ -4347,6 +4381,22 @@
       "has_history": true
     },
     {
+      "gsis_id": "espn-4432620",
+      "nflverse_id": "00-0038606",
+      "player": "Parker Washington",
+      "team": "JAX",
+      "position": "WR",
+      "market": "anytime_td",
+      "game_id": "401873154",
+      "side": "away",
+      "selection": "P. Washington anytime TD",
+      "model_prob": 0.3257,
+      "raw_prob": 0.3257,
+      "lambda_team": 3.5047,
+      "share": 0.1124,
+      "has_history": true
+    },
+    {
       "gsis_id": "espn-3916433",
       "nflverse_id": "00-0034960",
       "player": "Jakobi Meyers",
@@ -4356,10 +4406,10 @@
       "game_id": "401873154",
       "side": "away",
       "selection": "J. Meyers anytime TD",
-      "model_prob": 0.2704,
-      "raw_prob": 0.2704,
+      "model_prob": 0.2488,
+      "raw_prob": 0.2488,
       "lambda_team": 3.5047,
-      "share": 0.0899,
+      "share": 0.0816,
       "has_history": true
     },
     {
@@ -4372,10 +4422,10 @@
       "game_id": "401873154",
       "side": "away",
       "selection": "T. Lawrence anytime TD",
-      "model_prob": 0.2541,
-      "raw_prob": 0.2541,
+      "model_prob": 0.1876,
+      "raw_prob": 0.1876,
       "lambda_team": 3.5047,
-      "share": 0.0836,
+      "share": 0.0593,
       "has_history": true
     },
     {
@@ -4388,11 +4438,12 @@
       "game_id": "401873154",
       "side": "away",
       "selection": "B. Thomas Jr. anytime TD",
-      "model_prob": 0.2042,
-      "raw_prob": 0.2042,
+      "model_prob": 0.1872,
+      "raw_prob": 0.1872,
       "lambda_team": 3.5047,
-      "share": 0.0652,
-      "has_history": true
+      "share": 0.0591,
+      "has_history": true,
+      "availability": "QUESTIONABLE"
     },
     {
       "gsis_id": "espn-4430539",
@@ -4411,6 +4462,22 @@
       "has_history": true
     },
     {
+      "gsis_id": "espn-4685415",
+      "nflverse_id": "00-0040718",
+      "player": "Travis Hunter",
+      "team": "JAX",
+      "position": "WR",
+      "market": "anytime_td",
+      "game_id": "401873154",
+      "side": "away",
+      "selection": "T. Hunter anytime TD",
+      "model_prob": 0.1123,
+      "raw_prob": 0.1123,
+      "lambda_team": 3.5047,
+      "share": 0.034,
+      "has_history": true
+    },
+    {
       "gsis_id": "espn-2576336",
       "nflverse_id": "00-0032104",
       "player": "Ameer Abdullah",
@@ -4424,6 +4491,22 @@
       "raw_prob": 0.0956,
       "lambda_team": 3.5047,
       "share": 0.0287,
+      "has_history": true
+    },
+    {
+      "gsis_id": "espn-4889929",
+      "nflverse_id": "00-0040234",
+      "player": "Quinn Ewers",
+      "team": "JAX",
+      "position": "QB",
+      "market": "anytime_td",
+      "game_id": "401873154",
+      "side": "away",
+      "selection": "Q. Ewers anytime TD",
+      "model_prob": 0.0819,
+      "raw_prob": 0.0819,
+      "lambda_team": 3.5047,
+      "share": 0.0244,
       "has_history": true
     },
     {
