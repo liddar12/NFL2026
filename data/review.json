@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "generated_utc": "2026-12-27T23:42:01Z",
+  "generated_utc": "2026-12-28T02:12:19Z",
   "review_through_week": 17,
   "weeks": {
     "1": {
@@ -236927,19 +236927,43 @@
           "kickoff_utc": "2026-12-27T21:05Z",
           "picked": "LV",
           "pick_prob": 0.592,
-          "final": null,
-          "status": "STATUS_IN_PROGRESS",
-          "final_source": null,
-          "result": null,
-          "brier": null,
+          "final": {
+            "home_score": 16,
+            "away_score": 10,
+            "winner": "LV"
+          },
+          "status": "STATUS_FINAL",
+          "final_source": "espn_final",
+          "result": "won",
+          "brier": 0.3329,
           "why": {
             "source": "measured",
-            "summary": "not final \u2014 no result yet",
+            "summary": "WON: picked LV at 59%, LV won",
             "reasons": [
               {
                 "factor": "confidence",
                 "points": null,
                 "text": "picked LV at 59% (lock 2026-12-22T05:53:17Z, model elo_prior)"
+              },
+              {
+                "factor": "margin",
+                "points": null,
+                "text": "LV won 16-10 (home margin +6)"
+              },
+              {
+                "factor": "qb_passing_home",
+                "points": null,
+                "text": "LV QB pass attempts: Fernando Mendoza (35) (nflverse)"
+              },
+              {
+                "factor": "qb_passing_away",
+                "points": null,
+                "text": "TEN QB pass attempts: Cam Ward (35) (nflverse)"
+              },
+              {
+                "factor": "venue_weather",
+                "points": null,
+                "text": "roof indoor; outside forecast omitted"
               }
             ]
           }
@@ -236951,19 +236975,43 @@
           "kickoff_utc": "2026-12-27T21:25Z",
           "picked": "SF",
           "pick_prob": 0.6515,
-          "final": null,
-          "status": "STATUS_IN_PROGRESS",
-          "final_source": null,
-          "result": null,
-          "brier": null,
+          "final": {
+            "home_score": 20,
+            "away_score": 9,
+            "winner": "KC"
+          },
+          "status": "STATUS_FINAL",
+          "final_source": "espn_final",
+          "result": "lost",
+          "brier": 0.8489,
           "why": {
             "source": "measured",
-            "summary": "not final \u2014 no result yet",
+            "summary": "LOST: picked SF at 65%, KC won",
             "reasons": [
               {
                 "factor": "confidence",
                 "points": null,
                 "text": "picked SF at 65% (lock 2026-12-22T05:53:17Z, model elo_prior)"
+              },
+              {
+                "factor": "margin",
+                "points": null,
+                "text": "KC won 20-9 (home margin +11)"
+              },
+              {
+                "factor": "qb_passing_home",
+                "points": null,
+                "text": "KC QB pass attempts: Patrick Mahomes (35) (nflverse)"
+              },
+              {
+                "factor": "qb_passing_away",
+                "points": null,
+                "text": "SF QB pass attempts: Brock Purdy (33) (nflverse)"
+              },
+              {
+                "factor": "venue_weather",
+                "points": null,
+                "text": "roof outdoor; forecast 9.4 C, wind 5.6 kph, precip 0.0 mm (venue- and kickoff-bound archived pre-lock forecast; fetched 2026-12-22T03:54:37Z; context only)"
               }
             ]
           }
@@ -236976,7 +237024,7 @@
           "picked": "JAX",
           "pick_prob": 0.6309,
           "final": null,
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_IN_PROGRESS",
           "final_source": null,
           "result": null,
           "brier": null,
@@ -239083,24 +239131,27 @@
           "card_id": "a9b0e0938fe9",
           "scope": "game",
           "game_id": "401873152",
-          "result": "pending",
-          "bucket": "pending",
+          "result": "hit",
+          "bucket": "all_hit",
           "legs": [
             {
               "selection": "LV ML",
               "market": "moneyline",
               "game_id": "401873152",
-              "result": "pending",
-              "actual": null,
-              "why": "not in the leg ledger yet"
+              "result": "hit",
+              "actual": {
+                "home_score": 16,
+                "away_score": 10
+              },
+              "why": "ledger: hit"
             },
             {
               "selection": "A. Jeanty 60+ rush yds",
               "market": "rb_rush_yds",
               "game_id": "401873152",
-              "result": "pending",
-              "actual": null,
-              "why": "ledger: no_final"
+              "result": "hit",
+              "actual": 101.0,
+              "why": "ledger: hit"
             }
           ],
           "joint_model_prob": 0.33580199420546003,
@@ -239111,9 +239162,9 @@
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
           "money": {
-            "kind": "potential",
+            "kind": "settled",
             "net_fair": 225.95,
-            "net_vig2": null,
+            "net_vig2": 213.29,
             "assumed_price_legs": 1
           }
         },
@@ -239122,24 +239173,27 @@
           "card_id": "b518a8fe9e14",
           "scope": "game",
           "game_id": "401873152",
-          "result": "pending",
-          "bucket": "pending",
+          "result": "miss",
+          "bucket": "partial",
           "legs": [
             {
               "selection": "LV ML",
               "market": "moneyline",
               "game_id": "401873152",
-              "result": "pending",
-              "actual": null,
-              "why": "not in the leg ledger yet"
+              "result": "hit",
+              "actual": {
+                "home_score": 16,
+                "away_score": 10
+              },
+              "why": "ledger: hit"
             },
             {
               "selection": "T. Tucker 60+ rec yds",
               "market": "wr_rec_yds",
               "game_id": "401873152",
-              "result": "pending",
-              "actual": null,
-              "why": "ledger: no_final"
+              "result": "miss",
+              "actual": 8.0,
+              "why": "ledger: miss"
             }
           ],
           "joint_model_prob": 0.23834692826956433,
@@ -239150,9 +239204,9 @@
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
           "money": {
-            "kind": "potential",
-            "net_fair": 225.95,
-            "net_vig2": null,
+            "kind": "settled",
+            "net_fair": -100.0,
+            "net_vig2": -100.0,
             "assumed_price_legs": 1
           }
         },
@@ -239161,24 +239215,24 @@
           "card_id": "89969249f5a5",
           "scope": "game",
           "game_id": "401873152",
-          "result": "pending",
-          "bucket": "pending",
+          "result": "miss",
+          "bucket": "partial",
           "legs": [
             {
               "selection": "A. Jeanty 60+ rush yds",
               "market": "rb_rush_yds",
               "game_id": "401873152",
-              "result": "pending",
-              "actual": null,
-              "why": "ledger: no_final"
+              "result": "hit",
+              "actual": 101.0,
+              "why": "ledger: hit"
             },
             {
               "selection": "T. Tucker 60+ rec yds",
               "market": "wr_rec_yds",
               "game_id": "401873152",
-              "result": "pending",
-              "actual": null,
-              "why": "ledger: no_final"
+              "result": "miss",
+              "actual": 8.0,
+              "why": "ledger: miss"
             }
           ],
           "joint_model_prob": 0.18786833573883047,
@@ -239189,9 +239243,9 @@
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
           "money": {
-            "kind": "potential",
-            "net_fair": 264.47,
-            "net_vig2": null,
+            "kind": "settled",
+            "net_fair": -100.0,
+            "net_vig2": -100.0,
             "assumed_price_legs": 2
           }
         },
@@ -239200,24 +239254,27 @@
           "card_id": "6fb44101dc1c",
           "scope": "game",
           "game_id": "401873153",
-          "result": "pending",
-          "bucket": "pending",
+          "result": "miss",
+          "bucket": "all_missed",
           "legs": [
             {
               "selection": "SF ML",
               "market": "moneyline",
               "game_id": "401873153",
-              "result": "pending",
-              "actual": null,
-              "why": "not in the leg ledger yet"
+              "result": "miss",
+              "actual": {
+                "home_score": 20,
+                "away_score": 9
+              },
+              "why": "ledger: miss"
             },
             {
               "selection": "C. McCaffrey 60+ rush yds",
               "market": "rb_rush_yds",
               "game_id": "401873153",
-              "result": "pending",
-              "actual": null,
-              "why": "ledger: no_final"
+              "result": "miss",
+              "actual": 20.0,
+              "why": "ledger: miss"
             }
           ],
           "joint_model_prob": 0.27440259101013953,
@@ -239228,9 +239285,9 @@
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
           "money": {
-            "kind": "potential",
-            "net_fair": 218.08,
-            "net_vig2": null,
+            "kind": "settled",
+            "net_fair": -100.0,
+            "net_vig2": -100.0,
             "assumed_price_legs": 1
           }
         },
@@ -239239,24 +239296,27 @@
           "card_id": "626f701b963b",
           "scope": "game",
           "game_id": "401873153",
-          "result": "pending",
-          "bucket": "pending",
+          "result": "miss",
+          "bucket": "all_missed",
           "legs": [
             {
               "selection": "SF ML",
               "market": "moneyline",
               "game_id": "401873153",
-              "result": "pending",
-              "actual": null,
-              "why": "not in the leg ledger yet"
+              "result": "miss",
+              "actual": {
+                "home_score": 20,
+                "away_score": 9
+              },
+              "why": "ledger: miss"
             },
             {
               "selection": "R. Rice 60+ rec yds",
               "market": "wr_rec_yds",
               "game_id": "401873153",
-              "result": "pending",
-              "actual": null,
-              "why": "ledger: no_final"
+              "result": "miss",
+              "actual": 56.0,
+              "why": "ledger: miss"
             }
           ],
           "joint_model_prob": 0.23732077194349088,
@@ -239267,9 +239327,9 @@
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
           "money": {
-            "kind": "potential",
-            "net_fair": 218.08,
-            "net_vig2": null,
+            "kind": "settled",
+            "net_fair": -100.0,
+            "net_vig2": -100.0,
             "assumed_price_legs": 1
           }
         },
@@ -239278,24 +239338,24 @@
           "card_id": "fb71a2c57548",
           "scope": "game",
           "game_id": "401873153",
-          "result": "pending",
-          "bucket": "pending",
+          "result": "miss",
+          "bucket": "all_missed",
           "legs": [
             {
               "selection": "P. Mahomes 225+ pass yds",
               "market": "qb_pass_yds",
               "game_id": "401873153",
-              "result": "pending",
-              "actual": null,
-              "why": "ledger: no_final"
+              "result": "miss",
+              "actual": 196.0,
+              "why": "ledger: miss"
             },
             {
               "selection": "R. Rice 60+ rec yds",
               "market": "wr_rec_yds",
               "game_id": "401873153",
-              "result": "pending",
-              "actual": null,
-              "why": "ledger: no_final"
+              "result": "miss",
+              "actual": 56.0,
+              "why": "ledger: miss"
             }
           ],
           "joint_model_prob": 0.18892845732438665,
@@ -239306,9 +239366,9 @@
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
           "money": {
-            "kind": "potential",
-            "net_fair": 264.47,
-            "net_vig2": null,
+            "kind": "settled",
+            "net_fair": -100.0,
+            "net_vig2": -100.0,
             "assumed_price_legs": 2
           }
         },
@@ -239457,7 +239517,7 @@
           "joint_model_prob": 0.5886729075408269,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-27T23:36:19Z",
+            "generated_utc": "2026-12-28T02:03:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -239496,7 +239556,7 @@
           "joint_model_prob": 0.5563703221287396,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-27T23:36:19Z",
+            "generated_utc": "2026-12-28T02:03:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -239532,10 +239592,10 @@
               "why": "ledger: no_final"
             }
           ],
-          "joint_model_prob": 0.49884252418082486,
+          "joint_model_prob": 0.4997450494300561,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-27T23:36:19Z",
+            "generated_utc": "2026-12-28T02:03:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -239544,6 +239604,84 @@
             "net_fair": 170.45,
             "net_vig2": null,
             "assumed_price_legs": 1
+          }
+        },
+        {
+          "parlay_id": "401873154-g1",
+          "card_id": "fd2196f449bd",
+          "scope": "game",
+          "game_id": "401873154",
+          "result": "pending",
+          "bucket": "pending",
+          "legs": [
+            {
+              "selection": "JAX ML",
+              "market": "moneyline",
+              "game_id": "401873154",
+              "result": "pending",
+              "actual": null,
+              "why": "not in the leg ledger yet"
+            },
+            {
+              "selection": "T. Lawrence 225+ pass yds",
+              "market": "qb_pass_yds",
+              "game_id": "401873154",
+              "result": "pending",
+              "actual": null,
+              "why": "ledger: no_final"
+            }
+          ],
+          "joint_model_prob": 0.4125179107122082,
+          "offer_lineage": {
+            "version": 1,
+            "generated_utc": "2026-12-28T02:03:07Z",
+            "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
+            "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
+          },
+          "money": {
+            "kind": "potential",
+            "net_fair": 195.34,
+            "net_vig2": null,
+            "assumed_price_legs": 1
+          }
+        },
+        {
+          "parlay_id": "401873154-g3",
+          "card_id": "88ce34a28ab7",
+          "scope": "game",
+          "game_id": "401873154",
+          "result": "pending",
+          "bucket": "pending",
+          "legs": [
+            {
+              "selection": "T. Lawrence 225+ pass yds",
+              "market": "qb_pass_yds",
+              "game_id": "401873154",
+              "result": "pending",
+              "actual": null,
+              "why": "ledger: no_final"
+            },
+            {
+              "selection": "G. Pickens 60+ rec yds",
+              "market": "wr_rec_yds",
+              "game_id": "401873154",
+              "result": "pending",
+              "actual": null,
+              "why": "ledger: no_final"
+            }
+          ],
+          "joint_model_prob": 0.30107206750099563,
+          "offer_lineage": {
+            "version": 1,
+            "generated_utc": "2026-12-28T02:03:07Z",
+            "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
+            "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
+          },
+          "money": {
+            "kind": "potential",
+            "net_fair": 264.47,
+            "net_vig2": null,
+            "assumed_price_legs": 2
           }
         },
         {
@@ -239574,7 +239712,7 @@
           "joint_model_prob": 0.44177327956901574,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-27T23:36:19Z",
+            "generated_utc": "2026-12-28T02:03:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -239613,7 +239751,7 @@
           "joint_model_prob": 0.41210935314511105,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-27T23:36:19Z",
+            "generated_utc": "2026-12-28T02:03:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -239652,7 +239790,7 @@
           "joint_model_prob": 0.40580328450053826,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-27T23:36:19Z",
+            "generated_utc": "2026-12-28T02:03:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -239688,10 +239826,10 @@
               "why": "pending: no_stat_line"
             }
           ],
-          "joint_model_prob": 0.3650358007739877,
+          "joint_model_prob": 0.3669243861756651,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-27T23:36:19Z",
+            "generated_utc": "2026-12-28T02:03:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -239730,10 +239868,10 @@
               "why": "pending: no_stat_line"
             }
           ],
-          "joint_model_prob": 0.498105839721707,
+          "joint_model_prob": 0.49881870778496185,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-27T23:36:19Z",
+            "generated_utc": "2026-12-28T02:03:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -239769,10 +239907,10 @@
               "why": "ledger: hit"
             }
           ],
-          "joint_model_prob": 0.3878503339480015,
+          "joint_model_prob": 0.38827639249958057,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-27T23:36:19Z",
+            "generated_utc": "2026-12-28T02:03:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -239808,10 +239946,10 @@
               "why": "pending: no_stat_line"
             }
           ],
-          "joint_model_prob": 0.33183881888143124,
+          "joint_model_prob": 0.3323582365656602,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-27T23:36:19Z",
+            "generated_utc": "2026-12-28T02:03:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -239850,10 +239988,10 @@
               "why": "pending: no_stat_line"
             }
           ],
-          "joint_model_prob": 0.2904527023821682,
+          "joint_model_prob": 0.29138209699817075,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-27T23:36:19Z",
+            "generated_utc": "2026-12-28T02:03:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -239892,10 +240030,10 @@
               "why": "pending: no_stat_line"
             }
           ],
-          "joint_model_prob": 0.28062266972021466,
+          "joint_model_prob": 0.28025982146815737,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-27T23:36:19Z",
+            "generated_utc": "2026-12-28T02:03:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -239934,7 +240072,7 @@
           "joint_model_prob": 0.32549768709491445,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-27T23:36:19Z",
+            "generated_utc": "2026-12-28T02:03:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -239973,7 +240111,7 @@
           "joint_model_prob": 0.27057493423208817,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-27T23:36:19Z",
+            "generated_utc": "2026-12-28T02:03:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -240015,7 +240153,7 @@
           "joint_model_prob": 0.245530457230662,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-27T23:36:19Z",
+            "generated_utc": "2026-12-28T02:03:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -240054,7 +240192,7 @@
           "joint_model_prob": 0.20426334620162506,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-27T23:36:19Z",
+            "generated_utc": "2026-12-28T02:03:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -240093,10 +240231,10 @@
               "why": "graded: hit"
             }
           ],
-          "joint_model_prob": 0.22869904916437628,
+          "joint_model_prob": 0.22955417489469002,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-27T23:36:19Z",
+            "generated_utc": "2026-12-28T02:03:07Z",
             "selection_policy_version": "sha256:41dae8c811df2a8eeec7fbf84e16e52af281d979f52e21437d8b08b187ae2b50",
             "joint_model_version": "sha256:73a012cc25339774e404de802db98d7fe7ccdc2f86e58f946b769229ffcfcb20"
           },
@@ -240141,7 +240279,7 @@
           "joint_model_prob": 0.5353672500000001,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-27T23:36:19Z",
+            "generated_utc": "2026-12-28T02:03:07Z",
             "selection_policy_version": "sha256:6a574cdff2e0cbc7acc21a987f11bdb218446a1fc998b1dd8f606f93cb140cff",
             "joint_model_version": "sha256:daf893437b239dbaf1f367cad7621a21c27e1379c18b03e916d30fff3eb112f0"
           },
@@ -240183,7 +240321,7 @@
           "joint_model_prob": 0.5333067300000001,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-27T23:36:19Z",
+            "generated_utc": "2026-12-28T02:03:07Z",
             "selection_policy_version": "sha256:6a574cdff2e0cbc7acc21a987f11bdb218446a1fc998b1dd8f606f93cb140cff",
             "joint_model_version": "sha256:daf893437b239dbaf1f367cad7621a21c27e1379c18b03e916d30fff3eb112f0"
           },
@@ -240225,7 +240363,7 @@
           "joint_model_prob": 0.53109903,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-27T23:36:19Z",
+            "generated_utc": "2026-12-28T02:03:07Z",
             "selection_policy_version": "sha256:6a574cdff2e0cbc7acc21a987f11bdb218446a1fc998b1dd8f606f93cb140cff",
             "joint_model_version": "sha256:daf893437b239dbaf1f367cad7621a21c27e1379c18b03e916d30fff3eb112f0"
           },
@@ -240278,7 +240416,7 @@
           "joint_model_prob": 0.38798064607500005,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-27T23:36:19Z",
+            "generated_utc": "2026-12-28T02:03:07Z",
             "selection_policy_version": "sha256:6a574cdff2e0cbc7acc21a987f11bdb218446a1fc998b1dd8f606f93cb140cff",
             "joint_model_version": "sha256:daf893437b239dbaf1f367cad7621a21c27e1379c18b03e916d30fff3eb112f0"
           },
@@ -240331,7 +240469,7 @@
           "joint_model_prob": 0.38637454432500007,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-27T23:36:19Z",
+            "generated_utc": "2026-12-28T02:03:07Z",
             "selection_policy_version": "sha256:6a574cdff2e0cbc7acc21a987f11bdb218446a1fc998b1dd8f606f93cb140cff",
             "joint_model_version": "sha256:daf893437b239dbaf1f367cad7621a21c27e1379c18b03e916d30fff3eb112f0"
           },
@@ -240381,7 +240519,7 @@
           "joint_model_prob": 0.3848874670410001,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-27T23:36:19Z",
+            "generated_utc": "2026-12-28T02:03:07Z",
             "selection_policy_version": "sha256:6a574cdff2e0cbc7acc21a987f11bdb218446a1fc998b1dd8f606f93cb140cff",
             "joint_model_version": "sha256:daf893437b239dbaf1f367cad7621a21c27e1379c18b03e916d30fff3eb112f0"
           },
@@ -240442,7 +240580,7 @@
           "joint_model_prob": 0.28000563227232755,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-27T23:36:19Z",
+            "generated_utc": "2026-12-28T02:03:07Z",
             "selection_policy_version": "sha256:6a574cdff2e0cbc7acc21a987f11bdb218446a1fc998b1dd8f606f93cb140cff",
             "joint_model_version": "sha256:daf893437b239dbaf1f367cad7621a21c27e1379c18b03e916d30fff3eb112f0"
           },
@@ -240506,7 +240644,7 @@
           "joint_model_prob": 0.2727891922553325,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-27T23:36:19Z",
+            "generated_utc": "2026-12-28T02:03:07Z",
             "selection_policy_version": "sha256:6a574cdff2e0cbc7acc21a987f11bdb218446a1fc998b1dd8f606f93cb140cff",
             "joint_model_version": "sha256:daf893437b239dbaf1f367cad7621a21c27e1379c18b03e916d30fff3eb112f0"
           },
@@ -240570,7 +240708,7 @@
           "joint_model_prob": 0.2716599421149075,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-27T23:36:19Z",
+            "generated_utc": "2026-12-28T02:03:07Z",
             "selection_policy_version": "sha256:6a574cdff2e0cbc7acc21a987f11bdb218446a1fc998b1dd8f606f93cb140cff",
             "joint_model_version": "sha256:daf893437b239dbaf1f367cad7621a21c27e1379c18b03e916d30fff3eb112f0"
           },
@@ -240642,7 +240780,7 @@
           "joint_model_prob": 0.19687196005067348,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-27T23:36:19Z",
+            "generated_utc": "2026-12-28T02:03:07Z",
             "selection_policy_version": "sha256:6a574cdff2e0cbc7acc21a987f11bdb218446a1fc998b1dd8f606f93cb140cff",
             "joint_model_version": "sha256:daf893437b239dbaf1f367cad7621a21c27e1379c18b03e916d30fff3eb112f0"
           },
@@ -240714,7 +240852,7 @@
           "joint_model_prob": 0.19043183050840998,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-27T23:36:19Z",
+            "generated_utc": "2026-12-28T02:03:07Z",
             "selection_policy_version": "sha256:6a574cdff2e0cbc7acc21a987f11bdb218446a1fc998b1dd8f606f93cb140cff",
             "joint_model_version": "sha256:daf893437b239dbaf1f367cad7621a21c27e1379c18b03e916d30fff3eb112f0"
           },
@@ -240786,7 +240924,7 @@
           "joint_model_prob": 0.18880779784123047,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-27T23:36:19Z",
+            "generated_utc": "2026-12-28T02:03:07Z",
             "selection_policy_version": "sha256:6a574cdff2e0cbc7acc21a987f11bdb218446a1fc998b1dd8f606f93cb140cff",
             "joint_model_version": "sha256:daf893437b239dbaf1f367cad7621a21c27e1379c18b03e916d30fff3eb112f0"
           },
@@ -240869,7 +241007,7 @@
           "joint_model_prob": 0.13389262003046304,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-27T23:36:19Z",
+            "generated_utc": "2026-12-28T02:03:07Z",
             "selection_policy_version": "sha256:6a574cdff2e0cbc7acc21a987f11bdb218446a1fc998b1dd8f606f93cb140cff",
             "joint_model_version": "sha256:daf893437b239dbaf1f367cad7621a21c27e1379c18b03e916d30fff3eb112f0"
           },
@@ -240952,7 +241090,7 @@
           "joint_model_prob": 0.13275076266216912,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-27T23:36:19Z",
+            "generated_utc": "2026-12-28T02:03:07Z",
             "selection_policy_version": "sha256:6a574cdff2e0cbc7acc21a987f11bdb218446a1fc998b1dd8f606f93cb140cff",
             "joint_model_version": "sha256:daf893437b239dbaf1f367cad7621a21c27e1379c18b03e916d30fff3eb112f0"
           },
@@ -241035,7 +241173,7 @@
           "joint_model_prob": 0.1321010851940019,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-27T23:36:19Z",
+            "generated_utc": "2026-12-28T02:03:07Z",
             "selection_policy_version": "sha256:6a574cdff2e0cbc7acc21a987f11bdb218446a1fc998b1dd8f606f93cb140cff",
             "joint_model_version": "sha256:daf893437b239dbaf1f367cad7621a21c27e1379c18b03e916d30fff3eb112f0"
           },
@@ -241129,7 +241267,7 @@
           "joint_model_prob": 0.09028379368654123,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-27T23:36:19Z",
+            "generated_utc": "2026-12-28T02:03:07Z",
             "selection_policy_version": "sha256:6a574cdff2e0cbc7acc21a987f11bdb218446a1fc998b1dd8f606f93cb140cff",
             "joint_model_version": "sha256:daf893437b239dbaf1f367cad7621a21c27e1379c18b03e916d30fff3eb112f0"
           },
@@ -241223,7 +241361,7 @@
           "joint_model_prob": 0.08984194804044071,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-27T23:36:19Z",
+            "generated_utc": "2026-12-28T02:03:07Z",
             "selection_policy_version": "sha256:6a574cdff2e0cbc7acc21a987f11bdb218446a1fc998b1dd8f606f93cb140cff",
             "joint_model_version": "sha256:daf893437b239dbaf1f367cad7621a21c27e1379c18b03e916d30fff3eb112f0"
           },
@@ -241317,7 +241455,7 @@
           "joint_model_prob": 0.08907576174631548,
           "offer_lineage": {
             "version": 1,
-            "generated_utc": "2026-12-27T23:36:19Z",
+            "generated_utc": "2026-12-28T02:03:07Z",
             "selection_policy_version": "sha256:6a574cdff2e0cbc7acc21a987f11bdb218446a1fc998b1dd8f606f93cb140cff",
             "joint_model_version": "sha256:daf893437b239dbaf1f367cad7621a21c27e1379c18b03e916d30fff3eb112f0"
           },
@@ -241331,8 +241469,8 @@
       ],
       "pregame": {
         "policy": "last_committed_pregame_v1",
-        "targets": 15,
-        "upcoming_games": 2,
+        "targets": 16,
+        "upcoming_games": 1,
         "sources": [
           {
             "game_id": null,
@@ -241449,6 +241587,17 @@
             ]
           },
           {
+            "game_id": "401873154",
+            "commit": "cc9aa08a5f61e6e92a77a57491c7b8141f7dd60a",
+            "committed_utc": "2026-12-27T23:42:48+00:00",
+            "cutoff_utc": "2026-12-28T01:20:00+00:00",
+            "cards": [
+              "daff6408a407",
+              "d2b2a45ab705",
+              "a08848e7e3fd"
+            ]
+          },
+          {
             "game_id": "401873140",
             "commit": "145a13327f8ab2146d2f3bede9384da4661452ee",
             "committed_utc": "2026-12-24T17:22:16+00:00",
@@ -241515,13 +241664,13 @@
             ]
           }
         ],
-        "hit": 4,
-        "miss": 50,
+        "hit": 5,
+        "miss": 55,
         "void": 0,
-        "pending": 6,
+        "pending": 3,
         "excluded": 0,
-        "brier_n": 37,
-        "brier": 0.141167
+        "brier_n": 43,
+        "brier": 0.137761
       },
       "players": [
         {
@@ -241692,6 +241841,54 @@
           }
         },
         {
+          "gsis_id": "espn-15818",
+          "name": "Keenan Allen",
+          "position": "WR",
+          "team": "SF",
+          "week": 16,
+          "projected": 7.44,
+          "low": 2.42,
+          "high": 12.46,
+          "actual": 14.9,
+          "verdict": "over",
+          "delta": 7.46,
+          "why": {
+            "source": "measured",
+            "summary": "OVER by 7.5 (actual 14.9 vs 7.4 projected, band 2.4-12.5); efficiency +4.5, volume +3.9, touchdowns -1.0",
+            "reasons": [
+              {
+                "factor": "efficiency",
+                "points": 4.5,
+                "text": "1.86 vs 1.30 pts per target (+4.5)"
+              },
+              {
+                "factor": "volume",
+                "points": 3.94,
+                "text": "8 targets vs 5.0 expected (+3.9)"
+              },
+              {
+                "factor": "touchdowns",
+                "points": -0.98,
+                "text": "0 receiving TD vs 0.2 expected (-1.0)"
+              },
+              {
+                "factor": "model_factor",
+                "points": -0.83,
+                "text": "weekly split applied x0.90 for wk 16 (opp KC, away): -0.8 pts vs an even split \u2014 DvP, Elo tilt, weather and venue combined (per-factor split not stored in player_weekly.json)",
+                "factor_value": 0.9
+              },
+              {
+                "factor": "game_script",
+                "points": null,
+                "text": "final 20-9 (home margin +11)"
+              }
+            ],
+            "expected_basis": "season components x 0.0529 (shipped / season projection)",
+            "unattributed": 0.0,
+            "omitted": []
+          }
+        },
+        {
           "gsis_id": "espn-15835",
           "name": "Zach Ertz",
           "position": "TE",
@@ -241719,6 +241916,54 @@
             "omitted": [
               "stat line absent for this player-week: touchdowns/volume/efficiency/turnovers omitted"
             ]
+          }
+        },
+        {
+          "gsis_id": "espn-15847",
+          "name": "Travis Kelce",
+          "position": "TE",
+          "team": "KC",
+          "week": 16,
+          "projected": 9.07,
+          "low": 1.67,
+          "high": 16.47,
+          "actual": 12.0,
+          "verdict": "met",
+          "delta": 2.93,
+          "why": {
+            "source": "measured",
+            "summary": "MET by 2.9 (actual 12.0 vs 9.1 projected, band 1.7-16.5); volume +7.3, efficiency -2.9, touchdowns -1.4",
+            "reasons": [
+              {
+                "factor": "volume",
+                "points": 7.35,
+                "text": "0 carries vs 0.0 expected (-0.0); 10 targets vs 5.1 expected (+7.4)"
+              },
+              {
+                "factor": "efficiency",
+                "points": -2.91,
+                "text": "0.00 vs 0.10 pts per carry (-0.0); 1.20 vs 1.49 pts per target (-2.9)"
+              },
+              {
+                "factor": "touchdowns",
+                "points": -1.42,
+                "text": "0 receiving TD vs 0.2 expected (-1.4)"
+              },
+              {
+                "factor": "model_factor",
+                "points": 0.48,
+                "text": "weekly split applied x1.06 for wk 16 (opp SF, home): +0.5 pts vs an even split \u2014 DvP, Elo tilt, weather and venue combined (per-factor split not stored in player_weekly.json)",
+                "factor_value": 1.056
+              },
+              {
+                "factor": "game_script",
+                "points": null,
+                "text": "final 20-9 (home margin +11)"
+              }
+            ],
+            "expected_basis": "season components x 0.0621 (shipped / season projection)",
+            "unattributed": -0.09,
+            "omitted": []
           }
         },
         {
@@ -242109,6 +242354,54 @@
           }
         },
         {
+          "gsis_id": "espn-3040151",
+          "name": "George Kittle",
+          "position": "TE",
+          "team": "SF",
+          "week": 16,
+          "projected": 10.41,
+          "low": 2.15,
+          "high": 18.67,
+          "actual": 4.7,
+          "verdict": "met",
+          "delta": -5.71,
+          "why": {
+            "source": "measured",
+            "summary": "MET by 5.7 (actual 4.7 vs 10.4 projected, band 2.1-18.7); touchdowns -2.7, efficiency -2.2, volume -0.8",
+            "reasons": [
+              {
+                "factor": "touchdowns",
+                "points": -2.72,
+                "text": "0 receiving TD vs 0.5 expected (-2.7)"
+              },
+              {
+                "factor": "efficiency",
+                "points": -2.24,
+                "text": "0.00 vs -0.31 pts per carry (+0.0); 1.18 vs 1.74 pts per target (-2.2)"
+              },
+              {
+                "factor": "volume",
+                "points": -0.76,
+                "text": "0 carries vs 0.1 expected (+0.0); 4 targets vs 4.5 expected (-0.8)"
+              },
+              {
+                "factor": "model_factor",
+                "points": -1.33,
+                "text": "weekly split applied x0.89 for wk 16 (opp KC, away): -1.3 pts vs an even split \u2014 DvP, Elo tilt, weather and venue combined (per-factor split not stored in player_weekly.json)",
+                "factor_value": 0.887
+              },
+              {
+                "factor": "game_script",
+                "points": null,
+                "text": "final 20-9 (home margin +11)"
+              }
+            ],
+            "expected_basis": "season components x 0.0522 (shipped / season projection)",
+            "unattributed": 0.01,
+            "omitted": []
+          }
+        },
+        {
           "gsis_id": "espn-3042519",
           "name": "Aaron Jones Sr.",
           "position": "RB",
@@ -242201,6 +242494,54 @@
             ],
             "expected_basis": "season components x 0.0610 (shipped / season projection)",
             "unattributed": 0.71,
+            "omitted": []
+          }
+        },
+        {
+          "gsis_id": "espn-3043116",
+          "name": "Demarcus Robinson",
+          "position": "WR",
+          "team": "SF",
+          "week": 16,
+          "projected": 3.94,
+          "low": 1.64,
+          "high": 6.25,
+          "actual": 12.4,
+          "verdict": "over",
+          "delta": 8.46,
+          "why": {
+            "source": "measured",
+            "summary": "OVER by 8.5 (actual 12.4 vs 3.9 projected, band 1.6-6.2); volume +9.4, touchdowns -0.4, efficiency -0.4",
+            "reasons": [
+              {
+                "factor": "volume",
+                "points": 9.36,
+                "text": "0 carries vs 0.1 expected (-0.0); 9 targets vs 2.4 expected (+9.4)"
+              },
+              {
+                "factor": "touchdowns",
+                "points": -0.41,
+                "text": "0 receiving TD vs 0.1 expected (-0.4)"
+              },
+              {
+                "factor": "efficiency",
+                "points": -0.36,
+                "text": "0.00 vs 0.59 pts per carry (-0.0); 1.38 vs 1.42 pts per target (-0.4)"
+              },
+              {
+                "factor": "model_factor",
+                "points": -0.44,
+                "text": "weekly split applied x0.90 for wk 16 (opp KC, away): -0.4 pts vs an even split \u2014 DvP, Elo tilt, weather and venue combined (per-factor split not stored in player_weekly.json)",
+                "factor_value": 0.899
+              },
+              {
+                "factor": "game_script",
+                "points": null,
+                "text": "final 20-9 (home margin +11)"
+              }
+            ],
+            "expected_basis": "season components x 0.0529 (shipped / season projection)",
+            "unattributed": -0.13,
             "omitted": []
           }
         },
@@ -242670,6 +243011,54 @@
           }
         },
         {
+          "gsis_id": "espn-3117251",
+          "name": "Christian McCaffrey",
+          "position": "RB",
+          "team": "SF",
+          "week": 16,
+          "projected": 12.94,
+          "low": 2.75,
+          "high": 23.13,
+          "actual": 9.7,
+          "verdict": "met",
+          "delta": -3.24,
+          "why": {
+            "source": "measured",
+            "summary": "MET by 3.2 (actual 9.7 vs 12.9 projected, band 2.8-23.1); efficiency -4.7, volume +4.7, touchdowns -3.2",
+            "reasons": [
+              {
+                "factor": "efficiency",
+                "points": -4.72,
+                "text": "0.00 vs 0.00 pts per attempt (+0.0); 0.20 vs 0.39 pts per carry (-1.9); 1.10 vs 1.51 pts per target (-2.9)"
+              },
+              {
+                "factor": "volume",
+                "points": 4.65,
+                "text": "0 pass attempts vs 0.0 expected (-0.0); 10 carries vs 9.7 expected (+0.1); 7 targets vs 4.0 expected (+4.5)"
+              },
+              {
+                "factor": "touchdowns",
+                "points": -3.16,
+                "text": "0 rushing TD vs 0.3 expected (-1.9); 0 receiving TD vs 0.2 expected (-1.3)"
+              },
+              {
+                "factor": "model_factor",
+                "points": -1.37,
+                "text": "weekly split applied x0.90 for wk 16 (opp KC, away): -1.4 pts vs an even split \u2014 DvP, Elo tilt, weather and venue combined (per-factor split not stored in player_weekly.json)",
+                "factor_value": 0.904
+              },
+              {
+                "factor": "game_script",
+                "points": null,
+                "text": "final 20-9 (home margin +11)"
+              }
+            ],
+            "expected_basis": "season components x 0.0532 (shipped / season projection)",
+            "unattributed": -0.01,
+            "omitted": []
+          }
+        },
+        {
           "gsis_id": "espn-3117256",
           "name": "Dalton Schultz",
           "position": "TE",
@@ -242928,6 +243317,54 @@
           }
         },
         {
+          "gsis_id": "espn-3139477",
+          "name": "Patrick Mahomes",
+          "position": "QB",
+          "team": "KC",
+          "week": 16,
+          "projected": 14.72,
+          "low": 10.08,
+          "high": 19.36,
+          "actual": 13.84,
+          "verdict": "met",
+          "delta": -0.88,
+          "why": {
+            "source": "measured",
+            "summary": "MET by 0.9 (actual 13.8 vs 14.7 projected, band 10.1-19.4); efficiency -5.5, volume +3.7, touchdowns +1.9",
+            "reasons": [
+              {
+                "factor": "efficiency",
+                "points": -5.46,
+                "text": "0.22 vs 0.29 pts per attempt (-2.2); 0.00 vs 0.66 pts per carry (-3.3); 0.00 vs -0.03 pts per target (+0.0)"
+              },
+              {
+                "factor": "volume",
+                "points": 3.73,
+                "text": "35 pass attempts vs 25.9 expected (+2.6); 5 carries vs 3.3 expected (+1.1); 0 targets vs 0.1 expected (+0.0)"
+              },
+              {
+                "factor": "touchdowns",
+                "points": 1.92,
+                "text": "2 passing TD vs 1.1 expected (+3.5); 0 rushing TD vs 0.3 expected (-1.5)"
+              },
+              {
+                "factor": "model_factor",
+                "points": -4.21,
+                "text": "weekly split applied x0.78 for wk 16 (opp SF, home): -4.2 pts vs an even split \u2014 DvP, Elo tilt, weather and venue combined (per-factor split not stored in player_weekly.json)",
+                "factor_value": 0.778
+              },
+              {
+                "factor": "game_script",
+                "points": null,
+                "text": "final 20-9 (home margin +11)"
+              }
+            ],
+            "expected_basis": "season components x 0.0458 (shipped / season projection)",
+            "unattributed": -1.07,
+            "omitted": []
+          }
+        },
+        {
           "gsis_id": "espn-3911853",
           "name": "Adam Trautman",
           "position": "TE",
@@ -243168,6 +243605,54 @@
           }
         },
         {
+          "gsis_id": "espn-3916148",
+          "name": "Tony Pollard",
+          "position": "RB",
+          "team": "TEN",
+          "week": 16,
+          "projected": 10.27,
+          "low": 3.8,
+          "high": 16.74,
+          "actual": 20.5,
+          "verdict": "over",
+          "delta": 10.23,
+          "why": {
+            "source": "measured",
+            "summary": "OVER by 10.2 (actual 20.5 vs 10.3 projected, band 3.8-16.7); volume +6.1, touchdowns +4.3, efficiency -0.5",
+            "reasons": [
+              {
+                "factor": "volume",
+                "points": 6.09,
+                "text": "19 carries vs 13.4 expected (+2.5); 5 targets vs 2.3 expected (+3.6)"
+              },
+              {
+                "factor": "touchdowns",
+                "points": 4.35,
+                "text": "1 rushing TD vs 0.3 expected (+4.3)"
+              },
+              {
+                "factor": "efficiency",
+                "points": -0.53,
+                "text": "0.27 vs 0.45 pts per carry (-3.4); 1.88 vs 1.31 pts per target (+2.9)"
+              },
+              {
+                "factor": "model_factor",
+                "points": 0.42,
+                "text": "weekly split applied x1.04 for wk 16 (opp LV, away): +0.4 pts vs an even split \u2014 DvP, Elo tilt, weather and venue combined (per-factor split not stored in player_weekly.json)",
+                "factor_value": 1.042
+              },
+              {
+                "factor": "game_script",
+                "points": null,
+                "text": "final 16-10 (home margin +6)"
+              }
+            ],
+            "expected_basis": "season components x 0.0613 (shipped / season projection)",
+            "unattributed": 0.32,
+            "omitted": []
+          }
+        },
+        {
           "gsis_id": "espn-3917315",
           "name": "Kyler Murray",
           "position": "QB",
@@ -243341,6 +243826,49 @@
             ],
             "expected_basis": "season components x 0.0491 (shipped / season projection)",
             "unattributed": -0.47,
+            "omitted": []
+          }
+        },
+        {
+          "gsis_id": "espn-3925357",
+          "name": "Calvin Ridley",
+          "position": "WR",
+          "team": "TEN",
+          "week": 16,
+          "projected": 6.79,
+          "low": 2.21,
+          "high": 11.37,
+          "actual": 16.1,
+          "verdict": "over",
+          "delta": 9.31,
+          "why": {
+            "source": "measured",
+            "summary": "OVER by 9.3 (actual 16.1 vs 6.8 projected, band 2.2-11.4); volume +5.0, efficiency +4.3",
+            "reasons": [
+              {
+                "factor": "volume",
+                "points": 5.03,
+                "text": "9 targets vs 5.2 expected (+5.0)"
+              },
+              {
+                "factor": "efficiency",
+                "points": 4.28,
+                "text": "1.79 vs 1.31 pts per target (+4.3)"
+              },
+              {
+                "factor": "model_factor",
+                "points": 0.59,
+                "text": "weekly split applied x1.09 for wk 16 (opp LV, away): +0.6 pts vs an even split \u2014 DvP, Elo tilt, weather and venue combined (per-factor split not stored in player_weekly.json)",
+                "factor_value": 1.094
+              },
+              {
+                "factor": "game_script",
+                "points": null,
+                "text": "final 16-10 (home margin +6)"
+              }
+            ],
+            "expected_basis": "season components x 0.0644 (shipped / season projection)",
+            "unattributed": 0.0,
             "omitted": []
           }
         },
@@ -244238,6 +244766,49 @@
             ],
             "expected_basis": "season components x 0.0619 (shipped / season projection)",
             "unattributed": -0.02,
+            "omitted": []
+          }
+        },
+        {
+          "gsis_id": "espn-4240472",
+          "name": "Noah Gray",
+          "position": "TE",
+          "team": "KC",
+          "week": 16,
+          "projected": 3.84,
+          "low": 1.77,
+          "high": 5.91,
+          "actual": 1.6,
+          "verdict": "under",
+          "delta": -2.24,
+          "why": {
+            "source": "measured",
+            "summary": "UNDER by 2.2 (actual 1.6 vs 3.8 projected, band 1.8-5.9); volume -2.8, efficiency +0.6",
+            "reasons": [
+              {
+                "factor": "volume",
+                "points": -2.79,
+                "text": "1 targets vs 3.7 expected (-2.8)"
+              },
+              {
+                "factor": "efficiency",
+                "points": 0.55,
+                "text": "1.60 vs 1.05 pts per target (+0.6)"
+              },
+              {
+                "factor": "model_factor",
+                "points": 0.21,
+                "text": "weekly split applied x1.06 for wk 16 (opp SF, home): +0.2 pts vs an even split \u2014 DvP, Elo tilt, weather and venue combined (per-factor split not stored in player_weekly.json)",
+                "factor_value": 1.057
+              },
+              {
+                "factor": "game_script",
+                "points": null,
+                "text": "final 20-9 (home margin +11)"
+              }
+            ],
+            "expected_basis": "season components x 0.0622 (shipped / season projection)",
+            "unattributed": 0.0,
             "omitted": []
           }
         },
@@ -245382,6 +245953,54 @@
           }
         },
         {
+          "gsis_id": "espn-4361516",
+          "name": "Daniel Bellinger",
+          "position": "TE",
+          "team": "TEN",
+          "week": 16,
+          "projected": 2.9,
+          "low": 1.33,
+          "high": 4.46,
+          "actual": -0.9,
+          "verdict": "under",
+          "delta": -3.8,
+          "why": {
+            "source": "measured",
+            "summary": "UNDER by 3.8 (actual -0.9 vs 2.9 projected, band 1.3-4.5); turnovers -2.0, efficiency -0.7, touchdowns -0.6",
+            "reasons": [
+              {
+                "factor": "turnovers",
+                "points": -2.0,
+                "text": "0 INT vs 0.0 expected, 1 fumbles lost vs 0.0 expected (-2.0)"
+              },
+              {
+                "factor": "efficiency",
+                "points": -0.73,
+                "text": "1.10 vs 1.83 pts per target (-0.7)"
+              },
+              {
+                "factor": "touchdowns",
+                "points": -0.57,
+                "text": "0 receiving TD vs 0.1 expected (-0.6)"
+              },
+              {
+                "factor": "model_factor",
+                "points": 0.03,
+                "text": "weekly split applied x1.01 for wk 16 (opp LV, away): +0.0 pts vs an even split \u2014 DvP, Elo tilt, weather and venue combined (per-factor split not stored in player_weekly.json)",
+                "factor_value": 1.01
+              },
+              {
+                "factor": "game_script",
+                "points": null,
+                "text": "final 16-10 (home margin +6)"
+              }
+            ],
+            "expected_basis": "season components x 0.0594 (shipped / season projection)",
+            "unattributed": -0.5,
+            "omitted": []
+          }
+        },
+        {
           "gsis_id": "espn-4361577",
           "name": "Dyami Brown",
           "position": "WR",
@@ -245411,6 +246030,54 @@
             ],
             "expected_basis": "season components x 0.0571 (shipped / season projection)",
             "unattributed": null,
+            "omitted": []
+          }
+        },
+        {
+          "gsis_id": "espn-4361741",
+          "name": "Brock Purdy",
+          "position": "QB",
+          "team": "SF",
+          "week": 16,
+          "projected": 14.08,
+          "low": 7.68,
+          "high": 20.48,
+          "actual": 2.64,
+          "verdict": "under",
+          "delta": -11.44,
+          "why": {
+            "source": "measured",
+            "summary": "UNDER by 11.4 (actual 2.6 vs 14.1 projected, band 7.7-20.5); touchdowns -7.8, turnovers -4.1, volume +2.9",
+            "reasons": [
+              {
+                "factor": "touchdowns",
+                "points": -7.78,
+                "text": "0 passing TD vs 1.6 expected (-6.4); 0 rushing TD vs 0.2 expected (-1.4)"
+              },
+              {
+                "factor": "turnovers",
+                "points": -4.1,
+                "text": "2 INT vs 0.8 expected, 1 fumbles lost vs 0.2 expected (-4.1)"
+              },
+              {
+                "factor": "volume",
+                "points": 2.92,
+                "text": "33 pass attempts vs 22.5 expected (+3.2); 2 carries vs 2.6 expected (-0.3)"
+              },
+              {
+                "factor": "model_factor",
+                "points": -1.6,
+                "text": "weekly split applied x0.90 for wk 16 (opp KC, away): -1.6 pts vs an even split \u2014 DvP, Elo tilt, weather and venue combined (per-factor split not stored in player_weekly.json)",
+                "factor_value": 0.898
+              },
+              {
+                "factor": "game_script",
+                "points": null,
+                "text": "final 20-9 (home margin +11)"
+              }
+            ],
+            "expected_basis": "season components x 0.0528 (shipped / season projection)",
+            "unattributed": -2.48,
             "omitted": []
           }
         },
@@ -245943,6 +246610,54 @@
           }
         },
         {
+          "gsis_id": "espn-4382466",
+          "name": "Jalen Nailor",
+          "position": "WR",
+          "team": "LV",
+          "week": 16,
+          "projected": 6.01,
+          "low": 3.31,
+          "high": 8.71,
+          "actual": 1.5,
+          "verdict": "under",
+          "delta": -4.51,
+          "why": {
+            "source": "measured",
+            "summary": "UNDER by 4.5 (actual 1.5 vs 6.0 projected, band 3.3-8.7); volume -1.7, touchdowns -1.4, efficiency -1.3",
+            "reasons": [
+              {
+                "factor": "volume",
+                "points": -1.69,
+                "text": "0 carries vs 0.1 expected (-0.1); 2 targets vs 3.2 expected (-1.6)"
+              },
+              {
+                "factor": "touchdowns",
+                "points": -1.45,
+                "text": "0 receiving TD vs 0.2 expected (-1.5)"
+              },
+              {
+                "factor": "efficiency",
+                "points": -1.27,
+                "text": "0.00 vs 0.64 pts per carry (-0.0); 0.75 vs 1.39 pts per target (-1.3)"
+              },
+              {
+                "factor": "model_factor",
+                "points": 0.45,
+                "text": "weekly split applied x1.08 for wk 16 (opp TEN, home): +0.4 pts vs an even split \u2014 DvP, Elo tilt, weather and venue combined (per-factor split not stored in player_weekly.json)",
+                "factor_value": 1.081
+              },
+              {
+                "factor": "game_script",
+                "points": null,
+                "text": "final 16-10 (home margin +6)"
+              }
+            ],
+            "expected_basis": "season components x 0.0636 (shipped / season projection)",
+            "unattributed": -0.1,
+            "omitted": []
+          }
+        },
+        {
           "gsis_id": "espn-4385690",
           "name": "Dalton Kincaid",
           "position": "TE",
@@ -246373,6 +247088,102 @@
               }
             ],
             "expected_basis": "season components x 0.0596 (shipped / season projection)",
+            "unattributed": 0.01,
+            "omitted": []
+          }
+        },
+        {
+          "gsis_id": "espn-4428331",
+          "name": "Rashee Rice",
+          "position": "WR",
+          "team": "KC",
+          "week": 16,
+          "projected": 14.47,
+          "low": 6.66,
+          "high": 22.28,
+          "actual": 19.6,
+          "verdict": "met",
+          "delta": 5.13,
+          "why": {
+            "source": "measured",
+            "summary": "MET by 5.1 (actual 19.6 vs 14.5 projected, band 6.7-22.3); touchdowns +2.5, volume +1.9, efficiency +0.9",
+            "reasons": [
+              {
+                "factor": "touchdowns",
+                "points": 2.5,
+                "text": "0 rushing TD vs 0.1 expected (-0.6); 1 receiving TD vs 0.5 expected (+3.1)"
+              },
+              {
+                "factor": "volume",
+                "points": 1.9,
+                "text": "0 carries vs 0.5 expected (-0.2); 9 targets vs 7.5 expected (+2.1)"
+              },
+              {
+                "factor": "efficiency",
+                "points": 0.9,
+                "text": "0.00 vs 0.40 pts per carry (-0.0); 1.51 vs 1.41 pts per target (+0.9)"
+              },
+              {
+                "factor": "model_factor",
+                "points": 0.59,
+                "text": "weekly split applied x1.04 for wk 16 (opp SF, home): +0.6 pts vs an even split \u2014 DvP, Elo tilt, weather and venue combined (per-factor split not stored in player_weekly.json)",
+                "factor_value": 1.043
+              },
+              {
+                "factor": "game_script",
+                "points": null,
+                "text": "final 20-9 (home margin +11)"
+              }
+            ],
+            "expected_basis": "season components x 0.0613 (shipped / season projection)",
+            "unattributed": -0.17,
+            "omitted": []
+          }
+        },
+        {
+          "gsis_id": "espn-4428718",
+          "name": "Tre Tucker",
+          "position": "WR",
+          "team": "LV",
+          "week": 16,
+          "projected": 9.78,
+          "low": 5.38,
+          "high": 14.18,
+          "actual": 1.8,
+          "verdict": "under",
+          "delta": -7.98,
+          "why": {
+            "source": "measured",
+            "summary": "UNDER by 8.0 (actual 1.8 vs 9.8 projected, band 5.4-14.2); volume -5.2, touchdowns -1.8, efficiency -0.9",
+            "reasons": [
+              {
+                "factor": "volume",
+                "points": -5.21,
+                "text": "0 carries vs 0.7 expected (-0.3); 2 targets vs 5.6 expected (-4.9)"
+              },
+              {
+                "factor": "touchdowns",
+                "points": -1.83,
+                "text": "0 receiving TD vs 0.3 expected (-1.8)"
+              },
+              {
+                "factor": "efficiency",
+                "points": -0.95,
+                "text": "0.00 vs 0.46 pts per carry (-0.0); 0.90 vs 1.38 pts per target (-1.0)"
+              },
+              {
+                "factor": "model_factor",
+                "points": 0.73,
+                "text": "weekly split applied x1.08 for wk 16 (opp TEN, home): +0.7 pts vs an even split \u2014 DvP, Elo tilt, weather and venue combined (per-factor split not stored in player_weekly.json)",
+                "factor_value": 1.08
+              },
+              {
+                "factor": "game_script",
+                "points": null,
+                "text": "final 16-10 (home margin +6)"
+              }
+            ],
+            "expected_basis": "season components x 0.0635 (shipped / season projection)",
             "unattributed": 0.01,
             "omitted": []
           }
@@ -247277,6 +248088,54 @@
           }
         },
         {
+          "gsis_id": "espn-4432665",
+          "name": "Brock Bowers",
+          "position": "TE",
+          "team": "LV",
+          "week": 16,
+          "projected": 12.1,
+          "low": 1.89,
+          "high": 22.31,
+          "actual": 19.0,
+          "verdict": "met",
+          "delta": 6.9,
+          "why": {
+            "source": "measured",
+            "summary": "MET by 6.9 (actual 19.0 vs 12.1 projected, band 1.9-22.3); efficiency +5.1, volume +4.8, touchdowns -2.9",
+            "reasons": [
+              {
+                "factor": "efficiency",
+                "points": 5.09,
+                "text": "0.10 vs 0.10 pts per carry (+0.0); 2.10 vs 1.53 pts per target (+5.1)"
+              },
+              {
+                "factor": "volume",
+                "points": 4.83,
+                "text": "1 carries vs 0.1 expected (+0.1); 9 targets vs 5.9 expected (+4.7)"
+              },
+              {
+                "factor": "touchdowns",
+                "points": -2.88,
+                "text": "0 receiving TD vs 0.5 expected (-2.9)"
+              },
+              {
+                "factor": "model_factor",
+                "points": 0.7,
+                "text": "weekly split applied x1.06 for wk 16 (opp TEN, home): +0.7 pts vs an even split \u2014 DvP, Elo tilt, weather and venue combined (per-factor split not stored in player_weekly.json)",
+                "factor_value": 1.061
+              },
+              {
+                "factor": "game_script",
+                "points": null,
+                "text": "final 16-10 (home margin +6)"
+              }
+            ],
+            "expected_basis": "season components x 0.0624 (shipped / season projection)",
+            "unattributed": -0.14,
+            "omitted": []
+          }
+        },
+        {
           "gsis_id": "espn-4432708",
           "name": "Marvin Harrison Jr.",
           "position": "WR",
@@ -247369,6 +248228,54 @@
             ],
             "expected_basis": "season components x 0.0596 (shipped / season projection)",
             "unattributed": 1.24,
+            "omitted": []
+          }
+        },
+        {
+          "gsis_id": "espn-4567048",
+          "name": "Kenneth Walker III",
+          "position": "RB",
+          "team": "KC",
+          "week": 16,
+          "projected": 12.38,
+          "low": 6.25,
+          "high": 18.51,
+          "actual": 17.1,
+          "verdict": "met",
+          "delta": 4.72,
+          "why": {
+            "source": "measured",
+            "summary": "MET by 4.7 (actual 17.1 vs 12.4 projected, band 6.2-18.5); volume +5.4, efficiency -4.8, touchdowns +4.1",
+            "reasons": [
+              {
+                "factor": "volume",
+                "points": 5.43,
+                "text": "20 carries vs 14.3 expected (+2.7); 4 targets vs 2.3 expected (+2.8)"
+              },
+              {
+                "factor": "efficiency",
+                "points": -4.77,
+                "text": "0.33 vs 0.46 pts per carry (-2.8); 1.15 vs 1.64 pts per target (-2.0)"
+              },
+              {
+                "factor": "touchdowns",
+                "points": 4.06,
+                "text": "0 rushing TD vs 0.3 expected (-1.9); 1 receiving TD vs 0.0 expected (+6.0)"
+              },
+              {
+                "factor": "model_factor",
+                "points": 0.65,
+                "text": "weekly split applied x1.06 for wk 16 (opp SF, home): +0.7 pts vs an even split \u2014 DvP, Elo tilt, weather and venue combined (per-factor split not stored in player_weekly.json)",
+                "factor_value": 1.056
+              },
+              {
+                "factor": "game_script",
+                "points": null,
+                "text": "final 20-9 (home margin +11)"
+              }
+            ],
+            "expected_basis": "season components x 0.0621 (shipped / season projection)",
+            "unattributed": 0.0,
             "omitted": []
           }
         },
@@ -248525,6 +249432,54 @@
           }
         },
         {
+          "gsis_id": "espn-4683062",
+          "name": "Xavier Worthy",
+          "position": "WR",
+          "team": "KC",
+          "week": 16,
+          "projected": 8.34,
+          "low": 4.02,
+          "high": 12.66,
+          "actual": 0.2,
+          "verdict": "under",
+          "delta": -8.14,
+          "why": {
+            "source": "measured",
+            "summary": "UNDER by 8.1 (actual 0.2 vs 8.3 projected, band 4.0-12.7); volume -4.5, efficiency -3.2, touchdowns -0.4",
+            "reasons": [
+              {
+                "factor": "volume",
+                "points": -4.48,
+                "text": "1 carries vs 0.8 expected (+0.1); 2 targets vs 5.5 expected (-4.6)"
+              },
+              {
+                "factor": "efficiency",
+                "points": -3.2,
+                "text": "0.20 vs 0.79 pts per carry (-0.6); 0.00 vs 1.30 pts per target (-2.6)"
+              },
+              {
+                "factor": "touchdowns",
+                "points": -0.44,
+                "text": "0 receiving TD vs 0.1 expected (-0.4)"
+              },
+              {
+                "factor": "model_factor",
+                "points": 0.34,
+                "text": "weekly split applied x1.04 for wk 16 (opp SF, home): +0.3 pts vs an even split \u2014 DvP, Elo tilt, weather and venue combined (per-factor split not stored in player_weekly.json)",
+                "factor_value": 1.042
+              },
+              {
+                "factor": "game_script",
+                "points": null,
+                "text": "final 20-9 (home margin +11)"
+              }
+            ],
+            "expected_basis": "season components x 0.0613 (shipped / season projection)",
+            "unattributed": -0.02,
+            "omitted": []
+          }
+        },
+        {
           "gsis_id": "espn-4683423",
           "name": "Riley Leonard",
           "position": "QB",
@@ -248947,6 +249902,150 @@
           }
         },
         {
+          "gsis_id": "espn-4686728",
+          "name": "Gunnar Helm",
+          "position": "TE",
+          "team": "TEN",
+          "week": 16,
+          "projected": 4.78,
+          "low": 1.39,
+          "high": 8.17,
+          "actual": 1.7,
+          "verdict": "met",
+          "delta": -3.08,
+          "why": {
+            "source": "measured",
+            "summary": "MET by 3.1 (actual 1.7 vs 4.8 projected, band 1.4-8.2); efficiency -4.1, volume +1.6, touchdowns -0.6",
+            "reasons": [
+              {
+                "factor": "efficiency",
+                "points": -4.1,
+                "text": "0.43 vs 1.45 pts per target (-4.1)"
+              },
+              {
+                "factor": "volume",
+                "points": 1.65,
+                "text": "4 targets vs 2.9 expected (+1.6)"
+              },
+              {
+                "factor": "touchdowns",
+                "points": -0.64,
+                "text": "0 receiving TD vs 0.1 expected (-0.6)"
+              },
+              {
+                "factor": "model_factor",
+                "points": 0.05,
+                "text": "weekly split applied x1.01 for wk 16 (opp LV, away): +0.1 pts vs an even split \u2014 DvP, Elo tilt, weather and venue combined (per-factor split not stored in player_weekly.json)",
+                "factor_value": 1.011
+              },
+              {
+                "factor": "game_script",
+                "points": null,
+                "text": "final 16-10 (home margin +6)"
+              }
+            ],
+            "expected_basis": "season components x 0.0594 (shipped / season projection)",
+            "unattributed": 0.01,
+            "omitted": []
+          }
+        },
+        {
+          "gsis_id": "espn-4688380",
+          "name": "Cam Ward",
+          "position": "QB",
+          "team": "TEN",
+          "week": 16,
+          "projected": 11.72,
+          "low": 6.29,
+          "high": 17.15,
+          "actual": 8.5,
+          "verdict": "met",
+          "delta": -3.22,
+          "why": {
+            "source": "measured",
+            "summary": "MET by 3.2 (actual 8.5 vs 11.7 projected, band 6.3-17.1); touchdowns -4.5, efficiency +1.1, volume +0.5",
+            "reasons": [
+              {
+                "factor": "touchdowns",
+                "points": -4.5,
+                "text": "0 passing TD vs 0.9 expected (-3.8); 0 rushing TD vs 0.1 expected (-0.7)"
+              },
+              {
+                "factor": "efficiency",
+                "points": 1.06,
+                "text": "0.26 vs 0.23 pts per attempt (+0.8); 0.50 vs 0.41 pts per carry (+0.3)"
+              },
+              {
+                "factor": "volume",
+                "points": 0.48,
+                "text": "35 pass attempts vs 33.9 expected (+0.3); 3 carries vs 2.5 expected (+0.2)"
+              },
+              {
+                "factor": "model_factor",
+                "points": 2.19,
+                "text": "weekly split applied x1.23 for wk 16 (opp LV, away): +2.2 pts vs an even split \u2014 DvP, Elo tilt, weather and venue combined (per-factor split not stored in player_weekly.json)",
+                "factor_value": 1.23
+              },
+              {
+                "factor": "game_script",
+                "points": null,
+                "text": "final 16-10 (home margin +6)"
+              }
+            ],
+            "expected_basis": "season components x 0.0723 (shipped / season projection)",
+            "unattributed": -0.26,
+            "omitted": []
+          }
+        },
+        {
+          "gsis_id": "espn-4688813",
+          "name": "Josh Downs",
+          "position": "WR",
+          "team": "KC",
+          "week": 16,
+          "projected": 10.07,
+          "low": 5.54,
+          "high": 14.6,
+          "actual": 6.2,
+          "verdict": "met",
+          "delta": -3.87,
+          "why": {
+            "source": "measured",
+            "summary": "MET by 3.9 (actual 6.2 vs 10.1 projected, band 5.5-14.6); volume -4.5, efficiency +2.3, touchdowns -1.8",
+            "reasons": [
+              {
+                "factor": "volume",
+                "points": -4.54,
+                "text": "0 carries vs 0.1 expected (+0.0); 3 targets vs 6.5 expected (-4.6)"
+              },
+              {
+                "factor": "efficiency",
+                "points": 2.29,
+                "text": "0.00 vs -0.10 pts per carry (+0.0); 2.07 vs 1.30 pts per target (+2.3)"
+              },
+              {
+                "factor": "touchdowns",
+                "points": -1.77,
+                "text": "0 receiving TD vs 0.3 expected (-1.8)"
+              },
+              {
+                "factor": "model_factor",
+                "points": 0.41,
+                "text": "weekly split applied x1.04 for wk 16 (opp SF, home): +0.4 pts vs an even split \u2014 DvP, Elo tilt, weather and venue combined (per-factor split not stored in player_weekly.json)",
+                "factor_value": 1.043
+              },
+              {
+                "factor": "game_script",
+                "points": null,
+                "text": "final 20-9 (home margin +11)"
+              }
+            ],
+            "expected_basis": "season components x 0.0613 (shipped / season projection)",
+            "unattributed": 0.15,
+            "omitted": []
+          }
+        },
+        {
           "gsis_id": "espn-4695883",
           "name": "Jalen Coker",
           "position": "WR",
@@ -249235,6 +250334,54 @@
           }
         },
         {
+          "gsis_id": "espn-4883647",
+          "name": "Elic Ayomanor",
+          "position": "WR",
+          "team": "TEN",
+          "week": 16,
+          "projected": 7.27,
+          "low": 3.51,
+          "high": 11.03,
+          "actual": 7.2,
+          "verdict": "met",
+          "delta": -0.07,
+          "why": {
+            "source": "measured",
+            "summary": "MET by 0.1 (actual 7.2 vs 7.3 projected, band 3.5-11.0); touchdowns -1.5, efficiency +1.0, volume +0.5",
+            "reasons": [
+              {
+                "factor": "touchdowns",
+                "points": -1.51,
+                "text": "0 receiving TD vs 0.3 expected (-1.5)"
+              },
+              {
+                "factor": "efficiency",
+                "points": 0.97,
+                "text": "1.20 vs 1.04 pts per target (+1.0)"
+              },
+              {
+                "factor": "volume",
+                "points": 0.46,
+                "text": "6 targets vs 5.6 expected (+0.5)"
+              },
+              {
+                "factor": "model_factor",
+                "points": 0.63,
+                "text": "weekly split applied x1.09 for wk 16 (opp LV, away): +0.6 pts vs an even split \u2014 DvP, Elo tilt, weather and venue combined (per-factor split not stored in player_weekly.json)",
+                "factor_value": 1.094
+              },
+              {
+                "factor": "game_script",
+                "points": null,
+                "text": "final 16-10 (home margin +6)"
+              }
+            ],
+            "expected_basis": "season components x 0.0644 (shipped / season projection)",
+            "unattributed": 0.01,
+            "omitted": []
+          }
+        },
+        {
           "gsis_id": "espn-4887558",
           "name": "Emanuel Wilson",
           "position": "RB",
@@ -249279,6 +250426,54 @@
             ],
             "expected_basis": "season components x 0.0584 (shipped / season projection)",
             "unattributed": -0.11,
+            "omitted": []
+          }
+        },
+        {
+          "gsis_id": "espn-4890973",
+          "name": "Ashton Jeanty",
+          "position": "RB",
+          "team": "LV",
+          "week": 16,
+          "projected": 14.53,
+          "low": 7.34,
+          "high": 21.72,
+          "actual": 25.7,
+          "verdict": "over",
+          "delta": 11.17,
+          "why": {
+            "source": "measured",
+            "summary": "OVER by 11.2 (actual 25.7 vs 14.5 projected, band 7.3-21.7); efficiency +6.1, volume +4.5, touchdowns +2.4",
+            "reasons": [
+              {
+                "factor": "efficiency",
+                "points": 6.14,
+                "text": "0.53 vs 0.37 pts per carry (+3.1); 1.66 vs 1.23 pts per target (+3.0)"
+              },
+              {
+                "factor": "volume",
+                "points": 4.46,
+                "text": "19 carries vs 15.8 expected (+1.2); 7 targets vs 4.3 expected (+3.3)"
+              },
+              {
+                "factor": "touchdowns",
+                "points": 2.44,
+                "text": "1 rushing TD vs 0.3 expected (+4.2); 0 receiving TD vs 0.3 expected (-1.8)"
+              },
+              {
+                "factor": "model_factor",
+                "points": 0.11,
+                "text": "weekly split applied x1.01 for wk 16 (opp TEN, home): +0.1 pts vs an even split \u2014 DvP, Elo tilt, weather and venue combined (per-factor split not stored in player_weekly.json)",
+                "factor_value": 1.008
+              },
+              {
+                "factor": "game_script",
+                "points": null,
+                "text": "final 16-10 (home margin +6)"
+              }
+            ],
+            "expected_basis": "season components x 0.0593 (shipped / season projection)",
+            "unattributed": -1.87,
             "omitted": []
           }
         },
@@ -249381,27 +250576,27 @@
       ],
       "summary": {
         "picks": {
-          "n": 12,
-          "won": 8,
-          "pct": 0.6667,
-          "brier": 0.4608,
-          "right": 8,
-          "wrong": 4,
-          "tbd": 4
+          "n": 14,
+          "won": 9,
+          "pct": 0.6429,
+          "brier": 0.4794,
+          "right": 9,
+          "wrong": 5,
+          "tbd": 2
         },
         "parlays": {
-          "n": 90,
-          "hit": 6,
-          "miss": 55,
-          "pending": 28,
-          "legs_n": 241,
-          "legs_hit": 91,
+          "n": 92,
+          "hit": 7,
+          "miss": 60,
+          "pending": 24,
+          "legs_n": 245,
+          "legs_hit": 95,
           "buckets": {
-            "all_hit": 6,
+            "all_hit": 7,
             "push": 1,
-            "partial": 30,
-            "all_missed": 25,
-            "pending": 28
+            "partial": 32,
+            "all_missed": 28,
+            "pending": 24
           },
           "stake_100": {
             "week": {
@@ -249416,35 +250611,35 @@
               "note": "$100 flat on each of the 28 week-scope parlays: 15 graded (1 all_hit paid, 0 push with pushed legs at 1.0, 14 lost -100), 13 pending excluded; leg decimal = 1/implied_prob of the as-made R58 ledger row (moneyline/spread), 0 leg(s) with no book price (props, or no ledger row) assumed at -110 (1.9091); net_vig2 re-prices every leg at implied x 1.02 capped at 0.99. Display-only money, never a model input."
             },
             "game": {
-              "n": 62,
-              "graded": 47,
-              "hit": 5,
+              "n": 64,
+              "graded": 53,
+              "hit": 6,
               "push": 1,
-              "staked": 4700.0,
-              "net_fair": -3026.64,
-              "net_vig2": -3089.05,
-              "assumed_price_legs": 63,
-              "note": "$100 flat on each of the 62 game-scope parlays: 47 graded (5 all_hit paid, 1 push with pushed legs at 1.0, 41 lost -100), 15 pending excluded; leg decimal = 1/implied_prob of the as-made R58 ledger row (moneyline/spread), 63 leg(s) with no book price (props, or no ledger row) assumed at -110 (1.9091); net_vig2 re-prices every leg at implied x 1.02 capped at 0.99. Display-only money, never a model input."
+              "staked": 5300.0,
+              "net_fair": -3300.68,
+              "net_vig2": -3375.75,
+              "assumed_price_legs": 71,
+              "note": "$100 flat on each of the 64 game-scope parlays: 53 graded (6 all_hit paid, 1 push with pushed legs at 1.0, 46 lost -100), 11 pending excluded; leg decimal = 1/implied_prob of the as-made R58 ledger row (moneyline/spread), 71 leg(s) with no book price (props, or no ledger row) assumed at -110 (1.9091); net_vig2 re-prices every leg at implied x 1.02 capped at 0.99. Display-only money, never a model input."
             }
           }
         },
         "learning": {
-          "graded_locks": 12,
+          "graded_locks": 14,
           "refit": {
             "archived_utc": "2026-12-27T23:36:16Z",
             "n_resolved": 234,
             "adopted": false,
             "verdict": "held"
           },
-          "note": "12 receipts agree with the captured FINAL scores. The newest refit archive records its count without identifying its receipt set."
+          "note": "14 receipts agree with the captured FINAL scores. The newest refit archive records its count without identifying its receipt set."
         },
         "players": {
-          "n": 176,
-          "over": 33,
-          "under": 42,
-          "met": 72,
+          "n": 198,
+          "over": 38,
+          "under": 48,
+          "met": 83,
           "dnp": 29,
-          "band_coverage": 0.4898
+          "band_coverage": 0.4911
         }
       }
     },
@@ -249807,7 +251002,7 @@
     }
   },
   "learning": {
-    "graded_locks_total": 234,
+    "graded_locks_total": 236,
     "refit": {
       "archived_utc": "2026-12-27T23:36:16Z",
       "n_resolved": 234,
@@ -249815,7 +251010,7 @@
       "verdict": "held"
     },
     "consumed_all": null,
-    "note": "234 receipts agree with the captured FINAL scores. The newest refit recorded 234 receipts without identifying their membership."
+    "note": "236 receipts agree with the captured FINAL scores. The newest refit recorded 234 receipts without identifying their membership."
   },
   "players_season": {
     "espn-11252": {
@@ -250289,12 +251484,12 @@
       "name": "Keenan Allen",
       "position": "WR",
       "team": "IND",
-      "weeks": 15,
-      "over": 4,
+      "weeks": 16,
+      "over": 5,
       "met": 9,
       "under": 1,
       "dnp": 1,
-      "met_rate": 0.6,
+      "met_rate": 0.5625,
       "by_week": {
         "1": {
           "verdict": "met",
@@ -250385,6 +251580,12 @@
           "delta": -4.87,
           "actual": 3.3,
           "projected": 8.17
+        },
+        "16": {
+          "verdict": "over",
+          "delta": 7.46,
+          "actual": 14.9,
+          "projected": 7.44
         }
       }
     },
@@ -250495,12 +251696,12 @@
       "name": "Travis Kelce",
       "position": "TE",
       "team": "KC",
-      "weeks": 14,
+      "weeks": 15,
       "over": 4,
-      "met": 10,
+      "met": 11,
       "under": 0,
       "dnp": 0,
-      "met_rate": 0.7143,
+      "met_rate": 0.7333,
       "by_week": {
         "1": {
           "verdict": "met",
@@ -250585,6 +251786,12 @@
           "delta": 2.3,
           "actual": 11.2,
           "projected": 8.9
+        },
+        "16": {
+          "verdict": "met",
+          "delta": 2.93,
+          "actual": 12.0,
+          "projected": 9.07
         }
       }
     },
@@ -252192,12 +253399,12 @@
       "name": "George Kittle",
       "position": "TE",
       "team": "SF",
-      "weeks": 14,
+      "weeks": 15,
       "over": 1,
-      "met": 13,
+      "met": 14,
       "under": 0,
       "dnp": 0,
-      "met_rate": 0.9286,
+      "met_rate": 0.9333,
       "by_week": {
         "1": {
           "verdict": "met",
@@ -252282,6 +253489,12 @@
           "delta": 1.87,
           "actual": 13.8,
           "projected": 11.93
+        },
+        "16": {
+          "verdict": "met",
+          "delta": -5.71,
+          "actual": 4.7,
+          "projected": 10.41
         }
       }
     },
@@ -252495,12 +253708,12 @@
       "name": "Demarcus Robinson",
       "position": "WR",
       "team": "SF",
-      "weeks": 14,
-      "over": 2,
+      "weeks": 15,
+      "over": 3,
       "met": 2,
       "under": 4,
       "dnp": 6,
-      "met_rate": 0.1429,
+      "met_rate": 0.1333,
       "by_week": {
         "1": {
           "verdict": "over",
@@ -252585,6 +253798,12 @@
           "delta": -4.33,
           "actual": 0.0,
           "projected": 4.33
+        },
+        "16": {
+          "verdict": "over",
+          "delta": 8.46,
+          "actual": 12.4,
+          "projected": 3.94
         }
       }
     },
@@ -253920,12 +255139,12 @@
       "name": "Christian McCaffrey",
       "position": "RB",
       "team": "SF",
-      "weeks": 14,
+      "weeks": 15,
       "over": 3,
-      "met": 11,
+      "met": 12,
       "under": 0,
       "dnp": 0,
-      "met_rate": 0.7857,
+      "met_rate": 0.8,
       "by_week": {
         "1": {
           "verdict": "met",
@@ -254010,6 +255229,12 @@
           "delta": 14.95,
           "actual": 28.2,
           "projected": 13.25
+        },
+        "16": {
+          "verdict": "met",
+          "delta": -3.24,
+          "actual": 9.7,
+          "projected": 12.94
         }
       }
     },
@@ -254799,12 +256024,12 @@
       "name": "Patrick Mahomes",
       "position": "QB",
       "team": "KC",
-      "weeks": 14,
+      "weeks": 15,
       "over": 4,
-      "met": 6,
+      "met": 7,
       "under": 4,
       "dnp": 0,
-      "met_rate": 0.4286,
+      "met_rate": 0.4667,
       "by_week": {
         "1": {
           "verdict": "over",
@@ -254889,6 +256114,12 @@
           "delta": -10.7,
           "actual": 6.46,
           "projected": 17.16
+        },
+        "16": {
+          "verdict": "met",
+          "delta": -0.88,
+          "actual": 13.84,
+          "projected": 14.72
         }
       }
     },
@@ -255576,12 +256807,12 @@
       "name": "Tony Pollard",
       "position": "RB",
       "team": "TEN",
-      "weeks": 14,
-      "over": 5,
+      "weeks": 15,
+      "over": 6,
       "met": 9,
       "under": 0,
       "dnp": 0,
-      "met_rate": 0.6429,
+      "met_rate": 0.6,
       "by_week": {
         "1": {
           "verdict": "met",
@@ -255666,6 +256897,12 @@
           "delta": 8.48,
           "actual": 17.8,
           "projected": 9.32
+        },
+        "16": {
+          "verdict": "over",
+          "delta": 10.23,
+          "actual": 20.5,
+          "projected": 10.27
         }
       }
     },
@@ -256370,12 +257607,12 @@
       "name": "Calvin Ridley",
       "position": "WR",
       "team": "TEN",
-      "weeks": 14,
-      "over": 1,
+      "weeks": 15,
+      "over": 2,
       "met": 3,
       "under": 9,
       "dnp": 1,
-      "met_rate": 0.2143,
+      "met_rate": 0.2,
       "by_week": {
         "1": {
           "verdict": "under",
@@ -256460,6 +257697,12 @@
           "delta": -4.44,
           "actual": 2.2,
           "projected": 6.64
+        },
+        "16": {
+          "verdict": "over",
+          "delta": 9.31,
+          "actual": 16.1,
+          "projected": 6.79
         }
       }
     },
@@ -258905,12 +260148,12 @@
       "name": "Noah Gray",
       "position": "TE",
       "team": "KC",
-      "weeks": 14,
+      "weeks": 15,
       "over": 5,
       "met": 6,
-      "under": 3,
+      "under": 4,
       "dnp": 0,
-      "met_rate": 0.4286,
+      "met_rate": 0.4,
       "by_week": {
         "1": {
           "verdict": "under",
@@ -258995,6 +260238,12 @@
           "delta": -0.77,
           "actual": 3.0,
           "projected": 3.77
+        },
+        "16": {
+          "verdict": "under",
+          "delta": -2.24,
+          "actual": 1.6,
+          "projected": 3.84
         }
       }
     },
@@ -263095,12 +264344,12 @@
       "name": "Daniel Bellinger",
       "position": "TE",
       "team": "TEN",
-      "weeks": 12,
+      "weeks": 13,
       "over": 3,
       "met": 6,
-      "under": 3,
+      "under": 4,
       "dnp": 0,
-      "met_rate": 0.5,
+      "met_rate": 0.4615,
       "by_week": {
         "3": {
           "verdict": "met",
@@ -263173,6 +264422,12 @@
           "delta": -1.02,
           "actual": 1.9,
           "projected": 2.92
+        },
+        "16": {
+          "verdict": "under",
+          "delta": -3.8,
+          "actual": -0.9,
+          "projected": 2.9
         }
       }
     },
@@ -263471,12 +264726,12 @@
       "name": "Brock Purdy",
       "position": "QB",
       "team": "SF",
-      "weeks": 14,
+      "weeks": 15,
       "over": 7,
       "met": 6,
-      "under": 0,
+      "under": 1,
       "dnp": 1,
-      "met_rate": 0.4286,
+      "met_rate": 0.4,
       "by_week": {
         "1": {
           "verdict": "over",
@@ -263561,6 +264816,12 @@
           "delta": 6.99,
           "actual": 22.58,
           "projected": 15.59
+        },
+        "16": {
+          "verdict": "under",
+          "delta": -11.44,
+          "actual": 2.64,
+          "projected": 14.08
         }
       }
     },
@@ -265484,12 +266745,12 @@
       "name": "Jalen Nailor",
       "position": "WR",
       "team": "LV",
-      "weeks": 14,
+      "weeks": 15,
       "over": 1,
       "met": 3,
-      "under": 9,
+      "under": 10,
       "dnp": 1,
-      "met_rate": 0.2143,
+      "met_rate": 0.2,
       "by_week": {
         "1": {
           "verdict": "met",
@@ -265574,6 +266835,12 @@
           "delta": -5.27,
           "actual": 0.0,
           "projected": 5.27
+        },
+        "16": {
+          "verdict": "under",
+          "delta": -4.51,
+          "actual": 1.5,
+          "projected": 6.01
         }
       }
     },
@@ -267128,12 +268395,12 @@
       "name": "Rashee Rice",
       "position": "WR",
       "team": "KC",
-      "weeks": 14,
+      "weeks": 15,
       "over": 0,
-      "met": 8,
+      "met": 9,
       "under": 4,
       "dnp": 2,
-      "met_rate": 0.5714,
+      "met_rate": 0.6,
       "by_week": {
         "1": {
           "verdict": "met",
@@ -267218,6 +268485,12 @@
           "delta": -11.45,
           "actual": 2.7,
           "projected": 14.15
+        },
+        "16": {
+          "verdict": "met",
+          "delta": 5.13,
+          "actual": 19.6,
+          "projected": 14.47
         }
       }
     },
@@ -267322,12 +268595,12 @@
       "name": "Tre Tucker",
       "position": "WR",
       "team": "LV",
-      "weeks": 14,
+      "weeks": 15,
       "over": 4,
       "met": 6,
-      "under": 4,
+      "under": 5,
       "dnp": 0,
-      "met_rate": 0.4286,
+      "met_rate": 0.4,
       "by_week": {
         "1": {
           "verdict": "under",
@@ -267412,6 +268685,12 @@
           "delta": 0.64,
           "actual": 9.5,
           "projected": 8.86
+        },
+        "16": {
+          "verdict": "under",
+          "delta": -7.98,
+          "actual": 1.8,
+          "projected": 9.78
         }
       }
     },
@@ -270789,12 +272068,12 @@
       "name": "Brock Bowers",
       "position": "TE",
       "team": "LV",
-      "weeks": 14,
+      "weeks": 15,
       "over": 5,
-      "met": 5,
+      "met": 6,
       "under": 0,
       "dnp": 4,
-      "met_rate": 0.3571,
+      "met_rate": 0.4,
       "by_week": {
         "1": {
           "verdict": "dnp",
@@ -270879,6 +272158,12 @@
           "delta": 8.23,
           "actual": 20.0,
           "projected": 11.77
+        },
+        "16": {
+          "verdict": "met",
+          "delta": 6.9,
+          "actual": 19.0,
+          "projected": 12.1
         }
       }
     },
@@ -271383,12 +272668,12 @@
       "name": "Kenneth Walker III",
       "position": "RB",
       "team": "KC",
-      "weeks": 14,
+      "weeks": 15,
       "over": 8,
-      "met": 3,
+      "met": 4,
       "under": 0,
       "dnp": 3,
-      "met_rate": 0.2143,
+      "met_rate": 0.2667,
       "by_week": {
         "1": {
           "verdict": "over",
@@ -271473,6 +272758,12 @@
           "delta": 13.58,
           "actual": 24.8,
           "projected": 11.22
+        },
+        "16": {
+          "verdict": "met",
+          "delta": 4.72,
+          "actual": 17.1,
+          "projected": 12.38
         }
       }
     },
@@ -274750,12 +276041,12 @@
       "name": "Xavier Worthy",
       "position": "WR",
       "team": "KC",
-      "weeks": 14,
+      "weeks": 15,
       "over": 2,
       "met": 8,
-      "under": 4,
+      "under": 5,
       "dnp": 0,
-      "met_rate": 0.5714,
+      "met_rate": 0.5333,
       "by_week": {
         "1": {
           "verdict": "met",
@@ -274840,6 +276131,12 @@
           "delta": -5.96,
           "actual": 2.2,
           "projected": 8.16
+        },
+        "16": {
+          "verdict": "under",
+          "delta": -8.14,
+          "actual": 0.2,
+          "projected": 8.34
         }
       }
     },
@@ -275837,12 +277134,12 @@
       "name": "Gunnar Helm",
       "position": "TE",
       "team": "TEN",
-      "weeks": 14,
+      "weeks": 15,
       "over": 3,
-      "met": 8,
+      "met": 9,
       "under": 3,
       "dnp": 0,
-      "met_rate": 0.5714,
+      "met_rate": 0.6,
       "by_week": {
         "1": {
           "verdict": "met",
@@ -275927,6 +277224,12 @@
           "delta": 10.8,
           "actual": 15.6,
           "projected": 4.8
+        },
+        "16": {
+          "verdict": "met",
+          "delta": -3.08,
+          "actual": 1.7,
+          "projected": 4.78
         }
       }
     },
@@ -275934,12 +277237,12 @@
       "name": "Cam Ward",
       "position": "QB",
       "team": "TEN",
-      "weeks": 14,
+      "weeks": 15,
       "over": 9,
-      "met": 5,
+      "met": 6,
       "under": 0,
       "dnp": 0,
-      "met_rate": 0.3571,
+      "met_rate": 0.4,
       "by_week": {
         "1": {
           "verdict": "met",
@@ -276024,6 +277327,12 @@
           "delta": 8.67,
           "actual": 18.76,
           "projected": 10.09
+        },
+        "16": {
+          "verdict": "met",
+          "delta": -3.22,
+          "actual": 8.5,
+          "projected": 11.72
         }
       }
     },
@@ -276031,12 +277340,12 @@
       "name": "Josh Downs",
       "position": "WR",
       "team": "IND",
-      "weeks": 15,
+      "weeks": 16,
       "over": 3,
-      "met": 6,
+      "met": 7,
       "under": 6,
       "dnp": 0,
-      "met_rate": 0.4,
+      "met_rate": 0.4375,
       "by_week": {
         "1": {
           "verdict": "met",
@@ -276127,6 +277436,12 @@
           "delta": -8.25,
           "actual": 1.6,
           "projected": 9.85
+        },
+        "16": {
+          "verdict": "met",
+          "delta": -3.87,
+          "actual": 6.2,
+          "projected": 10.07
         }
       }
     },
@@ -277377,12 +278692,12 @@
       "name": "Elic Ayomanor",
       "position": "WR",
       "team": "TEN",
-      "weeks": 14,
+      "weeks": 15,
       "over": 4,
-      "met": 7,
+      "met": 8,
       "under": 3,
       "dnp": 0,
-      "met_rate": 0.5,
+      "met_rate": 0.5333,
       "by_week": {
         "1": {
           "verdict": "met",
@@ -277467,6 +278782,12 @@
           "delta": 12.2,
           "actual": 19.0,
           "projected": 6.8
+        },
+        "16": {
+          "verdict": "met",
+          "delta": -0.07,
+          "actual": 7.2,
+          "projected": 7.27
         }
       }
     },
@@ -277668,12 +278989,12 @@
       "name": "Ashton Jeanty",
       "position": "RB",
       "team": "LV",
-      "weeks": 14,
-      "over": 4,
+      "weeks": 15,
+      "over": 5,
       "met": 10,
       "under": 0,
       "dnp": 0,
-      "met_rate": 0.7143,
+      "met_rate": 0.6667,
       "by_week": {
         "1": {
           "verdict": "over",
@@ -277758,6 +279079,12 @@
           "delta": 8.8,
           "actual": 22.5,
           "projected": 13.7
+        },
+        "16": {
+          "verdict": "over",
+          "delta": 11.17,
+          "actual": 25.7,
+          "projected": 14.53
         }
       }
     },
@@ -278236,8 +279563,8 @@
     }
   },
   "sources": {
-    "schedule_full": "2026-12-27T22:54:53Z",
-    "game_predictions": "2026-12-27T23:36:19Z",
+    "schedule_full": "2026-12-27T23:36:19Z",
+    "game_predictions": "2026-12-28T02:03:07Z",
     "locks": [
       "data/snapshots/2026_wk01_games_open.json",
       "data/snapshots/2026_wk02_games_open.json",
@@ -278257,16 +279584,16 @@
       "data/snapshots/2026_wk16_games_open.json"
     ],
     "model_tuning": "2026-07-15T12:00:00Z",
-    "estimate_scores": "2026-12-27T23:38:16Z",
-    "player_weekly": "2026-12-27T23:38:02Z",
-    "player_projections": "2026-12-27T23:36:19Z",
-    "injuries": "2026-12-27T23:36:27Z",
-    "weather_forecast": "2026-12-27T22:54:36Z",
-    "weather_forecast_archive": "2026-12-27T22:54:39Z",
-    "parlays": "2026-12-27T23:36:19Z",
-    "estimate_ledger": "2026-12-27T22:57:30Z",
-    "parlay_ledger": "2026-12-27T23:38:19Z",
-    "parlay_leg_scores": "2026-12-27T23:38:19Z",
+    "estimate_scores": "2026-12-28T02:05:45Z",
+    "player_weekly": "2026-12-28T02:04:56Z",
+    "player_projections": "2026-12-28T02:03:07Z",
+    "injuries": "2026-12-28T02:03:19Z",
+    "weather_forecast": "2026-12-28T02:02:46Z",
+    "weather_forecast_archive": "2026-12-28T02:02:51Z",
+    "parlays": "2026-12-28T02:03:07Z",
+    "estimate_ledger": "2026-12-28T02:05:25Z",
+    "parlay_ledger": "2026-12-28T02:05:50Z",
+    "parlay_leg_scores": "2026-12-28T02:05:50Z",
     "parlay_archives": [
       1,
       2,
@@ -278285,12 +279612,12 @@
       15,
       16
     ],
-    "finals": "ESPN grading capture 2026-12-27T23:36:16.114118Z (manifest identity 856fc7f2f8126eb61a983a452cad7da4e1d773928520b168d1a90f59f8de160a, 236 observed FINAL, 0 verified prior review FINAL retained); captured schedule updated 2026-12-27T22:54:53Z",
+    "finals": "ESPN grading capture 2026-12-28T02:02:45.238108Z (manifest identity 72692d273d698f84eb0b230236a726db3eb037bf64c2d094e8a8a7962b1c5e05, 238 observed FINAL, 0 verified prior review FINAL retained); captured schedule updated 2026-12-27T23:36:19Z",
     "stats": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv",
     "snaps": "nflverse snap_counts"
   },
   "notes": [
-    "176 player results from verified finals in incomplete weeks. Review only until the full week is graded.",
+    "198 player results from verified finals in incomplete weeks. Review only until the full week is graded.",
     "wk 4: owner-excluded game(s) 401872965, 401872981 (config/excluded_games.json, R108) \u2014 0 leg(s) voided on 0 kept card(s); 3 card(s) made only of excluded legs dropped from the parlays, summary and $100 P&L",
     "wk 5: owner-excluded game(s) 401872965, 401872981 (config/excluded_games.json, R108) \u2014 19 leg(s) voided on 19 kept card(s); 3 card(s) made only of excluded legs dropped from the parlays, summary and $100 P&L",
     "wk 17: no parlays on file (parlays.json holds week 16)"
