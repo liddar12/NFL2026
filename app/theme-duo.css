@@ -181,6 +181,17 @@ html[data-duo="on"][data-duo-split="columns"] .mb-sheet {
 }
 html[data-duo="on"][data-duo-split="columns"] .mb-sheet-in { max-width: var(--duo-right); }
 html[data-duo="on"][data-duo-split="rows"] .mb-sheet-in { max-height: calc(100dvh - var(--duo-end)); }
+/* The site entry form can appear on a saved Duo launch, before #view has
+   any content. It lives outside the routed panes. */
+html[data-duo="on"] .gate {
+  padding: calc(var(--safe-top) + 12px) calc(var(--safe-right) + 12px)
+    calc(var(--safe-bottom) + 12px) calc(var(--safe-left) + 12px);
+}
+html[data-duo="on"][data-duo-split="columns"] .gate { padding-left: calc(var(--duo-end) + 12px); }
+html[data-duo="on"][data-duo-split="rows"] .gate { padding-top: calc(var(--duo-end) + 12px); }
+html[data-duo="on"] .gate-card { min-width: 0; max-height: 100%; overflow: auto; }
+html[data-duo="on"] .gate-card > * { flex: none; }
+html[data-duo="on"] .gate-btn { background: var(--hig-fill-solid); color: var(--hig-fill-ink); }
 
 /* Only the panes scroll. Switching the grid keeps the forms and open
  * disclosures alive, including the native focus and caret. */

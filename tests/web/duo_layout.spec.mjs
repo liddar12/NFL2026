@@ -154,3 +154,23 @@ test('asymmetric safe areas, minimum pane width and large text', async ({ page }
   await layout(page, 'open', 'stack');
   await checkGeometry(page);
 });
+
+test.describe('locked launch', () => {
+  test.use({ storageState: { origins: [], cookies: [] }, viewport: landscape });
+  test('the site entry form clears the hinge before a route can mount', async ({ page }) => {
+    await page.goto('/#/');
+    for (const posture of ['auto', 'book', 'tabletop']) {
+      await page.evaluate(({ key, posture }) => {
+        localStorage.setItem(key, JSON.stringify({ mode: 'auto', posture }));
+      }, { key, posture });
+      await page.reload();
+      await expect(page.locator('.gate-input')).toBeVisible();
+      await expect(page.locator('#view .game')).toHaveCount(0);
+      await expect(page.locator('html')).toHaveAttribute('data-duo-split', posture === 'tabletop' ? 'rows' : 'columns');
+      const box = await page.locator('.gate-card').boundingBox();
+      if (posture === 'tabletop') expect(box.y).toBeGreaterThanOrEqual(landscape.height / 2 + 16);
+      else expect(box.x).toBeGreaterThanOrEqual(landscape.width / 2 + 16);
+      await checkGeometry(page);
+    }
+  });
+});
