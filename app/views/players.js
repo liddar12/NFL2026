@@ -1321,6 +1321,15 @@ export default async function mountPlayers(el) {
     return model(p).player.proj_points;
   }
 
+  // The optional Duo search works on the entire pool, before the render cap.
+  let search = '';
+  el.addEventListener('input', event => {
+    if (event.target.id !== 'duo-player-search') return;
+    search = event.target.value.trim().toLowerCase();
+    shownCap = PAGE;
+    paintList();
+  });
+
   // Render the card list for the active filter + sort into #players-list.
   function paintList() {
     // R70 — the LINE REPORT for THIS week (null when absent/unavailable/other week).
@@ -1333,6 +1342,8 @@ export default async function mountPlayers(el) {
     // rookie !== true excludes both veterans AND unstamped unknowns — a player
     // whose status we do not know must not appear under a filter that asserts it.
     if (rookiesOnly) base = base.filter((p) => p.rookie === true);
+    if (search) base = base.filter(p => [p.name, p.team, p.position]
+      .some(value => String(value || '').toLowerCase().includes(search)));
     // R72 — REVIEW hides graded rows whose verdict chip is off; ungraded/DNP stay.
     const reviewSort = sortKey === 'review' && !!rv;
     if (reviewSort) base = base.filter((p) => reviewMod.verdictPasses(String(p.gsis_id), rv));
@@ -1385,6 +1396,7 @@ export default async function mountPlayers(el) {
         + (more > 0
           ? `<button type="button" class="load-more" data-act="show-more">SHOW ${Math.min(more, PAGE)} MORE <span class="cd-meta">(${more} remaining)</span></button>`
           : '')
+      : search ? '<div class="state">No players match this search and the active filters.</div>'
       : (rookiesOnly
         ? '<div class="state">No RANKED rookies yet — a rookie has no measured '
           + 'NFL production, so no projection and no rank until real 2026 usage '

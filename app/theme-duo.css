@@ -1,0 +1,493 @@
+/* Installed and browser chrome share the same safe-area geometry. Panel
+ * boundaries are measured from the viewport, before subtracting the rail. */
+html[data-duo="on"] {
+  --duo-rail: 0px;
+  --duo-start: calc(50vw - 16px);
+  --duo-end: calc(50vw + 16px);
+  --duo-left: calc(var(--duo-start) - var(--safe-left) - var(--duo-rail));
+  --duo-gap: calc(var(--duo-end) - var(--duo-start));
+  --duo-right: calc(100vw - var(--duo-end) - var(--safe-right));
+  --duo-columns: var(--duo-left) minmax(0, 1fr);
+  --duo-pad: 12px;
+}
+html[data-duo="on"][data-duo-rail] { --duo-rail: 76px; }
+html[data-duo="on"][data-duo-state="tabletop"] {
+  --duo-start: calc(50dvh - 16px);
+  --duo-end: calc(50dvh + 16px);
+}
+@media (horizontal-viewport-segments: 2) {
+  html[data-duo="on"][data-duo-state="book"] {
+    --duo-start: min(env(viewport-segment-right 0 0, 50vw), 50vw - 16px);
+    --duo-end: max(env(viewport-segment-left 1 0, 50vw), 50vw + 16px);
+  }
+}
+@media (vertical-viewport-segments: 2) {
+  html[data-duo="on"][data-duo-state="tabletop"] {
+    --duo-start: min(env(viewport-segment-bottom 0 0, 50dvh), 50dvh - 16px);
+    --duo-end: max(env(viewport-segment-top 0 1, 50dvh), 50dvh + 16px);
+  }
+}
+html[data-duo="on"] .app {
+  display: grid;
+  container: shell / inline-size;
+  height: 100dvh;
+  min-height: 0;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  padding-left: calc(var(--safe-left) + var(--duo-rail));
+  padding-right: var(--safe-right);
+  overflow: hidden;
+}
+html[data-duo="on"] .topbar {
+  position: static;
+  padding: calc(4px + var(--safe-top)) var(--duo-pad) 4px;
+  gap: 6px;
+  grid-row: 1;
+}
+html[data-duo="on"] .wordmark { font-size: 1.15rem; flex-shrink: 0; }
+html[data-duo="on"] #league-chip { min-width: 0; font-size: .67rem; letter-spacing: 0; }
+html[data-duo="on"] #week-chip { flex: none; white-space: nowrap; padding-inline: 9px; }
+html[data-duo="on"] #display-options {
+  padding: 0;
+  width: 44px;
+  height: 44px;
+  justify-content: center;
+  flex: none;
+  cursor: pointer;
+  background: var(--hig-fill-solid);
+  color: var(--hig-fill-ink);
+}
+html[data-duo="on"] #display-options svg { width: 20px; }
+html[data-duo="on"] #health {
+  grid-row: 2;
+  padding: 4px var(--duo-pad);
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  overflow-wrap: anywhere;
+}
+html[data-duo="on"] #view {
+  grid-row: 3;
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+}
+html[data-duo="on"] #view > * {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  animation: none;
+}
+html[data-duo="on"] .tabbar {
+  position: static;
+  grid-row: 4;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(44px, 2.85rem), 1fr));
+  padding: 2px 0 calc(2px + var(--safe-bottom));
+}
+html[data-duo="on"] .tabbar .tab {
+  min-width: 44px;
+  min-height: 44px;
+  font-size: .67rem;
+  padding: 4px 1px;
+  letter-spacing: -.01em;
+  overflow-wrap: anywhere;
+}
+html[data-duo="on"] .tab[aria-current="page"] {
+  box-shadow: inset 0 -3px var(--brand-txt);
+}
+html[data-duo="on"][data-duo-rail] .tabbar {
+  position: fixed;
+  inset: 0 auto 0 var(--safe-left);
+  width: var(--duo-rail);
+  border-top: 0;
+  border-right: 1px solid var(--border);
+  padding: calc(var(--safe-top) + 6px) 4px calc(var(--safe-bottom) + 6px);
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: minmax(44px, 1fr);
+  overflow-y: auto;
+}
+html[data-duo="on"][data-duo-rail] .tab { font-size: .8rem; }
+html[data-duo="on"][data-duo-rail] .tab[aria-current="page"] {
+  box-shadow: inset 3px 0 var(--brand-txt);
+  background: var(--surface-2);
+}
+html[data-duo="on"][data-duo-rail] #view { padding-bottom: var(--safe-bottom); }
+
+/* Keep the persistent chrome out of the same fold as the index and detail. */
+html[data-duo="on"][data-duo-split="columns"] :is(.topbar, #health) {
+  display: grid;
+  grid-template-columns: var(--duo-columns);
+  gap: 0 var(--duo-gap);
+  padding-inline: 0;
+  border-left: none;
+}
+html[data-duo="on"][data-duo-split="columns"] #health:empty { display: none; }
+html[data-duo="on"][data-duo-split="columns"] :is(.wordmark, #league-chip, .health-label, .health-dot) {
+  grid-area: 1 / 1;
+  justify-self: start;
+  margin-left: var(--duo-pad);
+}
+html[data-duo="on"][data-duo-split="columns"] #league-chip {
+  justify-self: end;
+  margin: 0 var(--duo-pad) 0 0;
+  max-width: calc(100% - 7rem - 24px);
+}
+html[data-duo="on"][data-duo-split="columns"] #health .health-label { margin-left: 30px; }
+html[data-duo="on"][data-duo-split="columns"] :is(#week-chip, .health-note, #display-options) {
+  grid-area: 1 / 2;
+  justify-self: start;
+  margin-inline: var(--duo-pad);
+}
+html[data-duo="on"][data-duo-split="columns"] #display-options { justify-self: end; }
+html[data-duo="on"][data-duo-split="columns"]:not([data-duo-rail]) .tabbar {
+  grid-template-columns: repeat(4, calc(var(--duo-left) / 4)) var(--duo-gap) repeat(4, minmax(0, 1fr));
+}
+html[data-duo="on"][data-duo-split="columns"]:not([data-duo-rail]) .tab:nth-child(5) {
+  grid-column: 6;
+}
+
+/* The native dialog also works at launch with no Duo CSS. */
+html[data-duo="on"] #display-sheet {
+  width: min(360px, calc(100vw - var(--safe-left) - var(--safe-right) - 24px));
+  color: var(--ink);
+  overflow: auto;
+  max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 24px);
+}
+html[data-duo="on"] #display-sheet::backdrop { background: rgb(0 0 0 / 45%); }
+html[data-duo="on"] #display-sheet form { gap: 14px; align-items: stretch; }
+html[data-duo="on"] #display-sheet h2 { font-size: 1.2rem; }
+html[data-duo="on"] #display-sheet .view-head {
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+html[data-duo="on"] #display-sheet .view-sub { white-space: normal; font-size: .875rem; }
+html[data-duo="on"] #display-sheet :disabled { opacity: .65; }
+html[data-duo="on"] #display-sheet :is(select,button) { min-height: 44px; }
+html[data-duo="on"][data-duo-split="columns"] #display-sheet {
+  max-width: calc(var(--duo-right) - 24px);
+  margin-right: calc(var(--safe-right) + 12px);
+}
+html[data-duo="on"][data-duo-split="rows"] #display-sheet {
+  margin-bottom: calc(var(--safe-bottom) + 8px);
+  max-height: calc(100dvh - var(--duo-end) - var(--safe-bottom) - 16px);
+}
+html[data-duo="on"][data-duo-split="columns"] .mb-sheet {
+  justify-content: flex-end;
+  padding-right: var(--safe-right);
+}
+html[data-duo="on"][data-duo-split="columns"] .mb-sheet-in { max-width: var(--duo-right); }
+html[data-duo="on"][data-duo-split="rows"] .mb-sheet-in { max-height: calc(100dvh - var(--duo-end)); }
+
+/* Only the panes scroll. Switching the grid keeps the forms and open
+ * disclosures alive, including the native focus and caret. */
+html[data-duo="on"] .duo-workspace {
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+html[data-duo="on"] :is(.duo-controls, .duo-detail) {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  min-height: 0;
+  overflow-wrap: anywhere;
+  padding: var(--duo-pad);
+}
+html[data-duo="on"] [data-duo-pane] {
+  overflow: hidden auto;
+  /* The controller preserves each pane. Browser anchoring during the
+     intermediate fold reflow would replace those offsets before resize. */
+  overflow-anchor: none;
+  overscroll-behavior: contain;
+  scroll-padding: 12px;
+  scrollbar-width: thin;
+}
+html[data-duo="on"] .duo-tools { display: contents; }
+html[data-duo="on"] :is(.duo-controls,.duo-detail,.duo-tools) > * { flex: none; min-width: 0; max-width: 100%; }
+html[data-duo="on"] :is(.duo-controls,.duo-detail,.duo-tools) > :empty:not(input) { display: none; }
+html[data-duo="on"][data-duo-split="columns"] .duo-workspace {
+  grid-template-columns: var(--duo-columns);
+  column-gap: var(--duo-gap);
+}
+html[data-duo="on"][data-duo-split="columns"] .duo-controls { grid-column: 1; }
+html[data-duo="on"][data-duo-split="columns"] .duo-detail { grid-column: 2; }
+html[data-duo="on"][data-duo-split="rows"] .duo-workspace {
+  grid-template-rows: max(0px, var(--duo-start) - var(--duo-top, 0px)) minmax(0, 1fr);
+  row-gap: var(--duo-gap);
+}
+html[data-duo="on"][data-duo-split="rows"] .duo-detail { grid-row: 1; }
+html[data-duo="on"][data-duo-split="rows"] .duo-controls { grid-row: 2; }
+html[data-duo="on"][data-duo-split="stack"] .duo-workspace {
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+html[data-duo="on"][data-duo-split="single"] .duo-workspace {
+  display: block;
+}
+html[data-duo="on"][data-duo-split="single"] :is(.duo-detail,.duo-controls) { overflow: visible; }
+html[data-duo="on"][data-duo-split="single"] .duo-choices { display: none; }
+html[data-duo="on"][data-duo-split="single"] .duo-detail { padding-top: 0; }
+html[data-duo="on"] .duo-controls .view-title { font-size: 1.2rem; }
+html[data-duo="on"] .duo-controls { gap: 8px; }
+html[data-duo="on"] .duo-options {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+html[data-duo="on"] .duo-options > summary {
+  cursor: pointer;
+  padding: 12px;
+  font-size: .94rem;
+  font-weight: 600;
+  color: var(--brand-txt);
+}
+html[data-duo="on"] .duo-options > :not(summary) { margin: 0 8px 8px; }
+html[data-duo="on"] .duo-options:not(:has(> :not(summary,[hidden]))) { display: none; }
+html[data-duo="on"] .duo-controls :is(.view-head,.view-sub) { white-space: normal; flex-wrap: wrap; }
+html[data-duo="on"] .duo-controls .view-head { gap: 4px 10px; }
+html[data-duo="on"] .duo-controls .view-sub { font-size: .76rem; }
+
+html[data-duo="on"] [data-duo-pane="detail"] :is(#slate-list,#players-list,#parlays-list,#atd-list,#mp-list)
+ > :is(.card.game,.card.player,.card.parlay,.slate-day,.mstrip):not([data-duo-current]) { display: none; }
+html[data-duo="on"] [data-duo-pane="detail"] #slate-list > .card.game[data-duo-current] + .mstrip {
+  display: flex;
+}
+html[data-duo="on"] [data-duo-pane="detail"] #players-list > .load-more { display: none; }
+html[data-duo="on"] .duo-choices {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 4px;
+  padding-bottom: 4px;
+}
+html[data-duo="on"] .duo-row {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  justify-content: space-between;
+  min-height: 56px;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 0;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+html[data-duo="on"] .duo-row-text {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+  font-size: .9375rem;
+  line-height: 1.25;
+}
+html[data-duo="on"] .duo-row-text span {
+  color: var(--muted);
+  font-size: .8125rem;
+}
+html[data-duo="on"] .duo-value {
+  flex: 0 1 auto;
+  max-width: 43%;
+  text-align: right;
+  font-size: .8rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: var(--brand-txt);
+}
+html[data-duo="on"] .duo-row[aria-pressed="true"] {
+  color: var(--hig-fill-ink);
+  background: var(--hig-fill-solid);
+  box-shadow: inset 4px 0 currentColor;
+}
+html[data-duo="on"] .duo-row[aria-pressed="true"] :is(.duo-value,.duo-row-text span) { color: inherit; }
+html[data-duo="on"] :is(button, input:not([type="hidden"]), select, summary, textarea, .tab) {
+  min-height: 44px;
+  min-width: 44px;
+  max-width: 100%;
+}
+html[data-duo="on"] #view :is(button,select,input,textarea,summary) {
+  min-height: 44px;
+  min-width: 44px;
+}
+html[data-duo="on"] #view a { display: inline-flex; min-height: 44px; min-width: 44px; align-items: center; }
+html[data-duo="on"] #view :focus-visible { outline: 2px solid var(--brand-txt); outline-offset: -2px; }
+html[data-duo="on"] .duo-row:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+html[data-duo="on"] .duo-workspace .card-list,
+html[data-duo="on"] .duo-workspace :is(.team-grid,.cmp-grid,.lgv) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  gap: 12px;
+}
+html[data-duo="on"] .duo-workspace .card-list > * { flex: none; min-width: 0; max-width: 100%; }
+html[data-duo="on"] .duo-workspace :is(.card,.mcard,.team-col,.cmp-col,.draftsim,.team-summary) {
+  padding: 12px;
+  max-width: 100%;
+  min-width: 0;
+}
+html[data-duo="on"] .duo-workspace .team-col { padding: 0; position: static; }
+html[data-duo="on"] .duo-workspace .lu-title { white-space: normal; }
+html[data-duo="on"] .duo-workspace .ww-seg { flex-wrap: wrap; }
+html[data-duo="on"] .duo-workspace :is(.p-posos,.pv-cell,.p-val) {
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+html[data-duo="on"] .duo-workspace :is(.ms-badge,.cd-meta,.cd-name) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+html[data-duo="on"] .duo-workspace :is(.game-meta,.p-head,.p-top,.p-foot,.mstrip,.team-toolbar,.scopeseg,
+  .sortseg,.scoreseg,.aiseg,.td-seg,.legseg,.posfilter,.finder-controls,.gr-league-row,.m-head,.m-lock-form) {
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+}
+html[data-duo="on"] .duo-workspace :is(.ph,.g-time,.g-venue,.leg-nm,.team-nm,.p-name,.leg-od,.ms-lbl,.legcount) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+html[data-duo="on"] .duo-workspace :is(.view-sub,.p-num,.rv-strip,.duo-row,.g-time,.g-venue) { overflow-wrap: anywhere; }
+html[data-duo="on"] .duo-workspace :is(.wkbar,.posfilter,.sortseg,.legseg,.td-seg) {
+  flex-wrap: wrap;
+  overflow: visible;
+  gap: 5px;
+}
+html[data-duo="on"] .duo-workspace .wkbar {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 2px;
+}
+html[data-duo="on"] .duo-workspace .wkbar::after { display: none; }
+html[data-duo="on"] .duo-workspace .wk-chip {
+  font-size: .75rem;
+  padding: 2px;
+  white-space: normal;
+  line-height: 1.2;
+}
+html[data-duo="on"] .duo-workspace .ds-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html[data-duo="on"] .duo-workspace .ds-grid .ds-field { grid-column: auto; }
+html[data-duo="on"] .duo-workspace .ds-grid .ds-select { min-width: 0; }
+html[data-duo="on"] .duo-workspace .team-toolbar { display: flex; }
+html[data-duo="on"] .duo-workspace :is(.cmp-grid,.team-grid) > * { width: 100%; }
+html[data-duo="on"] .duo-workspace .team-toolbar .aiseg { flex: 1 1 100%; }
+html[data-duo="on"] .duo-workspace .team-toolbar .reset-btn { flex: 1 1 auto; }
+html[data-duo="on"] .duo-workspace .team-col .roster { grid-template-columns: minmax(0, 1fr); }
+html[data-duo="on"] .duo-workspace .duo-choices:empty { display: none; }
+html[data-duo="on"] .duo-workspace [data-duo-pane="detail"] #mp-list > .mp-band { display: none; }
+html[data-duo="on"] .duo-workspace .duo-controls .wkbar { padding: 0; }
+html[data-duo="on"]:is([data-duo-split="single"],[data-duo-split="rows"]) .duo-workspace .wkbar {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding: 2px;
+}
+html[data-duo="on"]:is([data-duo-split="single"],[data-duo-split="rows"]) .wkbar .wk-chip { padding-inline: 9px; }
+html[data-duo="on"][data-duo-split="rows"] .duo-choices {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+html[data-duo="on"][data-duo-split="rows"] .duo-controls .view-head { flex-direction: row; align-items: baseline; }
+@media (min-width: 640px) {
+  /* The short lower screen can show controls beside choices. The controls
+     stay within reach while the list scrolls through a long player pool. */
+  html[data-duo="on"][data-duo-split="rows"] .duo-controls:has(.duo-tools + .duo-choices:not(:empty)) {
+    display: grid;
+    container-type: size;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: start;
+  }
+  html[data-duo="on"][data-duo-split="rows"] .duo-tools:has(+ .duo-choices:not(:empty)) {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: sticky;
+    top: 0;
+    max-height: 100cqh;
+    overflow: auto;
+  }
+  html[data-duo="on"][data-duo-split="rows"] .duo-tools + .duo-choices { grid-template-columns: minmax(0, 1fr); }
+  html[data-duo="on"][data-duo-split="rows"] [data-section="slate"] .duo-detail {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: max-content;
+    align-content: start;
+    gap: 8px;
+  }
+  html[data-duo="on"][data-duo-split="rows"] #slate-list { display: contents; }
+  html[data-duo="on"][data-duo-split="rows"] #slate-list .game { grid-area: 1 / 1 / 3; }
+  html[data-duo="on"][data-duo-split="rows"] .duo-detail :is(.mstrip,.rv-strip--week) { grid-column: 2; }
+}
+html[data-duo="on"] .duo-workspace :is(.sort-chip,.pf-chip,.leg-chip,.p-expand) {
+  padding: 5px 10px;
+  font-size: .875rem;
+  white-space: normal;
+}
+html[data-duo="on"] .duo-workspace :is(.scoreseg,.aiseg,.scopeseg) button {
+  padding-inline: 6px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  flex: 1 1 auto;
+}
+html[data-duo="on"] .duo-workspace .legend summary { display: flex; align-items: center; }
+html[data-duo="on"] .duo-workspace .legend summary::before { content: '▸'; margin-right: 6px; }
+html[data-duo="on"] .duo-workspace .legend[open] summary::before { content: '▾'; }
+html[data-duo="on"] .duo-workspace .cmp-mid { display: flex; flex-wrap: wrap; gap: 8px; }
+html[data-duo="on"] .duo-workspace :is(.game-sim,.prob,.mp-head,.p-top,.team-col,.finder,.cmp-col,.leg) { min-width: 0; }
+html[data-duo="on"] .duo-workspace :is(.mp-head,.mp-hits,.gr-input,.duo-search) { max-width: 100%; }
+html[data-duo="on"] .duo-workspace [hidden] { display: none !important; }
+@media (max-height: 450px) {
+  html[data-duo="on"] .topbar { padding-block: var(--safe-top) 0; }
+  html[data-duo="on"][data-duo-split="single"] .duo-controls .view-head {
+    flex-direction: row;
+    align-items: baseline;
+  }
+}
+@container shell (width < 32rem) {
+  html[data-duo="on"][data-duo-split="columns"] #league-chip {
+    grid-row: 2;
+    justify-self: start;
+    margin: 4px var(--duo-pad) 0;
+    max-width: calc(100% - 24px);
+  }
+  html[data-duo="on"][data-duo-split="columns"] :is(#display-options,#week-chip) { grid-row: 1 / 3; }
+}
+@container shell (width < 23rem) {
+  html[data-duo="on"]:not([data-duo-split="columns"]) .topbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+  html[data-duo="on"]:not([data-duo-split="columns"]) #league-chip {
+    grid-area: 2 / 1 / auto / -1;
+    justify-self: start;
+    max-width: 100%;
+  }
+  html[data-duo="on"]:not([data-duo-rail]) .tabbar { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  html[data-duo="on"][data-duo-split="columns"]:not([data-duo-rail]) .tabbar {
+    grid-template-columns: repeat(2, calc(var(--duo-left) / 2)) var(--duo-gap) repeat(2, minmax(0, 1fr));
+  }
+  html[data-duo="on"][data-duo-split="columns"]:not([data-duo-rail]) .tab:nth-child(5) { grid-column: 1; }
+  html[data-duo="on"][data-duo-split="columns"]:not([data-duo-rail]) .tab:nth-child(4n+3) { grid-column: 4; }
+}
+@media (prefers-contrast: more) {
+  html[data-duo="on"] .duo-row { border: 2px solid currentColor; }
+  html[data-duo="on"] :is(.duo-row-text span,.duo-value,.tab) { color: var(--ink); }
+  html[data-duo="on"] .duo-row[aria-pressed="true"] { color: var(--bg); background: var(--ink); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-duo="on"] *, html[data-duo="on"] *::before, html[data-duo="on"] *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
