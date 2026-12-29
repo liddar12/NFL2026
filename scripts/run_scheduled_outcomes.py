@@ -18,11 +18,14 @@ from scripts import capture_outcome_evidence as capture, export_capture_applicat
 from scripts import learning_alerts as alerts
 from scripts import run_collection_handoff as handoff
 from scripts import outcome_recovery_history as history
+from scripts.player_outcomes import event_reason
 from scripts.scrape.espn import FINAL_STATUSES
+from scripts.scrape.renames import normalize_team
 
 TOKEN = "SELFLEARN_NFL_OUTCOME_INGEST_TOKEN"
 POINTER_FIELDS = {"version", "run_id", "run_attempt", "application_id", "request_id"}
 MAX_RECENT_GAMES = 48  # Three regular-season slates at most can intersect a 14-day window.
+EVIDENCE_WAIT_HOURS = 72
 SHARED_CAPTURE_DIR = "selflearning-outcome-capture"
 CONTINUABLE_REASONS = {
     "application_pending_budget",
@@ -109,14 +112,62 @@ def automatic_selection(games, bundle):
     return ids, len(games) - len(ids)
 
 
-def _selection_outputs(env, entries, unverified, held, empty=()):
+def _deferred_evidence(games, bundle, now):
+    """Wait for publication before the first registration can seal a withheld result.
+
+    The feeds cover an entire season. Check each verified fixture independently.
+    Kickoff is the known clock for the fallback because the final time is unknown.
+    """
+    cutoff = now - timedelta(hours=EVIDENCE_WAIT_HOURS)
+    recent = [dict(game, season=bundle["manifest"]["season"]) for game in games
+              if handoff.clock(handoff.schedule_stamp(game["kickoff_utc"])) > cutoff]
+    if not recent:
+        return {}
+    by_matchup = {(game["week"], frozenset((game["home"], game["away"]))): game for game in recent}
+    deferred = {}
+    for source, profile, period, opponent_field in (
+            ("stats", capture.STATS_PROFILE, "season_type", "opponent_team"),
+            ("snaps", capture.SNAPS_PROFILE, "game_type", "opponent")):
+        published = set()
+        for row in capture.csv_rows(bundle, profile):
+            if row.get(period) != "REG" or not row.get("game_id"):
+                continue
+            team = normalize_team(row.get("team") or row.get("recent_team"))
+            opponent = normalize_team(row.get(opponent_field))
+            game = by_matchup.get((int(row["week"]), frozenset((team, opponent))))
+            if game is None or int(row["season"]) != game["season"]:
+                continue
+            evidence = {"team": team, "opponent": opponent, "source_game_id": row["game_id"].upper()}
+            if event_reason(evidence, game) is None:
+                published.add((game["game_id"], team))
+        for game in recent:
+            game_id = game["game_id"]
+            if any((game_id, team) not in published for team in (game["home"], game["away"])):
+                deferred.setdefault(game_id, []).append(source)
+    return deferred
+
+
+def _selection_outputs(env, entries, unverified, held, empty=(), deferred=None):
+    deferred = deferred or {}
     recover = sum(row["mode"] == "resume" for row in entries)
     fresh = len(entries) - recover
     with open(env["GITHUB_OUTPUT"], "a", encoding="utf-8") as stream:
         stream.write("entries=" + json.dumps(entries, separators=(",", ":")) + "\n")
         stream.write(f"selected_count={len(entries)}\nfresh_count={fresh}\nrecovery_count={recover}\n"
                      f"unverified_count={unverified}\nrecovery_held_count={held}\n"
-                     f"verified_empty_count={len(empty)}\n")
+                     f"verified_empty_count={len(empty)}\ndeferred_count={len(deferred)}\n")
+    if deferred:
+        lines = []
+        for game_id, missing in deferred.items():
+            print(json.dumps({"status": "outcome_evidence_deferred", "game_id": game_id,
+                              "missing_sources": missing, "adoption_approved": False}))
+            message = (f"Deferred first outcome capture for game {game_id}. "
+                       f"Waiting for nflverse {' and '.join(missing)} for both teams.")
+            alerts.annotate("notice", message)
+            lines.append(message)
+        alerts.summary(env.get("GITHUB_STEP_SUMMARY"), "Deferred outcome captures", [
+            *lines, f"Automatic runs will retry. The wait ends {EVIDENCE_WAIT_HOURS} hours after kickoff. "
+            "Model adoption remains off."])
     if empty:
         # These games will not get a matrix job. Report their gap here, once per run.
         gap = (f"no_supported_membership — finals without eligible pregame forecasts in saved "
@@ -128,7 +179,8 @@ def _selection_outputs(env, entries, unverified, held, empty=()):
             f"Game IDs — {', '.join(empty)}"])
     print(json.dumps({"status": "scoped_games_selected", "selected_games": len(entries), "fresh_games": fresh,
                       "recovery_games": recover, "unverified_games": unverified,
-                      "recovery_held_games": held, "verified_empty_games": len(empty), "adoption_approved": False}))
+                      "recovery_held_games": held, "verified_empty_games": len(empty),
+                      "deferred_games": len(deferred), "adoption_approved": False}))
 
 
 def _shared_manifest(temp):
@@ -239,6 +291,7 @@ def select_scoped(schedule, now, env, temp):
         else:
             fresh.append(game)
     unverified = 0
+    deferred = {}
     if fresh:
         weeks = sorted({game["week"] for game in fresh})
         bundle = capture.capture(season, weeks, fetcher=capture.http_fetcher, include_roster=True)
@@ -247,10 +300,12 @@ def select_scoped(schedule, now, env, temp):
             if game["game_id"] not in ids:
                 print(json.dumps({"status": "outcome_final_unverified", "game_id": game["game_id"],
                                   "adoption_approved": False}))
+        deferred = _deferred_evidence([game for game in fresh if game["game_id"] in ids], bundle, now)
+        ids = [game_id for game_id in ids if game_id not in deferred]
         if ids:
             capture.save_capture(bundle, temp / SHARED_CAPTURE_DIR)
         recovery.extend({"mode": "fresh", "game_id": game_id} for game_id in ids)
-    _selection_outputs(env, recovery, unverified, held, empty)
+    _selection_outputs(env, recovery, unverified, held, empty, deferred)
     return 0
 
 
