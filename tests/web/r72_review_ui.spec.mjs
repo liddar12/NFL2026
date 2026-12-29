@@ -20,9 +20,9 @@ import { readFileSync } from 'node:fs';
 const GP = JSON.parse(readFileSync(new URL('../../data/game_predictions.json', import.meta.url), 'utf8'));
 const PARLAYS = JSON.parse(readFileSync(new URL('../../data/parlays.json', import.meta.url), 'utf8'));
 const PROJ = JSON.parse(readFileSync(new URL('../../data/player_projections.json', import.meta.url), 'utf8'));
-const WEEK = Number(GP.week);
-const WK2 = WEEK + 1; // a second graded week (players) — schedule_full carries it
-const WK3 = WEEK + 2; // TBD-only week
+const CURRENT_WEEK = Number(GP.week);
+// The slate starts on the live week and only offers regular-season chips.
+const SLATE_WEEKS = [CURRENT_WEEK, CURRENT_WEEK % 18 + 1, (CURRENT_WEEK + 1) % 18 + 1];
 const BUCKETS = ['all_hit', 'push', 'partial', 'all_missed', 'pending'];
 import { setLegs, scopedBuckets } from './_legstep.mjs';
 const RESULT_OF = { all_hit: 'hit', push: 'void', partial: 'miss', all_missed: 'miss', pending: 'pending' };
@@ -37,7 +37,7 @@ function playerRow(p, week, verdict, delta, projected = 15) {
     why: { source: 'measured', summary: `${verdict.toUpperCase()} fixture`, reasons: [], expected_basis: 'fixture', unattributed: 0, omitted: [] } };
 }
 
-function fixture() {
+function fixture([WEEK, WK2, WK3] = SLATE_WEEKS) {
   const [g0, g1, ...rest] = GP.games;
   const why = (picked, res) => ({ source: 'measured', summary: `${res.toUpperCase()}: picked ${picked}`, reasons: [] });
   const games = [
@@ -120,6 +120,7 @@ function collectErrors(page) {
 const ids = (loc) => loc.evaluateAll((els) => els.map((e) => e.dataset.gsis));
 
 test.describe('R72 — SLATE week overview + LEARNING line', () => {
+  const [WEEK, WK2, WK3] = SLATE_WEEKS;
   test('graded week: RIGHT · WRONG · TBD · Brier and the refit line; TBD-only week: zeros, no Brier, refit pending', async ({ page }) => {
     const errors = collectErrors(page);
     await routeReview(page, fixture());
@@ -154,6 +155,9 @@ test.describe('R72 — SLATE week overview + LEARNING line', () => {
 });
 
 test.describe('R72 — PLAYERS review sort', () => {
+  // The second graded week must be the latest even when the live slate is week 18.
+  const playerWeeks = [1, 2, 3];
+  const [WEEK, WK2] = playerWeeks;
   async function waitForPlayers(page) {
     await page.waitForFunction(() => document.querySelectorAll('.card.player').length > 0, undefined, { timeout: 15000 });
   }
@@ -161,7 +165,7 @@ test.describe('R72 — PLAYERS review sort', () => {
 
   test('season tally chip on every sort; REVIEW sort orders by the selected week\'s delta, WK chips switch, verdict chips filter', async ({ page }) => {
     const errors = collectErrors(page);
-    await routeReview(page, fixture());
+    await routeReview(page, fixture(playerWeeks));
     await page.goto('/#/players');
     await waitForPlayers(page);
     // default sort (PROJ): the season tally rides every card that has a graded week
@@ -240,7 +244,7 @@ test.describe('R72 — PARLAYS outcome buckets', () => {
   test('counts follow the scope shown, filter tap / untap with scope + leg count, a bucket chip per card', async ({ page }) => {
     const errors = collectErrors(page);
     const doc = fixture();
-    const wk = doc.weeks[String(WEEK)];
+    const wk = doc.weeks[String(CURRENT_WEEK)];
     // R133 — a chip counts the ACTIVE scope's cards on the slate (GAME first),
     // never the whole week: ALL HIT 1 over an empty list was the defect.
     const counts = scopedBuckets(wk.parlays, 'game');
