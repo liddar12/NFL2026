@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-28T20:47:01Z",
+  "updated_utc": "2026-12-29T04:13:27Z",
   "default": "off",
   "players": {
     "espn-3918298": {
@@ -72,6 +72,30 @@
         ]
       }
     },
+    "espn-4426515": {
+      "trajectory_adj": {
+        "value": 0.1913,
+        "source": "measured",
+        "why": "OLS slope +38.2 pts/yr over 3 seasons; WR age-curve residual +0.1876/yr (measured 2021-2025)",
+        "slope_pts_per_yr": 38.25,
+        "seasons_observed": 3
+      },
+      "stack_synergy": {
+        "value": 0.06,
+        "source": "ai_estimated",
+        "pair": "QB+WR",
+        "why": "QB+WR stacks compound in spike weeks; position-pair default, no measured stack data this build (AI estimate)"
+      },
+      "cold_adj": {
+        "value": -0.0765,
+        "source": "measured",
+        "why": "LAR won 50% of sub-32F games vs 58% overall (2 cold games, measured 2021-2025) - low sample, treat gently",
+        "n": 2,
+        "weeks": [
+          9
+        ]
+      }
+    },
     "espn-4362628": {
       "trajectory_adj": {
         "value": 0.0859,
@@ -98,6 +122,31 @@
           12,
           13,
           14,
+          17,
+          18
+        ]
+      }
+    },
+    "espn-4374302": {
+      "trajectory_adj": {
+        "value": 0.121,
+        "source": "measured",
+        "why": "OLS slope +24.2 pts/yr over 5 seasons; WR age-curve residual +0.0655/yr (measured 2021-2025)",
+        "slope_pts_per_yr": 24.2,
+        "seasons_observed": 5
+      },
+      "stack_synergy": {
+        "value": 0.06,
+        "source": "ai_estimated",
+        "pair": "QB+WR",
+        "why": "QB+WR stacks compound in spike weeks; position-pair default, no measured stack data this build (AI estimate)"
+      },
+      "cold_adj": {
+        "value": 0.1794,
+        "source": "measured",
+        "why": "DET won 75% of sub-32F games vs 57% overall (4 cold games, measured 2021-2025) - low sample, treat gently",
+        "n": 4,
+        "weeks": [
           17,
           18
         ]
@@ -189,31 +238,6 @@
         "source": "measured",
         "why": "OLS slope +24.5 pts/yr over 5 seasons; QB age-curve residual +0.1291/yr (measured 2021-2025)",
         "slope_pts_per_yr": 24.53,
-        "seasons_observed": 5
-      },
-      "stack_synergy": {
-        "value": 0.06,
-        "source": "ai_estimated",
-        "pair": "QB+WR",
-        "why": "QB+WR stacks compound in spike weeks; position-pair default, no measured stack data this build (AI estimate)"
-      },
-      "cold_adj": {
-        "value": 0.1794,
-        "source": "measured",
-        "why": "DET won 75% of sub-32F games vs 57% overall (4 cold games, measured 2021-2025) - low sample, treat gently",
-        "n": 4,
-        "weeks": [
-          17,
-          18
-        ]
-      }
-    },
-    "espn-4374302": {
-      "trajectory_adj": {
-        "value": 0.121,
-        "source": "measured",
-        "why": "OLS slope +24.2 pts/yr over 5 seasons; WR age-curve residual +0.0655/yr (measured 2021-2025)",
-        "slope_pts_per_yr": 24.2,
         "seasons_observed": 5
       },
       "stack_synergy": {
@@ -505,30 +529,6 @@
         "weeks": [
           14,
           15
-        ]
-      }
-    },
-    "espn-4426515": {
-      "trajectory_adj": {
-        "value": 0.1913,
-        "source": "measured",
-        "why": "OLS slope +38.2 pts/yr over 3 seasons; WR age-curve residual +0.1876/yr (measured 2021-2025)",
-        "slope_pts_per_yr": 38.25,
-        "seasons_observed": 3
-      },
-      "stack_synergy": {
-        "value": 0.06,
-        "source": "ai_estimated",
-        "pair": "QB+WR",
-        "why": "QB+WR stacks compound in spike weeks; position-pair default, no measured stack data this build (AI estimate)"
-      },
-      "cold_adj": {
-        "value": -0.0765,
-        "source": "measured",
-        "why": "LAR won 50% of sub-32F games vs 58% overall (2 cold games, measured 2021-2025) - low sample, treat gently",
-        "n": 2,
-        "weeks": [
-          9
         ]
       }
     },
@@ -985,6 +985,32 @@
         ]
       }
     },
+    "espn-3917315": {
+      "trajectory_adj": {
+        "value": -0.25,
+        "source": "measured",
+        "why": "OLS slope -34.9 pts/yr over 5 seasons; QB age-curve residual -0.1138/yr (measured 2021-2025)",
+        "slope_pts_per_yr": -34.87,
+        "seasons_observed": 5
+      },
+      "stack_synergy": {
+        "value": 0.06,
+        "source": "ai_estimated",
+        "pair": "QB+WR",
+        "why": "QB+WR stacks compound in spike weeks; position-pair default, no measured stack data this build (AI estimate)"
+      },
+      "cold_adj": {
+        "value": -0.25,
+        "source": "measured",
+        "why": "MIN won 0% of sub-32F games vs 60% overall (1 cold game, measured 2021-2025) - low sample, treat gently",
+        "n": 1,
+        "weeks": [
+          10,
+          14,
+          17
+        ]
+      }
+    },
     "espn-3916387": {
       "trajectory_adj": {
         "value": 0.0721,
@@ -1148,32 +1174,6 @@
           16,
           17,
           18
-        ]
-      }
-    },
-    "espn-3917315": {
-      "trajectory_adj": {
-        "value": -0.25,
-        "source": "measured",
-        "why": "OLS slope -34.9 pts/yr over 5 seasons; QB age-curve residual -0.1138/yr (measured 2021-2025)",
-        "slope_pts_per_yr": -34.87,
-        "seasons_observed": 5
-      },
-      "stack_synergy": {
-        "value": 0.06,
-        "source": "ai_estimated",
-        "pair": "QB+WR",
-        "why": "QB+WR stacks compound in spike weeks; position-pair default, no measured stack data this build (AI estimate)"
-      },
-      "cold_adj": {
-        "value": -0.25,
-        "source": "measured",
-        "why": "MIN won 0% of sub-32F games vs 60% overall (1 cold game, measured 2021-2025) - low sample, treat gently",
-        "n": 1,
-        "weeks": [
-          10,
-          14,
-          17
         ]
       }
     },
@@ -1814,6 +1814,36 @@
         ]
       }
     },
+    "espn-3886598": {
+      "trajectory_adj": {
+        "value": 0.1551,
+        "source": "measured",
+        "why": "OLS slope +31.0 pts/yr over 5 seasons; WR age-curve residual +0.6348/yr (measured 2021-2025)",
+        "slope_pts_per_yr": 31.01,
+        "seasons_observed": 5
+      },
+      "stack_synergy": {
+        "value": 0.06,
+        "source": "ai_estimated",
+        "pair": "QB+WR",
+        "why": "QB+WR stacks compound in spike weeks; position-pair default, no measured stack data this build (AI estimate)"
+      },
+      "cold_adj": {
+        "value": 0.25,
+        "source": "measured",
+        "why": "WAS won 100% of sub-32F games vs 43% overall (2 cold games, measured 2021-2025) - low sample, treat gently",
+        "n": 2,
+        "weeks": [
+          8,
+          9,
+          10,
+          11,
+          14,
+          15,
+          18
+        ]
+      }
+    },
     "espn-4595348": {
       "trajectory_adj": {
         "value": 0.0601,
@@ -1869,6 +1899,36 @@
           11,
           14,
           15,
+          18
+        ]
+      }
+    },
+    "espn-4572680": {
+      "trajectory_adj": {
+        "value": 0.0968,
+        "source": "measured",
+        "why": "OLS slope +19.4 pts/yr over 3 seasons; TE age-curve residual +0.3065/yr (measured 2021-2025)",
+        "slope_pts_per_yr": 19.35,
+        "seasons_observed": 3
+      },
+      "stack_synergy": {
+        "value": 0.04,
+        "source": "ai_estimated",
+        "pair": "QB+TE",
+        "why": "QB+TE stacks compound in spike weeks; position-pair default, no measured stack data this build (AI estimate)"
+      },
+      "cold_adj": {
+        "value": 0.0059,
+        "source": "measured",
+        "why": "GB won 60% of sub-32F games vs 59% overall (10 cold games, measured 2021-2025)",
+        "n": 10,
+        "weeks": [
+          9,
+          10,
+          14,
+          15,
+          16,
+          17,
           18
         ]
       }
@@ -3923,6 +3983,33 @@
         ]
       }
     },
+    "espn-4242512": {
+      "trajectory_adj": {
+        "value": 0.0721,
+        "source": "measured",
+        "why": "OLS slope +14.4 pts/yr over 4 seasons; QB age-curve residual +4.9740/yr (measured 2021-2025)",
+        "slope_pts_per_yr": 14.43,
+        "seasons_observed": 4
+      },
+      "stack_synergy": {
+        "value": 0.06,
+        "source": "ai_estimated",
+        "pair": "QB+WR",
+        "why": "QB+WR stacks compound in spike weeks; position-pair default, no measured stack data this build (AI estimate)"
+      },
+      "cold_adj": {
+        "value": -0.25,
+        "source": "measured",
+        "why": "MIA won 0% of sub-32F games vs 52% overall (5 cold games, measured 2021-2025) - low sample, treat gently",
+        "n": 5,
+        "weeks": [
+          11,
+          13,
+          15,
+          18
+        ]
+      }
+    },
     "espn-2977187": {
       "trajectory_adj": {
         "value": -0.25,
@@ -4142,33 +4229,6 @@
         ]
       }
     },
-    "espn-4242512": {
-      "trajectory_adj": {
-        "value": 0.0721,
-        "source": "measured",
-        "why": "OLS slope +14.4 pts/yr over 4 seasons; QB age-curve residual +4.9740/yr (measured 2021-2025)",
-        "slope_pts_per_yr": 14.43,
-        "seasons_observed": 4
-      },
-      "stack_synergy": {
-        "value": 0.06,
-        "source": "ai_estimated",
-        "pair": "QB+WR",
-        "why": "QB+WR stacks compound in spike weeks; position-pair default, no measured stack data this build (AI estimate)"
-      },
-      "cold_adj": {
-        "value": -0.25,
-        "source": "measured",
-        "why": "MIA won 0% of sub-32F games vs 52% overall (5 cold games, measured 2021-2025) - low sample, treat gently",
-        "n": 5,
-        "weeks": [
-          11,
-          13,
-          15,
-          18
-        ]
-      }
-    },
     "espn-15835": {
       "trajectory_adj": {
         "value": -0.0234,
@@ -4374,30 +4434,6 @@
         "n": 2,
         "weeks": [
           8
-        ]
-      }
-    },
-    "espn-4242557": {
-      "trajectory_adj": {
-        "value": 0.1196,
-        "source": "measured",
-        "why": "OLS slope +23.9 pts/yr over 5 seasons; TE age-curve residual +1.9751/yr (measured 2021-2025)",
-        "slope_pts_per_yr": 23.92,
-        "seasons_observed": 5
-      },
-      "stack_synergy": {
-        "value": 0.04,
-        "source": "ai_estimated",
-        "pair": "QB+TE",
-        "why": "QB+TE stacks compound in spike weeks; position-pair default, no measured stack data this build (AI estimate)"
-      },
-      "cold_adj": {
-        "value": -0.0765,
-        "source": "measured",
-        "why": "LAR won 50% of sub-32F games vs 58% overall (2 cold games, measured 2021-2025) - low sample, treat gently",
-        "n": 2,
-        "weeks": [
-          9
         ]
       }
     },
@@ -4629,6 +4665,49 @@
         "weeks": [
           9,
           14
+        ]
+      }
+    },
+    "espn-4242557": {
+      "trajectory_adj": {
+        "value": 0.1196,
+        "source": "measured",
+        "why": "OLS slope +23.9 pts/yr over 5 seasons; TE age-curve residual +1.9751/yr (measured 2021-2025)",
+        "slope_pts_per_yr": 23.92,
+        "seasons_observed": 5
+      },
+      "stack_synergy": {
+        "value": 0.04,
+        "source": "ai_estimated",
+        "pair": "QB+TE",
+        "why": "QB+TE stacks compound in spike weeks; position-pair default, no measured stack data this build (AI estimate)"
+      },
+      "cold_adj": {
+        "value": -0.0765,
+        "source": "measured",
+        "why": "LAR won 50% of sub-32F games vs 58% overall (2 cold games, measured 2021-2025) - low sample, treat gently",
+        "n": 2,
+        "weeks": [
+          9
+        ]
+      }
+    },
+    "espn-4361529": {
+      "trajectory_adj": {
+        "value": -0.1501,
+        "source": "measured",
+        "why": "OLS slope -30.0 pts/yr over 4 seasons; RB age-curve residual +0.1282/yr (measured 2021-2025)",
+        "slope_pts_per_yr": -30.01,
+        "seasons_observed": 4
+      },
+      "cold_adj": {
+        "value": 0.1794,
+        "source": "measured",
+        "why": "DET won 75% of sub-32F games vs 57% overall (4 cold games, measured 2021-2025) - low sample, treat gently",
+        "n": 4,
+        "weeks": [
+          17,
+          18
         ]
       }
     },
@@ -4883,25 +4962,6 @@
         "n": 1,
         "weeks": [
           10,
-          18
-        ]
-      }
-    },
-    "espn-4361529": {
-      "trajectory_adj": {
-        "value": -0.1501,
-        "source": "measured",
-        "why": "OLS slope -30.0 pts/yr over 4 seasons; RB age-curve residual +0.1282/yr (measured 2021-2025)",
-        "slope_pts_per_yr": -30.01,
-        "seasons_observed": 4
-      },
-      "cold_adj": {
-        "value": 0.1794,
-        "source": "measured",
-        "why": "DET won 75% of sub-32F games vs 57% overall (4 cold games, measured 2021-2025) - low sample, treat gently",
-        "n": 4,
-        "weeks": [
-          17,
           18
         ]
       }
@@ -6618,31 +6678,6 @@
         ]
       }
     },
-    "espn-3116389": {
-      "trajectory_adj": {
-        "value": -0.0357,
-        "source": "measured",
-        "why": "OLS slope -7.1 pts/yr over 5 seasons; RB age-curve residual +0.0954/yr (measured 2021-2025)",
-        "slope_pts_per_yr": -7.13,
-        "seasons_observed": 5
-      },
-      "cold_adj": {
-        "value": 0.0238,
-        "source": "measured",
-        "why": "CIN won 57% of sub-32F games vs 55% overall (7 cold games, measured 2021-2025) - low sample, treat gently",
-        "n": 7,
-        "weeks": [
-          8,
-          10,
-          11,
-          12,
-          13,
-          14,
-          17,
-          18
-        ]
-      }
-    },
     "espn-4596602": {
       "trajectory_adj": {
         "value": 0.0,
@@ -6748,6 +6783,31 @@
           13,
           15,
           16,
+          18
+        ]
+      }
+    },
+    "espn-3116389": {
+      "trajectory_adj": {
+        "value": -0.0357,
+        "source": "measured",
+        "why": "OLS slope -7.1 pts/yr over 5 seasons; RB age-curve residual +0.0954/yr (measured 2021-2025)",
+        "slope_pts_per_yr": -7.13,
+        "seasons_observed": 5
+      },
+      "cold_adj": {
+        "value": 0.0238,
+        "source": "measured",
+        "why": "CIN won 57% of sub-32F games vs 55% overall (7 cold games, measured 2021-2025) - low sample, treat gently",
+        "n": 7,
+        "weeks": [
+          8,
+          10,
+          11,
+          12,
+          13,
+          14,
+          17,
           18
         ]
       }
@@ -7132,6 +7192,30 @@
         "weeks": []
       }
     },
+    "espn-4431588": {
+      "trajectory_adj": {
+        "value": 0.075,
+        "source": "ai_estimated",
+        "why": "fewer than 3 seasons observed (2) - slope prior +4.0 pts/yr from the TE age-curve position (AI estimate)",
+        "slope_pts_per_yr": 4.05,
+        "seasons_observed": 2
+      },
+      "stack_synergy": {
+        "value": 0.04,
+        "source": "ai_estimated",
+        "pair": "QB+TE",
+        "why": "QB+TE stacks compound in spike weeks; position-pair default, no measured stack data this build (AI estimate)"
+      },
+      "cold_adj": {
+        "value": 0.1824,
+        "source": "measured",
+        "why": "CAR won 50% of sub-32F games vs 32% overall (2 cold games, measured 2021-2025) - low sample, treat gently",
+        "n": 2,
+        "weeks": [
+          16
+        ]
+      }
+    },
     "espn-4711533": {
       "trajectory_adj": {
         "value": 0.0501,
@@ -7278,30 +7362,6 @@
           14,
           15,
           18
-        ]
-      }
-    },
-    "espn-4431588": {
-      "trajectory_adj": {
-        "value": 0.075,
-        "source": "ai_estimated",
-        "why": "fewer than 3 seasons observed (2) - slope prior +4.0 pts/yr from the TE age-curve position (AI estimate)",
-        "slope_pts_per_yr": 4.05,
-        "seasons_observed": 2
-      },
-      "stack_synergy": {
-        "value": 0.04,
-        "source": "ai_estimated",
-        "pair": "QB+TE",
-        "why": "QB+TE stacks compound in spike weeks; position-pair default, no measured stack data this build (AI estimate)"
-      },
-      "cold_adj": {
-        "value": 0.1824,
-        "source": "measured",
-        "why": "CAR won 50% of sub-32F games vs 32% overall (2 cold games, measured 2021-2025) - low sample, treat gently",
-        "n": 2,
-        "weeks": [
-          16
         ]
       }
     },
@@ -7631,50 +7691,6 @@
           16,
           17,
           18
-        ]
-      }
-    },
-    "espn-4242392": {
-      "trajectory_adj": {
-        "value": -0.0132,
-        "source": "measured",
-        "why": "OLS slope -2.6 pts/yr over 5 seasons; TE age-curve residual +0.0636/yr (measured 2021-2025)",
-        "slope_pts_per_yr": -2.64,
-        "seasons_observed": 5
-      },
-      "stack_synergy": {
-        "value": 0.04,
-        "source": "ai_estimated",
-        "pair": "QB+TE",
-        "why": "QB+TE stacks compound in spike weeks; position-pair default, no measured stack data this build (AI estimate)"
-      },
-      "cold_adj": {
-        "value": 0.1794,
-        "source": "measured",
-        "why": "DET won 75% of sub-32F games vs 57% overall (4 cold games, measured 2021-2025) - low sample, treat gently",
-        "n": 4,
-        "weeks": [
-          17,
-          18
-        ]
-      }
-    },
-    "espn-4685279": {
-      "trajectory_adj": {
-        "value": 0.05,
-        "source": "ai_estimated",
-        "why": "fewer than 3 seasons observed (1) - slope prior +1.0 pts/yr from the RB age-curve position (AI estimate)",
-        "slope_pts_per_yr": 1.02,
-        "seasons_observed": 1
-      },
-      "cold_adj": {
-        "value": 0.25,
-        "source": "measured",
-        "why": "NO won 100% of sub-32F games vs 42% overall (1 cold game, measured 2021-2025) - low sample, treat gently",
-        "n": 1,
-        "weeks": [
-          11,
-          12
         ]
       }
     }

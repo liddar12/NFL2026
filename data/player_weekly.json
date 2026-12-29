@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "updated_utc": "2026-12-28T20:48:49Z",
+  "updated_utc": "2026-12-29T04:15:16Z",
   "model": {
     "name": "weekly_split_v2",
     "tilt_coef": 0.5,
@@ -32,27 +32,27 @@
     },
     "neutral_counts": {
       "dvp_neutral_weeks": 0,
-      "weather_no_forecast_weeks": 2821,
+      "weather_no_forecast_weeks": 2834,
       "venue_flat_weeks": 0,
-      "weather_forecast_weeks": 223,
+      "weather_forecast_weeks": 224,
       "weather_climatology_weeks": 0
     },
     "backtest": "data/weekly_backtest.json",
     "injury_shape": {
       "applied": true,
-      "statuses_used": 24
+      "statuses_used": 25
     },
     "this_week": {
       "wk": 16,
-      "gated": 3,
+      "gated": 5,
       "by_reason": {
-        "inactive": 0,
-        "status": 2,
+        "inactive": 3,
+        "status": 1,
         "depth": 1
       },
       "promoted": 0,
-      "depth_snapshot": "2026-12-28T20:47:01Z",
-      "inactives_fetched": null,
+      "depth_snapshot": "2026-12-29T04:13:27Z",
+      "inactives_fetched": "2026-12-29T04:13:27Z",
       "skipped_final_teams": [
         "ARI",
         "ATL",
@@ -320,7 +320,7 @@
         "2026|15|LAR|DAL": "weather_game_not_upcoming",
         "2026|15|MIN|DET": "weather_game_not_upcoming",
         "2026|15|KC|NE": "weather_game_not_upcoming",
-        "2026|16|DET|NYG": "weather_roof_not_confirmed_open",
+        "2026|16|DET|NYG": "weather_game_not_upcoming",
         "2026|16|PHI|HOU": "weather_game_not_upcoming",
         "2026|16|CHI|GB": "weather_game_not_upcoming",
         "2026|16|DEN|BUF": "weather_game_not_upcoming",
@@ -362,11 +362,11 @@
     "injury_source": {
       "verified": true,
       "reason": null,
-      "source_updated_utc": "2026-12-28T20:47:05Z",
-      "received_utc": "2026-12-28T20:47:12Z",
-      "last_success_utc": "2026-12-28T20:47:12Z",
-      "checked_utc": "2026-12-28T20:48:49Z",
-      "age_hours": 0.029,
+      "source_updated_utc": "2026-12-29T04:13:29Z",
+      "received_utc": "2026-12-29T04:13:39Z",
+      "last_success_utc": "2026-12-29T04:13:39Z",
+      "checked_utc": "2026-12-29T04:15:16Z",
+      "age_hours": 0.03,
       "max_age_hours": 12.0,
       "source_week": 16,
       "week": 16,
@@ -375,15 +375,15 @@
     "availability": {
       "applied": true,
       "vocab_version": 2,
-      "unavailable": 12,
+      "unavailable": 11,
       "season_ending": 0,
       "min_weeks_rule": 4,
-      "season_points_removed": 289.41
+      "season_points_removed": 247.42
     },
     "roster_source": {
       "season": 2026,
       "week": 16,
-      "fetched_utc": "2026-12-28T20:48:02Z",
+      "fetched_utc": "2026-12-29T04:14:29Z",
       "records": {
         "espn-2969939": [
           {
@@ -428,15 +428,6 @@
             "position": "WR",
             "status": "ACT",
             "gsis_id": "00-0036309"
-          }
-        ],
-        "espn-4242392": [
-          {
-            "week": 16,
-            "team": "DET",
-            "position": "TE",
-            "status": "ACT",
-            "gsis_id": "00-0036754"
           }
         ],
         "espn-4374302": [
@@ -1017,6 +1008,152 @@
       ]
     },
     {
+      "gsis_id": "espn-4426515",
+      "receptions_prior": 122.8,
+      "league_components": {
+        "rush_att": 9.5,
+        "rush_yd": 99.9,
+        "rush_td": 1.0,
+        "rec_yd": 1632.3,
+        "rec_td": 9.5,
+        "rec_tgt": 158.0,
+        "fum_lost": 1.0
+      },
+      "base_applied_pts": 234.13,
+      "bonus_games": {
+        "bonus_rec_yd_100": 6,
+        "bonus_rec_yd_200": 1
+      },
+      "weeks": [
+        {
+          "wk": 1,
+          "opp": "SF",
+          "home": true,
+          "bye": false,
+          "pts": 21.71
+        },
+        {
+          "wk": 2,
+          "opp": "NYG",
+          "home": true,
+          "bye": false,
+          "pts": 22.59
+        },
+        {
+          "wk": 3,
+          "opp": "DEN",
+          "home": false,
+          "bye": false,
+          "pts": 18.6
+        },
+        {
+          "wk": 4,
+          "opp": "PHI",
+          "home": false,
+          "bye": false,
+          "pts": 18.61
+        },
+        {
+          "wk": 5,
+          "opp": "BUF",
+          "home": true,
+          "bye": false,
+          "pts": 21.35
+        },
+        {
+          "wk": 6,
+          "opp": "ARI",
+          "home": true,
+          "bye": false,
+          "pts": 22.04
+        },
+        {
+          "wk": 7,
+          "opp": "LV",
+          "home": false,
+          "bye": false,
+          "pts": 22.22
+        },
+        {
+          "wk": 8,
+          "opp": "LAC",
+          "home": true,
+          "bye": false,
+          "pts": 21.46
+        },
+        {
+          "wk": 9,
+          "opp": "WAS",
+          "home": false,
+          "bye": false,
+          "pts": 21.32
+        },
+        {
+          "wk": 10,
+          "opp": "ARI",
+          "home": false,
+          "bye": false,
+          "pts": 21.14
+        },
+        {
+          "wk": 11,
+          "opp": null,
+          "home": false,
+          "bye": true,
+          "pts": 0.0
+        },
+        {
+          "wk": 12,
+          "opp": "GB",
+          "home": true,
+          "bye": false,
+          "pts": 22.22
+        },
+        {
+          "wk": 13,
+          "opp": "KC",
+          "home": true,
+          "bye": false,
+          "pts": 21.51
+        },
+        {
+          "wk": 14,
+          "opp": "SF",
+          "home": false,
+          "bye": false,
+          "pts": 19.37
+        },
+        {
+          "wk": 15,
+          "opp": "DAL",
+          "home": true,
+          "bye": false,
+          "pts": 23.66
+        },
+        {
+          "wk": 16,
+          "opp": "SEA",
+          "home": false,
+          "bye": false,
+          "pts": 18.99
+        },
+        {
+          "wk": 17,
+          "opp": "TB",
+          "home": false,
+          "bye": false,
+          "pts": 19.48
+        },
+        {
+          "wk": 18,
+          "opp": "SEA",
+          "home": true,
+          "bye": false,
+          "pts": 20.64
+        }
+      ]
+    },
+    {
       "gsis_id": "espn-4362628",
       "receptions_prior": 136.2,
       "league_components": {
@@ -1157,6 +1294,149 @@
           "home": true,
           "bye": false,
           "pts": 20.04
+        }
+      ]
+    },
+    {
+      "gsis_id": "espn-4374302",
+      "receptions_prior": 117.4,
+      "league_components": {
+        "rush_att": 3.0,
+        "rush_yd": 9.0,
+        "rec_yd": 1406.1,
+        "rec_td": 11.0,
+        "rec_tgt": 172.6
+      },
+      "base_applied_pts": 207.76,
+      "bonus_games": {
+        "bonus_rec_yd_100": 5
+      },
+      "weeks": [
+        {
+          "wk": 1,
+          "opp": "NO",
+          "home": true,
+          "bye": false,
+          "pts": 19.69
+        },
+        {
+          "wk": 2,
+          "opp": "BUF",
+          "home": false,
+          "bye": false,
+          "pts": 16.6
+        },
+        {
+          "wk": 3,
+          "opp": "NYJ",
+          "home": true,
+          "bye": false,
+          "pts": 20.16
+        },
+        {
+          "wk": 4,
+          "opp": "CAR",
+          "home": false,
+          "bye": false,
+          "pts": 17.87
+        },
+        {
+          "wk": 5,
+          "opp": "ARI",
+          "home": false,
+          "bye": false,
+          "pts": 18.96
+        },
+        {
+          "wk": 6,
+          "opp": null,
+          "home": false,
+          "bye": true,
+          "pts": 0.0
+        },
+        {
+          "wk": 7,
+          "opp": "GB",
+          "home": true,
+          "bye": false,
+          "pts": 20.27
+        },
+        {
+          "wk": 8,
+          "opp": "MIN",
+          "home": true,
+          "bye": false,
+          "pts": 19.06
+        },
+        {
+          "wk": 9,
+          "opp": "MIA",
+          "home": false,
+          "bye": false,
+          "pts": 17.14
+        },
+        {
+          "wk": 10,
+          "opp": "NE",
+          "home": true,
+          "bye": false,
+          "pts": 19.33
+        },
+        {
+          "wk": 11,
+          "opp": "TB",
+          "home": true,
+          "bye": false,
+          "pts": 20.34
+        },
+        {
+          "wk": 12,
+          "opp": "CHI",
+          "home": true,
+          "bye": false,
+          "pts": 20.99
+        },
+        {
+          "wk": 13,
+          "opp": "ATL",
+          "home": false,
+          "bye": false,
+          "pts": 19.26
+        },
+        {
+          "wk": 14,
+          "opp": "TEN",
+          "home": true,
+          "bye": false,
+          "pts": 21.02
+        },
+        {
+          "wk": 15,
+          "opp": "MIN",
+          "home": false,
+          "bye": false,
+          "pts": 17.51
+        },
+        {
+          "wk": 16,
+          "opp": "NYG",
+          "home": true,
+          "bye": false,
+          "pts": 20.61
+        },
+        {
+          "wk": 17,
+          "opp": "CHI",
+          "home": false,
+          "bye": false,
+          "pts": 18.6
+        },
+        {
+          "wk": 18,
+          "opp": "GB",
+          "home": false,
+          "bye": false,
+          "pts": 17.8
         }
       ]
     },
@@ -1746,153 +2026,6 @@
           "home": false,
           "bye": false,
           "pts": 16.34
-        }
-      ]
-    },
-    {
-      "gsis_id": "espn-4374302",
-      "receptions_prior": 111.6,
-      "league_components": {
-        "rush_att": 2.9,
-        "rush_yd": 8.6,
-        "rec_yd": 1335.8,
-        "rec_td": 10.5,
-        "rec_tgt": 164.0
-      },
-      "base_applied_pts": 197.37,
-      "bonus_games": {
-        "bonus_rec_yd_100": 5
-      },
-      "availability": {
-        "status": "QUESTIONABLE",
-        "class": "week"
-      },
-      "weeks": [
-        {
-          "wk": 1,
-          "opp": "NO",
-          "home": true,
-          "bye": false,
-          "pts": 17.13
-        },
-        {
-          "wk": 2,
-          "opp": "BUF",
-          "home": false,
-          "bye": false,
-          "pts": 14.44
-        },
-        {
-          "wk": 3,
-          "opp": "NYJ",
-          "home": true,
-          "bye": false,
-          "pts": 17.54
-        },
-        {
-          "wk": 4,
-          "opp": "CAR",
-          "home": false,
-          "bye": false,
-          "pts": 17.28
-        },
-        {
-          "wk": 5,
-          "opp": "ARI",
-          "home": false,
-          "bye": false,
-          "pts": 18.33
-        },
-        {
-          "wk": 6,
-          "opp": null,
-          "home": false,
-          "bye": true,
-          "pts": 0.0
-        },
-        {
-          "wk": 7,
-          "opp": "GB",
-          "home": true,
-          "bye": false,
-          "pts": 19.59
-        },
-        {
-          "wk": 8,
-          "opp": "MIN",
-          "home": true,
-          "bye": false,
-          "pts": 18.43
-        },
-        {
-          "wk": 9,
-          "opp": "MIA",
-          "home": false,
-          "bye": false,
-          "pts": 16.57
-        },
-        {
-          "wk": 10,
-          "opp": "NE",
-          "home": true,
-          "bye": false,
-          "pts": 18.69
-        },
-        {
-          "wk": 11,
-          "opp": "TB",
-          "home": true,
-          "bye": false,
-          "pts": 19.66
-        },
-        {
-          "wk": 12,
-          "opp": "CHI",
-          "home": true,
-          "bye": false,
-          "pts": 20.29
-        },
-        {
-          "wk": 13,
-          "opp": "ATL",
-          "home": false,
-          "bye": false,
-          "pts": 18.62
-        },
-        {
-          "wk": 14,
-          "opp": "TEN",
-          "home": true,
-          "bye": false,
-          "pts": 20.32
-        },
-        {
-          "wk": 15,
-          "opp": "MIN",
-          "home": false,
-          "bye": false,
-          "pts": 16.93
-        },
-        {
-          "wk": 16,
-          "opp": "NYG",
-          "home": true,
-          "bye": false,
-          "pts": 19.92
-        },
-        {
-          "wk": 17,
-          "opp": "CHI",
-          "home": false,
-          "bye": false,
-          "pts": 17.98
-        },
-        {
-          "wk": 18,
-          "opp": "GB",
-          "home": false,
-          "bye": false,
-          "pts": 17.21
         }
       ]
     },
@@ -3515,163 +3648,6 @@
       ]
     },
     {
-      "gsis_id": "espn-4426515",
-      "receptions_prior": 93.9,
-      "league_components": {
-        "rush_att": 7.3,
-        "rush_yd": 76.4,
-        "rush_td": 0.7,
-        "rec_yd": 1248.2,
-        "rec_td": 7.3,
-        "rec_tgt": 120.8,
-        "fum_lost": 0.7
-      },
-      "base_applied_pts": 179.04,
-      "bonus_games": {
-        "bonus_rec_yd_100": 6,
-        "bonus_rec_yd_200": 1
-      },
-      "availability": {
-        "status": "IR",
-        "class": "season",
-        "weeks_out": 2,
-        "out_for_season": false,
-        "confidence": "rule",
-        "evidence": null,
-        "season_points_lost": 41.99
-      },
-      "weeks": [
-        {
-          "wk": 1,
-          "opp": "SF",
-          "home": true,
-          "bye": false,
-          "pts": 18.7
-        },
-        {
-          "wk": 2,
-          "opp": "NYG",
-          "home": true,
-          "bye": false,
-          "pts": 19.46
-        },
-        {
-          "wk": 3,
-          "opp": "DEN",
-          "home": false,
-          "bye": false,
-          "pts": 16.03
-        },
-        {
-          "wk": 4,
-          "opp": "PHI",
-          "home": false,
-          "bye": false,
-          "pts": 16.03
-        },
-        {
-          "wk": 5,
-          "opp": "BUF",
-          "home": true,
-          "bye": false,
-          "pts": 18.4
-        },
-        {
-          "wk": 6,
-          "opp": "ARI",
-          "home": true,
-          "bye": false,
-          "pts": 18.99
-        },
-        {
-          "wk": 7,
-          "opp": "LV",
-          "home": false,
-          "bye": false,
-          "pts": 19.14
-        },
-        {
-          "wk": 8,
-          "opp": "LAC",
-          "home": true,
-          "bye": false,
-          "pts": 18.49
-        },
-        {
-          "wk": 9,
-          "opp": "WAS",
-          "home": false,
-          "bye": false,
-          "pts": 18.37
-        },
-        {
-          "wk": 10,
-          "opp": "ARI",
-          "home": false,
-          "bye": false,
-          "pts": 18.21
-        },
-        {
-          "wk": 11,
-          "opp": null,
-          "home": false,
-          "bye": true,
-          "pts": 0.0
-        },
-        {
-          "wk": 12,
-          "opp": "GB",
-          "home": true,
-          "bye": false,
-          "pts": 19.14
-        },
-        {
-          "wk": 13,
-          "opp": "KC",
-          "home": true,
-          "bye": false,
-          "pts": 18.53
-        },
-        {
-          "wk": 14,
-          "opp": "SF",
-          "home": false,
-          "bye": false,
-          "pts": 16.69
-        },
-        {
-          "wk": 15,
-          "opp": "DAL",
-          "home": true,
-          "bye": false,
-          "pts": 20.38
-        },
-        {
-          "wk": 16,
-          "opp": "SEA",
-          "home": false,
-          "bye": false,
-          "pts": 16.36
-        },
-        {
-          "wk": 17,
-          "opp": "TB",
-          "home": false,
-          "bye": false,
-          "pts": 0.0,
-          "avail": false
-        },
-        {
-          "wk": 18,
-          "opp": "SEA",
-          "home": true,
-          "bye": false,
-          "pts": 0.0,
-          "avail": false
-        }
-      ]
-    },
-    {
       "gsis_id": "espn-4431611",
       "receptions_prior": 1.7,
       "completions_prior": 280.9,
@@ -3988,45 +3964,41 @@
       "bonus_games": {
         "bonus_rush_yd_100": 3
       },
-      "availability": {
-        "status": "OUT",
-        "class": "week"
-      },
       "weeks": [
         {
           "wk": 1,
           "opp": "TB",
           "home": true,
           "bye": false,
-          "pts": 9.42
+          "pts": 15.78
         },
         {
           "wk": 2,
           "opp": "HOU",
           "home": false,
           "bye": false,
-          "pts": 9.02
+          "pts": 15.12
         },
         {
           "wk": 3,
           "opp": "PIT",
           "home": false,
           "bye": false,
-          "pts": 8.79
+          "pts": 14.73
         },
         {
           "wk": 4,
           "opp": "JAX",
           "home": true,
           "bye": false,
-          "pts": 16.44
+          "pts": 15.15
         },
         {
           "wk": 5,
           "opp": "MIA",
           "home": false,
           "bye": false,
-          "pts": 16.46
+          "pts": 15.17
         },
         {
           "wk": 6,
@@ -4040,84 +4012,84 @@
           "opp": "BAL",
           "home": false,
           "bye": false,
-          "pts": 16.11
+          "pts": 14.85
         },
         {
           "wk": 8,
           "opp": "TEN",
           "home": true,
           "bye": false,
-          "pts": 17.07
+          "pts": 15.74
         },
         {
           "wk": 9,
           "opp": "ATL",
           "home": false,
           "bye": false,
-          "pts": 16.82
+          "pts": 15.51
         },
         {
           "wk": 10,
           "opp": "PIT",
           "home": true,
           "bye": false,
-          "pts": 16.6
+          "pts": 15.3
         },
         {
           "wk": 11,
           "opp": "WAS",
           "home": false,
           "bye": false,
-          "pts": 17.59
+          "pts": 16.21
         },
         {
           "wk": 12,
           "opp": "NO",
           "home": true,
           "bye": false,
-          "pts": 16.82
+          "pts": 15.5
         },
         {
           "wk": 13,
           "opp": "CLE",
           "home": false,
           "bye": false,
-          "pts": 16.61
+          "pts": 15.31
         },
         {
           "wk": 14,
           "opp": "KC",
           "home": true,
           "bye": false,
-          "pts": 16.55
+          "pts": 15.26
         },
         {
           "wk": 15,
           "opp": "CAR",
           "home": false,
           "bye": false,
-          "pts": 17.38
+          "pts": 16.02
         },
         {
           "wk": 16,
           "opp": "IND",
           "home": false,
           "bye": false,
-          "pts": 16.09
+          "pts": 14.83
         },
         {
           "wk": 17,
           "opp": "BAL",
           "home": true,
           "bye": false,
-          "pts": 17.37
+          "pts": 16.01
         },
         {
           "wk": 18,
           "opp": "CLE",
           "home": true,
           "bye": false,
-          "pts": 17.17
+          "pts": 15.83
         }
       ]
     },
@@ -6301,6 +6273,151 @@
       ]
     },
     {
+      "gsis_id": "espn-3917315",
+      "receptions_prior": 0.0,
+      "completions_prior": 330.4,
+      "league_components": {
+        "pass_att": 483.5,
+        "pass_cmp": 330.4,
+        "pass_yd": 2889.1,
+        "pass_td": 18.0,
+        "pass_int": 9.0,
+        "rush_att": 87.1,
+        "rush_yd": 519.6,
+        "rush_td": 3.0,
+        "fum_lost": 3.0
+      },
+      "base_applied_pts": 233.59,
+      "weeks": [
+        {
+          "wk": 1,
+          "opp": "GB",
+          "home": true,
+          "bye": false,
+          "pts": 14.04
+        },
+        {
+          "wk": 2,
+          "opp": "CHI",
+          "home": false,
+          "bye": false,
+          "pts": 11.13
+        },
+        {
+          "wk": 3,
+          "opp": "TB",
+          "home": false,
+          "bye": false,
+          "pts": 14.32
+        },
+        {
+          "wk": 4,
+          "opp": "MIA",
+          "home": true,
+          "bye": false,
+          "pts": 17.73
+        },
+        {
+          "wk": 5,
+          "opp": "NO",
+          "home": false,
+          "bye": false,
+          "pts": 15.18
+        },
+        {
+          "wk": 6,
+          "opp": null,
+          "home": false,
+          "bye": true,
+          "pts": 0.0
+        },
+        {
+          "wk": 7,
+          "opp": "IND",
+          "home": true,
+          "bye": false,
+          "pts": 17.06
+        },
+        {
+          "wk": 8,
+          "opp": "DET",
+          "home": false,
+          "bye": false,
+          "pts": 11.92
+        },
+        {
+          "wk": 9,
+          "opp": "BUF",
+          "home": true,
+          "bye": false,
+          "pts": 10.68
+        },
+        {
+          "wk": 10,
+          "opp": "GB",
+          "home": false,
+          "bye": false,
+          "pts": 12.13
+        },
+        {
+          "wk": 11,
+          "opp": "SF",
+          "home": false,
+          "bye": false,
+          "pts": 10.58
+        },
+        {
+          "wk": 12,
+          "opp": "ATL",
+          "home": true,
+          "bye": false,
+          "pts": 17.19
+        },
+        {
+          "wk": 13,
+          "opp": "CAR",
+          "home": true,
+          "bye": false,
+          "pts": 13.18
+        },
+        {
+          "wk": 14,
+          "opp": "NE",
+          "home": false,
+          "bye": false,
+          "pts": 12.57
+        },
+        {
+          "wk": 15,
+          "opp": "DET",
+          "home": true,
+          "bye": false,
+          "pts": 13.0
+        },
+        {
+          "wk": 16,
+          "opp": "WAS",
+          "home": true,
+          "bye": false,
+          "pts": 15.84
+        },
+        {
+          "wk": 17,
+          "opp": "NYJ",
+          "home": false,
+          "bye": false,
+          "pts": 15.01
+        },
+        {
+          "wk": 18,
+          "opp": "CHI",
+          "home": true,
+          "bye": false,
+          "pts": 12.02
+        }
+      ]
+    },
+    {
       "gsis_id": "espn-3916387",
       "receptions_prior": 0.0,
       "completions_prior": 207.4,
@@ -7189,151 +7306,6 @@
           "home": true,
           "bye": false,
           "pts": 12.39
-        }
-      ]
-    },
-    {
-      "gsis_id": "espn-3917315",
-      "receptions_prior": 0.0,
-      "completions_prior": 313.8,
-      "league_components": {
-        "pass_att": 459.3,
-        "pass_cmp": 313.8,
-        "pass_yd": 2744.6,
-        "pass_td": 17.1,
-        "pass_int": 8.6,
-        "rush_att": 82.7,
-        "rush_yd": 493.6,
-        "rush_td": 2.9,
-        "fum_lost": 2.9
-      },
-      "base_applied_pts": 221.91,
-      "weeks": [
-        {
-          "wk": 1,
-          "opp": "GB",
-          "home": true,
-          "bye": false,
-          "pts": 13.34
-        },
-        {
-          "wk": 2,
-          "opp": "CHI",
-          "home": false,
-          "bye": false,
-          "pts": 10.57
-        },
-        {
-          "wk": 3,
-          "opp": "TB",
-          "home": false,
-          "bye": false,
-          "pts": 13.6
-        },
-        {
-          "wk": 4,
-          "opp": "MIA",
-          "home": true,
-          "bye": false,
-          "pts": 16.85
-        },
-        {
-          "wk": 5,
-          "opp": "NO",
-          "home": false,
-          "bye": false,
-          "pts": 14.42
-        },
-        {
-          "wk": 6,
-          "opp": null,
-          "home": false,
-          "bye": true,
-          "pts": 0.0
-        },
-        {
-          "wk": 7,
-          "opp": "IND",
-          "home": true,
-          "bye": false,
-          "pts": 16.2
-        },
-        {
-          "wk": 8,
-          "opp": "DET",
-          "home": false,
-          "bye": false,
-          "pts": 11.33
-        },
-        {
-          "wk": 9,
-          "opp": "BUF",
-          "home": true,
-          "bye": false,
-          "pts": 10.15
-        },
-        {
-          "wk": 10,
-          "opp": "GB",
-          "home": false,
-          "bye": false,
-          "pts": 11.52
-        },
-        {
-          "wk": 11,
-          "opp": "SF",
-          "home": false,
-          "bye": false,
-          "pts": 10.05
-        },
-        {
-          "wk": 12,
-          "opp": "ATL",
-          "home": true,
-          "bye": false,
-          "pts": 16.33
-        },
-        {
-          "wk": 13,
-          "opp": "CAR",
-          "home": true,
-          "bye": false,
-          "pts": 12.52
-        },
-        {
-          "wk": 14,
-          "opp": "NE",
-          "home": false,
-          "bye": false,
-          "pts": 11.94
-        },
-        {
-          "wk": 15,
-          "opp": "DET",
-          "home": true,
-          "bye": false,
-          "pts": 12.35
-        },
-        {
-          "wk": 16,
-          "opp": "WAS",
-          "home": true,
-          "bye": false,
-          "pts": 15.05
-        },
-        {
-          "wk": 17,
-          "opp": "NYJ",
-          "home": false,
-          "bye": false,
-          "pts": 14.25
-        },
-        {
-          "wk": 18,
-          "opp": "CHI",
-          "home": true,
-          "bye": false,
-          "pts": 11.42
         }
       ]
     },
@@ -11100,6 +11072,146 @@
       ]
     },
     {
+      "gsis_id": "espn-3886598",
+      "receptions_prior": 61.7,
+      "league_components": {
+        "rec_yd": 721.2,
+        "rec_td": 10.1,
+        "rec_2pt": 1.1,
+        "rec_tgt": 100.9,
+        "fum_lost": 1.1
+      },
+      "base_applied_pts": 132.68,
+      "weeks": [
+        {
+          "wk": 1,
+          "opp": "PHI",
+          "home": false,
+          "bye": false,
+          "pts": 10.59
+        },
+        {
+          "wk": 2,
+          "opp": "DAL",
+          "home": false,
+          "bye": false,
+          "pts": 12.03
+        },
+        {
+          "wk": 3,
+          "opp": "SEA",
+          "home": true,
+          "bye": false,
+          "pts": 10.81
+        },
+        {
+          "wk": 4,
+          "opp": "IND",
+          "home": true,
+          "bye": false,
+          "pts": 12.13
+        },
+        {
+          "wk": 5,
+          "opp": "NYG",
+          "home": true,
+          "bye": false,
+          "pts": 11.49
+        },
+        {
+          "wk": 6,
+          "opp": "SF",
+          "home": false,
+          "bye": false,
+          "pts": 11.03
+        },
+        {
+          "wk": 7,
+          "opp": null,
+          "home": false,
+          "bye": true,
+          "pts": 0.0
+        },
+        {
+          "wk": 8,
+          "opp": "PHI",
+          "home": true,
+          "bye": false,
+          "pts": 10.9
+        },
+        {
+          "wk": 9,
+          "opp": "LAR",
+          "home": true,
+          "bye": false,
+          "pts": 11.36
+        },
+        {
+          "wk": 10,
+          "opp": "NYG",
+          "home": false,
+          "bye": false,
+          "pts": 11.96
+        },
+        {
+          "wk": 11,
+          "opp": "CIN",
+          "home": true,
+          "bye": false,
+          "pts": 10.78
+        },
+        {
+          "wk": 12,
+          "opp": "ARI",
+          "home": false,
+          "bye": false,
+          "pts": 12.03
+        },
+        {
+          "wk": 13,
+          "opp": "TEN",
+          "home": false,
+          "bye": false,
+          "pts": 12.14
+        },
+        {
+          "wk": 14,
+          "opp": "HOU",
+          "home": true,
+          "bye": false,
+          "pts": 10.78
+        },
+        {
+          "wk": 15,
+          "opp": "ATL",
+          "home": true,
+          "bye": false,
+          "pts": 11.46
+        },
+        {
+          "wk": 16,
+          "opp": "MIN",
+          "home": false,
+          "bye": false,
+          "pts": 11.11
+        },
+        {
+          "wk": 17,
+          "opp": "JAX",
+          "home": false,
+          "bye": false,
+          "pts": 11.35
+        },
+        {
+          "wk": 18,
+          "opp": "DAL",
+          "home": true,
+          "bye": false,
+          "pts": 12.41
+        }
+      ]
+    },
+    {
       "gsis_id": "espn-4595348",
       "receptions_prior": 61.2,
       "league_components": {
@@ -11375,6 +11487,149 @@
           "home": true,
           "bye": false,
           "pts": 12.31
+        }
+      ]
+    },
+    {
+      "gsis_id": "espn-4572680",
+      "receptions_prior": 52.1,
+      "league_components": {
+        "rush_att": 1.6,
+        "rush_yd": 4.9,
+        "rec_yd": 796.8,
+        "rec_td": 9.8,
+        "rec_tgt": 71.7
+      },
+      "base_applied_pts": 138.82,
+      "bonus_games": {
+        "bonus_rec_yd_100": 2
+      },
+      "weeks": [
+        {
+          "wk": 1,
+          "opp": "MIN",
+          "home": false,
+          "bye": false,
+          "pts": 10.71
+        },
+        {
+          "wk": 2,
+          "opp": "NYJ",
+          "home": false,
+          "bye": false,
+          "pts": 11.63
+        },
+        {
+          "wk": 3,
+          "opp": "ATL",
+          "home": true,
+          "bye": false,
+          "pts": 10.86
+        },
+        {
+          "wk": 4,
+          "opp": "TB",
+          "home": false,
+          "bye": false,
+          "pts": 11.02
+        },
+        {
+          "wk": 5,
+          "opp": "CHI",
+          "home": true,
+          "bye": false,
+          "pts": 11.48
+        },
+        {
+          "wk": 6,
+          "opp": "DAL",
+          "home": true,
+          "bye": false,
+          "pts": 11.3
+        },
+        {
+          "wk": 7,
+          "opp": "DET",
+          "home": false,
+          "bye": false,
+          "pts": 11.15
+        },
+        {
+          "wk": 8,
+          "opp": "CAR",
+          "home": true,
+          "bye": false,
+          "pts": 11.62
+        },
+        {
+          "wk": 9,
+          "opp": "NE",
+          "home": false,
+          "bye": false,
+          "pts": 10.91
+        },
+        {
+          "wk": 10,
+          "opp": "MIN",
+          "home": true,
+          "bye": false,
+          "pts": 10.98
+        },
+        {
+          "wk": 11,
+          "opp": null,
+          "home": false,
+          "bye": true,
+          "pts": 0.0
+        },
+        {
+          "wk": 12,
+          "opp": "LAR",
+          "home": false,
+          "bye": false,
+          "pts": 11.22
+        },
+        {
+          "wk": 13,
+          "opp": "NO",
+          "home": false,
+          "bye": false,
+          "pts": 11.5
+        },
+        {
+          "wk": 14,
+          "opp": "BUF",
+          "home": true,
+          "bye": false,
+          "pts": 10.26
+        },
+        {
+          "wk": 15,
+          "opp": "MIA",
+          "home": true,
+          "bye": false,
+          "pts": 12.2
+        },
+        {
+          "wk": 16,
+          "opp": "CHI",
+          "home": false,
+          "bye": false,
+          "pts": 10.8
+        },
+        {
+          "wk": 17,
+          "opp": "HOU",
+          "home": true,
+          "bye": false,
+          "pts": 11.36
+        },
+        {
+          "wk": 18,
+          "opp": "DET",
+          "home": true,
+          "bye": false,
+          "pts": 11.97
         }
       ]
     },
@@ -22904,6 +23159,154 @@
       ]
     },
     {
+      "gsis_id": "espn-4242512",
+      "receptions_prior": 0.0,
+      "completions_prior": 72.5,
+      "league_components": {
+        "pass_att": 84.6,
+        "pass_cmp": 72.5,
+        "pass_yd": 1020.0,
+        "pass_td": 7.3,
+        "rush_att": 53.2,
+        "rush_yd": 297.3,
+        "rush_td": 4.8,
+        "fum_lost": 2.4
+      },
+      "base_applied_pts": 123.71,
+      "availability": {
+        "status": "OUT",
+        "class": "week"
+      },
+      "weeks": [
+        {
+          "wk": 1,
+          "opp": "LV",
+          "home": false,
+          "bye": false,
+          "pts": 5.29
+        },
+        {
+          "wk": 2,
+          "opp": "SF",
+          "home": false,
+          "bye": false,
+          "pts": 4.01
+        },
+        {
+          "wk": 3,
+          "opp": "KC",
+          "home": true,
+          "bye": false,
+          "pts": 4.27
+        },
+        {
+          "wk": 4,
+          "opp": "MIN",
+          "home": false,
+          "bye": false,
+          "pts": 7.17
+        },
+        {
+          "wk": 5,
+          "opp": "CIN",
+          "home": true,
+          "bye": false,
+          "pts": 8.14
+        },
+        {
+          "wk": 6,
+          "opp": null,
+          "home": false,
+          "bye": true,
+          "pts": 0.0
+        },
+        {
+          "wk": 7,
+          "opp": "NYJ",
+          "home": false,
+          "bye": false,
+          "pts": 8.43
+        },
+        {
+          "wk": 8,
+          "opp": "NE",
+          "home": true,
+          "bye": false,
+          "pts": 7.71
+        },
+        {
+          "wk": 9,
+          "opp": "DET",
+          "home": true,
+          "bye": false,
+          "pts": 8.09
+        },
+        {
+          "wk": 10,
+          "opp": "IND",
+          "home": false,
+          "bye": false,
+          "pts": 9.22
+        },
+        {
+          "wk": 11,
+          "opp": "BUF",
+          "home": false,
+          "bye": false,
+          "pts": 6.85
+        },
+        {
+          "wk": 12,
+          "opp": "NYJ",
+          "home": true,
+          "bye": false,
+          "pts": 8.64
+        },
+        {
+          "wk": 13,
+          "opp": "DEN",
+          "home": false,
+          "bye": false,
+          "pts": 6.96
+        },
+        {
+          "wk": 14,
+          "opp": "CHI",
+          "home": true,
+          "bye": false,
+          "pts": 8.14
+        },
+        {
+          "wk": 15,
+          "opp": "GB",
+          "home": false,
+          "bye": false,
+          "pts": 7.05
+        },
+        {
+          "wk": 16,
+          "opp": "LAC",
+          "home": true,
+          "bye": false,
+          "pts": 8.75
+        },
+        {
+          "wk": 17,
+          "opp": "BUF",
+          "home": true,
+          "bye": false,
+          "pts": 7.53
+        },
+        {
+          "wk": 18,
+          "opp": "NE",
+          "home": false,
+          "bye": false,
+          "pts": 7.48
+        }
+      ]
+    },
+    {
       "gsis_id": "espn-2977187",
       "receptions_prior": 49.8,
       "league_components": {
@@ -23061,8 +23464,8 @@
       "this_week": {
         "wk": 16,
         "playable": false,
-        "reason": "status",
-        "status": "OUT",
+        "reason": "inactive",
+        "game_id": "401873155",
         "points_lost": 7.21
       },
       "weeks": [
@@ -24043,154 +24446,6 @@
           "home": false,
           "bye": false,
           "pts": 6.71
-        }
-      ]
-    },
-    {
-      "gsis_id": "espn-4242512",
-      "receptions_prior": 0.0,
-      "completions_prior": 68.9,
-      "league_components": {
-        "pass_att": 80.4,
-        "pass_cmp": 68.9,
-        "pass_yd": 969.0,
-        "pass_td": 6.9,
-        "rush_att": 50.5,
-        "rush_yd": 282.4,
-        "rush_td": 4.6,
-        "fum_lost": 2.3
-      },
-      "base_applied_pts": 117.52,
-      "availability": {
-        "status": "QUESTIONABLE",
-        "class": "week"
-      },
-      "weeks": [
-        {
-          "wk": 1,
-          "opp": "LV",
-          "home": false,
-          "bye": false,
-          "pts": 7.68
-        },
-        {
-          "wk": 2,
-          "opp": "SF",
-          "home": false,
-          "bye": false,
-          "pts": 5.82
-        },
-        {
-          "wk": 3,
-          "opp": "KC",
-          "home": true,
-          "bye": false,
-          "pts": 6.2
-        },
-        {
-          "wk": 4,
-          "opp": "MIN",
-          "home": false,
-          "bye": false,
-          "pts": 6.37
-        },
-        {
-          "wk": 5,
-          "opp": "CIN",
-          "home": true,
-          "bye": false,
-          "pts": 7.23
-        },
-        {
-          "wk": 6,
-          "opp": null,
-          "home": false,
-          "bye": true,
-          "pts": 0.0
-        },
-        {
-          "wk": 7,
-          "opp": "NYJ",
-          "home": false,
-          "bye": false,
-          "pts": 7.49
-        },
-        {
-          "wk": 8,
-          "opp": "NE",
-          "home": true,
-          "bye": false,
-          "pts": 6.85
-        },
-        {
-          "wk": 9,
-          "opp": "DET",
-          "home": true,
-          "bye": false,
-          "pts": 7.18
-        },
-        {
-          "wk": 10,
-          "opp": "IND",
-          "home": false,
-          "bye": false,
-          "pts": 8.19
-        },
-        {
-          "wk": 11,
-          "opp": "BUF",
-          "home": false,
-          "bye": false,
-          "pts": 6.08
-        },
-        {
-          "wk": 12,
-          "opp": "NYJ",
-          "home": true,
-          "bye": false,
-          "pts": 7.67
-        },
-        {
-          "wk": 13,
-          "opp": "DEN",
-          "home": false,
-          "bye": false,
-          "pts": 6.18
-        },
-        {
-          "wk": 14,
-          "opp": "CHI",
-          "home": true,
-          "bye": false,
-          "pts": 7.22
-        },
-        {
-          "wk": 15,
-          "opp": "GB",
-          "home": false,
-          "bye": false,
-          "pts": 6.26
-        },
-        {
-          "wk": 16,
-          "opp": "LAC",
-          "home": true,
-          "bye": false,
-          "pts": 7.77
-        },
-        {
-          "wk": 17,
-          "opp": "BUF",
-          "home": true,
-          "bye": false,
-          "pts": 6.69
-        },
-        {
-          "wk": 18,
-          "opp": "NE",
-          "home": false,
-          "bye": false,
-          "pts": 6.64
         }
       ]
     },
@@ -25326,145 +25581,6 @@
           "home": false,
           "bye": false,
           "pts": 6.6
-        }
-      ]
-    },
-    {
-      "gsis_id": "espn-4242557",
-      "receptions_prior": 37.4,
-      "league_components": {
-        "rec_yd": 354.9,
-        "rec_td": 7.0,
-        "rec_tgt": 48.7,
-        "fum_lost": 0.9
-      },
-      "base_applied_pts": 75.51,
-      "weeks": [
-        {
-          "wk": 1,
-          "opp": "SF",
-          "home": true,
-          "bye": false,
-          "pts": 7.04
-        },
-        {
-          "wk": 2,
-          "opp": "NYG",
-          "home": true,
-          "bye": false,
-          "pts": 6.76
-        },
-        {
-          "wk": 3,
-          "opp": "DEN",
-          "home": false,
-          "bye": false,
-          "pts": 6.12
-        },
-        {
-          "wk": 4,
-          "opp": "PHI",
-          "home": false,
-          "bye": false,
-          "pts": 5.52
-        },
-        {
-          "wk": 5,
-          "opp": "BUF",
-          "home": true,
-          "bye": false,
-          "pts": 6.25
-        },
-        {
-          "wk": 6,
-          "opp": "ARI",
-          "home": true,
-          "bye": false,
-          "pts": 7.51
-        },
-        {
-          "wk": 7,
-          "opp": "LV",
-          "home": false,
-          "bye": false,
-          "pts": 6.49
-        },
-        {
-          "wk": 8,
-          "opp": "LAC",
-          "home": true,
-          "bye": false,
-          "pts": 6.64
-        },
-        {
-          "wk": 9,
-          "opp": "WAS",
-          "home": false,
-          "bye": false,
-          "pts": 6.83
-        },
-        {
-          "wk": 10,
-          "opp": "ARI",
-          "home": false,
-          "bye": false,
-          "pts": 7.2
-        },
-        {
-          "wk": 11,
-          "opp": null,
-          "home": false,
-          "bye": true,
-          "pts": 0.0
-        },
-        {
-          "wk": 12,
-          "opp": "GB",
-          "home": true,
-          "bye": false,
-          "pts": 6.86
-        },
-        {
-          "wk": 13,
-          "opp": "KC",
-          "home": true,
-          "bye": false,
-          "pts": 6.72
-        },
-        {
-          "wk": 14,
-          "opp": "SF",
-          "home": false,
-          "bye": false,
-          "pts": 6.28
-        },
-        {
-          "wk": 15,
-          "opp": "DAL",
-          "home": true,
-          "bye": false,
-          "pts": 6.88
-        },
-        {
-          "wk": 16,
-          "opp": "SEA",
-          "home": false,
-          "bye": false,
-          "pts": 6.42
-        },
-        {
-          "wk": 17,
-          "opp": "TB",
-          "home": false,
-          "bye": false,
-          "pts": 6.42
-        },
-        {
-          "wk": 18,
-          "opp": "SEA",
-          "home": true,
-          "bye": false,
-          "pts": 6.97
         }
       ]
     },
@@ -26611,6 +26727,302 @@
           "home": false,
           "bye": false,
           "pts": 6.26
+        }
+      ]
+    },
+    {
+      "gsis_id": "espn-4242557",
+      "receptions_prior": 35.5,
+      "league_components": {
+        "rec_yd": 337.2,
+        "rec_td": 6.6,
+        "rec_tgt": 46.3,
+        "fum_lost": 0.8
+      },
+      "base_applied_pts": 71.73,
+      "availability": {
+        "status": "QUESTIONABLE",
+        "class": "week"
+      },
+      "weeks": [
+        {
+          "wk": 1,
+          "opp": "SF",
+          "home": true,
+          "bye": false,
+          "pts": 6.13
+        },
+        {
+          "wk": 2,
+          "opp": "NYG",
+          "home": true,
+          "bye": false,
+          "pts": 5.88
+        },
+        {
+          "wk": 3,
+          "opp": "DEN",
+          "home": false,
+          "bye": false,
+          "pts": 5.33
+        },
+        {
+          "wk": 4,
+          "opp": "PHI",
+          "home": false,
+          "bye": false,
+          "pts": 5.34
+        },
+        {
+          "wk": 5,
+          "opp": "BUF",
+          "home": true,
+          "bye": false,
+          "pts": 6.04
+        },
+        {
+          "wk": 6,
+          "opp": "ARI",
+          "home": true,
+          "bye": false,
+          "pts": 7.27
+        },
+        {
+          "wk": 7,
+          "opp": "LV",
+          "home": false,
+          "bye": false,
+          "pts": 6.28
+        },
+        {
+          "wk": 8,
+          "opp": "LAC",
+          "home": true,
+          "bye": false,
+          "pts": 6.42
+        },
+        {
+          "wk": 9,
+          "opp": "WAS",
+          "home": false,
+          "bye": false,
+          "pts": 6.61
+        },
+        {
+          "wk": 10,
+          "opp": "ARI",
+          "home": false,
+          "bye": false,
+          "pts": 6.97
+        },
+        {
+          "wk": 11,
+          "opp": null,
+          "home": false,
+          "bye": true,
+          "pts": 0.0
+        },
+        {
+          "wk": 12,
+          "opp": "GB",
+          "home": true,
+          "bye": false,
+          "pts": 6.63
+        },
+        {
+          "wk": 13,
+          "opp": "KC",
+          "home": true,
+          "bye": false,
+          "pts": 6.49
+        },
+        {
+          "wk": 14,
+          "opp": "SF",
+          "home": false,
+          "bye": false,
+          "pts": 6.07
+        },
+        {
+          "wk": 15,
+          "opp": "DAL",
+          "home": true,
+          "bye": false,
+          "pts": 6.65
+        },
+        {
+          "wk": 16,
+          "opp": "SEA",
+          "home": false,
+          "bye": false,
+          "pts": 6.21
+        },
+        {
+          "wk": 17,
+          "opp": "TB",
+          "home": false,
+          "bye": false,
+          "pts": 6.21
+        },
+        {
+          "wk": 18,
+          "opp": "SEA",
+          "home": true,
+          "bye": false,
+          "pts": 6.74
+        }
+      ]
+    },
+    {
+      "gsis_id": "espn-4361529",
+      "receptions_prior": 23.3,
+      "league_components": {
+        "rush_att": 144.5,
+        "rush_yd": 565.7,
+        "rush_td": 1.2,
+        "rec_yd": 123.7,
+        "rec_td": 1.2,
+        "rec_tgt": 31.8
+      },
+      "base_applied_pts": 83.63,
+      "availability": {
+        "status": "OUT",
+        "class": "week"
+      },
+      "this_week": {
+        "wk": 16,
+        "playable": false,
+        "reason": "inactive",
+        "game_id": "401873155",
+        "points_lost": 6.29
+      },
+      "weeks": [
+        {
+          "wk": 1,
+          "opp": "NO",
+          "home": true,
+          "bye": false,
+          "pts": 3.83
+        },
+        {
+          "wk": 2,
+          "opp": "BUF",
+          "home": false,
+          "bye": false,
+          "pts": 3.61
+        },
+        {
+          "wk": 3,
+          "opp": "NYJ",
+          "home": true,
+          "bye": false,
+          "pts": 4.14
+        },
+        {
+          "wk": 4,
+          "opp": "CAR",
+          "home": false,
+          "bye": false,
+          "pts": 7.02
+        },
+        {
+          "wk": 5,
+          "opp": "ARI",
+          "home": false,
+          "bye": false,
+          "pts": 7.24
+        },
+        {
+          "wk": 6,
+          "opp": null,
+          "home": false,
+          "bye": true,
+          "pts": 0.0
+        },
+        {
+          "wk": 7,
+          "opp": "GB",
+          "home": true,
+          "bye": false,
+          "pts": 7.04
+        },
+        {
+          "wk": 8,
+          "opp": "MIN",
+          "home": true,
+          "bye": false,
+          "pts": 6.89
+        },
+        {
+          "wk": 9,
+          "opp": "MIA",
+          "home": false,
+          "bye": false,
+          "pts": 6.65
+        },
+        {
+          "wk": 10,
+          "opp": "NE",
+          "home": true,
+          "bye": false,
+          "pts": 6.83
+        },
+        {
+          "wk": 11,
+          "opp": "TB",
+          "home": true,
+          "bye": false,
+          "pts": 7.09
+        },
+        {
+          "wk": 12,
+          "opp": "CHI",
+          "home": true,
+          "bye": false,
+          "pts": 7.06
+        },
+        {
+          "wk": 13,
+          "opp": "ATL",
+          "home": false,
+          "bye": false,
+          "pts": 6.79
+        },
+        {
+          "wk": 14,
+          "opp": "TEN",
+          "home": true,
+          "bye": false,
+          "pts": 7.07
+        },
+        {
+          "wk": 15,
+          "opp": "MIN",
+          "home": false,
+          "bye": false,
+          "pts": 6.32
+        },
+        {
+          "wk": 16,
+          "opp": "NYG",
+          "home": true,
+          "bye": false,
+          "pts": 0.0,
+          "avail": false
+        },
+        {
+          "wk": 17,
+          "opp": "CHI",
+          "home": false,
+          "bye": false,
+          "pts": 6.65
+        },
+        {
+          "wk": 18,
+          "opp": "GB",
+          "home": false,
+          "bye": false,
+          "pts": 6.37
         }
       ]
     },
@@ -28040,151 +28452,6 @@
           "home": false,
           "bye": false,
           "pts": 5.44
-        }
-      ]
-    },
-    {
-      "gsis_id": "espn-4361529",
-      "receptions_prior": 22.1,
-      "league_components": {
-        "rush_att": 137.3,
-        "rush_yd": 537.4,
-        "rush_td": 1.2,
-        "rec_yd": 117.5,
-        "rec_td": 1.2,
-        "rec_tgt": 30.2
-      },
-      "base_applied_pts": 79.45,
-      "availability": {
-        "status": "QUESTIONABLE",
-        "class": "week"
-      },
-      "weeks": [
-        {
-          "wk": 1,
-          "opp": "NO",
-          "home": true,
-          "bye": false,
-          "pts": 5.52
-        },
-        {
-          "wk": 2,
-          "opp": "BUF",
-          "home": false,
-          "bye": false,
-          "pts": 5.2
-        },
-        {
-          "wk": 3,
-          "opp": "NYJ",
-          "home": true,
-          "bye": false,
-          "pts": 5.96
-        },
-        {
-          "wk": 4,
-          "opp": "CAR",
-          "home": false,
-          "bye": false,
-          "pts": 6.18
-        },
-        {
-          "wk": 5,
-          "opp": "ARI",
-          "home": false,
-          "bye": false,
-          "pts": 6.38
-        },
-        {
-          "wk": 6,
-          "opp": null,
-          "home": false,
-          "bye": true,
-          "pts": 0.0
-        },
-        {
-          "wk": 7,
-          "opp": "GB",
-          "home": true,
-          "bye": false,
-          "pts": 6.2
-        },
-        {
-          "wk": 8,
-          "opp": "MIN",
-          "home": true,
-          "bye": false,
-          "pts": 6.06
-        },
-        {
-          "wk": 9,
-          "opp": "MIA",
-          "home": false,
-          "bye": false,
-          "pts": 5.85
-        },
-        {
-          "wk": 10,
-          "opp": "NE",
-          "home": true,
-          "bye": false,
-          "pts": 6.02
-        },
-        {
-          "wk": 11,
-          "opp": "TB",
-          "home": true,
-          "bye": false,
-          "pts": 6.24
-        },
-        {
-          "wk": 12,
-          "opp": "CHI",
-          "home": true,
-          "bye": false,
-          "pts": 6.22
-        },
-        {
-          "wk": 13,
-          "opp": "ATL",
-          "home": false,
-          "bye": false,
-          "pts": 5.98
-        },
-        {
-          "wk": 14,
-          "opp": "TEN",
-          "home": true,
-          "bye": false,
-          "pts": 6.22
-        },
-        {
-          "wk": 15,
-          "opp": "MIN",
-          "home": false,
-          "bye": false,
-          "pts": 5.57
-        },
-        {
-          "wk": 16,
-          "opp": "NYG",
-          "home": true,
-          "bye": false,
-          "pts": 6.49
-        },
-        {
-          "wk": 17,
-          "opp": "CHI",
-          "home": false,
-          "bye": false,
-          "pts": 5.85
-        },
-        {
-          "wk": 18,
-          "opp": "GB",
-          "home": false,
-          "bye": false,
-          "pts": 5.61
         }
       ]
     },
@@ -34397,41 +34664,52 @@
         "rec_tgt": 27.8
       },
       "base_applied_pts": 61.7,
+      "availability": {
+        "status": "OUT",
+        "class": "week"
+      },
+      "this_week": {
+        "wk": 16,
+        "playable": false,
+        "reason": "inactive",
+        "game_id": "401873155",
+        "points_lost": 4.6
+      },
       "weeks": [
         {
           "wk": 1,
           "opp": "NO",
           "home": true,
           "bye": false,
-          "pts": 4.73
+          "pts": 2.85
         },
         {
           "wk": 2,
           "opp": "BUF",
           "home": false,
           "bye": false,
-          "pts": 3.99
+          "pts": 2.41
         },
         {
           "wk": 3,
           "opp": "NYJ",
           "home": true,
           "bye": false,
-          "pts": 4.85
+          "pts": 2.92
         },
         {
           "wk": 4,
           "opp": "CAR",
           "home": false,
           "bye": false,
-          "pts": 4.3
+          "pts": 4.71
         },
         {
           "wk": 5,
           "opp": "ARI",
           "home": false,
           "bye": false,
-          "pts": 4.56
+          "pts": 5.0
         },
         {
           "wk": 6,
@@ -34445,84 +34723,85 @@
           "opp": "GB",
           "home": true,
           "bye": false,
-          "pts": 4.87
+          "pts": 5.34
         },
         {
           "wk": 8,
           "opp": "MIN",
           "home": true,
           "bye": false,
-          "pts": 4.58
+          "pts": 5.02
         },
         {
           "wk": 9,
           "opp": "MIA",
           "home": false,
           "bye": false,
-          "pts": 4.12
+          "pts": 4.52
         },
         {
           "wk": 10,
           "opp": "NE",
           "home": true,
           "bye": false,
-          "pts": 4.65
+          "pts": 5.09
         },
         {
           "wk": 11,
           "opp": "TB",
           "home": true,
           "bye": false,
-          "pts": 4.89
+          "pts": 5.36
         },
         {
           "wk": 12,
           "opp": "CHI",
           "home": true,
           "bye": false,
-          "pts": 5.05
+          "pts": 5.53
         },
         {
           "wk": 13,
           "opp": "ATL",
           "home": false,
           "bye": false,
-          "pts": 4.63
+          "pts": 5.08
         },
         {
           "wk": 14,
           "opp": "TEN",
           "home": true,
           "bye": false,
-          "pts": 5.05
+          "pts": 5.54
         },
         {
           "wk": 15,
           "opp": "MIN",
           "home": false,
           "bye": false,
-          "pts": 4.21
+          "pts": 4.61
         },
         {
           "wk": 16,
           "opp": "NYG",
           "home": true,
           "bye": false,
-          "pts": 4.95
+          "pts": 0.0,
+          "avail": false
         },
         {
           "wk": 17,
           "opp": "CHI",
           "home": false,
           "bye": false,
-          "pts": 4.47
+          "pts": 4.9
         },
         {
           "wk": 18,
           "opp": "GB",
           "home": false,
           "bye": false,
-          "pts": 4.28
+          "pts": 4.69
         }
       ]
     },
@@ -37756,147 +38035,6 @@
       ]
     },
     {
-      "gsis_id": "espn-3116389",
-      "receptions_prior": 13.9,
-      "league_components": {
-        "rush_att": 68.8,
-        "rush_yd": 312.9,
-        "rush_td": 2.5,
-        "rec_yd": 71.3,
-        "rec_tgt": 17.2,
-        "fum_lost": 1.6
-      },
-      "base_applied_pts": 49.88,
-      "weeks": [
-        {
-          "wk": 1,
-          "opp": "TB",
-          "home": true,
-          "bye": false,
-          "pts": 3.84
-        },
-        {
-          "wk": 2,
-          "opp": "HOU",
-          "home": false,
-          "bye": false,
-          "pts": 3.68
-        },
-        {
-          "wk": 3,
-          "opp": "PIT",
-          "home": false,
-          "bye": false,
-          "pts": 3.58
-        },
-        {
-          "wk": 4,
-          "opp": "JAX",
-          "home": true,
-          "bye": false,
-          "pts": 3.69
-        },
-        {
-          "wk": 5,
-          "opp": "MIA",
-          "home": false,
-          "bye": false,
-          "pts": 3.69
-        },
-        {
-          "wk": 6,
-          "opp": null,
-          "home": false,
-          "bye": true,
-          "pts": 0.0
-        },
-        {
-          "wk": 7,
-          "opp": "BAL",
-          "home": false,
-          "bye": false,
-          "pts": 3.61
-        },
-        {
-          "wk": 8,
-          "opp": "TEN",
-          "home": true,
-          "bye": false,
-          "pts": 3.83
-        },
-        {
-          "wk": 9,
-          "opp": "ATL",
-          "home": false,
-          "bye": false,
-          "pts": 3.77
-        },
-        {
-          "wk": 10,
-          "opp": "PIT",
-          "home": true,
-          "bye": false,
-          "pts": 3.72
-        },
-        {
-          "wk": 11,
-          "opp": "WAS",
-          "home": false,
-          "bye": false,
-          "pts": 3.94
-        },
-        {
-          "wk": 12,
-          "opp": "NO",
-          "home": true,
-          "bye": false,
-          "pts": 3.77
-        },
-        {
-          "wk": 13,
-          "opp": "CLE",
-          "home": false,
-          "bye": false,
-          "pts": 3.72
-        },
-        {
-          "wk": 14,
-          "opp": "KC",
-          "home": true,
-          "bye": false,
-          "pts": 3.71
-        },
-        {
-          "wk": 15,
-          "opp": "CAR",
-          "home": false,
-          "bye": false,
-          "pts": 3.9
-        },
-        {
-          "wk": 16,
-          "opp": "IND",
-          "home": false,
-          "bye": false,
-          "pts": 3.61
-        },
-        {
-          "wk": 17,
-          "opp": "BAL",
-          "home": true,
-          "bye": false,
-          "pts": 3.89
-        },
-        {
-          "wk": 18,
-          "opp": "CLE",
-          "home": true,
-          "bye": false,
-          "pts": 3.85
-        }
-      ]
-    },
-    {
       "gsis_id": "espn-4596602",
       "receptions_prior": 25.0,
       "league_components": {
@@ -38458,6 +38596,151 @@
           "home": false,
           "bye": false,
           "pts": 3.35
+        }
+      ]
+    },
+    {
+      "gsis_id": "espn-3116389",
+      "receptions_prior": 13.2,
+      "league_components": {
+        "rush_att": 65.4,
+        "rush_yd": 297.3,
+        "rush_td": 2.3,
+        "rec_yd": 67.7,
+        "rec_tgt": 16.3,
+        "fum_lost": 1.6
+      },
+      "base_applied_pts": 47.39,
+      "availability": {
+        "status": "QUESTIONABLE",
+        "class": "week"
+      },
+      "weeks": [
+        {
+          "wk": 1,
+          "opp": "TB",
+          "home": true,
+          "bye": false,
+          "pts": 3.34
+        },
+        {
+          "wk": 2,
+          "opp": "HOU",
+          "home": false,
+          "bye": false,
+          "pts": 3.2
+        },
+        {
+          "wk": 3,
+          "opp": "PIT",
+          "home": false,
+          "bye": false,
+          "pts": 3.12
+        },
+        {
+          "wk": 4,
+          "opp": "JAX",
+          "home": true,
+          "bye": false,
+          "pts": 3.56
+        },
+        {
+          "wk": 5,
+          "opp": "MIA",
+          "home": false,
+          "bye": false,
+          "pts": 3.57
+        },
+        {
+          "wk": 6,
+          "opp": null,
+          "home": false,
+          "bye": true,
+          "pts": 0.0
+        },
+        {
+          "wk": 7,
+          "opp": "BAL",
+          "home": false,
+          "bye": false,
+          "pts": 3.49
+        },
+        {
+          "wk": 8,
+          "opp": "TEN",
+          "home": true,
+          "bye": false,
+          "pts": 3.7
+        },
+        {
+          "wk": 9,
+          "opp": "ATL",
+          "home": false,
+          "bye": false,
+          "pts": 3.65
+        },
+        {
+          "wk": 10,
+          "opp": "PIT",
+          "home": true,
+          "bye": false,
+          "pts": 3.6
+        },
+        {
+          "wk": 11,
+          "opp": "WAS",
+          "home": false,
+          "bye": false,
+          "pts": 3.81
+        },
+        {
+          "wk": 12,
+          "opp": "NO",
+          "home": true,
+          "bye": false,
+          "pts": 3.65
+        },
+        {
+          "wk": 13,
+          "opp": "CLE",
+          "home": false,
+          "bye": false,
+          "pts": 3.6
+        },
+        {
+          "wk": 14,
+          "opp": "KC",
+          "home": true,
+          "bye": false,
+          "pts": 3.59
+        },
+        {
+          "wk": 15,
+          "opp": "CAR",
+          "home": false,
+          "bye": false,
+          "pts": 3.77
+        },
+        {
+          "wk": 16,
+          "opp": "IND",
+          "home": false,
+          "bye": false,
+          "pts": 3.49
+        },
+        {
+          "wk": 17,
+          "opp": "BAL",
+          "home": true,
+          "bye": false,
+          "pts": 3.77
+        },
+        {
+          "wk": 18,
+          "opp": "CLE",
+          "home": true,
+          "bye": false,
+          "pts": 3.72
         }
       ]
     },
@@ -40568,6 +40851,144 @@
       ]
     },
     {
+      "gsis_id": "espn-4431588",
+      "receptions_prior": 28.1,
+      "league_components": {
+        "rec_yd": 184.4,
+        "rec_td": 1.0,
+        "rec_tgt": 33.0
+      },
+      "base_applied_pts": 24.26,
+      "weeks": [
+        {
+          "wk": 1,
+          "opp": "CHI",
+          "home": true,
+          "bye": false,
+          "pts": 3.05
+        },
+        {
+          "wk": 2,
+          "opp": "ATL",
+          "home": false,
+          "bye": false,
+          "pts": 3.07
+        },
+        {
+          "wk": 3,
+          "opp": "CLE",
+          "home": false,
+          "bye": false,
+          "pts": 3.03
+        },
+        {
+          "wk": 4,
+          "opp": "DET",
+          "home": true,
+          "bye": false,
+          "pts": 3.08
+        },
+        {
+          "wk": 5,
+          "opp": null,
+          "home": false,
+          "bye": true,
+          "pts": 0.0
+        },
+        {
+          "wk": 6,
+          "opp": "PHI",
+          "home": false,
+          "bye": false,
+          "pts": 2.7
+        },
+        {
+          "wk": 7,
+          "opp": "TB",
+          "home": true,
+          "bye": false,
+          "pts": 3.21
+        },
+        {
+          "wk": 8,
+          "opp": "GB",
+          "home": false,
+          "bye": false,
+          "pts": 2.9
+        },
+        {
+          "wk": 9,
+          "opp": "DEN",
+          "home": true,
+          "bye": false,
+          "pts": 3.08
+        },
+        {
+          "wk": 10,
+          "opp": "NO",
+          "home": false,
+          "bye": false,
+          "pts": 3.27
+        },
+        {
+          "wk": 11,
+          "opp": "BAL",
+          "home": true,
+          "bye": false,
+          "pts": 2.92
+        },
+        {
+          "wk": 12,
+          "opp": "TB",
+          "home": false,
+          "bye": false,
+          "pts": 3.13
+        },
+        {
+          "wk": 13,
+          "opp": "MIN",
+          "home": false,
+          "bye": false,
+          "pts": 3.05
+        },
+        {
+          "wk": 14,
+          "opp": "NO",
+          "home": true,
+          "bye": false,
+          "pts": 3.01
+        },
+        {
+          "wk": 15,
+          "opp": "CIN",
+          "home": true,
+          "bye": false,
+          "pts": 3.5
+        },
+        {
+          "wk": 16,
+          "opp": "PIT",
+          "home": false,
+          "bye": false,
+          "pts": 3.28
+        },
+        {
+          "wk": 17,
+          "opp": "SEA",
+          "home": true,
+          "bye": false,
+          "pts": 3.13
+        },
+        {
+          "wk": 18,
+          "opp": "ATL",
+          "home": true,
+          "bye": false,
+          "pts": 2.97
+        }
+      ]
+    },
+    {
       "gsis_id": "espn-4711533",
       "receptions_prior": 6.7,
       "league_components": {
@@ -41406,144 +41827,6 @@
           "home": true,
           "bye": false,
           "pts": 3.18
-        }
-      ]
-    },
-    {
-      "gsis_id": "espn-4431588",
-      "receptions_prior": 26.7,
-      "league_components": {
-        "rec_yd": 175.2,
-        "rec_td": 0.9,
-        "rec_tgt": 31.3
-      },
-      "base_applied_pts": 23.05,
-      "weeks": [
-        {
-          "wk": 1,
-          "opp": "CHI",
-          "home": true,
-          "bye": false,
-          "pts": 2.9
-        },
-        {
-          "wk": 2,
-          "opp": "ATL",
-          "home": false,
-          "bye": false,
-          "pts": 2.92
-        },
-        {
-          "wk": 3,
-          "opp": "CLE",
-          "home": false,
-          "bye": false,
-          "pts": 2.88
-        },
-        {
-          "wk": 4,
-          "opp": "DET",
-          "home": true,
-          "bye": false,
-          "pts": 2.93
-        },
-        {
-          "wk": 5,
-          "opp": null,
-          "home": false,
-          "bye": true,
-          "pts": 0.0
-        },
-        {
-          "wk": 6,
-          "opp": "PHI",
-          "home": false,
-          "bye": false,
-          "pts": 2.56
-        },
-        {
-          "wk": 7,
-          "opp": "TB",
-          "home": true,
-          "bye": false,
-          "pts": 3.05
-        },
-        {
-          "wk": 8,
-          "opp": "GB",
-          "home": false,
-          "bye": false,
-          "pts": 2.76
-        },
-        {
-          "wk": 9,
-          "opp": "DEN",
-          "home": true,
-          "bye": false,
-          "pts": 2.93
-        },
-        {
-          "wk": 10,
-          "opp": "NO",
-          "home": false,
-          "bye": false,
-          "pts": 3.11
-        },
-        {
-          "wk": 11,
-          "opp": "BAL",
-          "home": true,
-          "bye": false,
-          "pts": 2.78
-        },
-        {
-          "wk": 12,
-          "opp": "TB",
-          "home": false,
-          "bye": false,
-          "pts": 2.98
-        },
-        {
-          "wk": 13,
-          "opp": "MIN",
-          "home": false,
-          "bye": false,
-          "pts": 2.9
-        },
-        {
-          "wk": 14,
-          "opp": "NO",
-          "home": true,
-          "bye": false,
-          "pts": 2.86
-        },
-        {
-          "wk": 15,
-          "opp": "CIN",
-          "home": true,
-          "bye": false,
-          "pts": 3.33
-        },
-        {
-          "wk": 16,
-          "opp": "PIT",
-          "home": false,
-          "bye": false,
-          "pts": 3.12
-        },
-        {
-          "wk": 17,
-          "opp": "SEA",
-          "home": true,
-          "bye": false,
-          "pts": 2.98
-        },
-        {
-          "wk": 18,
-          "opp": "ATL",
-          "home": true,
-          "bye": false,
-          "pts": 2.82
         }
       ]
     },
@@ -43208,284 +43491,6 @@
           "home": true,
           "bye": false,
           "pts": 2.54
-        }
-      ]
-    },
-    {
-      "gsis_id": "espn-4242392",
-      "receptions_prior": 16.3,
-      "league_components": {
-        "rec_yd": 126.1,
-        "rec_td": 2.3,
-        "rec_tgt": 25.7
-      },
-      "base_applied_pts": 26.62,
-      "weeks": [
-        {
-          "wk": 1,
-          "opp": "NO",
-          "home": true,
-          "bye": false,
-          "pts": 2.63
-        },
-        {
-          "wk": 2,
-          "opp": "BUF",
-          "home": false,
-          "bye": false,
-          "pts": 2.03
-        },
-        {
-          "wk": 3,
-          "opp": "NYJ",
-          "home": true,
-          "bye": false,
-          "pts": 2.78
-        },
-        {
-          "wk": 4,
-          "opp": "CAR",
-          "home": false,
-          "bye": false,
-          "pts": 2.47
-        },
-        {
-          "wk": 5,
-          "opp": "ARI",
-          "home": false,
-          "bye": false,
-          "pts": 2.7
-        },
-        {
-          "wk": 6,
-          "opp": null,
-          "home": false,
-          "bye": true,
-          "pts": 0.0
-        },
-        {
-          "wk": 7,
-          "opp": "GB",
-          "home": true,
-          "bye": false,
-          "pts": 2.62
-        },
-        {
-          "wk": 8,
-          "opp": "MIN",
-          "home": true,
-          "bye": false,
-          "pts": 2.55
-        },
-        {
-          "wk": 9,
-          "opp": "MIA",
-          "home": false,
-          "bye": false,
-          "pts": 2.43
-        },
-        {
-          "wk": 10,
-          "opp": "NE",
-          "home": true,
-          "bye": false,
-          "pts": 2.63
-        },
-        {
-          "wk": 11,
-          "opp": "TB",
-          "home": true,
-          "bye": false,
-          "pts": 2.8
-        },
-        {
-          "wk": 12,
-          "opp": "CHI",
-          "home": true,
-          "bye": false,
-          "pts": 2.66
-        },
-        {
-          "wk": 13,
-          "opp": "ATL",
-          "home": false,
-          "bye": false,
-          "pts": 2.36
-        },
-        {
-          "wk": 14,
-          "opp": "TEN",
-          "home": true,
-          "bye": false,
-          "pts": 2.72
-        },
-        {
-          "wk": 15,
-          "opp": "MIN",
-          "home": false,
-          "bye": false,
-          "pts": 2.34
-        },
-        {
-          "wk": 16,
-          "opp": "NYG",
-          "home": true,
-          "bye": false,
-          "pts": 2.58
-        },
-        {
-          "wk": 17,
-          "opp": "CHI",
-          "home": false,
-          "bye": false,
-          "pts": 2.36
-        },
-        {
-          "wk": 18,
-          "opp": "GB",
-          "home": false,
-          "bye": false,
-          "pts": 2.3
-        }
-      ]
-    },
-    {
-      "gsis_id": "espn-4685279",
-      "receptions_prior": 2.1,
-      "league_components": {
-        "rush_att": 79.4,
-        "rush_yd": 269.6,
-        "rush_td": 2.1,
-        "rec_yd": 10.5,
-        "rec_tgt": 2.1
-      },
-      "base_applied_pts": 40.55,
-      "weeks": [
-        {
-          "wk": 1,
-          "opp": "DET",
-          "home": false,
-          "bye": false,
-          "pts": 2.31
-        },
-        {
-          "wk": 2,
-          "opp": "BAL",
-          "home": false,
-          "bye": false,
-          "pts": 2.42
-        },
-        {
-          "wk": 3,
-          "opp": "LV",
-          "home": true,
-          "bye": false,
-          "pts": 2.53
-        },
-        {
-          "wk": 4,
-          "opp": "ATL",
-          "home": true,
-          "bye": false,
-          "pts": 2.49
-        },
-        {
-          "wk": 5,
-          "opp": "MIN",
-          "home": true,
-          "bye": false,
-          "pts": 2.44
-        },
-        {
-          "wk": 6,
-          "opp": "NYG",
-          "home": false,
-          "bye": false,
-          "pts": 2.66
-        },
-        {
-          "wk": 7,
-          "opp": "PIT",
-          "home": true,
-          "bye": false,
-          "pts": 2.43
-        },
-        {
-          "wk": 8,
-          "opp": null,
-          "home": false,
-          "bye": true,
-          "pts": 0.0
-        },
-        {
-          "wk": 9,
-          "opp": "CLE",
-          "home": true,
-          "bye": false,
-          "pts": 2.52
-        },
-        {
-          "wk": 10,
-          "opp": "CAR",
-          "home": true,
-          "bye": false,
-          "pts": 2.56
-        },
-        {
-          "wk": 11,
-          "opp": "CHI",
-          "home": false,
-          "bye": false,
-          "pts": 2.48
-        },
-        {
-          "wk": 12,
-          "opp": "CIN",
-          "home": false,
-          "bye": false,
-          "pts": 2.62
-        },
-        {
-          "wk": 13,
-          "opp": "GB",
-          "home": true,
-          "bye": false,
-          "pts": 2.49
-        },
-        {
-          "wk": 14,
-          "opp": "CAR",
-          "home": false,
-          "bye": false,
-          "pts": 2.61
-        },
-        {
-          "wk": 15,
-          "opp": "TB",
-          "home": false,
-          "bye": false,
-          "pts": 2.41
-        },
-        {
-          "wk": 16,
-          "opp": "ARI",
-          "home": true,
-          "bye": false,
-          "pts": 2.64
-        },
-        {
-          "wk": 17,
-          "opp": "ATL",
-          "home": false,
-          "bye": false,
-          "pts": 2.53
-        },
-        {
-          "wk": 18,
-          "opp": "TB",
-          "home": true,
-          "bye": false,
-          "pts": 2.51
         }
       ]
     }
