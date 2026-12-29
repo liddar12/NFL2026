@@ -55,7 +55,7 @@
     "season_games": 17,
     "games_source": "player_history seasons.games (ESPN kona statId 210, the same actuals entry as prior_season_points)",
     "absence_source": "data/injuries.json (ESPN injury report, scripts/availability.py canonical codes; blocked weeks per scripts/build_weekly.blocked_week_count: stated duration, out-for-season, or the 4-game IR/PUP/NFI floor)",
-    "changed_utc": "2026-12-29T04:13:27Z",
+    "changed_utc": "2026-12-29T04:39:49Z",
     "shipped_rule": "prior_season_points",
     "applies_to": [
       "proj_points",
@@ -85,7 +85,7 @@
       "pooled_rho_ppg_rule": 0.6098,
       "pooled_mae_total_rule": 59.8003,
       "pooled_mae_ppg_rule": 60.4094,
-      "measured_utc": "2026-12-29T04:15:39Z"
+      "measured_utc": "2026-12-29T04:42:30Z"
     },
     "candidate": {
       "signals_applied": [
@@ -102,21 +102,21 @@
     }
   },
   "learning_record": {
-    "weeks_resolved": 15,
-    "players_scored": 296,
-    "mae_ppr": 5.369,
-    "bias_ppr": 0.079,
-    "candidate_mae_ppr": 5.369,
-    "candidate_bias_ppr": 0.079,
-    "gated_mae_ppr": 5.342,
-    "gated_bias_ppr": -0.235,
-    "band_coverage": 0.4409,
+    "weeks_resolved": 16,
+    "players_scored": 302,
+    "mae_ppr": 5.334,
+    "bias_ppr": 0.15,
+    "candidate_mae_ppr": 5.334,
+    "candidate_bias_ppr": 0.15,
+    "gated_mae_ppr": 5.315,
+    "gated_bias_ppr": -0.162,
+    "band_coverage": 0.4415,
     "signals_with_weight": [],
     "ledger": "data/estimates/2026.json",
     "objective_ready": true,
     "adoption_margin_mae": 0.1,
     "note": "shipped, candidate and gated scored on locked pre-kickoff estimates; the never-regress comparison is candidate vs gated on the walk-forward player objective (scripts/fit_player_signals.py) \u2014 shipped == candidate under the R49 owner override",
-    "updated_utc": "2026-12-29T04:16:06Z",
+    "updated_utc": "2026-12-29T04:42:50Z",
     "last_proposal": {
       "generated_utc": "2026-12-22T14:53:58Z",
       "verdict": "retain",

@@ -1,12 +1,12 @@
 {
   "season": 2026,
-  "generated_utc": "2026-12-29T04:16:06Z",
-  "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv; ESPN grading capture 2026-12-29T04:13:08.973170Z (manifest identity 0cb521ffb2e8518b13d403f96ec5bfa284681e6c510aeea71e0e39d72e407237, 239 observed FINAL, 0 verified prior review FINAL retained); captured schedule updated 2026-12-28T20:47:01Z",
+  "generated_utc": "2026-12-29T04:42:50Z",
+  "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv; ESPN grading capture 2026-12-29T04:39:34.290603Z (manifest identity 037b92ab6c3b243a65ca5d305910f4bca694c44286e690b440df0ddf0ececf35, 240 observed FINAL, 0 verified prior review FINAL retained); captured schedule updated 2026-12-29T04:13:27Z",
   "scoring": "actual = nflverse fantasy_points_ppr when the column is present; else pass_yd*0.04 + pass_td*4 - int*2 + rush_yd*0.1 + rush_td*6 + rec*1 + rec_yd*0.1 + rec_td*6 - fumbles_lost*2 + 2pt*2 over the release's component columns (regular season only)",
   "ledger": "data/estimates/2026.json",
-  "weeks_resolved": 15,
-  "players_scored": 296,
-  "rows_resolved": 3910,
+  "weeks_resolved": 16,
+  "players_scored": 302,
+  "rows_resolved": 4190,
   "unmatched_players": 31,
   "unmatched": [
     {
@@ -94,6 +94,12 @@
       "position": "WR"
     },
     {
+      "gsis_id": "espn-3915486",
+      "name": "Tyler Conklin",
+      "team": "DET",
+      "position": "TE"
+    },
+    {
       "gsis_id": "espn-3916945",
       "name": "Darius Slayton",
       "team": "MIN",
@@ -178,12 +184,6 @@
       "position": "RB"
     },
     {
-      "gsis_id": "espn-4683423",
-      "name": "Riley Leonard",
-      "team": "IND",
-      "position": "QB"
-    },
-    {
       "gsis_id": "espn-4877706",
       "name": "Jayden Higgins",
       "team": "HOU",
@@ -198,206 +198,206 @@
   ],
   "skipped": null,
   "totals": {
-    "n": 3910,
-    "mae_shipped": 5.369,
-    "mae_candidate": 5.369,
-    "mae_gated": 5.342,
-    "mae_baseline": 5.611,
-    "bias_shipped": 0.079,
-    "bias_candidate": 0.079,
-    "bias_gated": -0.235,
-    "band_coverage": 0.4409
+    "n": 4190,
+    "mae_shipped": 5.334,
+    "mae_candidate": 5.334,
+    "mae_gated": 5.315,
+    "mae_baseline": 5.585,
+    "bias_shipped": 0.15,
+    "bias_candidate": 0.15,
+    "bias_gated": -0.162,
+    "band_coverage": 0.4415
   },
   "by_position": {
     "QB": {
-      "n": 626,
-      "mae_shipped": 5.049,
-      "mae_candidate": 5.049,
-      "mae_gated": 5.453,
-      "mae_baseline": 4.936,
-      "bias_shipped": -1.688,
-      "bias_candidate": -1.688,
-      "bias_gated": -2.088,
-      "band_coverage": 0.5655
+      "n": 680,
+      "mae_shipped": 4.836,
+      "mae_candidate": 4.836,
+      "mae_gated": 5.238,
+      "mae_baseline": 4.737,
+      "bias_shipped": -1.55,
+      "bias_candidate": -1.55,
+      "bias_gated": -1.942,
+      "band_coverage": 0.5809
     },
     "RB": {
-      "n": 988,
-      "mae_shipped": 5.9,
-      "mae_candidate": 5.9,
-      "mae_gated": 5.796,
-      "mae_baseline": 6.205,
-      "bias_shipped": 0.171,
-      "bias_candidate": 0.171,
-      "bias_gated": 0.148,
-      "band_coverage": 0.4464
+      "n": 1056,
+      "mae_shipped": 5.953,
+      "mae_candidate": 5.953,
+      "mae_gated": 5.889,
+      "mae_baseline": 6.273,
+      "bias_shipped": 0.163,
+      "bias_candidate": 0.163,
+      "bias_gated": 0.147,
+      "band_coverage": 0.4403
     },
     "TE": {
-      "n": 729,
-      "mae_shipped": 4.584,
-      "mae_candidate": 4.584,
-      "mae_gated": 4.625,
-      "mae_baseline": 4.794,
-      "bias_shipped": 0.148,
-      "bias_candidate": 0.148,
-      "bias_gated": 0.182,
-      "band_coverage": 0.4897
+      "n": 777,
+      "mae_shipped": 4.538,
+      "mae_candidate": 4.538,
+      "mae_gated": 4.575,
+      "mae_baseline": 4.756,
+      "bias_shipped": 0.25,
+      "bias_candidate": 0.25,
+      "bias_gated": 0.293,
+      "band_coverage": 0.4942
     },
     "WR": {
-      "n": 1567,
-      "mae_shipped": 5.526,
-      "mae_candidate": 5.526,
-      "mae_gated": 5.345,
-      "mae_baseline": 5.886,
-      "bias_shipped": 0.694,
-      "bias_candidate": 0.694,
-      "bias_gated": 0.07,
-      "band_coverage": 0.365
+      "n": 1677,
+      "mae_shipped": 5.515,
+      "mae_candidate": 5.515,
+      "mae_gated": 5.328,
+      "mae_baseline": 5.879,
+      "bias_shipped": 0.784,
+      "bias_candidate": 0.784,
+      "bias_gated": 0.155,
+      "band_coverage": 0.3614
     }
   },
   "weeks": [
     {
       "week": 1,
       "rows_available": 361,
-      "players_scored": 266,
-      "mae_shipped": 6.065,
-      "mae_candidate": 6.065,
-      "mae_gated": 6.056,
-      "bias_shipped": -0.055,
-      "bias_candidate": -0.055,
-      "bias_gated": -0.499,
-      "band_coverage": 0.3759
+      "players_scored": 267,
+      "mae_shipped": 6.055,
+      "mae_candidate": 6.055,
+      "mae_gated": 6.04,
+      "bias_shipped": -0.043,
+      "bias_candidate": -0.043,
+      "bias_gated": -0.491,
+      "band_coverage": 0.3745
     },
     {
       "week": 2,
       "rows_available": 365,
-      "players_scored": 268,
-      "mae_shipped": 5.284,
-      "mae_candidate": 5.284,
-      "mae_gated": 5.307,
-      "bias_shipped": 0.456,
-      "bias_candidate": 0.456,
-      "bias_gated": 0.115,
-      "band_coverage": 0.4701
+      "players_scored": 269,
+      "mae_shipped": 5.265,
+      "mae_candidate": 5.265,
+      "mae_gated": 5.287,
+      "bias_shipped": 0.454,
+      "bias_candidate": 0.454,
+      "bias_gated": 0.114,
+      "band_coverage": 0.4721
     },
     {
       "week": 3,
       "rows_available": 368,
-      "players_scored": 287,
-      "mae_shipped": 5.061,
-      "mae_candidate": 5.061,
-      "mae_gated": 5.05,
-      "bias_shipped": -0.353,
-      "bias_candidate": -0.353,
-      "bias_gated": -0.682,
-      "band_coverage": 0.4634
+      "players_scored": 288,
+      "mae_shipped": 5.044,
+      "mae_candidate": 5.044,
+      "mae_gated": 5.032,
+      "bias_shipped": -0.351,
+      "bias_candidate": -0.351,
+      "bias_gated": -0.679,
+      "band_coverage": 0.4653
     },
     {
       "week": 4,
       "rows_available": 362,
-      "players_scored": 282,
-      "mae_shipped": 5.383,
-      "mae_candidate": 5.383,
-      "mae_gated": 5.382,
-      "bias_shipped": -0.67,
-      "bias_candidate": -0.67,
-      "bias_gated": -1.023,
-      "band_coverage": 0.4645
+      "players_scored": 283,
+      "mae_shipped": 5.363,
+      "mae_candidate": 5.363,
+      "mae_gated": 5.363,
+      "bias_shipped": -0.668,
+      "bias_candidate": -0.668,
+      "bias_gated": -1.02,
+      "band_coverage": 0.4664
     },
     {
       "week": 5,
       "rows_available": 347,
-      "players_scored": 267,
-      "mae_shipped": 5.855,
-      "mae_candidate": 5.855,
-      "mae_gated": 5.899,
-      "bias_shipped": -0.339,
-      "bias_candidate": -0.339,
-      "bias_gated": -0.672,
-      "band_coverage": 0.4007
+      "players_scored": 268,
+      "mae_shipped": 5.834,
+      "mae_candidate": 5.834,
+      "mae_gated": 5.877,
+      "bias_shipped": -0.338,
+      "bias_candidate": -0.338,
+      "bias_gated": -0.67,
+      "band_coverage": 0.403
     },
     {
       "week": 6,
       "rows_available": 319,
-      "players_scored": 228,
-      "mae_shipped": 5.338,
-      "mae_candidate": 5.338,
-      "mae_gated": 5.305,
-      "bias_shipped": -0.121,
-      "bias_candidate": -0.121,
-      "bias_gated": -0.392,
-      "band_coverage": 0.4693
+      "players_scored": 229,
+      "mae_shipped": 5.315,
+      "mae_candidate": 5.315,
+      "mae_gated": 5.282,
+      "bias_shipped": -0.12,
+      "bias_candidate": -0.12,
+      "bias_gated": -0.39,
+      "band_coverage": 0.4716
     },
     {
       "week": 7,
       "rows_available": 307,
-      "players_scored": 242,
-      "mae_shipped": 5.281,
-      "mae_candidate": 5.281,
-      "mae_gated": 5.097,
+      "players_scored": 243,
+      "mae_shipped": 5.259,
+      "mae_candidate": 5.259,
+      "mae_gated": 5.076,
       "bias_shipped": -0.067,
       "bias_candidate": -0.067,
-      "bias_gated": -0.349,
-      "band_coverage": 0.4587
+      "bias_gated": -0.347,
+      "band_coverage": 0.4609
     },
     {
       "week": 8,
       "rows_available": 312,
-      "players_scored": 245,
-      "mae_shipped": 5.68,
-      "mae_candidate": 5.68,
-      "mae_gated": 5.681,
-      "bias_shipped": 0.146,
-      "bias_candidate": 0.146,
-      "bias_gated": -0.094,
-      "band_coverage": 0.4286
+      "players_scored": 246,
+      "mae_shipped": 5.657,
+      "mae_candidate": 5.657,
+      "mae_gated": 5.658,
+      "bias_shipped": 0.145,
+      "bias_candidate": 0.145,
+      "bias_gated": -0.093,
+      "band_coverage": 0.4309
     },
     {
       "week": 9,
       "rows_available": 341,
-      "players_scored": 267,
-      "mae_shipped": 4.991,
-      "mae_candidate": 4.991,
-      "mae_gated": 4.832,
-      "bias_shipped": 0.646,
-      "bias_candidate": 0.646,
-      "bias_gated": 0.348,
-      "band_coverage": 0.4906
+      "players_scored": 268,
+      "mae_shipped": 4.973,
+      "mae_candidate": 4.973,
+      "mae_gated": 4.814,
+      "bias_shipped": 0.644,
+      "bias_candidate": 0.644,
+      "bias_gated": 0.347,
+      "band_coverage": 0.4925
     },
     {
       "week": 10,
       "rows_available": 322,
-      "players_scored": 248,
-      "mae_shipped": 5.434,
-      "mae_candidate": 5.434,
-      "mae_gated": 5.391,
+      "players_scored": 249,
+      "mae_shipped": 5.412,
+      "mae_candidate": 5.412,
+      "mae_gated": 5.369,
       "bias_shipped": -0.065,
       "bias_candidate": -0.065,
-      "bias_gated": -0.328,
-      "band_coverage": 0.4435
+      "bias_gated": -0.327,
+      "band_coverage": 0.4458
     },
     {
       "week": 11,
       "rows_available": 300,
-      "players_scored": 234,
-      "mae_shipped": 4.609,
-      "mae_candidate": 4.609,
-      "mae_gated": 4.717,
-      "bias_shipped": 0.455,
-      "bias_candidate": 0.455,
+      "players_scored": 235,
+      "mae_shipped": 4.589,
+      "mae_candidate": 4.589,
+      "mae_gated": 4.697,
+      "bias_shipped": 0.453,
+      "bias_candidate": 0.453,
       "bias_gated": 0.155,
-      "band_coverage": 0.4829
+      "band_coverage": 0.4851
     },
     {
       "week": 12,
       "rows_available": 358,
-      "players_scored": 279,
-      "mae_shipped": 5.509,
-      "mae_candidate": 5.509,
-      "mae_gated": 5.429,
-      "bias_shipped": 0.615,
-      "bias_candidate": 0.615,
-      "bias_gated": 0.326,
-      "band_coverage": 0.3978
+      "players_scored": 280,
+      "mae_shipped": 5.489,
+      "mae_candidate": 5.489,
+      "mae_gated": 5.409,
+      "bias_shipped": 0.613,
+      "bias_candidate": 0.613,
+      "bias_gated": 0.325,
+      "band_coverage": 0.4
     },
     {
       "week": 13,
@@ -414,26 +414,38 @@
     {
       "week": 14,
       "rows_available": 350,
-      "players_scored": 261,
-      "mae_shipped": 5.367,
-      "mae_candidate": 5.367,
-      "mae_gated": 5.464,
+      "players_scored": 262,
+      "mae_shipped": 5.346,
+      "mae_candidate": 5.346,
+      "mae_gated": 5.443,
       "bias_shipped": -0.25,
       "bias_candidate": -0.25,
-      "bias_gated": -0.58,
-      "band_coverage": 0.4521
+      "bias_gated": -0.578,
+      "band_coverage": 0.4542
     },
     {
       "week": 15,
       "rows_available": 363,
-      "players_scored": 278,
-      "mae_shipped": 5.375,
-      "mae_candidate": 5.375,
-      "mae_gated": 5.296,
-      "bias_shipped": 0.288,
-      "bias_candidate": 0.288,
+      "players_scored": 279,
+      "mae_shipped": 5.356,
+      "mae_candidate": 5.356,
+      "mae_gated": 5.277,
+      "bias_shipped": 0.287,
+      "bias_candidate": 0.287,
       "bias_gated": 0.001,
-      "band_coverage": 0.4065
+      "band_coverage": 0.4086
+    },
+    {
+      "week": 16,
+      "rows_available": 336,
+      "players_scored": 266,
+      "mae_shipped": 5.094,
+      "mae_candidate": 5.094,
+      "mae_gated": 5.191,
+      "bias_shipped": 1.188,
+      "bias_candidate": 1.188,
+      "bias_gated": 0.898,
+      "band_coverage": 0.4248
     }
   ],
   "resolved": [
@@ -712,6 +724,25 @@
       "position": "QB",
       "gated": 0.0,
       "actual": 0.48
+    },
+    {
+      "baseline": 0.0,
+      "shipped": 0.0,
+      "candidate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "signals": {
+        "age_curve": 0.8,
+        "injury_history": 0.6941,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-11252",
+      "week": 16,
+      "team": "CIN",
+      "game_id": "401873145",
+      "position": "QB",
+      "gated": 0.0,
+      "actual": 0.68
     },
     {
       "baseline": 0.0,
@@ -1099,6 +1130,26 @@
       "actual": 15.0
     },
     {
+      "baseline": 14.04,
+      "shipped": 11.83,
+      "candidate": 11.83,
+      "low": 6.44,
+      "high": 17.22,
+      "signals": {
+        "age_curve": 0.875,
+        "indoor_outdoor": 1.03,
+        "injury_history": 0.9353,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-12483",
+      "week": 16,
+      "team": "LAR",
+      "game_id": "401873143",
+      "position": "QB",
+      "gated": 15.88,
+      "actual": 3.64
+    },
+    {
       "baseline": 8.99,
       "shipped": 5.11,
       "candidate": 5.11,
@@ -1373,6 +1424,26 @@
       "position": "QB",
       "gated": 0.0,
       "actual": 0.44
+    },
+    {
+      "baseline": 0.0,
+      "shipped": 0.0,
+      "candidate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "signals": {
+        "age_curve": 0.9,
+        "injury_history": 0.6647,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-14163",
+      "week": 16,
+      "team": "GB",
+      "game_id": "401873141",
+      "position": "QB",
+      "gated": 0.0,
+      "actual": 0.0,
+      "dnp": true
     },
     {
       "baseline": 12.6,
@@ -1658,6 +1729,26 @@
       "position": "QB",
       "gated": 5.91,
       "actual": 18.78
+    },
+    {
+      "baseline": 13.24,
+      "shipped": 10.53,
+      "candidate": 10.53,
+      "low": 5.73,
+      "high": 15.33,
+      "signals": {
+        "age_curve": 0.875,
+        "indoor_outdoor": 1.03,
+        "injury_history": 0.8823,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-14880",
+      "week": 16,
+      "team": "MIN",
+      "game_id": "401873147",
+      "position": "QB",
+      "gated": 7.26,
+      "actual": 13.34
     },
     {
       "baseline": 12.07,
@@ -1946,6 +2037,25 @@
       "actual": 3.3
     },
     {
+      "baseline": 10.13,
+      "shipped": 7.44,
+      "candidate": 7.44,
+      "low": 2.42,
+      "high": 12.46,
+      "signals": {
+        "age_curve": 0.8,
+        "injury_history": 0.9176,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-15818",
+      "week": 16,
+      "team": "SF",
+      "game_id": "401873153",
+      "position": "WR",
+      "gated": 9.67,
+      "actual": 14.9
+    },
+    {
       "baseline": 8.74,
       "shipped": 7.28,
       "candidate": 7.28,
@@ -2216,6 +2326,25 @@
       "actual": 3.2
     },
     {
+      "baseline": 9.85,
+      "shipped": 6.82,
+      "candidate": 6.82,
+      "low": 1.53,
+      "high": 12.11,
+      "signals": {
+        "age_curve": 0.79,
+        "injury_history": 0.8764,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-15835",
+      "week": 16,
+      "team": "PHI",
+      "game_id": "401873140",
+      "position": "TE",
+      "gated": 7.35,
+      "actual": 0.0
+    },
+    {
       "baseline": 12.0,
       "shipped": 9.26,
       "candidate": 9.26,
@@ -2482,6 +2611,25 @@
       "actual": 11.2
     },
     {
+      "baseline": 12.3,
+      "shipped": 9.07,
+      "candidate": 9.07,
+      "low": 1.67,
+      "high": 16.47,
+      "signals": {
+        "age_curve": 0.755,
+        "injury_history": 0.9765,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-15847",
+      "week": 16,
+      "team": "KC",
+      "game_id": "401873153",
+      "position": "TE",
+      "gated": 12.0,
+      "actual": 12.0
+    },
+    {
       "baseline": 15.79,
       "shipped": 13.5,
       "candidate": 13.5,
@@ -2746,6 +2894,25 @@
       "position": "QB",
       "gated": 13.4,
       "actual": 12.34
+    },
+    {
+      "baseline": 11.28,
+      "shipped": 9.39,
+      "candidate": 9.39,
+      "low": 5.64,
+      "high": 13.14,
+      "signals": {
+        "age_curve": 0.925,
+        "injury_history": 0.9,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-15864",
+      "week": 16,
+      "team": "NYJ",
+      "game_id": "401873151",
+      "position": "QB",
+      "gated": 8.91,
+      "actual": 5.4
     },
     {
       "baseline": 4.53,
@@ -3021,6 +3188,25 @@
       "dnp": true
     },
     {
+      "baseline": 4.16,
+      "shipped": 3.19,
+      "candidate": 3.19,
+      "low": 1.18,
+      "high": 5.2,
+      "signals": {
+        "age_curve": 0.84,
+        "injury_history": 0.9118,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-16731",
+      "week": 16,
+      "team": "SF",
+      "game_id": "401873153",
+      "position": "WR",
+      "gated": 2.75,
+      "actual": 0.0
+    },
+    {
       "baseline": 12.9,
       "shipped": 9.88,
       "candidate": 9.88,
@@ -3288,6 +3474,26 @@
       "position": "WR",
       "gated": 5.02,
       "actual": 15.6
+    },
+    {
+      "baseline": 11.71,
+      "shipped": 8.52,
+      "candidate": 8.52,
+      "low": 2.0,
+      "high": 15.04,
+      "signals": {
+        "age_curve": 0.84,
+        "injury_history": 0.9118,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-16737",
+      "week": 16,
+      "team": "SF",
+      "game_id": "401873153",
+      "position": "WR",
+      "gated": 4.57,
+      "actual": 0.0,
+      "dnp": true
     },
     {
       "baseline": 17.36,
@@ -3558,6 +3764,27 @@
       "week": 15,
       "team": "LAR",
       "game_id": "401873136",
+      "position": "WR",
+      "gated": 0.0,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
+      "baseline": 0.0,
+      "shipped": 0.0,
+      "candidate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "signals": {
+        "age_curve": 0.84,
+        "indoor_outdoor": 1.03,
+        "injury_history": 0.9588,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-16800",
+      "week": 16,
+      "team": "LAR",
+      "game_id": "401873143",
       "position": "WR",
       "gated": 0.0,
       "actual": 0.0,
@@ -3840,6 +4067,27 @@
       "dnp": true
     },
     {
+      "baseline": 0.0,
+      "shipped": 0.0,
+      "candidate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.03,
+        "injury_history": 0.7059,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-2573079",
+      "week": 16,
+      "team": "MIN",
+      "game_id": "401873147",
+      "position": "QB",
+      "gated": 0.0,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
       "baseline": 8.37,
       "shipped": 6.39,
       "candidate": 6.39,
@@ -4106,6 +4354,45 @@
       "actual": 1.4
     },
     {
+      "baseline": 7.44,
+      "shipped": 5.79,
+      "candidate": 5.79,
+      "low": 1.46,
+      "high": 10.12,
+      "signals": {
+        "age_curve": 0.895,
+        "indoor_outdoor": 1.02,
+        "injury_history": 0.8529,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-2573401",
+      "week": 16,
+      "team": "LAR",
+      "game_id": "401873143",
+      "position": "TE",
+      "gated": 4.04,
+      "actual": 4.4
+    },
+    {
+      "baseline": 4.41,
+      "shipped": 2.74,
+      "candidate": 2.74,
+      "low": 0.27,
+      "high": 5.21,
+      "signals": {
+        "age_curve": 0.64,
+        "injury_history": 0.9706,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-2576336",
+      "week": 16,
+      "team": "JAX",
+      "game_id": "401873154",
+      "position": "RB",
+      "gated": 2.09,
+      "actual": 7.7
+    },
+    {
       "baseline": 9.76,
       "shipped": 7.0,
       "candidate": 7.0,
@@ -4370,6 +4657,26 @@
       "game_id": "401873129",
       "position": "TE",
       "gated": 6.05,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
+      "baseline": 10.68,
+      "shipped": 6.99,
+      "candidate": 6.99,
+      "low": 0.54,
+      "high": 13.44,
+      "signals": {
+        "age_curve": 0.86,
+        "injury_history": 0.8014,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-2576925",
+      "week": 16,
+      "team": "CAR",
+      "game_id": "401873144",
+      "position": "TE",
+      "gated": 5.65,
       "actual": 0.0,
       "dnp": true
     },
@@ -4648,6 +4955,26 @@
       "actual": 0.92
     },
     {
+      "baseline": 0.0,
+      "shipped": 0.0,
+      "candidate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.7177,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-2576980",
+      "week": 16,
+      "team": "WAS",
+      "game_id": "401873147",
+      "position": "QB",
+      "gated": 0.0,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
       "baseline": 18.2,
       "shipped": 16.59,
       "candidate": 16.59,
@@ -4912,6 +5239,26 @@
       "position": "QB",
       "gated": 15.41,
       "actual": 28.04
+    },
+    {
+      "baseline": 13.78,
+      "shipped": 12.75,
+      "candidate": 12.75,
+      "low": 8.73,
+      "high": 16.77,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.015,
+        "injury_history": 0.9118,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-2577417",
+      "week": 16,
+      "team": "DAL",
+      "game_id": "401873154",
+      "position": "QB",
+      "gated": 14.82,
+      "actual": 19.88
     },
     {
       "baseline": 12.18,
@@ -5179,6 +5526,25 @@
       "position": "QB",
       "gated": 12.09,
       "actual": 5.34
+    },
+    {
+      "baseline": 12.27,
+      "shipped": 9.64,
+      "candidate": 9.64,
+      "low": 5.46,
+      "high": 13.81,
+      "signals": {
+        "age_curve": 0.975,
+        "injury_history": 0.8059,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-2578570",
+      "week": 16,
+      "team": "BAL",
+      "game_id": "401873149",
+      "position": "QB",
+      "gated": 12.91,
+      "actual": 11.98
     },
     {
       "baseline": 15.03,
@@ -5714,6 +6080,25 @@
       "actual": 7.6
     },
     {
+      "baseline": 4.52,
+      "shipped": 3.79,
+      "candidate": 3.79,
+      "low": 1.57,
+      "high": 6.01,
+      "signals": {
+        "age_curve": 0.88,
+        "injury_history": 0.9529,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-2973405",
+      "week": 16,
+      "team": "CHI",
+      "game_id": "401873141",
+      "position": "WR",
+      "gated": 3.91,
+      "actual": 2.7
+    },
+    {
       "baseline": 12.4,
       "shipped": 10.27,
       "candidate": 10.27,
@@ -5979,6 +6364,25 @@
       "position": "WR",
       "gated": 12.42,
       "actual": 12.4
+    },
+    {
+      "baseline": 13.18,
+      "shipped": 9.9,
+      "candidate": 9.9,
+      "low": 2.33,
+      "high": 17.47,
+      "signals": {
+        "age_curve": 0.84,
+        "injury_history": 0.9412,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-2976212",
+      "week": 16,
+      "team": "WAS",
+      "game_id": "401873147",
+      "position": "WR",
+      "gated": 12.24,
+      "actual": 1.7
     },
     {
       "baseline": 5.58,
@@ -6257,6 +6661,26 @@
       "dnp": true
     },
     {
+      "baseline": 6.03,
+      "shipped": 4.08,
+      "candidate": 4.08,
+      "low": 1.14,
+      "high": 7.02,
+      "signals": {
+        "age_curve": 0.84,
+        "injury_history": 0.8059,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-2976592",
+      "week": 16,
+      "team": "NYJ",
+      "game_id": "401873151",
+      "position": "WR",
+      "gated": 4.75,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
       "baseline": 9.61,
       "shipped": 7.17,
       "candidate": 7.17,
@@ -6502,6 +6926,25 @@
       "position": "WR",
       "gated": 6.21,
       "actual": 16.6
+    },
+    {
+      "baseline": 9.84,
+      "shipped": 7.34,
+      "candidate": 7.34,
+      "low": 2.72,
+      "high": 11.96,
+      "signals": {
+        "age_curve": 0.84,
+        "injury_history": 0.8882,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-2977187",
+      "week": 16,
+      "team": "SEA",
+      "game_id": "401873143",
+      "position": "WR",
+      "gated": 6.93,
+      "actual": 2.2
     },
     {
       "baseline": 6.61,
@@ -6774,6 +7217,25 @@
       "actual": 8.2
     },
     {
+      "baseline": 7.15,
+      "shipped": 5.72,
+      "candidate": 5.72,
+      "low": 2.12,
+      "high": 9.32,
+      "signals": {
+        "age_curve": 0.84,
+        "injury_history": 0.9529,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-2991662",
+      "week": 16,
+      "team": "NE",
+      "game_id": "401873151",
+      "position": "WR",
+      "gated": 6.83,
+      "actual": 0.0
+    },
+    {
       "baseline": 13.75,
       "shipped": 11.15,
       "candidate": 11.15,
@@ -7038,6 +7500,25 @@
       "position": "TE",
       "gated": 9.17,
       "actual": 13.8
+    },
+    {
+      "baseline": 13.34,
+      "shipped": 10.41,
+      "candidate": 10.41,
+      "low": 2.15,
+      "high": 18.67,
+      "signals": {
+        "age_curve": 0.895,
+        "injury_history": 0.9176,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-3040151",
+      "week": 16,
+      "team": "SF",
+      "game_id": "401873153",
+      "position": "TE",
+      "gated": 8.42,
+      "actual": 4.7
     },
     {
       "baseline": 11.57,
@@ -7306,6 +7787,26 @@
       "actual": 9.3
     },
     {
+      "baseline": 12.23,
+      "shipped": 7.51,
+      "candidate": 7.51,
+      "low": 0.38,
+      "high": 14.65,
+      "signals": {
+        "age_curve": 0.7,
+        "indoor_outdoor": 1.0,
+        "injury_history": 0.9235,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-3042519",
+      "week": 16,
+      "team": "MIN",
+      "game_id": "401873147",
+      "position": "RB",
+      "gated": 7.54,
+      "actual": 12.5
+    },
+    {
       "baseline": 16.64,
       "shipped": 10.96,
       "candidate": 10.96,
@@ -7570,6 +8071,25 @@
       "position": "RB",
       "gated": 15.46,
       "actual": 13.4
+    },
+    {
+      "baseline": 18.2,
+      "shipped": 11.99,
+      "candidate": 11.99,
+      "low": 2.01,
+      "high": 21.97,
+      "signals": {
+        "age_curve": 0.7,
+        "injury_history": 0.9412,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-3043078",
+      "week": 16,
+      "team": "BAL",
+      "game_id": "401873149",
+      "position": "RB",
+      "gated": 17.04,
+      "actual": 0.4
     },
     {
       "baseline": 5.24,
@@ -7844,6 +8364,25 @@
       "actual": 0.0
     },
     {
+      "baseline": 4.67,
+      "shipped": 3.94,
+      "candidate": 3.94,
+      "low": 1.64,
+      "high": 6.25,
+      "signals": {
+        "age_curve": 0.88,
+        "injury_history": 0.9588,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-3043116",
+      "week": 16,
+      "team": "SF",
+      "game_id": "401873153",
+      "position": "WR",
+      "gated": 3.08,
+      "actual": 12.4
+    },
+    {
       "baseline": 4.73,
       "shipped": 4.51,
       "candidate": 4.51,
@@ -8108,6 +8647,27 @@
       "position": "TE",
       "gated": 3.65,
       "actual": 1.4
+    },
+    {
+      "baseline": 4.79,
+      "shipped": 4.45,
+      "candidate": 4.45,
+      "low": 1.7,
+      "high": 7.2,
+      "signals": {
+        "age_curve": 0.93,
+        "indoor_outdoor": 1.01,
+        "injury_history": 0.9882,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-3043275",
+      "week": 16,
+      "team": "ATL",
+      "game_id": "401873146",
+      "position": "TE",
+      "gated": 3.64,
+      "actual": 0.0,
+      "dnp": true
     },
     {
       "baseline": 5.69,
@@ -8382,6 +8942,27 @@
       "dnp": true
     },
     {
+      "baseline": 5.83,
+      "shipped": 4.93,
+      "candidate": 4.93,
+      "low": 2.27,
+      "high": 7.59,
+      "signals": {
+        "age_curve": 0.92,
+        "indoor_outdoor": 1.015,
+        "injury_history": 0.9059,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-3045523",
+      "week": 16,
+      "team": "ARI",
+      "game_id": "401873148",
+      "position": "WR",
+      "gated": 5.59,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
       "baseline": 10.13,
       "shipped": 9.49,
       "candidate": 9.49,
@@ -8646,6 +9227,25 @@
       "position": "TE",
       "gated": 9.63,
       "actual": 15.0
+    },
+    {
+      "baseline": 10.7,
+      "shipped": 9.66,
+      "candidate": 9.66,
+      "low": 3.68,
+      "high": 15.64,
+      "signals": {
+        "age_curve": 0.93,
+        "injury_history": 0.9706,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-3046439",
+      "week": 16,
+      "team": "NE",
+      "game_id": "401873151",
+      "position": "TE",
+      "gated": 11.21,
+      "actual": 3.7
     },
     {
       "baseline": 18.78,
@@ -9111,6 +9711,26 @@
       "dnp": true
     },
     {
+      "baseline": 3.39,
+      "shipped": 2.71,
+      "candidate": 2.71,
+      "low": 0.79,
+      "high": 4.63,
+      "signals": {
+        "age_curve": 0.93,
+        "injury_history": 0.8603,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-3050481",
+      "week": 16,
+      "team": "CIN",
+      "game_id": "401873145",
+      "position": "TE",
+      "gated": 2.89,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
       "baseline": 6.76,
       "shipped": 5.88,
       "candidate": 5.88,
@@ -9356,6 +9976,25 @@
       "position": "TE",
       "gated": 6.0,
       "actual": 5.0
+    },
+    {
+      "baseline": 6.93,
+      "shipped": 6.03,
+      "candidate": 6.03,
+      "low": 2.3,
+      "high": 9.76,
+      "signals": {
+        "age_curve": 0.93,
+        "injury_history": 0.9353,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-3051876",
+      "week": 16,
+      "team": "DEN",
+      "game_id": "401873142",
+      "position": "TE",
+      "gated": 5.52,
+      "actual": 0.0
     },
     {
       "baseline": 18.26,
@@ -9627,6 +10266,25 @@
       "actual": 3.88
     },
     {
+      "baseline": 21.02,
+      "shipped": 20.03,
+      "candidate": 20.03,
+      "low": 13.72,
+      "high": 26.34,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9529,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-3052587",
+      "week": 16,
+      "team": "TB",
+      "game_id": "401873146",
+      "position": "QB",
+      "gated": 18.85,
+      "actual": 14.08
+    },
+    {
       "baseline": 7.36,
       "shipped": 6.89,
       "candidate": 6.89,
@@ -9894,6 +10552,25 @@
       "actual": 3.3
     },
     {
+      "baseline": 7.2,
+      "shipped": 6.74,
+      "candidate": 6.74,
+      "low": 2.84,
+      "high": 10.65,
+      "signals": {
+        "age_curve": 0.965,
+        "injury_history": 0.9706,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-3054212",
+      "week": 16,
+      "team": "GB",
+      "game_id": "401873141",
+      "position": "TE",
+      "gated": 4.68,
+      "actual": 8.5
+    },
+    {
       "baseline": 10.46,
       "shipped": 6.71,
       "candidate": 6.71,
@@ -10159,6 +10836,26 @@
       "position": "RB",
       "gated": 5.69,
       "actual": 1.9
+    },
+    {
+      "baseline": 13.06,
+      "shipped": 8.82,
+      "candidate": 8.82,
+      "low": 2.07,
+      "high": 15.57,
+      "signals": {
+        "age_curve": 0.76,
+        "indoor_outdoor": 1.0,
+        "injury_history": 0.8882,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-3054850",
+      "week": 16,
+      "team": "NO",
+      "game_id": "401873148",
+      "position": "RB",
+      "gated": 6.23,
+      "actual": 10.3
     },
     {
       "baseline": 3.94,
@@ -10506,6 +11203,25 @@
       "actual": 0.0
     },
     {
+      "baseline": 6.59,
+      "shipped": 6.21,
+      "candidate": 6.21,
+      "low": 2.61,
+      "high": 9.81,
+      "signals": {
+        "age_curve": 0.965,
+        "injury_history": 0.9765,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-3116164",
+      "week": 16,
+      "team": "CIN",
+      "game_id": "401873145",
+      "position": "TE",
+      "gated": 4.28,
+      "actual": 8.1
+    },
+    {
       "baseline": 11.59,
       "shipped": 9.62,
       "candidate": 9.62,
@@ -10771,6 +11487,25 @@
       "position": "WR",
       "gated": 4.85,
       "actual": 0.0
+    },
+    {
+      "baseline": 13.23,
+      "shipped": 10.98,
+      "candidate": 10.98,
+      "low": 4.56,
+      "high": 17.4,
+      "signals": {
+        "age_curve": 0.96,
+        "injury_history": 0.8647,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-3116165",
+      "week": 16,
+      "team": "TB",
+      "game_id": "401873146",
+      "position": "WR",
+      "gated": 5.08,
+      "actual": 8.8
     },
     {
       "baseline": 8.95,
@@ -11039,6 +11774,25 @@
       "actual": 5.3
     },
     {
+      "baseline": 8.74,
+      "shipped": 7.99,
+      "candidate": 7.99,
+      "low": 3.36,
+      "high": 12.62,
+      "signals": {
+        "age_curve": 0.965,
+        "injury_history": 0.947,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-3116365",
+      "week": 16,
+      "team": "BAL",
+      "game_id": "401873149",
+      "position": "TE",
+      "gated": 7.62,
+      "actual": 8.9
+    },
+    {
       "baseline": 5.18,
       "shipped": 4.15,
       "candidate": 4.15,
@@ -11303,6 +12057,25 @@
       "position": "RB",
       "gated": 4.76,
       "actual": 3.6
+    },
+    {
+      "baseline": 4.95,
+      "shipped": 3.49,
+      "candidate": 3.49,
+      "low": 0.35,
+      "high": 6.63,
+      "signals": {
+        "age_curve": 0.76,
+        "injury_history": 0.9765,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-3116389",
+      "week": 16,
+      "team": "CIN",
+      "game_id": "401873145",
+      "position": "RB",
+      "gated": 4.48,
+      "actual": 31.6
     },
     {
       "baseline": 18.91,
@@ -11571,6 +12344,25 @@
       "actual": 28.2
     },
     {
+      "baseline": 18.38,
+      "shipped": 12.94,
+      "candidate": 12.94,
+      "low": 2.75,
+      "high": 23.13,
+      "signals": {
+        "age_curve": 0.82,
+        "injury_history": 0.8588,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-3117251",
+      "week": 16,
+      "team": "SF",
+      "game_id": "401873153",
+      "position": "RB",
+      "gated": 22.16,
+      "actual": 9.7
+    },
+    {
       "baseline": 8.36,
       "shipped": 8.16,
       "candidate": 8.16,
@@ -11835,6 +12627,26 @@
       "position": "TE",
       "gated": 10.88,
       "actual": 8.6
+    },
+    {
+      "baseline": 7.95,
+      "shipped": 7.84,
+      "candidate": 7.84,
+      "low": 3.61,
+      "high": 12.07,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.01,
+        "injury_history": 0.9765,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-3117256",
+      "week": 16,
+      "team": "HOU",
+      "game_id": "401873140",
+      "position": "TE",
+      "gated": 8.95,
+      "actual": 0.0
     },
     {
       "baseline": 12.32,
@@ -12108,6 +12920,25 @@
       "dnp": true
     },
     {
+      "baseline": 11.55,
+      "shipped": 9.9,
+      "candidate": 9.9,
+      "low": 4.16,
+      "high": 15.63,
+      "signals": {
+        "age_curve": 0.965,
+        "injury_history": 0.8882,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-3121023",
+      "week": 16,
+      "team": "PHI",
+      "game_id": "401873140",
+      "position": "TE",
+      "gated": 10.77,
+      "actual": 6.9
+    },
+    {
       "baseline": 11.96,
       "shipped": 11.01,
       "candidate": 11.01,
@@ -12359,6 +13190,26 @@
       "game_id": "401873127",
       "position": "WR",
       "gated": 6.75,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
+      "baseline": 12.5,
+      "shipped": 11.03,
+      "candidate": 11.03,
+      "low": 5.07,
+      "high": 16.99,
+      "signals": {
+        "age_curve": 0.92,
+        "injury_history": 0.9588,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-3121422",
+      "week": 16,
+      "team": "WAS",
+      "game_id": "401873147",
+      "position": "WR",
+      "gated": 6.53,
       "actual": 0.0,
       "dnp": true
     },
@@ -12635,6 +13486,26 @@
       "actual": 10.8
     },
     {
+      "baseline": 9.36,
+      "shipped": 8.16,
+      "candidate": 8.16,
+      "low": 2.65,
+      "high": 13.67,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.02,
+        "injury_history": 0.9,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-3123076",
+      "week": 16,
+      "team": "LAC",
+      "game_id": "401873150",
+      "position": "TE",
+      "gated": 5.11,
+      "actual": 4.1
+    },
+    {
       "baseline": 11.36,
       "shipped": 10.26,
       "candidate": 10.26,
@@ -12905,6 +13776,26 @@
       "actual": 9.5
     },
     {
+      "baseline": 10.31,
+      "shipped": 8.85,
+      "candidate": 8.85,
+      "low": 3.27,
+      "high": 14.43,
+      "signals": {
+        "age_curve": 0.96,
+        "injury_history": 0.9412,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-3126486",
+      "week": 16,
+      "team": "SF",
+      "game_id": "401873153",
+      "position": "WR",
+      "gated": 10.14,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
       "baseline": 4.1,
       "shipped": 3.23,
       "candidate": 3.23,
@@ -13140,6 +14031,26 @@
       "game_id": "401873127",
       "position": "RB",
       "gated": 4.21,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
+      "baseline": 3.9,
+      "shipped": 3.07,
+      "candidate": 3.07,
+      "low": 0.93,
+      "high": 5.21,
+      "signals": {
+        "age_curve": 0.82,
+        "injury_history": 0.9608,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-3127586",
+      "week": 16,
+      "team": "WAS",
+      "game_id": "401873147",
+      "position": "RB",
+      "gated": 4.06,
       "actual": 0.0,
       "dnp": true
     },
@@ -13389,6 +14300,25 @@
       "position": "WR",
       "gated": 13.96,
       "actual": 3.6
+    },
+    {
+      "baseline": 13.22,
+      "shipped": 11.95,
+      "candidate": 11.95,
+      "low": 5.5,
+      "high": 18.4,
+      "signals": {
+        "age_curve": 0.92,
+        "injury_history": 0.9824,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-3128429",
+      "week": 16,
+      "team": "DEN",
+      "game_id": "401873142",
+      "position": "WR",
+      "gated": 12.82,
+      "actual": 1.8
     },
     {
       "baseline": 3.9,
@@ -13642,6 +14572,26 @@
       "game_id": "401873135",
       "position": "WR",
       "gated": 3.26,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
+      "baseline": 3.99,
+      "shipped": 3.25,
+      "candidate": 3.25,
+      "low": 1.2,
+      "high": 5.3,
+      "signals": {
+        "age_curve": 0.84,
+        "injury_history": 0.9706,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-3134353",
+      "week": 16,
+      "team": "NYJ",
+      "game_id": "401873151",
+      "position": "WR",
+      "gated": 3.0,
       "actual": 0.0,
       "dnp": true
     },
@@ -13912,6 +14862,25 @@
       "actual": 6.46
     },
     {
+      "baseline": 15.17,
+      "shipped": 14.72,
+      "candidate": 14.72,
+      "low": 10.08,
+      "high": 19.36,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9706,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-3139477",
+      "week": 16,
+      "team": "KC",
+      "game_id": "401873153",
+      "position": "QB",
+      "gated": 13.07,
+      "actual": 13.84
+    },
+    {
       "baseline": 5.73,
       "shipped": 5.34,
       "candidate": 5.34,
@@ -14180,6 +15149,26 @@
       "position": "WR",
       "gated": 4.99,
       "actual": 0.2
+    },
+    {
+      "baseline": 5.97,
+      "shipped": 5.65,
+      "candidate": 5.65,
+      "low": 2.85,
+      "high": 8.45,
+      "signals": {
+        "age_curve": 0.96,
+        "indoor_outdoor": 1.015,
+        "injury_history": 0.9706,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-3676833",
+      "week": 16,
+      "team": "DAL",
+      "game_id": "401873154",
+      "position": "WR",
+      "gated": 5.12,
+      "actual": 1.8
     },
     {
       "baseline": 2.95,
@@ -14604,6 +15593,25 @@
       "actual": 8.3
     },
     {
+      "baseline": 2.41,
+      "shipped": 2.31,
+      "candidate": 2.31,
+      "low": 1.06,
+      "high": 3.56,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9588,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-3911853",
+      "week": 16,
+      "team": "DEN",
+      "game_id": "401873142",
+      "position": "TE",
+      "gated": 2.44,
+      "actual": 0.0
+    },
+    {
       "baseline": 13.67,
       "shipped": 11.9,
       "candidate": 11.9,
@@ -14852,6 +15860,25 @@
       "position": "QB",
       "gated": 14.0,
       "actual": 16.74
+    },
+    {
+      "baseline": 14.29,
+      "shipped": 12.44,
+      "candidate": 12.44,
+      "low": 7.4,
+      "high": 17.48,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.8706,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-3912547",
+      "week": 16,
+      "team": "SEA",
+      "game_id": "401873143",
+      "position": "QB",
+      "gated": 12.96,
+      "actual": 11.22
     },
     {
       "baseline": 5.12,
@@ -15122,6 +16149,25 @@
       "actual": 4.4
     },
     {
+      "baseline": 5.09,
+      "shipped": 4.27,
+      "candidate": 4.27,
+      "low": 1.58,
+      "high": 6.96,
+      "signals": {
+        "age_curve": 0.88,
+        "injury_history": 0.9529,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-3915411",
+      "week": 16,
+      "team": "BUF",
+      "game_id": "401873142",
+      "position": "RB",
+      "gated": 5.24,
+      "actual": 5.3
+    },
+    {
       "baseline": 11.11,
       "shipped": 11.11,
       "candidate": 11.11,
@@ -15390,6 +16436,25 @@
       "actual": 29.3
     },
     {
+      "baseline": 10.22,
+      "shipped": 10.22,
+      "candidate": 10.22,
+      "low": 5.62,
+      "high": 14.82,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 1.0,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-3915416",
+      "week": 16,
+      "team": "BUF",
+      "game_id": "401873142",
+      "position": "WR",
+      "gated": 9.02,
+      "actual": 14.0
+    },
+    {
       "baseline": 19.98,
       "shipped": 17.86,
       "candidate": 17.86,
@@ -15654,6 +16719,25 @@
       "position": "QB",
       "gated": 7.43,
       "actual": 16.18
+    },
+    {
+      "baseline": 20.43,
+      "shipped": 17.35,
+      "candidate": 17.35,
+      "low": 9.54,
+      "high": 25.16,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.8941,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-3915511",
+      "week": 16,
+      "team": "CIN",
+      "game_id": "401873145",
+      "position": "QB",
+      "gated": 8.73,
+      "actual": 21.48
     },
     {
       "baseline": 12.17,
@@ -15922,6 +17006,25 @@
       "actual": 17.8
     },
     {
+      "baseline": 11.95,
+      "shipped": 10.27,
+      "candidate": 10.27,
+      "low": 3.8,
+      "high": 16.74,
+      "signals": {
+        "age_curve": 0.88,
+        "injury_history": 0.9765,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-3916148",
+      "week": 16,
+      "team": "TEN",
+      "game_id": "401873152",
+      "position": "RB",
+      "gated": 11.39,
+      "actual": 20.5
+    },
+    {
       "baseline": 19.54,
       "shipped": 17.93,
       "candidate": 17.93,
@@ -16171,6 +17274,26 @@
       "week": 15,
       "team": "BAL",
       "game_id": "401873128",
+      "position": "QB",
+      "gated": 0.0,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
+      "baseline": 0.0,
+      "shipped": 0.0,
+      "candidate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9176,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-3916387",
+      "week": 16,
+      "team": "BAL",
+      "game_id": "401873149",
       "position": "QB",
       "gated": 0.0,
       "actual": 0.0,
@@ -16441,6 +17564,25 @@
       "position": "WR",
       "gated": 10.16,
       "actual": 0.0
+    },
+    {
+      "baseline": 12.52,
+      "shipped": 11.45,
+      "candidate": 11.45,
+      "low": 5.78,
+      "high": 17.12,
+      "signals": {
+        "age_curve": 0.96,
+        "injury_history": 0.9529,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-3916433",
+      "week": 16,
+      "team": "JAX",
+      "game_id": "401873154",
+      "position": "WR",
+      "gated": 10.64,
+      "actual": 15.6
     },
     {
       "baseline": 16.4,
@@ -16717,6 +17859,27 @@
       "dnp": true
     },
     {
+      "baseline": 0.0,
+      "shipped": 0.0,
+      "candidate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.03,
+        "injury_history": 0.8236,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-3917315",
+      "week": 16,
+      "team": "MIN",
+      "game_id": "401873147",
+      "position": "QB",
+      "gated": 0.0,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
       "baseline": 16.49,
       "shipped": 13.68,
       "candidate": 13.68,
@@ -16984,6 +18147,26 @@
       "gated": 0.0,
       "actual": 0.0,
       "dnp": true
+    },
+    {
+      "baseline": 19.14,
+      "shipped": 15.31,
+      "candidate": 15.31,
+      "low": 7.04,
+      "high": 23.58,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.015,
+        "injury_history": 0.8294,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-3917792",
+      "week": 16,
+      "team": "ATL",
+      "game_id": "401873146",
+      "position": "QB",
+      "gated": 15.82,
+      "actual": 5.84
     },
     {
       "baseline": 5.82,
@@ -17254,6 +18437,26 @@
       "dnp": true
     },
     {
+      "baseline": 5.93,
+      "shipped": 5.62,
+      "candidate": 5.62,
+      "low": 2.33,
+      "high": 8.91,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.015,
+        "injury_history": 0.9824,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-3917914",
+      "week": 16,
+      "team": "ATL",
+      "game_id": "401873146",
+      "position": "WR",
+      "gated": 5.16,
+      "actual": 3.9
+    },
+    {
       "baseline": 19.18,
       "shipped": 19.07,
       "candidate": 19.07,
@@ -17518,6 +18721,25 @@
       "position": "QB",
       "gated": 18.94,
       "actual": 32.54
+    },
+    {
+      "baseline": 18.16,
+      "shipped": 18.05,
+      "candidate": 18.05,
+      "low": 12.36,
+      "high": 23.73,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9941,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-3918298",
+      "week": 16,
+      "team": "BUF",
+      "game_id": "401873142",
+      "position": "QB",
+      "gated": 17.92,
+      "actual": 26.14
     },
     {
       "baseline": 4.0,
@@ -18064,6 +19286,25 @@
       "actual": 2.2
     },
     {
+      "baseline": 9.2,
+      "shipped": 6.79,
+      "candidate": 6.79,
+      "low": 2.21,
+      "high": 11.37,
+      "signals": {
+        "age_curve": 0.88,
+        "injury_history": 0.8382,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-3925357",
+      "week": 16,
+      "team": "TEN",
+      "game_id": "401873152",
+      "position": "WR",
+      "gated": 3.04,
+      "actual": 16.1
+    },
+    {
       "baseline": 17.95,
       "shipped": 14.87,
       "candidate": 14.87,
@@ -18332,6 +19573,26 @@
       "actual": 7.6
     },
     {
+      "baseline": 0.0,
+      "shipped": 0.0,
+      "candidate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "signals": {
+        "age_curve": 0.88,
+        "injury_history": 0.9412,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-3929630",
+      "week": 16,
+      "team": "PHI",
+      "game_id": "401873140",
+      "position": "RB",
+      "gated": 0.0,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
       "baseline": 9.32,
       "shipped": 8.77,
       "candidate": 8.77,
@@ -18597,6 +19858,47 @@
       "position": "TE",
       "gated": 10.31,
       "actual": 11.5
+    },
+    {
+      "baseline": 10.45,
+      "shipped": 10.03,
+      "candidate": 10.03,
+      "low": 4.61,
+      "high": 15.44,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.02,
+        "injury_history": 0.9412,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-3929645",
+      "week": 16,
+      "team": "NO",
+      "game_id": "401873148",
+      "position": "TE",
+      "gated": 11.68,
+      "actual": 11.2
+    },
+    {
+      "baseline": 3.47,
+      "shipped": 3.38,
+      "candidate": 3.38,
+      "low": 1.86,
+      "high": 4.9,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.015,
+        "injury_history": 0.9588,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-3929785",
+      "week": 16,
+      "team": "IND",
+      "game_id": "401873145",
+      "position": "WR",
+      "gated": 1.15,
+      "actual": 0.0,
+      "dnp": true
     },
     {
       "baseline": 4.07,
@@ -18870,6 +20172,25 @@
       "actual": 0.0
     },
     {
+      "baseline": 4.04,
+      "shipped": 3.72,
+      "candidate": 3.72,
+      "low": 1.88,
+      "high": 5.56,
+      "signals": {
+        "age_curve": 0.96,
+        "injury_history": 0.9588,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-3930066",
+      "week": 16,
+      "team": "WAS",
+      "game_id": "401873147",
+      "position": "WR",
+      "gated": 4.0,
+      "actual": 0.0
+    },
+    {
       "baseline": 5.34,
       "shipped": 5.06,
       "candidate": 5.06,
@@ -19136,6 +20457,25 @@
       "actual": 0.0
     },
     {
+      "baseline": 4.95,
+      "shipped": 4.69,
+      "candidate": 4.69,
+      "low": 2.16,
+      "high": 7.22,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.947,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-3930086",
+      "week": 16,
+      "team": "BUF",
+      "game_id": "401873142",
+      "position": "TE",
+      "gated": 5.7,
+      "actual": 0.0
+    },
+    {
       "baseline": 9.5,
       "shipped": 8.31,
       "candidate": 8.31,
@@ -19383,6 +20723,25 @@
       "position": "WR",
       "gated": 8.36,
       "actual": 1.8
+    },
+    {
+      "baseline": 9.74,
+      "shipped": 8.52,
+      "candidate": 8.52,
+      "low": 4.69,
+      "high": 12.35,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.875,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4032473",
+      "week": 16,
+      "team": "SEA",
+      "game_id": "401873143",
+      "position": "WR",
+      "gated": 9.34,
+      "actual": 4.0
     },
     {
       "baseline": 12.11,
@@ -19637,6 +20996,27 @@
       "dnp": true
     },
     {
+      "baseline": 11.48,
+      "shipped": 9.45,
+      "candidate": 9.45,
+      "low": 3.5,
+      "high": 15.4,
+      "signals": {
+        "age_curve": 0.88,
+        "indoor_outdoor": 1.0,
+        "injury_history": 0.9353,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4035538",
+      "week": 16,
+      "team": "HOU",
+      "game_id": "401873140",
+      "position": "RB",
+      "gated": 9.53,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
       "baseline": 9.43,
       "shipped": 6.38,
       "candidate": 6.38,
@@ -19886,6 +21266,26 @@
       "week": 15,
       "team": "BAL",
       "game_id": "401873128",
+      "position": "QB",
+      "gated": 0.0,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
+      "baseline": 0.0,
+      "shipped": 0.0,
+      "candidate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.6764,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4035671",
+      "week": 16,
+      "team": "BAL",
+      "game_id": "401873149",
       "position": "QB",
       "gated": 0.0,
       "actual": 0.0,
@@ -20165,6 +21565,25 @@
       "actual": 0.9
     },
     {
+      "baseline": 11.27,
+      "shipped": 11.07,
+      "candidate": 11.07,
+      "low": 6.09,
+      "high": 16.05,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9824,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4035687",
+      "week": 16,
+      "team": "PIT",
+      "game_id": "401873144",
+      "position": "WR",
+      "gated": 11.78,
+      "actual": 1.4
+    },
+    {
       "baseline": 5.71,
       "shipped": 5.51,
       "candidate": 5.51,
@@ -20430,6 +21849,26 @@
       "position": "TE",
       "gated": 4.29,
       "actual": 2.7
+    },
+    {
+      "baseline": 6.4,
+      "shipped": 6.3,
+      "candidate": 6.3,
+      "low": 2.9,
+      "high": 9.7,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.02,
+        "injury_history": 0.9647,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4036131",
+      "week": 16,
+      "team": "NO",
+      "game_id": "401873148",
+      "position": "TE",
+      "gated": 4.86,
+      "actual": 4.6
     },
     {
       "baseline": 8.08,
@@ -20699,6 +22138,26 @@
       "actual": 15.2
     },
     {
+      "baseline": 8.65,
+      "shipped": 7.99,
+      "candidate": 7.99,
+      "low": 3.68,
+      "high": 12.3,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.02,
+        "injury_history": 0.9059,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4036133",
+      "week": 16,
+      "team": "MIN",
+      "game_id": "401873147",
+      "position": "TE",
+      "gated": 7.27,
+      "actual": 9.4
+    },
+    {
       "baseline": 14.14,
       "shipped": 11.81,
       "candidate": 11.81,
@@ -20965,6 +22424,25 @@
       "actual": 27.3
     },
     {
+      "baseline": 12.63,
+      "shipped": 10.55,
+      "candidate": 10.55,
+      "low": 6.28,
+      "high": 14.82,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.8353,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4036378",
+      "week": 16,
+      "team": "GB",
+      "game_id": "401873141",
+      "position": "QB",
+      "gated": 11.16,
+      "actual": 15.2
+    },
+    {
       "baseline": 6.38,
       "shipped": 5.67,
       "candidate": 5.67,
@@ -21209,6 +22687,25 @@
       "game_id": "401873126",
       "position": "WR",
       "gated": 4.59,
+      "actual": 0.0
+    },
+    {
+      "baseline": 5.36,
+      "shipped": 4.52,
+      "candidate": 4.52,
+      "low": 1.88,
+      "high": 7.16,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.8882,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-4037235",
+      "week": 16,
+      "team": "BUF",
+      "game_id": "401873142",
+      "position": "WR",
+      "gated": 3.98,
       "actual": 0.0
     },
     {
@@ -21476,6 +22973,25 @@
       "position": "RB",
       "gated": 3.61,
       "actual": 13.0
+    },
+    {
+      "baseline": 7.43,
+      "shipped": 5.66,
+      "candidate": 5.66,
+      "low": 1.33,
+      "high": 9.99,
+      "signals": {
+        "age_curve": 0.88,
+        "injury_history": 0.9118,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-4038441",
+      "week": 16,
+      "team": "BAL",
+      "game_id": "401873149",
+      "position": "RB",
+      "gated": 3.97,
+      "actual": 17.3
     },
     {
       "baseline": 12.74,
@@ -21747,6 +23263,25 @@
       "actual": 6.8
     },
     {
+      "baseline": 13.11,
+      "shipped": 12.08,
+      "candidate": 12.08,
+      "low": 5.29,
+      "high": 18.88,
+      "signals": {
+        "age_curve": 0.94,
+        "injury_history": 0.9804,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4038815",
+      "week": 16,
+      "team": "PIT",
+      "game_id": "401873144",
+      "position": "RB",
+      "gated": 13.23,
+      "actual": 4.1
+    },
+    {
       "baseline": 20.78,
       "shipped": 20.17,
       "candidate": 20.17,
@@ -22014,6 +23549,26 @@
       "actual": 22.44
     },
     {
+      "baseline": 21.38,
+      "shipped": 21.37,
+      "candidate": 21.37,
+      "low": 14.64,
+      "high": 28.1,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.03,
+        "injury_history": 0.9706,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4038941",
+      "week": 16,
+      "team": "LAC",
+      "game_id": "401873150",
+      "position": "QB",
+      "gated": 20.55,
+      "actual": 19.92
+    },
+    {
       "baseline": 3.71,
       "shipped": 3.14,
       "candidate": 3.14,
@@ -22207,6 +23762,26 @@
       "game_id": "401873137",
       "position": "WR",
       "gated": 2.2,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
+      "baseline": 3.54,
+      "shipped": 3.0,
+      "candidate": 3.0,
+      "low": 1.38,
+      "high": 4.62,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.847,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4039057",
+      "week": 16,
+      "team": "DEN",
+      "game_id": "401873142",
+      "position": "WR",
+      "gated": 2.02,
       "actual": 0.0,
       "dnp": true
     },
@@ -22753,6 +24328,26 @@
       "dnp": true
     },
     {
+      "baseline": 0.0,
+      "shipped": 0.0,
+      "candidate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9588,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4040715",
+      "week": 16,
+      "team": "PHI",
+      "game_id": "401873140",
+      "position": "QB",
+      "gated": 0.0,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
       "baseline": 6.66,
       "shipped": 5.76,
       "candidate": 5.76,
@@ -23258,6 +24853,25 @@
       "actual": 17.5
     },
     {
+      "baseline": 15.36,
+      "shipped": 13.07,
+      "candidate": 13.07,
+      "low": 3.95,
+      "high": 22.18,
+      "signals": {
+        "age_curve": 0.94,
+        "injury_history": 0.9529,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-4047365",
+      "week": 16,
+      "team": "GB",
+      "game_id": "401873141",
+      "position": "RB",
+      "gated": 13.15,
+      "actual": 5.6
+    },
+    {
       "baseline": 14.53,
       "shipped": 13.68,
       "candidate": 13.68,
@@ -23534,6 +25148,26 @@
       "dnp": true
     },
     {
+      "baseline": 15.74,
+      "shipped": 14.81,
+      "candidate": 14.81,
+      "low": 8.15,
+      "high": 21.48,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9412,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4047646",
+      "week": 16,
+      "team": "NE",
+      "game_id": "401873151",
+      "position": "WR",
+      "gated": 13.28,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
       "baseline": 12.01,
       "shipped": 11.07,
       "candidate": 11.07,
@@ -23798,6 +25432,25 @@
       "position": "WR",
       "gated": 11.79,
       "actual": 12.7
+    },
+    {
+      "baseline": 12.44,
+      "shipped": 12.07,
+      "candidate": 12.07,
+      "low": 6.64,
+      "high": 17.5,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9706,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4047650",
+      "week": 16,
+      "team": "PIT",
+      "game_id": "401873144",
+      "position": "WR",
+      "gated": 10.89,
+      "actual": 8.7
     },
     {
       "baseline": 3.56,
@@ -24126,6 +25779,25 @@
       "actual": 21.6
     },
     {
+      "baseline": 16.19,
+      "shipped": 14.67,
+      "candidate": 14.67,
+      "low": 8.07,
+      "high": 21.27,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9059,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4239993",
+      "week": 16,
+      "team": "CIN",
+      "game_id": "401873145",
+      "position": "WR",
+      "gated": 12.94,
+      "actual": 7.3
+    },
+    {
       "baseline": 11.82,
       "shipped": 11.65,
       "candidate": 11.65,
@@ -24397,6 +26069,26 @@
       "actual": 14.4
     },
     {
+      "baseline": 13.52,
+      "shipped": 13.32,
+      "candidate": 13.32,
+      "low": 6.73,
+      "high": 19.91,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.0,
+        "injury_history": 0.9853,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4239996",
+      "week": 16,
+      "team": "NO",
+      "game_id": "401873148",
+      "position": "RB",
+      "gated": 15.71,
+      "actual": 6.7
+    },
+    {
       "baseline": 3.96,
       "shipped": 3.75,
       "candidate": 3.75,
@@ -24661,6 +26353,25 @@
       "position": "TE",
       "gated": 2.37,
       "actual": 3.0
+    },
+    {
+      "baseline": 4.06,
+      "shipped": 3.84,
+      "candidate": 3.84,
+      "low": 1.77,
+      "high": 5.91,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.947,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4240472",
+      "week": 16,
+      "team": "KC",
+      "game_id": "401873153",
+      "position": "TE",
+      "gated": 2.41,
+      "actual": 1.6
     },
     {
       "baseline": 8.78,
@@ -24936,6 +26647,26 @@
       "game_id": "401873131",
       "position": "RB",
       "gated": 5.68,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
+      "baseline": 9.43,
+      "shipped": 8.1,
+      "candidate": 8.1,
+      "low": 3.36,
+      "high": 12.84,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.8588,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4240657",
+      "week": 16,
+      "team": "TEN",
+      "game_id": "401873152",
+      "position": "RB",
+      "gated": 6.07,
       "actual": 0.0,
       "dnp": true
     },
@@ -25382,6 +27113,26 @@
       "actual": 4.1
     },
     {
+      "baseline": 15.89,
+      "shipped": 15.56,
+      "candidate": 15.56,
+      "low": 8.56,
+      "high": 22.56,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.015,
+        "injury_history": 0.9647,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4241389",
+      "week": 16,
+      "team": "DAL",
+      "game_id": "401873154",
+      "position": "WR",
+      "gated": 12.18,
+      "actual": 11.2
+    },
+    {
       "baseline": 10.1,
       "shipped": 9.2,
       "candidate": 9.2,
@@ -25648,6 +27399,25 @@
       "actual": 26.0
     },
     {
+      "baseline": 10.78,
+      "shipped": 10.34,
+      "candidate": 10.34,
+      "low": 5.22,
+      "high": 15.46,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9588,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4241416",
+      "week": 16,
+      "team": "CAR",
+      "game_id": "401873144",
+      "position": "RB",
+      "gated": 7.27,
+      "actual": 17.7
+    },
+    {
       "baseline": 9.24,
       "shipped": 8.7,
       "candidate": 8.7,
@@ -25912,6 +27682,25 @@
       "position": "WR",
       "gated": 7.31,
       "actual": 2.4
+    },
+    {
+      "baseline": 9.28,
+      "shipped": 8.73,
+      "candidate": 8.73,
+      "low": 4.8,
+      "high": 12.66,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9412,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4241463",
+      "week": 16,
+      "team": "CLE",
+      "game_id": "401873149",
+      "position": "WR",
+      "gated": 6.96,
+      "actual": 2.2
     },
     {
       "baseline": 9.92,
@@ -26189,6 +27978,26 @@
       "actual": -0.2
     },
     {
+      "baseline": 0.0,
+      "shipped": 0.0,
+      "candidate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.8706,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4241464",
+      "week": 16,
+      "team": "SF",
+      "game_id": "401873153",
+      "position": "QB",
+      "gated": 0.0,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
       "baseline": 6.07,
       "shipped": 5.62,
       "candidate": 5.62,
@@ -26462,6 +28271,26 @@
       "actual": 6.8
     },
     {
+      "baseline": 6.26,
+      "shipped": 5.8,
+      "candidate": 5.8,
+      "low": 2.93,
+      "high": 8.67,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.0,
+        "injury_history": 0.9264,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4241474",
+      "week": 16,
+      "team": "ATL",
+      "game_id": "401873146",
+      "position": "RB",
+      "gated": 3.68,
+      "actual": 5.2
+    },
+    {
       "baseline": 2.67,
       "shipped": 2.54,
       "candidate": 2.54,
@@ -26654,6 +28483,25 @@
       "game_id": "401873126",
       "position": "WR",
       "gated": 2.78,
+      "actual": 0.0
+    },
+    {
+      "baseline": 3.0,
+      "shipped": 2.38,
+      "candidate": 2.38,
+      "low": 1.09,
+      "high": 3.66,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.7941,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4241476",
+      "week": 16,
+      "team": "BUF",
+      "game_id": "401873142",
+      "position": "WR",
+      "gated": 2.41,
       "actual": 0.0
     },
     {
@@ -26926,6 +28774,25 @@
       "position": "WR",
       "gated": 11.42,
       "actual": 19.9
+    },
+    {
+      "baseline": 12.47,
+      "shipped": 12.1,
+      "candidate": 12.1,
+      "low": 6.65,
+      "high": 17.54,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9706,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4241478",
+      "week": 16,
+      "team": "PHI",
+      "game_id": "401873140",
+      "position": "WR",
+      "gated": 11.36,
+      "actual": 7.4
     },
     {
       "baseline": 12.94,
@@ -27376,6 +29243,25 @@
       "actual": 6.6
     },
     {
+      "baseline": 12.51,
+      "shipped": 8.65,
+      "candidate": 8.65,
+      "low": 3.01,
+      "high": 14.29,
+      "signals": {
+        "age_curve": 0.94,
+        "injury_history": 0.7353,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4241985",
+      "week": 16,
+      "team": "JAX",
+      "game_id": "401873154",
+      "position": "RB",
+      "gated": 6.75,
+      "actual": 9.9
+    },
+    {
       "baseline": 20.64,
       "shipped": 18.7,
       "candidate": 18.7,
@@ -27640,6 +29526,26 @@
       "position": "RB",
       "gated": 21.57,
       "actual": 9.6
+    },
+    {
+      "baseline": 21.71,
+      "shipped": 19.67,
+      "candidate": 19.67,
+      "low": 9.93,
+      "high": 29.41,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.0,
+        "injury_history": 0.9059,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4242335",
+      "week": 16,
+      "team": "IND",
+      "game_id": "401873145",
+      "position": "RB",
+      "gated": 23.1,
+      "actual": 13.5
     },
     {
       "baseline": 9.27,
@@ -27909,6 +29815,27 @@
       "game_id": "401873136",
       "position": "TE",
       "gated": 11.01,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
+      "baseline": 0.0,
+      "shipped": 0.0,
+      "candidate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.01,
+        "injury_history": 0.9706,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4242355",
+      "week": 16,
+      "team": "DAL",
+      "game_id": "401873154",
+      "position": "TE",
+      "gated": 0.0,
       "actual": 0.0,
       "dnp": true
     },
@@ -28358,6 +30285,26 @@
       "dnp": true
     },
     {
+      "baseline": 0.0,
+      "shipped": 0.0,
+      "candidate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9059,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4242433",
+      "week": 16,
+      "team": "BUF",
+      "game_id": "401873142",
+      "position": "WR",
+      "gated": 0.0,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
       "baseline": 13.57,
       "shipped": 8.98,
       "candidate": 8.98,
@@ -28627,6 +30574,25 @@
       "position": "QB",
       "gated": 0.0,
       "actual": 12.2
+    },
+    {
+      "baseline": 12.28,
+      "shipped": 8.13,
+      "candidate": 8.13,
+      "low": 4.84,
+      "high": 11.42,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.6618,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4242512",
+      "week": 16,
+      "team": "MIA",
+      "game_id": "401873150",
+      "position": "QB",
+      "gated": 3.36,
+      "actual": 5.32
     },
     {
       "baseline": 7.28,
@@ -28908,6 +30874,27 @@
       "dnp": true
     },
     {
+      "baseline": 0.0,
+      "shipped": 0.0,
+      "candidate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.015,
+        "injury_history": 0.7647,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4242546",
+      "week": 16,
+      "team": "HOU",
+      "game_id": "401873140",
+      "position": "QB",
+      "gated": 0.0,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
       "baseline": 7.67,
       "shipped": 7.08,
       "candidate": 7.08,
@@ -29176,6 +31163,26 @@
       "actual": 15.1
     },
     {
+      "baseline": 6.82,
+      "shipped": 6.42,
+      "candidate": 6.42,
+      "low": 2.95,
+      "high": 9.89,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.02,
+        "injury_history": 0.9235,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4242557",
+      "week": 16,
+      "team": "LAR",
+      "game_id": "401873143",
+      "position": "TE",
+      "gated": 7.38,
+      "actual": 7.0
+    },
+    {
       "baseline": 9.28,
       "shipped": 8.94,
       "candidate": 8.94,
@@ -29442,6 +31449,25 @@
       "actual": 5.2
     },
     {
+      "baseline": 8.19,
+      "shipped": 7.89,
+      "candidate": 7.89,
+      "low": 3.63,
+      "high": 12.15,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9633,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4243331",
+      "week": 16,
+      "team": "TB",
+      "game_id": "401873146",
+      "position": "TE",
+      "gated": 6.98,
+      "actual": 4.6
+    },
+    {
       "baseline": 10.49,
       "shipped": 9.02,
       "candidate": 9.02,
@@ -29706,6 +31732,25 @@
       "position": "WR",
       "gated": 7.91,
       "actual": 17.6
+    },
+    {
+      "baseline": 10.99,
+      "shipped": 8.98,
+      "candidate": 8.98,
+      "low": 2.92,
+      "high": 15.04,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.8603,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-4248528",
+      "week": 16,
+      "team": "GB",
+      "game_id": "401873141",
+      "position": "WR",
+      "gated": 7.66,
+      "actual": 10.06
     },
     {
       "baseline": 5.84,
@@ -29978,6 +32023,25 @@
       "actual": 0.0
     },
     {
+      "baseline": 5.36,
+      "shipped": 4.85,
+      "candidate": 4.85,
+      "low": 2.67,
+      "high": 7.03,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9044,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4249417",
+      "week": 16,
+      "team": "MIA",
+      "game_id": "401873150",
+      "position": "WR",
+      "gated": 2.73,
+      "actual": 0.0
+    },
+    {
       "baseline": 15.33,
       "shipped": 13.62,
       "candidate": 13.62,
@@ -30246,6 +32310,26 @@
       "actual": 8.7
     },
     {
+      "baseline": 14.36,
+      "shipped": 12.95,
+      "candidate": 12.95,
+      "low": 7.12,
+      "high": 18.78,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.015,
+        "injury_history": 0.8882,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4258173",
+      "week": 16,
+      "team": "HOU",
+      "game_id": "401873140",
+      "position": "WR",
+      "gated": 12.02,
+      "actual": 4.3
+    },
+    {
       "baseline": 5.85,
       "shipped": 5.81,
       "candidate": 5.81,
@@ -30475,6 +32559,26 @@
       "game_id": "401873111",
       "position": "TE",
       "gated": 4.72,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
+      "baseline": 5.48,
+      "shipped": 5.45,
+      "candidate": 5.45,
+      "low": 2.51,
+      "high": 8.39,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9941,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4258595",
+      "week": 16,
+      "team": "CHI",
+      "game_id": "401873141",
+      "position": "TE",
+      "gated": 4.5,
       "actual": 0.0,
       "dnp": true
     },
@@ -30746,6 +32850,25 @@
       "actual": 16.5
     },
     {
+      "baseline": 13.34,
+      "shipped": 12.63,
+      "candidate": 12.63,
+      "low": 6.38,
+      "high": 18.88,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.947,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4259545",
+      "week": 16,
+      "team": "CHI",
+      "game_id": "401873141",
+      "position": "RB",
+      "gated": 13.06,
+      "actual": 22.0
+    },
+    {
       "baseline": 14.73,
       "shipped": 14.12,
       "candidate": 14.12,
@@ -31011,6 +33134,26 @@
       "position": "WR",
       "gated": 12.81,
       "actual": 19.4
+    },
+    {
+      "baseline": 15.2,
+      "shipped": 15.01,
+      "candidate": 15.01,
+      "low": 8.26,
+      "high": 21.77,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.03,
+        "injury_history": 0.9588,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4262921",
+      "week": 16,
+      "team": "MIN",
+      "game_id": "401873147",
+      "position": "WR",
+      "gated": 12.75,
+      "actual": 11.9
     },
     {
       "baseline": 12.33,
@@ -31291,6 +33434,27 @@
       "dnp": true
     },
     {
+      "baseline": 0.0,
+      "shipped": 0.0,
+      "candidate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.015,
+        "injury_history": 0.9706,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4360078",
+      "week": 16,
+      "team": "IND",
+      "game_id": "401873145",
+      "position": "WR",
+      "gated": 0.0,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
       "baseline": 11.14,
       "shipped": 9.88,
       "candidate": 9.88,
@@ -31555,6 +33719,26 @@
       "position": "TE",
       "gated": 13.19,
       "actual": 17.7
+    },
+    {
+      "baseline": 11.48,
+      "shipped": 10.56,
+      "candidate": 10.56,
+      "low": 3.43,
+      "high": 17.69,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.01,
+        "injury_history": 0.9588,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-4360248",
+      "week": 16,
+      "team": "ATL",
+      "game_id": "401873146",
+      "position": "TE",
+      "gated": 13.13,
+      "actual": 6.6
     },
     {
       "baseline": 18.17,
@@ -31824,6 +34008,25 @@
       "dnp": true
     },
     {
+      "baseline": 20.66,
+      "shipped": 18.7,
+      "candidate": 18.7,
+      "low": 10.29,
+      "high": 27.12,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9529,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-4360310",
+      "week": 16,
+      "team": "JAX",
+      "game_id": "401873154",
+      "position": "QB",
+      "gated": 22.7,
+      "actual": 13.64
+    },
+    {
       "baseline": 6.95,
       "shipped": 4.69,
       "candidate": 4.69,
@@ -32088,6 +34291,27 @@
       "week": 15,
       "team": "ATL",
       "game_id": "401873127",
+      "position": "QB",
+      "gated": 0.0,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
+      "baseline": 0.0,
+      "shipped": 0.0,
+      "candidate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "signals": {
+        "age_curve": 0.956,
+        "indoor_outdoor": 1.015,
+        "injury_history": 0.7059,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-4360423",
+      "week": 16,
+      "team": "ATL",
+      "game_id": "401873146",
       "position": "QB",
       "gated": 0.0,
       "actual": 0.0,
@@ -32635,6 +34859,26 @@
       "actual": 3.8
     },
     {
+      "baseline": 9.08,
+      "shipped": 8.61,
+      "candidate": 8.61,
+      "low": 4.35,
+      "high": 12.87,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.0,
+        "injury_history": 0.9486,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4360569",
+      "week": 16,
+      "team": "MIN",
+      "game_id": "401873147",
+      "position": "RB",
+      "gated": 8.03,
+      "actual": 8.5
+    },
+    {
       "baseline": 6.22,
       "shipped": 6.22,
       "candidate": 6.22,
@@ -32903,6 +35147,25 @@
       "actual": 1.9
     },
     {
+      "baseline": 7.0,
+      "shipped": 7.0,
+      "candidate": 7.0,
+      "low": 3.22,
+      "high": 10.78,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 1.0,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4360635",
+      "week": 16,
+      "team": "WAS",
+      "game_id": "401873147",
+      "position": "TE",
+      "gated": 7.2,
+      "actual": 4.6
+    },
+    {
       "baseline": 13.73,
       "shipped": 10.81,
       "candidate": 10.81,
@@ -33166,6 +35429,27 @@
       "week": 15,
       "team": "NO",
       "game_id": "401873134",
+      "position": "QB",
+      "gated": 0.0,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
+      "baseline": 0.0,
+      "shipped": 0.0,
+      "candidate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.03,
+        "injury_history": 0.8236,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4360689",
+      "week": 16,
+      "team": "NO",
+      "game_id": "401873148",
       "position": "QB",
       "gated": 0.0,
       "actual": 0.0,
@@ -33443,6 +35727,27 @@
       "dnp": true
     },
     {
+      "baseline": 11.6,
+      "shipped": 11.2,
+      "candidate": 11.2,
+      "low": 6.16,
+      "high": 16.24,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.015,
+        "injury_history": 0.951,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4360761",
+      "week": 16,
+      "team": "ARI",
+      "game_id": "401873148",
+      "position": "WR",
+      "gated": 13.39,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
       "baseline": 3.55,
       "shipped": 3.24,
       "candidate": 3.24,
@@ -33671,6 +35976,26 @@
       "position": "WR",
       "gated": 2.06,
       "actual": 0.0
+    },
+    {
+      "baseline": 3.63,
+      "shipped": 3.41,
+      "candidate": 3.41,
+      "low": 1.88,
+      "high": 4.95,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.03,
+        "injury_history": 0.9118,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4360797",
+      "week": 16,
+      "team": "LAR",
+      "game_id": "401873143",
+      "position": "WR",
+      "gated": 1.66,
+      "actual": 2.5
     },
     {
       "baseline": 6.52,
@@ -33938,6 +36263,26 @@
       "position": "WR",
       "gated": 3.26,
       "actual": 0.0
+    },
+    {
+      "baseline": 0.0,
+      "shipped": 0.0,
+      "candidate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.8823,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4360939",
+      "week": 16,
+      "team": "BAL",
+      "game_id": "401873149",
+      "position": "WR",
+      "gated": 0.0,
+      "actual": 0.0,
+      "dnp": true
     },
     {
       "baseline": 5.34,
@@ -34472,6 +36817,26 @@
       "actual": 13.1
     },
     {
+      "baseline": 18.45,
+      "shipped": 18.36,
+      "candidate": 18.36,
+      "low": 8.45,
+      "high": 28.27,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.01,
+        "injury_history": 0.9853,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4361307",
+      "week": 16,
+      "team": "ARI",
+      "game_id": "401873148",
+      "position": "TE",
+      "gated": 19.49,
+      "actual": 4.2
+    },
+    {
       "baseline": 14.62,
       "shipped": 13.22,
       "candidate": 13.22,
@@ -34738,6 +37103,26 @@
       "actual": 19.4
     },
     {
+      "baseline": 14.74,
+      "shipped": 13.73,
+      "candidate": 13.73,
+      "low": 7.55,
+      "high": 19.91,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.03,
+        "injury_history": 0.9044,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4361370",
+      "week": 16,
+      "team": "NO",
+      "game_id": "401873148",
+      "position": "WR",
+      "gated": 16.18,
+      "actual": 16.9
+    },
+    {
       "baseline": 2.94,
       "shipped": 2.94,
       "candidate": 2.94,
@@ -34985,6 +37370,26 @@
       "position": "WR",
       "gated": 3.1,
       "actual": 18.0
+    },
+    {
+      "baseline": 2.83,
+      "shipped": 2.79,
+      "candidate": 2.79,
+      "low": 1.54,
+      "high": 4.05,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.015,
+        "injury_history": 0.9706,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4361409",
+      "week": 16,
+      "team": "ATL",
+      "game_id": "401873146",
+      "position": "WR",
+      "gated": 3.0,
+      "actual": 12.7
     },
     {
       "baseline": 7.35,
@@ -35251,6 +37656,26 @@
       "position": "TE",
       "gated": 6.44,
       "actual": 9.4
+    },
+    {
+      "baseline": 8.02,
+      "shipped": 7.3,
+      "candidate": 7.3,
+      "low": 2.37,
+      "high": 12.23,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9588,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-4361411",
+      "week": 16,
+      "team": "PIT",
+      "game_id": "401873144",
+      "position": "TE",
+      "gated": 6.91,
+      "actual": 0.0,
+      "dnp": true
     },
     {
       "baseline": 9.74,
@@ -35524,6 +37949,25 @@
       "actual": 5.7
     },
     {
+      "baseline": 10.54,
+      "shipped": 9.84,
+      "candidate": 9.84,
+      "low": 5.41,
+      "high": 14.27,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9338,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4361432",
+      "week": 16,
+      "team": "NE",
+      "game_id": "401873151",
+      "position": "WR",
+      "gated": 9.98,
+      "actual": 1.7
+    },
+    {
       "baseline": 2.7,
       "shipped": 2.45,
       "candidate": 2.45,
@@ -35750,6 +38194,25 @@
       "position": "TE",
       "gated": 3.57,
       "actual": 1.9
+    },
+    {
+      "baseline": 3.03,
+      "shipped": 2.9,
+      "candidate": 2.9,
+      "low": 1.33,
+      "high": 4.46,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9559,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4361516",
+      "week": 16,
+      "team": "TEN",
+      "game_id": "401873152",
+      "position": "TE",
+      "gated": 3.54,
+      "actual": -0.9
     },
     {
       "baseline": 0.0,
@@ -36282,6 +38745,26 @@
       "dnp": true
     },
     {
+      "baseline": 3.51,
+      "shipped": 3.28,
+      "candidate": 3.28,
+      "low": 1.8,
+      "high": 4.76,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9353,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4361577",
+      "week": 16,
+      "team": "WAS",
+      "game_id": "401873147",
+      "position": "WR",
+      "gated": 2.84,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
       "baseline": 13.67,
       "shipped": 12.46,
       "candidate": 12.46,
@@ -36546,6 +39029,26 @@
       "position": "RB",
       "gated": 13.21,
       "actual": 9.8
+    },
+    {
+      "baseline": 13.0,
+      "shipped": 11.85,
+      "candidate": 11.85,
+      "low": 5.98,
+      "high": 17.72,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.0,
+        "injury_history": 0.9118,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4361579",
+      "week": 16,
+      "team": "DAL",
+      "game_id": "401873154",
+      "position": "RB",
+      "gated": 14.05,
+      "actual": 5.9
     },
     {
       "baseline": 17.07,
@@ -36815,6 +39318,25 @@
       "actual": 22.58
     },
     {
+      "baseline": 17.12,
+      "shipped": 14.08,
+      "candidate": 14.08,
+      "low": 7.68,
+      "high": 20.48,
+      "signals": {
+        "age_curve": 0.956,
+        "injury_history": 0.8603,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4361741",
+      "week": 16,
+      "team": "SF",
+      "game_id": "401873153",
+      "position": "QB",
+      "gated": 9.37,
+      "actual": 2.64
+    },
+    {
       "baseline": 16.78,
       "shipped": 15.79,
       "candidate": 15.79,
@@ -37079,6 +39601,26 @@
       "position": "RB",
       "gated": 17.26,
       "actual": 11.1
+    },
+    {
+      "baseline": 16.04,
+      "shipped": 14.34,
+      "candidate": 14.34,
+      "low": 5.31,
+      "high": 23.37,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9412,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-4362238",
+      "week": 16,
+      "team": "CIN",
+      "game_id": "401873145",
+      "position": "RB",
+      "gated": 16.26,
+      "actual": 0.0,
+      "dnp": true
     },
     {
       "baseline": 7.96,
@@ -37359,6 +39901,26 @@
       "dnp": true
     },
     {
+      "baseline": 8.2,
+      "shipped": 7.32,
+      "candidate": 7.32,
+      "low": 4.03,
+      "high": 10.61,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.8921,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4362249",
+      "week": 16,
+      "team": "GB",
+      "game_id": "401873141",
+      "position": "WR",
+      "gated": 2.76,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
       "baseline": 4.54,
       "shipped": 4.05,
       "candidate": 4.05,
@@ -37572,6 +40134,26 @@
       "gated": 3.29,
       "actual": 0.0,
       "dnp": true
+    },
+    {
+      "baseline": 4.27,
+      "shipped": 3.81,
+      "candidate": 3.81,
+      "low": 1.92,
+      "high": 5.69,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.0,
+        "injury_history": 0.8921,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4362478",
+      "week": 16,
+      "team": "HOU",
+      "game_id": "401873140",
+      "position": "RB",
+      "gated": 3.33,
+      "actual": 7.2
     },
     {
       "baseline": 6.02,
@@ -37841,6 +40423,25 @@
       "actual": 1.5
     },
     {
+      "baseline": 5.93,
+      "shipped": 4.75,
+      "candidate": 4.75,
+      "low": 1.33,
+      "high": 8.17,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.8432,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-4362619",
+      "week": 16,
+      "team": "JAX",
+      "game_id": "401873154",
+      "position": "RB",
+      "gated": 5.45,
+      "actual": 0.3
+    },
+    {
       "baseline": 19.46,
       "shipped": 17.72,
       "candidate": 17.72,
@@ -38105,6 +40706,25 @@
       "position": "WR",
       "gated": 17.87,
       "actual": 27.1
+    },
+    {
+      "baseline": 21.81,
+      "shipped": 20.91,
+      "candidate": 20.91,
+      "low": 11.5,
+      "high": 30.32,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9588,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4362628",
+      "week": 16,
+      "team": "CIN",
+      "game_id": "401873145",
+      "position": "WR",
+      "gated": 19.19,
+      "actual": 14.0
     },
     {
       "baseline": 13.16,
@@ -38377,6 +40997,26 @@
       "week": 15,
       "team": "KC",
       "game_id": "401873139",
+      "position": "QB",
+      "gated": 0.0,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
+      "baseline": 0.0,
+      "shipped": 0.0,
+      "candidate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.847,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-4362887",
+      "week": 16,
+      "team": "KC",
+      "game_id": "401873153",
       "position": "QB",
       "gated": 0.0,
       "actual": 0.0,
@@ -38659,6 +41299,26 @@
       "dnp": true
     },
     {
+      "baseline": 4.52,
+      "shipped": 3.47,
+      "candidate": 3.47,
+      "low": 1.13,
+      "high": 5.81,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.8088,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-4362921",
+      "week": 16,
+      "team": "KC",
+      "game_id": "401873153",
+      "position": "WR",
+      "gated": 4.96,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
       "baseline": 4.51,
       "shipped": 3.28,
       "candidate": 3.28,
@@ -38923,6 +41583,25 @@
       "position": "TE",
       "gated": 3.46,
       "actual": 5.2
+    },
+    {
+      "baseline": 4.38,
+      "shipped": 3.19,
+      "candidate": 3.19,
+      "low": 1.18,
+      "high": 5.2,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.7279,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4367209",
+      "week": 16,
+      "team": "MIA",
+      "game_id": "401873150",
+      "position": "TE",
+      "gated": 3.62,
+      "actual": 1.6
     },
     {
       "baseline": 5.95,
@@ -39197,6 +41876,25 @@
       "position": "WR",
       "gated": 5.13,
       "actual": 2.2
+    },
+    {
+      "baseline": 6.11,
+      "shipped": 6.05,
+      "candidate": 6.05,
+      "low": 3.33,
+      "high": 8.77,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9902,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4368003",
+      "week": 16,
+      "team": "CIN",
+      "game_id": "401873145",
+      "position": "WR",
+      "gated": 5.5,
+      "actual": 0.0
     },
     {
       "baseline": 5.39,
@@ -39474,6 +42172,26 @@
       "actual": 1.2
     },
     {
+      "baseline": 5.65,
+      "shipped": 5.08,
+      "candidate": 5.08,
+      "low": 2.34,
+      "high": 7.83,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.03,
+        "injury_history": 0.8725,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4369863",
+      "week": 16,
+      "team": "NO",
+      "game_id": "401873148",
+      "position": "WR",
+      "gated": 3.62,
+      "actual": 0.0
+    },
+    {
       "baseline": 10.22,
       "shipped": 10.1,
       "candidate": 10.1,
@@ -39743,6 +42461,26 @@
       "dnp": true
     },
     {
+      "baseline": 9.88,
+      "shipped": 9.76,
+      "candidate": 9.76,
+      "low": 4.93,
+      "high": 14.59,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9882,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4371733",
+      "week": 16,
+      "team": "TB",
+      "game_id": "401873146",
+      "position": "RB",
+      "gated": 12.98,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
       "baseline": 10.35,
       "shipped": 9.92,
       "candidate": 9.92,
@@ -39990,6 +42728,25 @@
       "actual": 10.4
     },
     {
+      "baseline": 11.33,
+      "shipped": 10.86,
+      "candidate": 10.86,
+      "low": 5.97,
+      "high": 15.75,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9588,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4372016",
+      "week": 16,
+      "team": "DEN",
+      "game_id": "401873142",
+      "position": "WR",
+      "gated": 11.33,
+      "actual": 9.9
+    },
+    {
       "baseline": 5.1,
       "shipped": 4.45,
       "candidate": 4.45,
@@ -40228,6 +42985,27 @@
       "dnp": true
     },
     {
+      "baseline": 5.49,
+      "shipped": 4.79,
+      "candidate": 4.79,
+      "low": 1.77,
+      "high": 7.81,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.0,
+        "injury_history": 0.9191,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-4372019",
+      "week": 16,
+      "team": "ARI",
+      "game_id": "401873148",
+      "position": "RB",
+      "gated": 2.59,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
       "baseline": 3.01,
       "shipped": 2.3,
       "candidate": 2.3,
@@ -40321,6 +43099,25 @@
       "position": "WR",
       "gated": 1.62,
       "actual": 4.2
+    },
+    {
+      "baseline": 4.3,
+      "shipped": 3.92,
+      "candidate": 3.92,
+      "low": 2.16,
+      "high": 5.68,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9118,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4372414",
+      "week": 16,
+      "team": "PHI",
+      "game_id": "401873140",
+      "position": "WR",
+      "gated": 1.61,
+      "actual": -0.2
     },
     {
       "baseline": 3.73,
@@ -40576,6 +43373,27 @@
       "game_id": "401873134",
       "position": "WR",
       "gated": 1.82,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
+      "baseline": 3.98,
+      "shipped": 3.01,
+      "candidate": 3.01,
+      "low": 1.39,
+      "high": 4.64,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.03,
+        "injury_history": 0.7353,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4372758",
+      "week": 16,
+      "team": "NO",
+      "game_id": "401873148",
+      "position": "WR",
+      "gated": 1.99,
       "actual": 0.0,
       "dnp": true
     },
@@ -40846,6 +43664,25 @@
       "actual": 17.0
     },
     {
+      "baseline": 4.33,
+      "shipped": 4.13,
+      "candidate": 4.13,
+      "low": 1.9,
+      "high": 6.36,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9529,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4372780",
+      "week": 16,
+      "team": "CAR",
+      "game_id": "401873144",
+      "position": "TE",
+      "gated": 4.0,
+      "actual": -0.1
+    },
+    {
       "baseline": 6.69,
       "shipped": 6.64,
       "candidate": 6.64,
@@ -41112,6 +43949,26 @@
       "actual": 6.4
     },
     {
+      "baseline": 6.99,
+      "shipped": 6.94,
+      "candidate": 6.94,
+      "low": 3.5,
+      "high": 10.37,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.0,
+        "injury_history": 0.9927,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4373626",
+      "week": 16,
+      "team": "ARI",
+      "game_id": "401873148",
+      "position": "RB",
+      "gated": 7.32,
+      "actual": 15.5
+    },
+    {
       "baseline": 9.87,
       "shipped": 8.96,
       "candidate": 8.96,
@@ -41376,6 +44233,25 @@
       "position": "WR",
       "gated": 10.19,
       "actual": 25.0
+    },
+    {
+      "baseline": 9.91,
+      "shipped": 9.47,
+      "candidate": 9.47,
+      "low": 5.21,
+      "high": 13.73,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9559,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4373678",
+      "week": 16,
+      "team": "BUF",
+      "game_id": "401873142",
+      "position": "WR",
+      "gated": 8.82,
+      "actual": 23.3
     },
     {
       "baseline": 19.46,
@@ -41910,6 +44786,25 @@
       "actual": 11.5
     },
     {
+      "baseline": 15.46,
+      "shipped": 15.23,
+      "candidate": 15.23,
+      "low": 7.69,
+      "high": 22.77,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9853,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4379399",
+      "week": 16,
+      "team": "BUF",
+      "game_id": "401873142",
+      "position": "RB",
+      "gated": 15.79,
+      "actual": 13.6
+    },
+    {
       "baseline": 6.15,
       "shipped": 5.56,
       "candidate": 5.56,
@@ -42177,6 +45072,26 @@
       "actual": 0.0
     },
     {
+      "baseline": 6.45,
+      "shipped": 6.01,
+      "candidate": 6.01,
+      "low": 3.31,
+      "high": 8.71,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.03,
+        "injury_history": 0.9044,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4382466",
+      "week": 16,
+      "team": "LV",
+      "game_id": "401873152",
+      "position": "WR",
+      "gated": 6.4,
+      "actual": 1.5
+    },
+    {
       "baseline": 9.67,
       "shipped": 8.72,
       "candidate": 8.72,
@@ -42442,6 +45357,25 @@
       "position": "TE",
       "gated": 7.39,
       "actual": 1.6
+    },
+    {
+      "baseline": 8.97,
+      "shipped": 8.09,
+      "candidate": 8.09,
+      "low": 3.72,
+      "high": 12.46,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.902,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4385690",
+      "week": 16,
+      "team": "BUF",
+      "game_id": "401873142",
+      "position": "TE",
+      "gated": 6.94,
+      "actual": 18.1
     },
     {
       "baseline": 2.67,
@@ -42750,6 +45684,25 @@
       "actual": 21.04
     },
     {
+      "baseline": 14.39,
+      "shipped": 13.76,
+      "candidate": 13.76,
+      "low": 8.74,
+      "high": 18.78,
+      "signals": {
+        "age_curve": 0.956,
+        "injury_history": 1.0,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4426338",
+      "week": 16,
+      "team": "DEN",
+      "game_id": "401873142",
+      "position": "QB",
+      "gated": 14.2,
+      "actual": 18.44
+    },
+    {
       "baseline": 10.08,
       "shipped": 6.76,
       "candidate": 6.76,
@@ -43025,6 +45978,26 @@
       "actual": 13.84
     },
     {
+      "baseline": 13.58,
+      "shipped": 9.83,
+      "candidate": 9.83,
+      "low": 5.36,
+      "high": 14.3,
+      "signals": {
+        "age_curve": 0.956,
+        "indoor_outdoor": 1.03,
+        "injury_history": 0.7353,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4426339",
+      "week": 16,
+      "team": "NO",
+      "game_id": "401873148",
+      "position": "QB",
+      "gated": 7.51,
+      "actual": 24.52
+    },
+    {
       "baseline": 16.31,
       "shipped": 12.69,
       "candidate": 12.69,
@@ -43291,6 +46264,25 @@
       "position": "QB",
       "gated": 7.48,
       "actual": 13.78
+    },
+    {
+      "baseline": 14.37,
+      "shipped": 11.13,
+      "candidate": 11.13,
+      "low": 4.57,
+      "high": 17.69,
+      "signals": {
+        "age_curve": 0.956,
+        "injury_history": 0.8529,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-4426348",
+      "week": 16,
+      "team": "WAS",
+      "game_id": "401873147",
+      "position": "QB",
+      "gated": 5.41,
+      "actual": 13.42
     },
     {
       "baseline": 15.19,
@@ -43560,6 +46552,26 @@
       "actual": 14.0
     },
     {
+      "baseline": 15.83,
+      "shipped": 15.71,
+      "candidate": 15.71,
+      "low": 8.64,
+      "high": 22.78,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.015,
+        "injury_history": 0.9779,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4426354",
+      "week": 16,
+      "team": "DAL",
+      "game_id": "401873154",
+      "position": "WR",
+      "gated": 17.69,
+      "actual": 31.3
+    },
+    {
       "baseline": 6.56,
       "shipped": 6.43,
       "candidate": 6.43,
@@ -43811,6 +46823,26 @@
       "position": "RB",
       "gated": 10.14,
       "actual": 7.7
+    },
+    {
+      "baseline": 11.34,
+      "shipped": 10.56,
+      "candidate": 10.56,
+      "low": 3.91,
+      "high": 17.21,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9804,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-4426385",
+      "week": 16,
+      "team": "SEA",
+      "game_id": "401873143",
+      "position": "RB",
+      "gated": 10.78,
+      "actual": 0.0,
+      "dnp": true
     },
     {
       "baseline": 13.73,
@@ -44345,6 +47377,27 @@
       "actual": 0.0
     },
     {
+      "baseline": 17.28,
+      "shipped": 15.93,
+      "candidate": 15.93,
+      "low": 6.61,
+      "high": 25.25,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.015,
+        "injury_history": 0.9559,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-4426502",
+      "week": 16,
+      "team": "ATL",
+      "game_id": "401873146",
+      "position": "WR",
+      "gated": 12.27,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
       "baseline": 23.22,
       "shipped": 21.63,
       "candidate": 21.63,
@@ -44592,6 +47645,27 @@
       "week": 15,
       "team": "LAR",
       "game_id": "401873136",
+      "position": "WR",
+      "gated": 0.0,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
+      "baseline": 0.0,
+      "shipped": 0.0,
+      "candidate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.03,
+        "injury_history": 0.9314,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4426515",
+      "week": 16,
+      "team": "LAR",
+      "game_id": "401873143",
       "position": "WR",
       "gated": 0.0,
       "actual": 0.0,
@@ -44849,6 +47923,27 @@
       "game_id": "401873124",
       "position": "WR",
       "gated": 1.63,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
+      "baseline": 8.03,
+      "shipped": 4.62,
+      "candidate": 4.62,
+      "low": 1.5,
+      "high": 7.74,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.03,
+        "injury_history": 0.5882,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-4426535",
+      "week": 16,
+      "team": "LAC",
+      "game_id": "401873150",
+      "position": "WR",
+      "gated": 1.42,
       "actual": 0.0,
       "dnp": true
     },
@@ -45158,6 +48253,26 @@
       "actual": 3.3
     },
     {
+      "baseline": 3.4,
+      "shipped": 3.23,
+      "candidate": 3.23,
+      "low": 1.49,
+      "high": 4.98,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.01,
+        "injury_history": 0.9412,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4426844",
+      "week": 16,
+      "team": "ARI",
+      "game_id": "401873148",
+      "position": "TE",
+      "gated": 3.58,
+      "actual": 0.0
+    },
+    {
       "baseline": 4.17,
       "shipped": 3.68,
       "candidate": 3.68,
@@ -45430,6 +48545,26 @@
       "dnp": true
     },
     {
+      "baseline": 4.36,
+      "shipped": 3.65,
+      "candidate": 3.65,
+      "low": 1.52,
+      "high": 5.79,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.8823,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-4426948",
+      "week": 16,
+      "team": "WAS",
+      "game_id": "401873147",
+      "position": "WR",
+      "gated": 2.93,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
       "baseline": 6.29,
       "shipped": 6.11,
       "candidate": 6.11,
@@ -45694,6 +48829,25 @@
       "position": "WR",
       "gated": 5.25,
       "actual": 4.5
+    },
+    {
+      "baseline": 6.94,
+      "shipped": 6.4,
+      "candidate": 6.4,
+      "low": 2.66,
+      "high": 10.14,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9706,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-4427095",
+      "week": 16,
+      "team": "NE",
+      "game_id": "401873151",
+      "position": "WR",
+      "gated": 5.88,
+      "actual": 1.3
     },
     {
       "baseline": 12.98,
@@ -45967,6 +49121,25 @@
       "actual": 5.9
     },
     {
+      "baseline": 13.28,
+      "shipped": 12.11,
+      "candidate": 12.11,
+      "low": 6.12,
+      "high": 18.11,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9118,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4427366",
+      "week": 16,
+      "team": "NYJ",
+      "game_id": "401873151",
+      "position": "RB",
+      "gated": 11.87,
+      "actual": 8.0
+    },
+    {
       "baseline": 7.5,
       "shipped": 5.1,
       "candidate": 5.1,
@@ -46237,6 +49410,26 @@
       "actual": 3.4
     },
     {
+      "baseline": 7.84,
+      "shipped": 5.61,
+      "candidate": 5.61,
+      "low": 2.33,
+      "high": 8.89,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.0,
+        "injury_history": 0.7157,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4427728",
+      "week": 16,
+      "team": "ARI",
+      "game_id": "401873148",
+      "position": "RB",
+      "gated": 5.53,
+      "actual": 0.0
+    },
+    {
       "baseline": 17.97,
       "shipped": 13.92,
       "candidate": 13.92,
@@ -46503,6 +49696,25 @@
       "position": "WR",
       "gated": 9.0,
       "actual": 2.7
+    },
+    {
+      "baseline": 18.68,
+      "shipped": 14.47,
+      "candidate": 14.47,
+      "low": 6.66,
+      "high": 22.28,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.7745,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4428331",
+      "week": 16,
+      "team": "KC",
+      "game_id": "401873153",
+      "position": "WR",
+      "gated": 9.21,
+      "actual": 19.6
     },
     {
       "baseline": 9.43,
@@ -46778,6 +49990,26 @@
       "dnp": true
     },
     {
+      "baseline": 9.26,
+      "shipped": 8.44,
+      "candidate": 8.44,
+      "low": 4.26,
+      "high": 12.62,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9118,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4428557",
+      "week": 16,
+      "team": "TEN",
+      "game_id": "401873152",
+      "position": "RB",
+      "gated": 6.85,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
       "baseline": 9.14,
       "shipped": 9.05,
       "candidate": 9.05,
@@ -47042,6 +50274,26 @@
       "position": "WR",
       "gated": 9.59,
       "actual": 9.5
+    },
+    {
+      "baseline": 9.59,
+      "shipped": 9.78,
+      "candidate": 9.78,
+      "low": 5.38,
+      "high": 14.18,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.03,
+        "injury_history": 0.9902,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4428718",
+      "week": 16,
+      "team": "LV",
+      "game_id": "401873152",
+      "position": "WR",
+      "gated": 10.28,
+      "actual": 1.8
     },
     {
       "baseline": 6.0,
@@ -47314,6 +50566,26 @@
       "game_id": "401873125",
       "position": "WR",
       "gated": 4.29,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
+      "baseline": 5.53,
+      "shipped": 5.0,
+      "candidate": 5.0,
+      "low": 2.08,
+      "high": 7.93,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.951,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-4428850",
+      "week": 16,
+      "team": "PHI",
+      "game_id": "401873140",
+      "position": "WR",
+      "gated": 4.27,
       "actual": 0.0,
       "dnp": true
     },
@@ -47592,6 +50864,25 @@
       "actual": 1.3
     },
     {
+      "baseline": 4.75,
+      "shipped": 4.7,
+      "candidate": 4.7,
+      "low": 2.37,
+      "high": 7.03,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9902,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4429013",
+      "week": 16,
+      "team": "PHI",
+      "game_id": "401873140",
+      "position": "RB",
+      "gated": 3.13,
+      "actual": 13.7
+    },
+    {
       "baseline": 8.3,
       "shipped": 6.92,
       "candidate": 6.92,
@@ -47862,6 +51153,26 @@
       "dnp": true
     },
     {
+      "baseline": 7.79,
+      "shipped": 6.59,
+      "candidate": 6.59,
+      "low": 3.03,
+      "high": 10.15,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.015,
+        "injury_history": 0.8334,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4429022",
+      "week": 16,
+      "team": "HOU",
+      "game_id": "401873140",
+      "position": "WR",
+      "gated": 6.6,
+      "actual": 0.0
+    },
+    {
       "baseline": 12.72,
       "shipped": 12.1,
       "candidate": 12.1,
@@ -48127,6 +51438,26 @@
       "position": "WR",
       "gated": 10.8,
       "actual": 12.2
+    },
+    {
+      "baseline": 11.19,
+      "shipped": 10.96,
+      "candidate": 10.96,
+      "low": 6.03,
+      "high": 15.89,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.03,
+        "injury_history": 0.951,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4429025",
+      "week": 16,
+      "team": "LAC",
+      "game_id": "401873150",
+      "position": "WR",
+      "gated": 9.36,
+      "actual": 15.4
     },
     {
       "baseline": 9.67,
@@ -48396,6 +51727,26 @@
       "actual": 4.6
     },
     {
+      "baseline": 9.17,
+      "shipped": 8.9,
+      "candidate": 8.9,
+      "low": 4.5,
+      "high": 13.31,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.0,
+        "injury_history": 0.9706,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4429059",
+      "week": 16,
+      "team": "HOU",
+      "game_id": "401873140",
+      "position": "RB",
+      "gated": 8.63,
+      "actual": 9.9
+    },
+    {
       "baseline": 5.31,
       "shipped": 4.29,
       "candidate": 4.29,
@@ -48662,6 +52013,27 @@
       "actual": 3.8
     },
     {
+      "baseline": 5.19,
+      "shipped": 4.06,
+      "candidate": 4.06,
+      "low": 0.61,
+      "high": 7.51,
+      "signals": {
+        "age_curve": 0.925,
+        "indoor_outdoor": 1.02,
+        "injury_history": 0.8725,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-4429086",
+      "week": 16,
+      "team": "LV",
+      "game_id": "401873152",
+      "position": "TE",
+      "gated": 4.61,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
       "baseline": 5.63,
       "shipped": 5.63,
       "candidate": 5.63,
@@ -48926,6 +52298,26 @@
       "position": "RB",
       "gated": 7.61,
       "actual": 23.4
+    },
+    {
+      "baseline": 5.08,
+      "shipped": 5.08,
+      "candidate": 5.08,
+      "low": 2.57,
+      "high": 7.6,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.0,
+        "injury_history": 1.0,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4429096",
+      "week": 16,
+      "team": "LAR",
+      "game_id": "401873143",
+      "position": "RB",
+      "gated": 6.7,
+      "actual": 15.5
     },
     {
       "baseline": 6.71,
@@ -49476,6 +52868,26 @@
       "dnp": true
     },
     {
+      "baseline": 19.24,
+      "shipped": 17.92,
+      "candidate": 17.92,
+      "low": 9.05,
+      "high": 26.79,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9314,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4429160",
+      "week": 16,
+      "team": "MIA",
+      "game_id": "401873150",
+      "position": "RB",
+      "gated": 18.9,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
       "baseline": 11.63,
       "shipped": 11.06,
       "candidate": 11.06,
@@ -49746,6 +53158,26 @@
       "actual": 23.6
     },
     {
+      "baseline": 12.0,
+      "shipped": 11.76,
+      "candidate": 11.76,
+      "low": 6.47,
+      "high": 17.05,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.03,
+        "injury_history": 0.951,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4429205",
+      "week": 16,
+      "team": "MIN",
+      "game_id": "401873147",
+      "position": "WR",
+      "gated": 8.55,
+      "actual": 7.2
+    },
+    {
       "baseline": 4.67,
       "shipped": 4.67,
       "candidate": 4.67,
@@ -50010,6 +53442,25 @@
       "position": "RB",
       "gated": 3.92,
       "actual": -0.3
+    },
+    {
+      "baseline": 4.25,
+      "shipped": 4.25,
+      "candidate": 4.25,
+      "low": 2.15,
+      "high": 6.36,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 1.0,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4429501",
+      "week": 16,
+      "team": "BUF",
+      "game_id": "401873142",
+      "position": "RB",
+      "gated": 3.35,
+      "actual": 0.3
     },
     {
       "baseline": 13.02,
@@ -50277,6 +53728,25 @@
       "position": "WR",
       "gated": 14.59,
       "actual": 10.4
+    },
+    {
+      "baseline": 13.51,
+      "shipped": 13.38,
+      "candidate": 13.38,
+      "low": 7.36,
+      "high": 19.4,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9902,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4429615",
+      "week": 16,
+      "team": "BAL",
+      "game_id": "401873149",
+      "position": "WR",
+      "gated": 14.17,
+      "actual": 10.9
     },
     {
       "baseline": 21.68,
@@ -50823,6 +54293,27 @@
       "actual": 2.0
     },
     {
+      "baseline": 7.21,
+      "shipped": 4.45,
+      "candidate": 4.45,
+      "low": 1.85,
+      "high": 7.06,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.0,
+        "injury_history": 0.6177,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4429939",
+      "week": 16,
+      "team": "HOU",
+      "game_id": "401873140",
+      "position": "RB",
+      "gated": 1.7,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
       "baseline": 11.03,
       "shipped": 8.84,
       "candidate": 8.84,
@@ -51365,6 +54856,26 @@
       "dnp": true
     },
     {
+      "baseline": 0.0,
+      "shipped": 0.0,
+      "candidate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9559,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4430034",
+      "week": 16,
+      "team": "CAR",
+      "game_id": "401873144",
+      "position": "WR",
+      "gated": 0.0,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
       "baseline": 8.21,
       "shipped": 7.0,
       "candidate": 7.0,
@@ -51630,6 +55141,25 @@
       "position": "TE",
       "gated": 7.04,
       "actual": 4.0
+    },
+    {
+      "baseline": 7.88,
+      "shipped": 6.72,
+      "candidate": 6.72,
+      "low": 2.52,
+      "high": 10.92,
+      "signals": {
+        "age_curve": 0.925,
+        "injury_history": 0.9215,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4430539",
+      "week": 16,
+      "team": "JAX",
+      "game_id": "401873154",
+      "position": "TE",
+      "gated": 6.56,
+      "actual": 7.5
     },
     {
       "baseline": 16.53,
@@ -51898,6 +55428,26 @@
       "actual": 13.9
     },
     {
+      "baseline": 14.93,
+      "shipped": 13.5,
+      "candidate": 13.5,
+      "low": 6.82,
+      "high": 20.18,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.0,
+        "injury_history": 0.9044,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4430737",
+      "week": 16,
+      "team": "LAR",
+      "game_id": "401873143",
+      "position": "RB",
+      "gated": 14.46,
+      "actual": 10.6
+    },
+    {
       "baseline": 3.73,
       "shipped": 3.42,
       "candidate": 3.42,
@@ -52164,6 +55714,25 @@
       "actual": 2.0
     },
     {
+      "baseline": 4.0,
+      "shipped": 3.66,
+      "candidate": 3.66,
+      "low": 1.38,
+      "high": 5.95,
+      "signals": {
+        "age_curve": 0.925,
+        "injury_history": 0.9902,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4430802",
+      "week": 16,
+      "team": "PIT",
+      "game_id": "401873144",
+      "position": "TE",
+      "gated": 4.38,
+      "actual": 5.9
+    },
+    {
       "baseline": 20.59,
       "shipped": 20.59,
       "candidate": 20.59,
@@ -52428,6 +55997,27 @@
       "position": "RB",
       "gated": 23.27,
       "actual": 11.5
+    },
+    {
+      "baseline": 21.62,
+      "shipped": 20.54,
+      "candidate": 20.54,
+      "low": 7.6,
+      "high": 33.48,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.0,
+        "injury_history": 1.0,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-4430807",
+      "week": 16,
+      "team": "ATL",
+      "game_id": "401873146",
+      "position": "RB",
+      "gated": 22.2,
+      "actual": 0.0,
+      "dnp": true
     },
     {
       "baseline": 7.06,
@@ -52705,6 +56295,25 @@
       "actual": 4.5
     },
     {
+      "baseline": 8.8,
+      "shipped": 6.6,
+      "candidate": 6.6,
+      "low": 3.04,
+      "high": 10.16,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.75,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4430834",
+      "week": 16,
+      "team": "TB",
+      "game_id": "401873146",
+      "position": "WR",
+      "gated": 1.83,
+      "actual": 0.0
+    },
+    {
       "baseline": 4.66,
       "shipped": 4.17,
       "candidate": 4.17,
@@ -52975,6 +56584,25 @@
       "actual": 21.3
     },
     {
+      "baseline": 4.92,
+      "shipped": 4.63,
+      "candidate": 4.63,
+      "low": 2.34,
+      "high": 6.92,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9412,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4430871",
+      "week": 16,
+      "team": "TB",
+      "game_id": "401873146",
+      "position": "RB",
+      "gated": 5.36,
+      "actual": 21.9
+    },
+    {
       "baseline": 18.87,
       "shipped": 18.87,
       "candidate": 18.87,
@@ -53220,6 +56848,25 @@
       "position": "WR",
       "gated": 19.19,
       "actual": 17.5
+    },
+    {
+      "baseline": 19.34,
+      "shipped": 19.34,
+      "candidate": 19.34,
+      "low": 10.64,
+      "high": 28.04,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 1.0,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4430878",
+      "week": 16,
+      "team": "SEA",
+      "game_id": "401873143",
+      "position": "WR",
+      "gated": 21.46,
+      "actual": 27.2
     },
     {
       "baseline": 7.76,
@@ -53491,6 +57138,26 @@
       "dnp": true
     },
     {
+      "baseline": 7.28,
+      "shipped": 5.8,
+      "candidate": 5.8,
+      "low": 1.62,
+      "high": 9.98,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.0,
+        "injury_history": 0.8382,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-4430968",
+      "week": 16,
+      "team": "LAC",
+      "game_id": "401873150",
+      "position": "RB",
+      "gated": 7.08,
+      "actual": 0.0
+    },
+    {
       "baseline": 7.26,
       "shipped": 6.82,
       "candidate": 6.82,
@@ -53760,6 +57427,26 @@
       "dnp": true
     },
     {
+      "baseline": 8.11,
+      "shipped": 8.11,
+      "candidate": 8.11,
+      "low": 4.46,
+      "high": 11.76,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 1.0,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4431268",
+      "week": 16,
+      "team": "TEN",
+      "game_id": "401873152",
+      "position": "WR",
+      "gated": 8.11,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
       "baseline": 7.56,
       "shipped": 7.0,
       "candidate": 7.0,
@@ -54005,6 +57692,25 @@
       "position": "WR",
       "gated": 11.26,
       "actual": 14.6
+    },
+    {
+      "baseline": 8.28,
+      "shipped": 7.67,
+      "candidate": 7.67,
+      "low": 3.7,
+      "high": 11.64,
+      "signals": {
+        "age_curve": 0.94,
+        "injury_history": 0.9853,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4431280",
+      "week": 16,
+      "team": "DEN",
+      "game_id": "401873142",
+      "position": "WR",
+      "gated": 10.34,
+      "actual": 5.7
     },
     {
       "baseline": 9.99,
@@ -54273,6 +57979,25 @@
       "actual": 15.2
     },
     {
+      "baseline": 10.92,
+      "shipped": 10.12,
+      "candidate": 10.12,
+      "low": 5.57,
+      "high": 14.67,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9264,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4431299",
+      "week": 16,
+      "team": "CHI",
+      "game_id": "401873141",
+      "position": "WR",
+      "gated": 8.57,
+      "actual": 9.6
+    },
+    {
       "baseline": 15.15,
       "shipped": 12.38,
       "candidate": 12.38,
@@ -54537,6 +58262,26 @@
       "week": 15,
       "team": "NE",
       "game_id": "401873139",
+      "position": "QB",
+      "gated": 0.0,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
+      "baseline": 0.0,
+      "shipped": 0.0,
+      "candidate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "signals": {
+        "age_curve": 0.868,
+        "injury_history": 0.9412,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4431452",
+      "week": 16,
+      "team": "NE",
+      "game_id": "401873151",
       "position": "QB",
       "gated": 0.0,
       "actual": 0.0,
@@ -54811,6 +58556,26 @@
       "actual": 12.5
     },
     {
+      "baseline": 12.93,
+      "shipped": 11.1,
+      "candidate": 11.1,
+      "low": 3.23,
+      "high": 18.97,
+      "signals": {
+        "age_curve": 0.85,
+        "indoor_outdoor": 1.01,
+        "injury_history": 1.0,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4431459",
+      "week": 16,
+      "team": "IND",
+      "game_id": "401873145",
+      "position": "TE",
+      "gated": 12.93,
+      "actual": 21.3
+    },
+    {
       "baseline": 2.9,
       "shipped": 2.56,
       "candidate": 2.56,
@@ -55003,6 +58768,25 @@
       "position": "WR",
       "gated": 2.44,
       "actual": 0.0
+    },
+    {
+      "baseline": 2.94,
+      "shipped": 2.59,
+      "candidate": 2.59,
+      "low": 1.42,
+      "high": 3.76,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.8823,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4431492",
+      "week": 16,
+      "team": "PIT",
+      "game_id": "401873144",
+      "position": "WR",
+      "gated": 2.24,
+      "actual": 3.8
     },
     {
       "baseline": 4.23,
@@ -55240,6 +59024,25 @@
       "game_id": "401873129",
       "position": "TE",
       "gated": 3.62,
+      "actual": 0.0
+    },
+    {
+      "baseline": 4.57,
+      "shipped": 3.28,
+      "candidate": 3.28,
+      "low": 0.68,
+      "high": 5.89,
+      "signals": {
+        "age_curve": 0.775,
+        "injury_history": 0.9264,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4431588",
+      "week": 16,
+      "team": "CAR",
+      "game_id": "401873144",
+      "position": "TE",
+      "gated": 3.38,
       "actual": 0.0
     },
     {
@@ -55512,6 +59315,25 @@
       "actual": 32.54
     },
     {
+      "baseline": 17.29,
+      "shipped": 15.77,
+      "candidate": 15.77,
+      "low": 9.24,
+      "high": 22.3,
+      "signals": {
+        "age_curve": 0.912,
+        "injury_history": 1.0,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4431611",
+      "week": 16,
+      "team": "CHI",
+      "game_id": "401873141",
+      "position": "QB",
+      "gated": 18.53,
+      "actual": 7.4
+    },
+    {
       "baseline": 12.56,
       "shipped": 10.37,
       "candidate": 10.37,
@@ -55776,6 +59598,26 @@
       "position": "QB",
       "gated": 9.98,
       "actual": 8.9
+    },
+    {
+      "baseline": 15.06,
+      "shipped": 13.26,
+      "candidate": 13.26,
+      "low": 7.77,
+      "high": 18.75,
+      "signals": {
+        "age_curve": 0.912,
+        "indoor_outdoor": 1.015,
+        "injury_history": 0.951,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4432577",
+      "week": 16,
+      "team": "HOU",
+      "game_id": "401873140",
+      "position": "QB",
+      "gated": 12.97,
+      "actual": 14.06
     },
     {
       "baseline": 9.27,
@@ -56045,6 +59887,25 @@
       "position": "WR",
       "gated": 10.86,
       "actual": 8.3
+    },
+    {
+      "baseline": 9.87,
+      "shipped": 9.0,
+      "candidate": 9.0,
+      "low": 4.95,
+      "high": 13.05,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9118,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4432620",
+      "week": 16,
+      "team": "JAX",
+      "game_id": "401873154",
+      "position": "WR",
+      "gated": 11.17,
+      "actual": 1.4
     },
     {
       "baseline": 16.24,
@@ -56317,6 +60178,26 @@
       "actual": 20.0
     },
     {
+      "baseline": 15.86,
+      "shipped": 12.1,
+      "candidate": 12.1,
+      "low": 1.89,
+      "high": 22.31,
+      "signals": {
+        "age_curve": 0.85,
+        "indoor_outdoor": 1.02,
+        "injury_history": 0.9264,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-4432665",
+      "week": 16,
+      "team": "LV",
+      "game_id": "401873152",
+      "position": "TE",
+      "gated": 11.0,
+      "actual": 19.0
+    },
+    {
       "baseline": 11.03,
       "shipped": 10.22,
       "candidate": 10.22,
@@ -56584,6 +60465,26 @@
       "position": "WR",
       "gated": 7.54,
       "actual": 15.8
+    },
+    {
+      "baseline": 9.9,
+      "shipped": 9.31,
+      "candidate": 9.31,
+      "low": 5.12,
+      "high": 13.5,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.015,
+        "injury_history": 0.9264,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4432708",
+      "week": 16,
+      "team": "HOU",
+      "game_id": "401873140",
+      "position": "WR",
+      "gated": 6.8,
+      "actual": 18.6
     },
     {
       "baseline": 6.9,
@@ -56854,6 +60755,26 @@
       "week": 15,
       "team": "NE",
       "game_id": "401873139",
+      "position": "RB",
+      "gated": 0.0,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
+      "baseline": 0.0,
+      "shipped": 0.0,
+      "candidate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 1.0,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4432710",
+      "week": 16,
+      "team": "NE",
+      "game_id": "401873151",
       "position": "RB",
       "gated": 0.0,
       "actual": 0.0,
@@ -57133,6 +61054,25 @@
       "actual": 4.52
     },
     {
+      "baseline": 10.75,
+      "shipped": 6.86,
+      "candidate": 6.86,
+      "low": 3.06,
+      "high": 10.66,
+      "signals": {
+        "age_curve": 0.868,
+        "injury_history": 0.7353,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4432762",
+      "week": 16,
+      "team": "CLE",
+      "game_id": "401873149",
+      "position": "QB",
+      "gated": 5.06,
+      "actual": 14.68
+    },
+    {
       "baseline": 11.75,
       "shipped": 10.56,
       "candidate": 10.56,
@@ -57397,6 +61337,25 @@
       "position": "WR",
       "gated": 8.02,
       "actual": 0.0
+    },
+    {
+      "baseline": 12.52,
+      "shipped": 11.97,
+      "candidate": 11.97,
+      "low": 6.58,
+      "high": 17.36,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9559,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4432773",
+      "week": 16,
+      "team": "JAX",
+      "game_id": "401873154",
+      "position": "WR",
+      "gated": 8.4,
+      "actual": 3.5
     },
     {
       "baseline": 12.7,
@@ -57938,6 +61897,25 @@
       "actual": 24.8
     },
     {
+      "baseline": 13.26,
+      "shipped": 12.38,
+      "candidate": 12.38,
+      "low": 6.25,
+      "high": 18.51,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9338,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4567048",
+      "week": 16,
+      "team": "KC",
+      "game_id": "401873153",
+      "position": "RB",
+      "gated": 11.92,
+      "actual": 17.1
+    },
+    {
       "baseline": 4.57,
       "shipped": 4.3,
       "candidate": 4.3,
@@ -58203,6 +62181,25 @@
       "position": "WR",
       "gated": 4.03,
       "actual": 17.3
+    },
+    {
+      "baseline": 4.58,
+      "shipped": 4.31,
+      "candidate": 4.31,
+      "low": 2.37,
+      "high": 6.25,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9412,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4567096",
+      "week": 16,
+      "team": "CAR",
+      "game_id": "401873144",
+      "position": "WR",
+      "gated": 4.39,
+      "actual": 0.0
     },
     {
       "baseline": 3.44,
@@ -58588,6 +62585,25 @@
       "actual": 4.1
     },
     {
+      "baseline": 11.98,
+      "shipped": 11.98,
+      "candidate": 11.98,
+      "low": 6.59,
+      "high": 17.37,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 1.0,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4567750",
+      "week": 16,
+      "team": "TB",
+      "game_id": "401873146",
+      "position": "WR",
+      "gated": 11.98,
+      "actual": 22.9
+    },
+    {
       "baseline": 10.47,
       "shipped": 10.47,
       "candidate": 10.47,
@@ -58838,6 +62854,25 @@
       "position": "RB",
       "gated": 12.31,
       "actual": 11.7
+    },
+    {
+      "baseline": 12.88,
+      "shipped": 12.88,
+      "candidate": 12.88,
+      "low": 6.5,
+      "high": 19.25,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 1.0,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4568490",
+      "week": 16,
+      "team": "DEN",
+      "game_id": "401873142",
+      "position": "RB",
+      "gated": 12.88,
+      "actual": 13.2
     },
     {
       "baseline": 11.85,
@@ -59106,6 +63141,25 @@
       "actual": 16.4
     },
     {
+      "baseline": 13.82,
+      "shipped": 11.25,
+      "candidate": 11.25,
+      "low": 3.4,
+      "high": 19.1,
+      "signals": {
+        "age_curve": 0.94,
+        "injury_history": 0.9118,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-4569173",
+      "week": 16,
+      "team": "NE",
+      "game_id": "401873151",
+      "position": "RB",
+      "gated": 11.7,
+      "actual": 8.4
+    },
+    {
       "baseline": 4.11,
       "shipped": 3.87,
       "candidate": 3.87,
@@ -59142,6 +63196,27 @@
       "position": "WR",
       "gated": 3.43,
       "actual": 0.0
+    },
+    {
+      "baseline": 2.34,
+      "shipped": 2.34,
+      "candidate": 2.34,
+      "low": 1.29,
+      "high": 3.39,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.03,
+        "injury_history": 0.9706,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4569382",
+      "week": 16,
+      "team": "LAR",
+      "game_id": "401873143",
+      "position": "WR",
+      "gated": 1.93,
+      "actual": 0.0,
+      "dnp": true
     },
     {
       "baseline": 6.24,
@@ -59408,6 +63483,26 @@
       "position": "WR",
       "gated": 3.66,
       "actual": 0.0
+    },
+    {
+      "baseline": 6.29,
+      "shipped": 5.72,
+      "candidate": 5.72,
+      "low": 3.15,
+      "high": 8.29,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.03,
+        "injury_history": 0.8823,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4569559",
+      "week": 16,
+      "team": "NO",
+      "game_id": "401873148",
+      "position": "WR",
+      "gated": 4.0,
+      "actual": 3.6
     },
     {
       "baseline": 11.34,
@@ -59681,6 +63776,26 @@
       "dnp": true
     },
     {
+      "baseline": 0.0,
+      "shipped": 0.0,
+      "candidate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.8971,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4569587",
+      "week": 16,
+      "team": "TEN",
+      "game_id": "401873152",
+      "position": "WR",
+      "gated": 0.0,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
       "baseline": 6.41,
       "shipped": 6.13,
       "candidate": 6.13,
@@ -59926,6 +64041,26 @@
       "game_id": "401873133",
       "position": "WR",
       "gated": 6.49,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
+      "baseline": 5.89,
+      "shipped": 5.35,
+      "candidate": 5.35,
+      "low": 2.22,
+      "high": 8.48,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9559,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-4569603",
+      "week": 16,
+      "team": "MIA",
+      "game_id": "401873150",
+      "position": "WR",
+      "gated": 6.88,
       "actual": 0.0,
       "dnp": true
     },
@@ -60195,6 +64330,25 @@
       "position": "WR",
       "gated": 6.27,
       "actual": 17.7
+    },
+    {
+      "baseline": 13.04,
+      "shipped": 12.18,
+      "candidate": 12.18,
+      "low": 6.7,
+      "high": 17.66,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9338,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4569618",
+      "week": 16,
+      "team": "NYJ",
+      "game_id": "401873151",
+      "position": "WR",
+      "gated": 5.77,
+      "actual": 25.6
     },
     {
       "baseline": 5.36,
@@ -60470,6 +64624,26 @@
       "actual": 21.3
     },
     {
+      "baseline": 6.13,
+      "shipped": 4.87,
+      "candidate": 4.87,
+      "low": 2.02,
+      "high": 7.72,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.0,
+        "injury_history": 0.7941,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4569682",
+      "week": 16,
+      "team": "NO",
+      "game_id": "401873148",
+      "position": "RB",
+      "gated": 2.98,
+      "actual": 23.7
+    },
+    {
       "baseline": 11.93,
       "shipped": 11.58,
       "candidate": 11.58,
@@ -60736,6 +64910,25 @@
       "actual": 4.9
     },
     {
+      "baseline": 12.27,
+      "shipped": 11.2,
+      "candidate": 11.2,
+      "low": 4.9,
+      "high": 17.5,
+      "signals": {
+        "age_curve": 0.94,
+        "injury_history": 0.9706,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4569987",
+      "week": 16,
+      "team": "PIT",
+      "game_id": "401873144",
+      "position": "RB",
+      "gated": 13.28,
+      "actual": 4.1
+    },
+    {
       "baseline": 3.13,
       "shipped": 2.1,
       "candidate": 2.1,
@@ -60831,6 +65024,27 @@
       "game_id": "401873136",
       "position": "TE",
       "gated": 3.17,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
+      "baseline": 3.59,
+      "shipped": 2.59,
+      "candidate": 2.59,
+      "low": 0.54,
+      "high": 4.64,
+      "signals": {
+        "age_curve": 0.775,
+        "indoor_outdoor": 1.02,
+        "injury_history": 0.9118,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4570037",
+      "week": 16,
+      "team": "LAR",
+      "game_id": "401873143",
+      "position": "TE",
+      "gated": 2.96,
       "actual": 0.0,
       "dnp": true
     },
@@ -61329,6 +65543,25 @@
       "actual": 0.0
     },
     {
+      "baseline": 2.9,
+      "shipped": 2.9,
+      "candidate": 2.9,
+      "low": 1.33,
+      "high": 4.47,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 1.0,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4573699",
+      "week": 16,
+      "team": "BUF",
+      "game_id": "401873142",
+      "position": "TE",
+      "gated": 2.9,
+      "actual": 0.0
+    },
+    {
       "baseline": 7.34,
       "shipped": 6.97,
       "candidate": 6.97,
@@ -61599,6 +65832,25 @@
       "actual": 1.4
     },
     {
+      "baseline": 7.83,
+      "shipped": 7.83,
+      "candidate": 7.83,
+      "low": 3.95,
+      "high": 11.71,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 1.0,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4575131",
+      "week": 16,
+      "team": "WAS",
+      "game_id": "401873147",
+      "position": "RB",
+      "gated": 7.83,
+      "actual": 21.2
+    },
+    {
       "baseline": 7.47,
       "shipped": 6.35,
       "candidate": 6.35,
@@ -61844,6 +66096,25 @@
       "position": "TE",
       "gated": 7.4,
       "actual": 8.0
+    },
+    {
+      "baseline": 7.35,
+      "shipped": 6.25,
+      "candidate": 6.25,
+      "low": 1.82,
+      "high": 10.68,
+      "signals": {
+        "age_curve": 0.85,
+        "injury_history": 1.0,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4576297",
+      "week": 16,
+      "team": "SEA",
+      "game_id": "401873143",
+      "position": "TE",
+      "gated": 8.71,
+      "actual": 10.3
     },
     {
       "baseline": 3.55,
@@ -62119,6 +66390,27 @@
       "dnp": true
     },
     {
+      "baseline": 3.63,
+      "shipped": 3.69,
+      "candidate": 3.69,
+      "low": 2.03,
+      "high": 5.35,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.015,
+        "injury_history": 1.0,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4586312",
+      "week": 16,
+      "team": "HOU",
+      "game_id": "401873140",
+      "position": "WR",
+      "gated": 3.63,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
       "baseline": 9.91,
       "shipped": 7.23,
       "candidate": 7.23,
@@ -62383,6 +66675,26 @@
       "position": "TE",
       "gated": 8.44,
       "actual": 1.7
+    },
+    {
+      "baseline": 8.67,
+      "shipped": 6.45,
+      "candidate": 6.45,
+      "low": 1.33,
+      "high": 11.56,
+      "signals": {
+        "age_curve": 0.775,
+        "indoor_outdoor": 1.02,
+        "injury_history": 0.9412,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4595342",
+      "week": 16,
+      "team": "LAC",
+      "game_id": "401873150",
+      "position": "TE",
+      "gated": 7.65,
+      "actual": 4.8
     },
     {
       "baseline": 14.97,
@@ -63070,6 +67382,26 @@
       "dnp": true
     },
     {
+      "baseline": 0.0,
+      "shipped": 0.0,
+      "candidate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.8971,
+        "injury_status": 0.9
+      },
+      "gsis_id": "espn-4596448",
+      "week": 16,
+      "team": "TB",
+      "game_id": "401873146",
+      "position": "RB",
+      "gated": 0.0,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
       "baseline": 3.48,
       "shipped": 3.48,
       "candidate": 3.48,
@@ -63347,6 +67679,26 @@
       "dnp": true
     },
     {
+      "baseline": 3.93,
+      "shipped": 3.93,
+      "candidate": 3.93,
+      "low": 1.98,
+      "high": 5.88,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 1.0,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4596602",
+      "week": 16,
+      "team": "KC",
+      "game_id": "401873153",
+      "position": "RB",
+      "gated": 3.93,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
       "baseline": 5.09,
       "shipped": 4.71,
       "candidate": 4.71,
@@ -63617,6 +67969,25 @@
       "actual": 6.9
     },
     {
+      "baseline": 4.65,
+      "shipped": 4.58,
+      "candidate": 4.58,
+      "low": 2.52,
+      "high": 6.64,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9853,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4597500",
+      "week": 16,
+      "team": "NYJ",
+      "game_id": "401873151",
+      "position": "WR",
+      "gated": 5.1,
+      "actual": 0.0
+    },
+    {
       "baseline": 7.39,
       "shipped": 4.85,
       "candidate": 4.85,
@@ -63863,6 +68234,25 @@
       "position": "WR",
       "gated": 3.47,
       "actual": 1.9
+    },
+    {
+      "baseline": 8.25,
+      "shipped": 6.07,
+      "candidate": 6.07,
+      "low": 2.79,
+      "high": 9.35,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.7353,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4597703",
+      "week": 16,
+      "team": "SEA",
+      "game_id": "401873143",
+      "position": "WR",
+      "gated": 3.88,
+      "actual": 0.0
     },
     {
       "baseline": 4.04,
@@ -64118,6 +68508,27 @@
       "dnp": true
     },
     {
+      "baseline": 4.71,
+      "shipped": 3.16,
+      "candidate": 3.16,
+      "low": 0.88,
+      "high": 5.44,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.0,
+        "injury_history": 0.7059,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-4599739",
+      "week": 16,
+      "team": "DAL",
+      "game_id": "401873154",
+      "position": "RB",
+      "gated": 1.93,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
       "baseline": 4.52,
       "shipped": 4.0,
       "candidate": 4.0,
@@ -64368,6 +68779,25 @@
       "actual": 21.4
     },
     {
+      "baseline": 4.95,
+      "shipped": 4.66,
+      "candidate": 4.66,
+      "low": 2.56,
+      "high": 6.76,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9412,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4600981",
+      "week": 16,
+      "team": "DEN",
+      "game_id": "401873142",
+      "position": "WR",
+      "gated": 4.37,
+      "actual": 27.1
+    },
+    {
       "baseline": 4.78,
       "shipped": 2.95,
       "candidate": 2.95,
@@ -64598,6 +69028,25 @@
       "position": "RB",
       "gated": 1.26,
       "actual": 12.2
+    },
+    {
+      "baseline": 4.86,
+      "shipped": 3.0,
+      "candidate": 3.0,
+      "low": 1.25,
+      "high": 4.76,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.6177,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4601080",
+      "week": 16,
+      "team": "CLE",
+      "game_id": "401873149",
+      "position": "RB",
+      "gated": 1.14,
+      "actual": 1.4
     },
     {
       "baseline": 3.05,
@@ -64834,6 +69283,46 @@
       "gated": 2.91,
       "actual": 0.0,
       "dnp": true
+    },
+    {
+      "baseline": 3.19,
+      "shipped": 2.85,
+      "candidate": 2.85,
+      "low": 1.18,
+      "high": 4.52,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9412,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-4602667",
+      "week": 16,
+      "team": "WAS",
+      "game_id": "401873147",
+      "position": "WR",
+      "gated": 2.81,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
+      "baseline": 2.86,
+      "shipped": 2.86,
+      "candidate": 2.86,
+      "low": 1.57,
+      "high": 4.15,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.03,
+        "injury_history": 0.9706,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4603186",
+      "week": 16,
+      "team": "LV",
+      "game_id": "401873152",
+      "position": "WR",
+      "gated": 2.69,
+      "actual": 0.0
     },
     {
       "baseline": 8.35,
@@ -65107,6 +69596,25 @@
       "actual": 12.9
     },
     {
+      "baseline": 8.38,
+      "shipped": 8.38,
+      "candidate": 8.38,
+      "low": 4.23,
+      "high": 12.53,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 1.0,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4608686",
+      "week": 16,
+      "team": "CHI",
+      "game_id": "401873141",
+      "position": "RB",
+      "gated": 8.38,
+      "actual": 8.3
+    },
+    {
       "baseline": 5.26,
       "shipped": 5.11,
       "candidate": 5.11,
@@ -65371,6 +69879,25 @@
       "position": "WR",
       "gated": 5.4,
       "actual": 4.3
+    },
+    {
+      "baseline": 6.02,
+      "shipped": 5.84,
+      "candidate": 5.84,
+      "low": 3.21,
+      "high": 8.47,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9706,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4608810",
+      "week": 16,
+      "team": "TB",
+      "game_id": "401873146",
+      "position": "WR",
+      "gated": 5.66,
+      "actual": 0.6
     },
     {
       "baseline": 13.27,
@@ -65642,6 +70169,26 @@
       "actual": 4.3
     },
     {
+      "baseline": 11.67,
+      "shipped": 11.67,
+      "candidate": 11.67,
+      "low": 6.42,
+      "high": 16.92,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.03,
+        "injury_history": 0.9706,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4612826",
+      "week": 16,
+      "team": "LAC",
+      "game_id": "401873150",
+      "position": "WR",
+      "gated": 9.89,
+      "actual": 10.2
+    },
+    {
       "baseline": 2.87,
       "shipped": 2.7,
       "candidate": 2.7,
@@ -65869,6 +70416,25 @@
       "position": "WR",
       "gated": 2.69,
       "actual": 3.3
+    },
+    {
+      "baseline": 2.97,
+      "shipped": 2.97,
+      "candidate": 2.97,
+      "low": 1.63,
+      "high": 4.3,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 1.0,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4613202",
+      "week": 16,
+      "team": "NE",
+      "game_id": "401873151",
+      "position": "WR",
+      "gated": 2.97,
+      "actual": 0.0
     },
     {
       "baseline": 7.29,
@@ -66136,6 +70702,25 @@
       "position": "WR",
       "gated": 6.27,
       "actual": 11.3
+    },
+    {
+      "baseline": 7.31,
+      "shipped": 6.06,
+      "candidate": 6.06,
+      "low": 2.92,
+      "high": 9.2,
+      "signals": {
+        "age_curve": 0.94,
+        "injury_history": 0.8823,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4635008",
+      "week": 16,
+      "team": "BUF",
+      "game_id": "401873142",
+      "position": "WR",
+      "gated": 5.43,
+      "actual": 2.2
     },
     {
       "baseline": 3.88,
@@ -66406,6 +70991,25 @@
       "actual": 3.6
     },
     {
+      "baseline": 3.86,
+      "shipped": 3.18,
+      "candidate": 3.18,
+      "low": 0.89,
+      "high": 5.47,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.8677,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-4682745",
+      "week": 16,
+      "team": "MIA",
+      "game_id": "401873150",
+      "position": "RB",
+      "gated": 2.87,
+      "actual": 1.3
+    },
+    {
       "baseline": 8.93,
       "shipped": 8.02,
       "candidate": 8.02,
@@ -66672,6 +71276,344 @@
       "actual": 2.2
     },
     {
+      "baseline": 9.28,
+      "shipped": 8.34,
+      "candidate": 8.34,
+      "low": 4.02,
+      "high": 12.66,
+      "signals": {
+        "age_curve": 0.94,
+        "injury_history": 0.9559,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4683062",
+      "week": 16,
+      "team": "KC",
+      "game_id": "401873153",
+      "position": "WR",
+      "gated": 6.74,
+      "actual": 0.2
+    },
+    {
+      "baseline": 5.93,
+      "shipped": 3.16,
+      "candidate": 3.16,
+      "low": 1.25,
+      "high": 5.06,
+      "signals": {
+        "age_curve": 0.824,
+        "injury_history": 0.6471,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4683423",
+      "week": 1,
+      "team": "IND",
+      "game_id": "401872659",
+      "position": "QB",
+      "gated": 1.74,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
+      "baseline": 0.0,
+      "shipped": 0.0,
+      "candidate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "signals": {
+        "age_curve": 0.868,
+        "injury_history": 0.6471,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4683423",
+      "week": 2,
+      "team": "IND",
+      "game_id": "401872945",
+      "position": "QB",
+      "gated": 0.0,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
+      "baseline": 0.0,
+      "shipped": 0.0,
+      "candidate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "signals": {
+        "age_curve": 0.868,
+        "injury_history": 0.6471,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4683423",
+      "week": 3,
+      "team": "IND",
+      "game_id": "401872951",
+      "position": "QB",
+      "gated": 0.0,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
+      "baseline": 0.0,
+      "shipped": 0.0,
+      "candidate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "signals": {
+        "age_curve": 0.868,
+        "injury_history": 0.6471,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4683423",
+      "week": 4,
+      "team": "IND",
+      "game_id": "401872965",
+      "position": "QB",
+      "gated": 0.0,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
+      "baseline": 0.0,
+      "shipped": 0.0,
+      "candidate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "signals": {
+        "age_curve": 0.868,
+        "injury_history": 0.6471,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4683423",
+      "week": 5,
+      "team": "IND",
+      "game_id": "401872985",
+      "position": "QB",
+      "gated": 0.0,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
+      "baseline": 0.0,
+      "shipped": 0.0,
+      "candidate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "signals": {
+        "age_curve": 0.868,
+        "injury_history": 0.6471,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4683423",
+      "week": 6,
+      "team": "IND",
+      "game_id": "401873003",
+      "position": "QB",
+      "gated": 0.0,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
+      "baseline": 0.0,
+      "shipped": 0.0,
+      "candidate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "signals": {
+        "age_curve": 0.868,
+        "injury_history": 0.6471,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4683423",
+      "week": 7,
+      "team": "IND",
+      "game_id": "401873014",
+      "position": "QB",
+      "gated": 0.0,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
+      "baseline": 0.0,
+      "shipped": 0.0,
+      "candidate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "signals": {
+        "age_curve": 0.868,
+        "injury_history": 0.6471,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4683423",
+      "week": 8,
+      "team": "IND",
+      "game_id": "401873028",
+      "position": "QB",
+      "gated": 0.0,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
+      "baseline": 0.0,
+      "shipped": 0.0,
+      "candidate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "signals": {
+        "age_curve": 0.868,
+        "injury_history": 0.6471,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4683423",
+      "week": 9,
+      "team": "IND",
+      "game_id": "401873040",
+      "position": "QB",
+      "gated": 0.0,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
+      "baseline": 0.0,
+      "shipped": 0.0,
+      "candidate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "signals": {
+        "age_curve": 0.868,
+        "injury_history": 0.6471,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4683423",
+      "week": 10,
+      "team": "IND",
+      "game_id": "401873059",
+      "position": "QB",
+      "gated": 0.0,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
+      "baseline": 0.0,
+      "shipped": 0.0,
+      "candidate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "signals": {
+        "age_curve": 0.868,
+        "injury_history": 0.6471,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4683423",
+      "week": 11,
+      "team": "IND",
+      "game_id": "401873066",
+      "position": "QB",
+      "gated": 0.0,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
+      "baseline": 0.0,
+      "shipped": 0.0,
+      "candidate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "signals": {
+        "age_curve": 0.868,
+        "injury_history": 0.6471,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4683423",
+      "week": 12,
+      "team": "IND",
+      "game_id": "401873088",
+      "position": "QB",
+      "gated": 0.0,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
+      "baseline": 0.0,
+      "shipped": 0.0,
+      "candidate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "signals": {
+        "age_curve": 0.868,
+        "injury_history": 0.6471,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4683423",
+      "week": 14,
+      "team": "IND",
+      "game_id": "401873114",
+      "position": "QB",
+      "gated": 0.0,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
+      "baseline": 0.0,
+      "shipped": 0.0,
+      "candidate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "signals": {
+        "age_curve": 0.868,
+        "injury_history": 0.6471,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4683423",
+      "week": 15,
+      "team": "IND",
+      "game_id": "401873131",
+      "position": "QB",
+      "gated": 0.0,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
+      "baseline": 0.0,
+      "shipped": 0.0,
+      "candidate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "signals": {
+        "age_curve": 0.868,
+        "indoor_outdoor": 1.015,
+        "injury_history": 0.6471,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4683423",
+      "week": 16,
+      "team": "IND",
+      "game_id": "401873145",
+      "position": "QB",
+      "gated": 0.0,
+      "actual": 0.48
+    },
+    {
+      "baseline": 4.1,
+      "shipped": 3.15,
+      "candidate": 3.15,
+      "low": 1.13,
+      "high": 5.17,
+      "signals": {
+        "age_curve": 0.95,
+        "injury_history": 0.8088,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4685247",
+      "week": 16,
+      "team": "NYJ",
+      "game_id": "401873151",
+      "position": "RB",
+      "gated": 0.87,
+      "actual": 20.0
+    },
+    {
       "baseline": 7.77,
       "shipped": 6.11,
       "candidate": 6.11,
@@ -66936,6 +71878,25 @@
       "position": "WR",
       "gated": 6.76,
       "actual": 21.2
+    },
+    {
+      "baseline": 8.5,
+      "shipped": 7.52,
+      "candidate": 7.52,
+      "low": 3.63,
+      "high": 11.41,
+      "signals": {
+        "age_curve": 0.94,
+        "injury_history": 0.9412,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4685278",
+      "week": 16,
+      "team": "CHI",
+      "game_id": "401873141",
+      "position": "WR",
+      "gated": 7.5,
+      "actual": 5.2
     },
     {
       "baseline": 3.9,
@@ -67321,6 +72282,26 @@
       "actual": 8.6
     },
     {
+      "baseline": 15.1,
+      "shipped": 11.55,
+      "candidate": 11.55,
+      "low": 4.79,
+      "high": 18.31,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.0,
+        "injury_history": 0.7647,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4685382",
+      "week": 16,
+      "team": "LAC",
+      "game_id": "401873150",
+      "position": "RB",
+      "gated": 8.0,
+      "actual": 10.8
+    },
+    {
       "baseline": 8.8,
       "shipped": 5.84,
       "candidate": 5.84,
@@ -67566,6 +72547,26 @@
       "position": "WR",
       "gated": 3.69,
       "actual": 1.6
+    },
+    {
+      "baseline": 9.54,
+      "shipped": 6.01,
+      "candidate": 6.01,
+      "low": 1.55,
+      "high": 10.47,
+      "signals": {
+        "age_curve": 0.94,
+        "injury_history": 0.7059,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-4685415",
+      "week": 16,
+      "team": "JAX",
+      "game_id": "401873154",
+      "position": "WR",
+      "gated": 3.93,
+      "actual": 0.0,
+      "dnp": true
     },
     {
       "baseline": 12.87,
@@ -67832,6 +72833,25 @@
       "position": "WR",
       "gated": 11.86,
       "actual": 34.1
+    },
+    {
+      "baseline": 12.88,
+      "shipped": 12.11,
+      "candidate": 12.11,
+      "low": 5.84,
+      "high": 18.38,
+      "signals": {
+        "age_curve": 0.94,
+        "injury_history": 1.0,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4685472",
+      "week": 16,
+      "team": "CAR",
+      "game_id": "401873144",
+      "position": "WR",
+      "gated": 12.88,
+      "actual": 21.7
     },
     {
       "baseline": 11.4,
@@ -68103,6 +73123,25 @@
       "dnp": true
     },
     {
+      "baseline": 11.82,
+      "shipped": 10.24,
+      "candidate": 10.24,
+      "low": 3.79,
+      "high": 16.69,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9118,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-4685702",
+      "week": 16,
+      "team": "CLE",
+      "game_id": "401873149",
+      "position": "RB",
+      "gated": 9.74,
+      "actual": 5.0
+    },
+    {
       "baseline": 13.66,
       "shipped": 11.85,
       "candidate": 11.85,
@@ -68367,6 +73406,25 @@
       "position": "QB",
       "gated": 11.72,
       "actual": 30.5
+    },
+    {
+      "baseline": 13.26,
+      "shipped": 11.5,
+      "candidate": 11.5,
+      "low": 6.74,
+      "high": 16.26,
+      "signals": {
+        "age_curve": 0.912,
+        "injury_history": 0.951,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4685720",
+      "week": 16,
+      "team": "CAR",
+      "game_id": "401873144",
+      "position": "QB",
+      "gated": 12.39,
+      "actual": 13.28
     },
     {
       "baseline": 4.18,
@@ -68635,6 +73693,26 @@
       "actual": 6.4
     },
     {
+      "baseline": 3.92,
+      "shipped": 3.9,
+      "candidate": 3.9,
+      "low": 2.14,
+      "high": 5.65,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.015,
+        "injury_history": 0.9804,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4686422",
+      "week": 16,
+      "team": "HOU",
+      "game_id": "401873140",
+      "position": "WR",
+      "gated": 5.21,
+      "actual": 3.5
+    },
+    {
       "baseline": 5.54,
       "shipped": 5.11,
       "candidate": 5.11,
@@ -68882,6 +73960,25 @@
       "position": "WR",
       "gated": 5.91,
       "actual": 0.0
+    },
+    {
+      "baseline": 6.62,
+      "shipped": 6.43,
+      "candidate": 6.43,
+      "low": 3.54,
+      "high": 9.32,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9706,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4686472",
+      "week": 16,
+      "team": "DEN",
+      "game_id": "401873142",
+      "position": "WR",
+      "gated": 5.43,
+      "actual": 3.5
     },
     {
       "baseline": 3.96,
@@ -69153,6 +74250,27 @@
       "dnp": true
     },
     {
+      "baseline": 3.86,
+      "shipped": 3.78,
+      "candidate": 3.78,
+      "low": 1.57,
+      "high": 5.99,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.03,
+        "injury_history": 1.0,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-4686612",
+      "week": 16,
+      "team": "LAC",
+      "game_id": "401873150",
+      "position": "WR",
+      "gated": 3.86,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
       "baseline": 5.84,
       "shipped": 4.82,
       "candidate": 4.82,
@@ -69419,6 +74537,25 @@
       "actual": 15.6
     },
     {
+      "baseline": 5.79,
+      "shipped": 4.78,
+      "candidate": 4.78,
+      "low": 1.39,
+      "high": 8.17,
+      "signals": {
+        "age_curve": 0.85,
+        "injury_history": 0.9706,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4686728",
+      "week": 16,
+      "team": "TEN",
+      "game_id": "401873152",
+      "position": "TE",
+      "gated": 5.45,
+      "actual": 1.7
+    },
+    {
       "baseline": 12.8,
       "shipped": 11.11,
       "candidate": 11.11,
@@ -69683,6 +74820,25 @@
       "position": "QB",
       "gated": 11.62,
       "actual": 18.76
+    },
+    {
+      "baseline": 13.5,
+      "shipped": 11.72,
+      "candidate": 11.72,
+      "low": 6.29,
+      "high": 17.15,
+      "signals": {
+        "age_curve": 0.868,
+        "injury_history": 1.0,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4688380",
+      "week": 16,
+      "team": "TEN",
+      "game_id": "401873152",
+      "position": "QB",
+      "gated": 13.5,
+      "actual": 8.5
     },
     {
       "baseline": 9.86,
@@ -69968,6 +75124,25 @@
       "position": "WR",
       "gated": 8.18,
       "actual": 1.6
+    },
+    {
+      "baseline": 10.48,
+      "shipped": 10.07,
+      "candidate": 10.07,
+      "low": 5.54,
+      "high": 14.6,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9608,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4688813",
+      "week": 16,
+      "team": "KC",
+      "game_id": "401873153",
+      "position": "WR",
+      "gated": 8.37,
+      "actual": 6.2
     },
     {
       "baseline": 19.55,
@@ -70515,6 +75690,26 @@
       "actual": 0.0
     },
     {
+      "baseline": 3.76,
+      "shipped": 3.7,
+      "candidate": 3.7,
+      "low": 1.87,
+      "high": 5.53,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9853,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4695404",
+      "week": 16,
+      "team": "NYJ",
+      "game_id": "401873151",
+      "position": "RB",
+      "gated": 4.07,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
       "baseline": 8.57,
       "shipped": 7.06,
       "candidate": 7.06,
@@ -70780,6 +75975,25 @@
       "position": "WR",
       "gated": 5.07,
       "actual": 4.8
+    },
+    {
+      "baseline": 8.59,
+      "shipped": 7.07,
+      "candidate": 7.07,
+      "low": 3.25,
+      "high": 10.89,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.8236,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4695883",
+      "week": 16,
+      "team": "CAR",
+      "game_id": "401873144",
+      "position": "WR",
+      "gated": 5.51,
+      "actual": 14.8
     },
     {
       "baseline": 3.21,
@@ -71431,6 +76645,25 @@
       "actual": 5.4
     },
     {
+      "baseline": 9.27,
+      "shipped": 9.2,
+      "candidate": 9.2,
+      "low": 4.65,
+      "high": 13.75,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9927,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4697815",
+      "week": 16,
+      "team": "WAS",
+      "game_id": "401873147",
+      "position": "RB",
+      "gated": 7.98,
+      "actual": 3.2
+    },
+    {
       "baseline": 4.69,
       "shipped": 4.02,
       "candidate": 4.02,
@@ -71695,6 +76928,25 @@
       "position": "WR",
       "gated": 4.18,
       "actual": 8.4
+    },
+    {
+      "baseline": 4.83,
+      "shipped": 4.14,
+      "candidate": 4.14,
+      "low": 2.0,
+      "high": 6.28,
+      "signals": {
+        "age_curve": 0.94,
+        "injury_history": 0.9118,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4701936",
+      "week": 16,
+      "team": "GB",
+      "game_id": "401873141",
+      "position": "WR",
+      "gated": 3.98,
+      "actual": 16.5
     },
     {
       "baseline": 2.98,
@@ -71965,6 +77217,25 @@
       "dnp": true
     },
     {
+      "baseline": 3.22,
+      "shipped": 2.91,
+      "candidate": 2.91,
+      "low": 0.91,
+      "high": 4.91,
+      "signals": {
+        "age_curve": 0.95,
+        "injury_history": 1.0,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-4711533",
+      "week": 16,
+      "team": "MIA",
+      "game_id": "401873150",
+      "position": "RB",
+      "gated": 3.22,
+      "actual": 15.8
+    },
+    {
       "baseline": 4.0,
       "shipped": 3.61,
       "candidate": 3.61,
@@ -72213,6 +77484,27 @@
       "game_id": "401873118",
       "position": "RB",
       "gated": 1.93,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
+      "baseline": 4.65,
+      "shipped": 4.19,
+      "candidate": 4.19,
+      "low": 2.12,
+      "high": 6.26,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.0,
+        "injury_history": 0.902,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4722893",
+      "week": 16,
+      "team": "LAC",
+      "game_id": "401873150",
+      "position": "RB",
+      "gated": 1.85,
       "actual": 0.0,
       "dnp": true
     },
@@ -72486,6 +77778,25 @@
       "dnp": true
     },
     {
+      "baseline": 10.02,
+      "shipped": 6.81,
+      "candidate": 6.81,
+      "low": 0.83,
+      "high": 12.79,
+      "signals": {
+        "age_curve": 0.7,
+        "injury_history": 0.9706,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4723086",
+      "week": 16,
+      "team": "CHI",
+      "game_id": "401873141",
+      "position": "TE",
+      "gated": 9.43,
+      "actual": 5.2
+    },
+    {
       "baseline": 7.24,
       "shipped": 4.47,
       "candidate": 4.47,
@@ -72754,6 +78065,25 @@
       "actual": 13.7
     },
     {
+      "baseline": 6.95,
+      "shipped": 4.29,
+      "candidate": 4.29,
+      "low": 0.53,
+      "high": 8.05,
+      "signals": {
+        "age_curve": 0.7,
+        "injury_history": 0.8823,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4808766",
+      "week": 16,
+      "team": "NYJ",
+      "game_id": "401873151",
+      "position": "TE",
+      "gated": 5.31,
+      "actual": 3.5
+    },
+    {
       "baseline": 3.34,
       "shipped": 2.85,
       "candidate": 2.85,
@@ -73018,6 +78348,26 @@
       "game_id": "401873130",
       "position": "WR",
       "gated": 3.32,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
+      "baseline": 3.36,
+      "shipped": 2.87,
+      "candidate": 2.87,
+      "low": 1.19,
+      "high": 4.55,
+      "signals": {
+        "age_curve": 0.88,
+        "injury_history": 0.9706,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4808839",
+      "week": 16,
+      "team": "CLE",
+      "game_id": "401873149",
+      "position": "WR",
+      "gated": 3.16,
       "actual": 0.0,
       "dnp": true
     },
@@ -73290,6 +78640,25 @@
       "actual": 13.9
     },
     {
+      "baseline": 5.95,
+      "shipped": 5.32,
+      "candidate": 5.32,
+      "low": 1.97,
+      "high": 8.67,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.9412,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-4882093",
+      "week": 16,
+      "team": "JAX",
+      "game_id": "401873154",
+      "position": "RB",
+      "gated": 5.25,
+      "actual": 11.5
+    },
+    {
       "baseline": 7.12,
       "shipped": 6.5,
       "candidate": 6.5,
@@ -73556,6 +78925,25 @@
       "actual": 19.0
     },
     {
+      "baseline": 7.97,
+      "shipped": 7.27,
+      "candidate": 7.27,
+      "low": 3.51,
+      "high": 11.03,
+      "signals": {
+        "age_curve": 0.94,
+        "injury_history": 0.9706,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4883647",
+      "week": 16,
+      "team": "TEN",
+      "game_id": "401873152",
+      "position": "WR",
+      "gated": 7.5,
+      "actual": 7.2
+    },
+    {
       "baseline": 5.46,
       "shipped": 4.92,
       "candidate": 4.92,
@@ -73805,6 +79193,25 @@
       "position": "RB",
       "gated": 5.28,
       "actual": 11.6
+    },
+    {
+      "baseline": 5.54,
+      "shipped": 5.0,
+      "candidate": 5.0,
+      "low": 2.53,
+      "high": 7.48,
+      "signals": {
+        "age_curve": 1.0,
+        "injury_history": 0.902,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4887558",
+      "week": 16,
+      "team": "SEA",
+      "game_id": "401873143",
+      "position": "RB",
+      "gated": 5.52,
+      "actual": 13.9
     },
     {
       "baseline": 8.33,
@@ -74084,6 +79491,26 @@
       "actual": 1.9
     },
     {
+      "baseline": 0.0,
+      "shipped": 0.0,
+      "candidate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "signals": {
+        "age_curve": 0.824,
+        "injury_history": 0.6177,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-4889929",
+      "week": 16,
+      "team": "JAX",
+      "game_id": "401873154",
+      "position": "QB",
+      "gated": 0.0,
+      "actual": 0.0,
+      "dnp": true
+    },
+    {
       "baseline": 13.77,
       "shipped": 12.43,
       "candidate": 12.43,
@@ -74348,6 +79775,26 @@
       "position": "RB",
       "gated": 13.7,
       "actual": 22.5
+    },
+    {
+      "baseline": 14.53,
+      "shipped": 14.53,
+      "candidate": 14.53,
+      "low": 7.34,
+      "high": 21.72,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.0,
+        "injury_history": 1.0,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-4890973",
+      "week": 16,
+      "team": "LV",
+      "game_id": "401873152",
+      "position": "RB",
+      "gated": 14.53,
+      "actual": 25.7
     },
     {
       "baseline": 5.49,
@@ -74621,6 +80068,25 @@
       "actual": 8.2
     },
     {
+      "baseline": 5.59,
+      "shipped": 5.0,
+      "candidate": 5.0,
+      "low": 2.24,
+      "high": 7.76,
+      "signals": {
+        "age_curve": 0.95,
+        "injury_history": 0.9412,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-5081397",
+      "week": 16,
+      "team": "CLE",
+      "game_id": "401873149",
+      "position": "RB",
+      "gated": 4.93,
+      "actual": 8.6
+    },
+    {
       "baseline": 11.55,
       "shipped": 7.85,
       "candidate": 7.85,
@@ -74887,6 +80353,25 @@
       "actual": 18.4
     },
     {
+      "baseline": 10.33,
+      "shipped": 6.67,
+      "candidate": 6.67,
+      "low": 0.33,
+      "high": 13.01,
+      "signals": {
+        "age_curve": 0.7,
+        "injury_history": 0.9706,
+        "injury_status": 0.95
+      },
+      "gsis_id": "espn-5083076",
+      "week": 16,
+      "team": "CLE",
+      "game_id": "401873149",
+      "position": "TE",
+      "gated": 9.73,
+      "actual": 10.9
+    },
+    {
       "baseline": 5.24,
       "shipped": 4.7,
       "candidate": 4.7,
@@ -75151,6 +80636,26 @@
       "position": "WR",
       "gated": 6.6,
       "actual": 8.2
+    },
+    {
+      "baseline": 5.46,
+      "shipped": 4.97,
+      "candidate": 4.97,
+      "low": 2.73,
+      "high": 7.2,
+      "signals": {
+        "age_curve": 1.0,
+        "indoor_outdoor": 1.015,
+        "injury_history": 0.8971,
+        "injury_status": 1.0
+      },
+      "gsis_id": "espn-5083754",
+      "week": 16,
+      "team": "DAL",
+      "game_id": "401873154",
+      "position": "WR",
+      "gated": 6.9,
+      "actual": 0.0
     },
     {
       "baseline": 4.6,
@@ -75612,6 +81117,7 @@
   "grading_policy": "fixture_bound_estimates_v1",
   "withheld": {
     "identity_unverified": 241,
+    "incomplete_event_stats": 19,
     "late_estimate": 17,
     "no_scheduled_game": 293,
     "player_game_mismatch": 3,
