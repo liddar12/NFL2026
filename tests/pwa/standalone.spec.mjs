@@ -403,3 +403,33 @@ test.describe('installed (standalone) PWA experience', () => {
     expect(ready).toBe(true);
   });
 });
+
+// Use the existing real --app fixture. Running a second standalone window
+// in another worker can background the first and pause animation frames.
+test('Duo Home Screen launch, unfold and relaunch keep the saved preference', async ({ page }) => {
+  const { key, closed, landscape, layout, checkGeometry } = await import('../web/duo_helpers.mjs');
+  const cdp = await page.context().newCDPSession(page);
+  const resize = viewport => cdp.send('Emulation.setDeviceMetricsOverride',
+    { ...viewport, deviceScaleFactor: 3, mobile: true });
+  const standalone = () => page.evaluate(() => matchMedia('(display-mode: standalone)').matches
+    && devicePixelRatio === 3 && navigator.maxTouchPoints > 0);
+  await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true });
+  await resize(closed);
+  await page.evaluate(k => localStorage.setItem(k, JSON.stringify({ mode: 'auto', posture: 'auto' })), key);
+  await page.reload();
+  expect(await standalone()).toBe(true);
+  await layout(page, 'closed', 'single');
+  await expect(page.locator('.card.game').first()).toBeVisible();
+  await checkGeometry(page);
+
+  const view = await page.locator('#view').elementHandle();
+  await resize(landscape);
+  await layout(page, 'open', 'columns');
+  expect(await view.evaluate(node => node === document.getElementById('view'))).toBe(true);
+  await page.reload();
+  expect(await standalone()).toBe(true);
+  await layout(page, 'open', 'columns');
+  await expect(page.locator('.duo-row').first()).toBeVisible();
+  await expect(page.locator('html')).toHaveAttribute('data-duo-rail', '');
+  await checkGeometry(page);
+});
