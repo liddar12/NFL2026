@@ -151,6 +151,7 @@ jobs:
       recovery_held_count: ${{ steps.select.outputs.recovery_held_count }}
       unverified_count: ${{ steps.select.outputs.unverified_count }}
       verified_empty_count: ${{ steps.select.outputs.verified_empty_count }}
+      deferred_count: ${{ steps.select.outputs.deferred_count }}
     steps:
       - name: Checkout trusted main source
         uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
@@ -279,6 +280,7 @@ jobs:
           RECOVERY_HELD_COUNT: ${{ needs.select-scoped-outcomes.outputs.recovery_held_count }}
           UNVERIFIED_COUNT: ${{ needs.select-scoped-outcomes.outputs.unverified_count }}
           VERIFIED_EMPTY_COUNT: ${{ needs.select-scoped-outcomes.outputs.verified_empty_count }}
+          DEFERRED_COUNT: ${{ needs.select-scoped-outcomes.outputs.deferred_count }}
           SCOPED_RESULT: ${{ needs.scoped-outcomes.result }}
         run: |
           fail() {
@@ -288,13 +290,13 @@ jobs:
           }
           failed=0
           echo '### SelfLearning · Final games' >> "$GITHUB_STEP_SUMMARY"
-          for count in "$SELECTED_COUNT" "$FRESH_COUNT" "$RECOVERY_COUNT" "$RECOVERY_HELD_COUNT" "$UNVERIFIED_COUNT" "$VERIFIED_EMPTY_COUNT"; do
+          for count in "$SELECTED_COUNT" "$FRESH_COUNT" "$RECOVERY_COUNT" "$RECOVERY_HELD_COUNT" "$UNVERIFIED_COUNT" "$VERIFIED_EMPTY_COUNT" "$DEFERRED_COUNT"; do
             if [[ ! "$count" =~ ^(0|[1-9][0-9]?)$ ]]; then
               fail "Missing or malformed selection counts. Check the selection step."
               exit 1
             fi
           done
-          reviewed=$((SELECTED_COUNT + RECOVERY_HELD_COUNT + UNVERIFIED_COUNT + VERIFIED_EMPTY_COUNT))
+          reviewed=$((SELECTED_COUNT + RECOVERY_HELD_COUNT + UNVERIFIED_COUNT + VERIFIED_EMPTY_COUNT + DEFERRED_COUNT))
           if (( SELECTED_COUNT != FRESH_COUNT + RECOVERY_COUNT || reviewed > 48 )); then
             fail "Inconsistent game counts. Check the selection step."
             exit 1
@@ -303,6 +305,10 @@ jobs:
             echo "Reviewed $reviewed finals. Selected $SELECTED_COUNT ($FRESH_COUNT fresh, $RECOVERY_COUNT saved)."
             echo
             echo "Held recoveries $RECOVERY_HELD_COUNT · Unverified finals $UNVERIFIED_COUNT"
+            if (( DEFERRED_COUNT )); then
+              echo
+              echo "Deferred $DEFERRED_COUNT first captures pending nflverse evidence. See the selection summary for game IDs."
+            fi
             if (( VERIFIED_EMPTY_COUNT )); then
               echo
               echo "**Coverage warning** — $VERIFIED_EMPTY_COUNT finals reported no_supported_membership and added zero grades. See the selection summary for game IDs."

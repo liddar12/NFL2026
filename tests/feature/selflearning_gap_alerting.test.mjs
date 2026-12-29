@@ -179,21 +179,31 @@ test('the workflow keeps quiet windows green, counts verified gaps and fails clo
   const source = workflow('outcomes');
   assert.match(source, /verified_empty_count: .*steps\.select\.outputs\.verified_empty_count/);
   assert.match(source, /VERIFIED_EMPTY_COUNT: .*needs\.select-scoped-outcomes\.outputs\.verified_empty_count/);
+  assert.match(source, /deferred_count: .*steps\.select\.outputs\.deferred_count/);
+  assert.match(source, /DEFERRED_COUNT: .*needs\.select-scoped-outcomes\.outputs\.deferred_count/);
   const summary = overrides => runStep(source.split('  summarize-scoped-outcomes:\n')[1], {
-    SELECTED_COUNT: '0', FRESH_COUNT: '0', RECOVERY_COUNT: '0', VERIFIED_EMPTY_COUNT: '0',
+    SELECTED_COUNT: '0', FRESH_COUNT: '0', RECOVERY_COUNT: '0', VERIFIED_EMPTY_COUNT: '0', DEFERRED_COUNT: '0',
     RECOVERY_HELD_COUNT: '0', UNVERIFIED_COUNT: '0', SCOPED_RESULT: 'skipped', ...overrides,
   });
   const quiet = summary({});
   assert.equal(quiet.status, 0);
   assert.doesNotMatch(quiet.note + quiet.log, /warning|::error::/i);
+  const deferred = summary({ DEFERRED_COUNT: '2' });
+  assert.equal(deferred.status, 0);
+  assert.match(deferred.note, /Reviewed 2 finals\. Selected 0/);
+  assert.match(deferred.note, /Deferred 2 first captures/);
+  assert.doesNotMatch(deferred.note + deferred.log, /warning|::error::|::notice::/i);
   const gap = summary({ VERIFIED_EMPTY_COUNT: '31' });
   assert.equal(gap.status, 0);
   assert.match(gap.note, /31 finals.*zero grades/);
   const mixed = { SELECTED_COUNT: '2', RECOVERY_COUNT: '1', FRESH_COUNT: '1', SCOPED_RESULT: 'success' };
-  assert.equal(summary({ ...mixed, VERIFIED_EMPTY_COUNT: '1' }).status, 0);
+  const slate = summary({ ...mixed, VERIFIED_EMPTY_COUNT: '1', DEFERRED_COUNT: '3' });
+  assert.equal(slate.status, 0);
+  assert.match(slate.note, /Reviewed 6 finals\. Selected 2/);
   for (const counts of [{ RECOVERY_HELD_COUNT: '1' }, { UNVERIFIED_COUNT: '1' },
     { ...mixed, SCOPED_RESULT: 'failure' }, { ...mixed, SCOPED_RESULT: 'skipped' },
     { SCOPED_RESULT: 'failure' }, { SELECTED_COUNT: '1' }, { VERIFIED_EMPTY_COUNT: '49' },
+    { ...mixed, DEFERRED_COUNT: '47' }, { DEFERRED_COUNT: '' },
     { VERIFIED_EMPTY_COUNT: '' }, { FRESH_COUNT: 'bad-input' }]) {
     const r = summary(counts);
     assert.equal(r.status, 1);

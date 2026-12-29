@@ -4,7 +4,7 @@ import sys
 
 def annotate(level, message):
     """Callers supply fixed text, validated codes and counts only."""
-    if level not in ("warning", "error"):
+    if level not in ("notice", "warning", "error"):
         raise ValueError("invalid_annotation_level")
     message = message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
     print(f"::{level}::SelfLearning {message}", file=sys.stderr, flush=True)
