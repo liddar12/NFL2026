@@ -29,6 +29,7 @@
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon-180.png" />
   <!-- Favicon (also silences the browser's /favicon.ico auto-request). -->
   <link rel="icon" type="image/png" href="/icons/icon-192.png" />
+  <link rel="preload" href="/app/display.js" as="script" />
 
   <!-- theme.css is the BASE styling layer (the Broadcast Gameday design
        system) that theme-hig.css overrides — see R34 below. No inline styles,
@@ -54,6 +55,10 @@
        setAttribute on documentElement cannot throw. theme.css remains the
        BASE LAYER that theme-hig.css overrides — see the link order above. -->
   <script>document.documentElement.setAttribute('data-theme', 'hig');</script>
+  <!-- Layout is independent of the always-on HIG theme. Apply a saved
+       opt-in before paint, even on a fresh Home Screen launch. -->
+  <script src="/app/display.js"></script>
+  <script>try { displayOptions.restore(); } catch { /* Standard layout. */ }</script>
 
   <!-- R25 — TEAM is DISCOVERABLE without being EXECUTED.
        app/views/players.js used to `import { cfgFromProfile } from './team.js'`
@@ -84,7 +89,15 @@
       <!-- R47 — which league's scoring every number is priced under; painted
            by main.js on boot, route change, and league sync. -->
       <div class="lg lg--none" id="league-chip">NO LEAGUE · STD PPR</div>
-      <div class="wk" id="week-chip">WK 1</div>
+      <div class="wk" id="week-chip">WK&nbsp;1</div>
+      <button type="button" class="wk" id="display-options" aria-label="Display options"
+              title="Display options" aria-haspopup="dialog">
+        <svg width="16" height="44" viewBox="0 0 20 20" fill="none" stroke="currentColor"
+             stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <rect x="1.5" y="3" width="17" height="14" rx="3"/>
+          <path d="M9 3v14M5 7h1m-1 3h1m-1 3h1"/>
+        </svg>
+      </button>
     </header>
 
     <!-- Pipeline health chip (honest degraded/stale reporting), painted by main.js. -->
@@ -124,6 +137,37 @@
       <a class="tab" href="#/grade" data-tab="grade">Grade</a>
     </nav>
   </div>
+
+  <template id="display-template">
+    <dialog class="card" id="display-sheet" aria-labelledby="display-heading">
+      <form method="dialog" class="team-col">
+        <header class="view-head">
+          <h2 class="view-title" id="display-heading">Display options</h2>
+          <button class="sort-chip" type="submit">Done</button>
+        </header>
+        <label class="lp-field">
+          <span class="view-sub">iPhone Duo layout</span>
+          <select class="ds-select lp-rsel" id="duo-mode" autofocus>
+            <option value="off">Off</option>
+            <option value="auto">Auto</option>
+          </select>
+        </label>
+        <label class="lp-field">
+          <span class="view-sub">Posture</span>
+          <select class="ds-select lp-rsel" id="duo-posture" disabled>
+            <option value="auto">Auto</option>
+            <option value="closed">Closed</option>
+            <option value="open">Open</option>
+            <option value="book">Book</option>
+            <option value="tabletop">Tabletop</option>
+          </select>
+        </label>
+        <p class="view-sub" id="duo-status" role="status"></p>
+        <p class="m-explain">Choose Book or Tabletop if your browser can’t detect a fold.</p>
+        <button type="button" class="sort-chip" id="duo-reset">Reset</button>
+      </form>
+    </dialog>
+  </template>
 
   <!-- App entry point. ES module (deferred), no bundler. It also registers the
        pure cache-purger service worker best-effort. -->

@@ -82,7 +82,7 @@ function wkBar(active) {
 /** Sync the topbar #week-chip with the selected week (lives outside #view). */
 function setTopbarWeek(week) {
   const chip = document.getElementById('week-chip');
-  if (chip) chip.textContent = `WK ${week}`;
+  if (chip) chip.textContent = `WK\u00a0${week}`;
 }
 
 /**
