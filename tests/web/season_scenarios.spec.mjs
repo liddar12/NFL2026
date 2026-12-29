@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test('unassigned flex slots stay in the simulation without a fictitious day or kickoff', async ({ page }) => {
+test('unassigned flex slots keep their simulation open when market prices arrive', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 780 });
   await page.clock.install({ time: new Date('2026-12-21T18:00Z') });
   const base = {
@@ -12,14 +12,28 @@ test('unassigned flex slots stay in the simulation without a fictitious day or k
   const games = [base, { ...base, game_id: '5678', kickoff_tbd: true, kickoff_utc: '2027-01-03T18:00Z' }];
   const mock = (file, json) => page.route('**/data/' + file + '.json*', r => r.fulfill({ json }));
   await mock('game_predictions', { season: 2026, week: 17, games });
-  await mock('review', { season: 2026, weeks: {} });
-  await mock('market_prices', { games: {} });
+  let reviewRequests = 0;
+  await page.route('**/data/review.json*', route => {
+    reviewRequests++;
+    return route.fulfill({ json: { season: 2026, weeks: {} } });
+  });
+  let releasePrices;
+  const pricesReady = new Promise(resolve => { releasePrices = resolve; });
+  await page.route('**/data/market_prices.json*', async route => {
+    await pricesReady;
+    await route.fulfill({ json: { games: { '5678': { kalshi: { home_prob: 0.55 } } } } });
+  });
   await page.goto('/#/');
   await expect(page.locator('.slate-day')).toHaveText(['DATE AND TIME TO BE ANNOUNCED']);
   await expect(page.locator('.g-time')).toHaveText(['KICKOFF TBD', 'KICKOFF TBD']);
   await expect(page.locator('.game-sim')).toHaveCount(2);
   await page.locator('.game-sim summary').first().click();
   await expect(page.getByText('Kickoff unconfirmed.', { exact: false }).first()).toBeVisible();
+  releasePrices();
+  await expect(page.locator('[data-game-id="5678"] + .mstrip')).toContainText('55.0%');
+  await expect(page.locator('.mstrip')).toHaveCount(1);
+  await expect(page.locator('.game-sim[open]')).toHaveCount(1);
+  expect(reviewRequests).toBe(1);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 

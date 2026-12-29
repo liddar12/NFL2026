@@ -20,7 +20,7 @@
  * here — that is render.js's job; this module orchestrates fetch -> paint.
  */
 
-import { getGamePredictions, getScheduleFull, getMarketPrices } from '../data.js';
+import { getGamePredictions, getScheduleFull, getMarketPrices, loadJson } from '../data.js';
 import {
   renderGameCard, renderMarketStrip, dayGroupKey, dayGroupLabel, kickoffPending,
 } from '../render.js';
@@ -111,6 +111,10 @@ export default async function mountSlate(el) {
     return;
   }
 
+  // Start the optional season review while the cards paint. The lazy reviewer
+  // shares this request through loadJson and can retry a missing file later.
+  loadJson('/data/review.json').catch(() => null);
+
   const defaultWeek = data.week != null ? Number(data.week) : 1;
   const season = data.season != null ? data.season : '';
   let active = defaultWeek;
@@ -151,6 +155,8 @@ export default async function mountSlate(el) {
     }
   }
 
+  const marketStrip = game => renderMarketStrip(game, marketGames[game.game_id]);
+
   function paintGames(games) {
     if (!games.length) {
       listEl.innerHTML = '<div class="state">No games scheduled this week.</div>';
@@ -158,7 +164,7 @@ export default async function mountSlate(el) {
     }
     // Card + its market-comparison strip (when this game has a priced market).
     const now = Date.now();
-    const card = (g) => renderGameCard(g, now) + renderMarketStrip(g, marketGames[g.game_id]);
+    const card = (g) => renderGameCard(g, now) + marketStrip(g);
     // Group by broadcast day (THU/SUN/MON…) so the day isn't repeated on every
     // card. Preserve the incoming order; a new key opens a new .slate-day header.
     const sorted = [...games].sort(
@@ -238,9 +244,17 @@ export default async function mountSlate(el) {
   setTopbarWeek(defaultWeek);
   paintGames(defaultGames);
   marketRequest.then((mp) => {
-    if (!el.isConnected || active !== defaultWeek || !mp?.games) return;
+    if (!el.isConnected || !mp?.games) return;
     marketGames = mp.games;
-    paintGames(defaultGames);
+    if (active !== defaultWeek) return;
+    // A second paint would recreate the cards, close open simulations and
+    // rerun review. Match prices by ID because display order can differ.
+    const byId = new Map(defaultGames.map(game => [String(game.game_id), game]));
+    for (const card of listEl.querySelectorAll('.card.game[data-game-id]')) {
+      const game = byId.get(card.dataset.gameId);
+      const strip = game && marketStrip(game);
+      if (strip) card.insertAdjacentHTML('afterend', strip);
+    }
   });
 
   // Wire the week bar (event delegation, one listener).
