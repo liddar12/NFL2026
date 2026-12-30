@@ -267,7 +267,7 @@ async function renderWeekChip() {
   if (!el) return;
   try {
     const data = await getGamePredictions();
-    if (data && data.week != null) el.textContent = `WK ${data.week}`;
+    if (data && data.week != null) el.textContent = `WK\u00a0${data.week}`;
   } catch (_) {
     // Leave the committed default ("WK 1") in place on failure.
   }
